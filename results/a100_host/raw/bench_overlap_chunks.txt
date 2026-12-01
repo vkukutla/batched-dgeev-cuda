@@ -1,0 +1,102 @@
+bench_overlap: NVIDIA A100-SXM4-40GB (sm_80), family dpr1_lin_s1_d1, reps 5, chunk auto, hardware threads 12
+n=32 B=14400           single                     median     3.8 us/matrix (min 3.5 max 3.9)  SM 1140 MHz
+n=32 B=14400           pipelined depth=2          median     2.3 us/matrix (min 2.3 max 2.4)  1.63x vs single  bits identical  [chunk 3600 x 4, stage 23 ms, wait 11 ms]  SM 1410 MHz
+n=32 B=14400           pipelined depth=3          median     1.9 us/matrix (min 1.9 max 2.0)  1.96x vs single  bits identical  [chunk 2400 x 6, stage 22 ms, wait 5 ms]  SM 1410 MHz
+n=32 B=14400           pipelined depth=4          median     1.9 us/matrix (min 1.9 max 1.9)  2.03x vs single  bits identical  [chunk 1800 x 8, stage 22 ms, wait 4 ms]  SM 1410 MHz
+n=80 B=14400           single                     median    37.2 us/matrix (min 37.2 max 37.2)  SM 1410 MHz
+n=80 B=14400           pipelined depth=2          median    26.3 us/matrix (min 26.3 max 26.3)  1.41x vs single  bits identical  [chunk 1296 x 12, stage 151 ms, wait 226 ms]  SM 1410 MHz
+n=80 B=14400           pipelined depth=3          median    26.3 us/matrix (min 26.3 max 26.3)  1.41x vs single  bits identical  [chunk 1296 x 12, stage 154 ms, wait 224 ms]  SM 1410 MHz
+n=80 B=14400           pipelined depth=4          median    26.3 us/matrix (min 26.3 max 26.3)  1.41x vs single  bits identical  [chunk 1296 x 12, stage 155 ms, wait 223 ms]  SM 1410 MHz
+n=128 B=14400          single                     median   195.3 us/matrix (min 194.9 max 195.5)  SM 1410 MHz
+n=128 B=14400          pipelined depth=2          median   174.9 us/matrix (min 174.8 max 175.2)  1.12x vs single  bits identical  [chunk 1536 x 10, stage 394 ms, wait 2123 ms]  SM 1410 MHz
+n=128 B=14400          pipelined depth=3          median   163.1 us/matrix (min 162.7 max 163.3)  1.20x vs single  bits identical  [chunk 1536 x 10, stage 392 ms, wait 1956 ms]  SM 1410 MHz
+n=128 B=14400          pipelined depth=4          median   146.6 us/matrix (min 146.5 max 146.8)  1.33x vs single  bits identical  [chunk 1296 x 12, stage 385 ms, wait 1724 ms]  SM 1410 MHz
+n=200 B=14400          single                     median   717.9 us/matrix (min 717.0 max 718.7)  SM 1410 MHz
+n=200 B=14400          pipelined depth=2          median   718.0 us/matrix (min 717.1 max 719.2)  1.00x vs single  bits identical  [chunk 629 x 23, stage 956 ms, wait 9380 ms]  SM 1410 MHz
+n=200 B=14400          pipelined depth=3          median   681.4 us/matrix (min 680.6 max 681.6)  1.05x vs single  bits identical  [chunk 629 x 23, stage 951 ms, wait 8859 ms]  SM 1410 MHz
+n=200 B=14400          pipelined depth=4          median   659.5 us/matrix (min 659.1 max 659.8)  1.09x vs single  bits identical  [chunk 629 x 23, stage 946 ms, wait 8550 ms]  SM 1410 MHz
+bench_overlap: NVIDIA A100-SXM4-40GB (sm_80), family dpr1_lin_s1_d1, reps 5, chunk 250, hardware threads 12
+n=32 B=14400           single                     median     3.5 us/matrix (min 3.4 max 3.5)  SM 1410 MHz
+n=32 B=14400           pipelined depth=2          median     4.6 us/matrix (min 4.6 max 4.7)  0.75x vs single  bits identical  [chunk 250 x 58, stage 18 ms, wait 47 ms]  SM 1410 MHz
+n=32 B=14400           pipelined depth=3          median     3.2 us/matrix (min 3.2 max 3.3)  1.07x vs single  bits identical  [chunk 250 x 58, stage 16 ms, wait 29 ms]  SM 1410 MHz
+n=32 B=14400           pipelined depth=4          median     2.5 us/matrix (min 2.5 max 2.5)  1.39x vs single  bits identical  [chunk 250 x 58, stage 16 ms, wait 18 ms]  SM 1410 MHz
+n=80 B=14400           single                     median    37.3 us/matrix (min 37.3 max 37.4)  SM 1410 MHz
+n=80 B=14400           pipelined depth=2          median    29.4 us/matrix (min 29.4 max 29.4)  1.27x vs single  bits identical  [chunk 250 x 58, stage 154 ms, wait 266 ms]  SM 1410 MHz
+n=80 B=14400           pipelined depth=3          median    25.5 us/matrix (min 25.5 max 25.6)  1.46x vs single  bits identical  [chunk 250 x 58, stage 145 ms, wait 220 ms]  SM 1410 MHz
+n=80 B=14400           pipelined depth=4          median    25.5 us/matrix (min 25.4 max 25.5)  1.47x vs single  bits identical  [chunk 250 x 58, stage 146 ms, wait 218 ms]  SM 1410 MHz
+n=128 B=14400          single                     median   195.1 us/matrix (min 194.8 max 195.4)  SM 1410 MHz
+n=128 B=14400          pipelined depth=2          median   178.8 us/matrix (min 178.7 max 178.8)  1.09x vs single  bits identical  [chunk 250 x 58, stage 380 ms, wait 2192 ms]  SM 1410 MHz
+n=128 B=14400          pipelined depth=3          median   142.3 us/matrix (min 142.0 max 143.0)  1.37x vs single  bits identical  [chunk 250 x 58, stage 377 ms, wait 1678 ms]  SM 1410 MHz
+n=128 B=14400          pipelined depth=4          median   136.6 us/matrix (min 136.6 max 136.9)  1.43x vs single  bits identical  [chunk 250 x 58, stage 382 ms, wait 1581 ms]  SM 1410 MHz
+n=200 B=14400          single                     median   718.0 us/matrix (min 717.7 max 718.3)  SM 1410 MHz
+n=200 B=14400          pipelined depth=2          median   709.7 us/matrix (min 709.3 max 709.9)  1.01x vs single  bits identical  [chunk 250 x 58, stage 948 ms, wait 9263 ms]  SM 1410 MHz
+n=200 B=14400          pipelined depth=3          median   594.9 us/matrix (min 593.8 max 595.7)  1.21x vs single  bits identical  [chunk 250 x 58, stage 950 ms, wait 7612 ms]  SM 1410 MHz
+n=200 B=14400          pipelined depth=4          median   594.8 us/matrix (min 594.7 max 595.4)  1.21x vs single  bits identical  [chunk 250 x 58, stage 952 ms, wait 7610 ms]  SM 1410 MHz
+bench_overlap: NVIDIA A100-SXM4-40GB (sm_80), family dpr1_lin_s1_d1, reps 5, chunk 500, hardware threads 12
+n=32 B=14400           single                     median     3.5 us/matrix (min 3.5 max 3.5)  SM 1410 MHz
+n=32 B=14400           pipelined depth=2          median     3.1 us/matrix (min 3.0 max 3.2)  1.14x vs single  bits identical  [chunk 500 x 29, stage 25 ms, wait 21 ms]  SM 1410 MHz
+n=32 B=14400           pipelined depth=3          median     2.2 us/matrix (min 2.2 max 2.2)  1.60x vs single  bits identical  [chunk 500 x 29, stage 19 ms, wait 11 ms]  SM 1410 MHz
+n=32 B=14400           pipelined depth=4          median     1.8 us/matrix (min 1.8 max 1.8)  1.94x vs single  bits identical  [chunk 500 x 29, stage 20 ms, wait 5 ms]  SM 1410 MHz
+n=80 B=14400           single                     median    37.4 us/matrix (min 37.2 max 37.5)  SM 1410 MHz
+n=80 B=14400           pipelined depth=2          median    27.1 us/matrix (min 27.0 max 27.1)  1.38x vs single  bits identical  [chunk 500 x 29, stage 155 ms, wait 233 ms]  SM 1410 MHz
+n=80 B=14400           pipelined depth=3          median    25.6 us/matrix (min 25.6 max 25.6)  1.46x vs single  bits identical  [chunk 500 x 29, stage 154 ms, wait 213 ms]  SM 1410 MHz
+n=80 B=14400           pipelined depth=4          median    25.6 us/matrix (min 25.6 max 25.6)  1.46x vs single  bits identical  [chunk 500 x 29, stage 154 ms, wait 213 ms]  SM 1410 MHz
+n=128 B=14400          single                     median   195.3 us/matrix (min 194.9 max 195.5)  SM 1410 MHz
+n=128 B=14400          pipelined depth=2          median   143.3 us/matrix (min 142.8 max 143.7)  1.36x vs single  bits identical  [chunk 500 x 29, stage 380 ms, wait 1678 ms]  SM 1410 MHz
+n=128 B=14400          pipelined depth=3          median   143.3 us/matrix (min 143.0 max 143.5)  1.36x vs single  bits identical  [chunk 500 x 29, stage 386 ms, wait 1675 ms]  SM 1410 MHz
+n=128 B=14400          pipelined depth=4          median   143.6 us/matrix (min 143.5 max 144.0)  1.36x vs single  bits identical  [chunk 500 x 29, stage 399 ms, wait 1673 ms]  SM 1410 MHz
+n=200 B=14400          single                     median   717.3 us/matrix (min 717.2 max 718.3)  SM 1410 MHz
+n=200 B=14400          pipelined depth=2          median   595.6 us/matrix (min 594.5 max 596.4)  1.20x vs single  bits identical  [chunk 500 x 29, stage 955 ms, wait 7631 ms]  SM 1410 MHz
+n=200 B=14400          pipelined depth=3          median   596.4 us/matrix (min 596.0 max 596.6)  1.20x vs single  bits identical  [chunk 500 x 29, stage 956 ms, wait 7629 ms]  SM 1410 MHz
+n=200 B=14400          pipelined depth=4          median   596.8 us/matrix (min 596.8 max 597.2)  1.20x vs single  bits identical  [chunk 500 x 29, stage 941 ms, wait 7650 ms]  SM 1410 MHz
+bench_overlap: NVIDIA A100-SXM4-40GB (sm_80), family dpr1_lin_s1_d1, reps 5, chunk 1000, hardware threads 12
+n=32 B=14400           single                     median     3.4 us/matrix (min 3.4 max 3.5)  SM 1410 MHz
+n=32 B=14400           pipelined depth=2          median     2.2 us/matrix (min 2.2 max 2.2)  1.57x vs single  bits identical  [chunk 1000 x 15, stage 17 ms, wait 14 ms]  SM 1410 MHz
+n=32 B=14400           pipelined depth=3          median     1.7 us/matrix (min 1.7 max 1.7)  1.99x vs single  bits identical  [chunk 1000 x 15, stage 19 ms, wait 5 ms]  SM 1410 MHz
+n=32 B=14400           pipelined depth=4          median     1.7 us/matrix (min 1.7 max 1.7)  2.05x vs single  bits identical  [chunk 1000 x 15, stage 20 ms, wait 3 ms]  SM 1410 MHz
+n=80 B=14400           single                     median    37.2 us/matrix (min 37.1 max 37.3)  SM 1410 MHz
+n=80 B=14400           pipelined depth=2          median    26.0 us/matrix (min 26.0 max 26.0)  1.43x vs single  bits identical  [chunk 1000 x 15, stage 152 ms, wait 221 ms]  SM 1410 MHz
+n=80 B=14400           pipelined depth=3          median    26.1 us/matrix (min 26.1 max 26.1)  1.43x vs single  bits identical  [chunk 1000 x 15, stage 155 ms, wait 220 ms]  SM 1410 MHz
+n=80 B=14400           pipelined depth=4          median    26.1 us/matrix (min 26.1 max 26.1)  1.43x vs single  bits identical  [chunk 1000 x 15, stage 154 ms, wait 220 ms]  SM 1410 MHz
+n=128 B=14400          single                     median   195.4 us/matrix (min 195.1 max 196.6)  SM 1410 MHz
+n=128 B=14400          pipelined depth=2          median   171.5 us/matrix (min 171.4 max 171.7)  1.14x vs single  bits identical  [chunk 1000 x 15, stage 384 ms, wait 2086 ms]  SM 1410 MHz
+n=128 B=14400          pipelined depth=3          median   149.5 us/matrix (min 148.7 max 149.8)  1.31x vs single  bits identical  [chunk 1000 x 15, stage 388 ms, wait 1760 ms]  SM 1410 MHz
+n=128 B=14400          pipelined depth=4          median   146.2 us/matrix (min 146.0 max 146.2)  1.34x vs single  bits identical  [chunk 1000 x 15, stage 387 ms, wait 1716 ms]  SM 1410 MHz
+n=200 B=14400          single                     median   718.2 us/matrix (min 718.1 max 718.6)  SM 1410 MHz
+  ERROR rc=-1003
+  ERROR rc=-1003
+  ERROR rc=-1003
+bench_overlap: NVIDIA A100-SXM4-40GB (sm_80), family dpr1_lin_s1_d1, reps 5, chunk 2000, hardware threads 12
+n=32 B=14400           single                     median     3.5 us/matrix (min 3.4 max 3.5)  SM 1410 MHz
+n=32 B=14400           pipelined depth=2          median     2.3 us/matrix (min 2.2 max 2.4)  1.53x vs single  bits identical  [chunk 2000 x 8, stage 20 ms, wait 12 ms]  SM 1410 MHz
+n=32 B=14400           pipelined depth=3          median     1.9 us/matrix (min 1.8 max 2.0)  1.83x vs single  bits identical  [chunk 2000 x 8, stage 22 ms, wait 4 ms]  SM 1410 MHz
+n=32 B=14400           pipelined depth=4          median     2.0 us/matrix (min 1.9 max 2.0)  1.77x vs single  bits identical  [chunk 2000 x 8, stage 24 ms, wait 4 ms]  SM 1410 MHz
+n=80 B=14400           single                     median    37.3 us/matrix (min 37.3 max 37.4)  SM 1410 MHz
+n=80 B=14400           pipelined depth=2          median    27.1 us/matrix (min 27.1 max 27.1)  1.38x vs single  bits identical  [chunk 2000 x 8, stage 154 ms, wait 235 ms]  SM 1410 MHz
+n=80 B=14400           pipelined depth=3          median    27.1 us/matrix (min 27.1 max 27.1)  1.38x vs single  bits identical  [chunk 2000 x 8, stage 152 ms, wait 237 ms]  SM 1410 MHz
+n=80 B=14400           pipelined depth=4          median    27.1 us/matrix (min 27.1 max 27.1)  1.38x vs single  bits identical  [chunk 2000 x 8, stage 154 ms, wait 235 ms]  SM 1410 MHz
+n=128 B=14400          single                     median   195.2 us/matrix (min 195.0 max 195.5)  SM 1410 MHz
+  ERROR rc=-1003
+  ERROR rc=-1003
+  ERROR rc=-1003
+n=200 B=14400          single                     median   717.4 us/matrix (min 717.1 max 718.3)  SM 1410 MHz
+  ERROR rc=-1003
+  ERROR rc=-1003
+  ERROR rc=-1003
+bench_overlap: NVIDIA A100-SXM4-40GB (sm_80), family dpr1_lin_s1_d1, reps 5, chunk 4000, hardware threads 12
+n=32 B=14400           single                     median     3.5 us/matrix (min 3.5 max 3.5)  SM 1410 MHz
+n=32 B=14400           pipelined depth=2          median     2.3 us/matrix (min 2.3 max 2.3)  1.50x vs single  bits identical  [chunk 4000 x 4, stage 24 ms, wait 9 ms]  SM 1410 MHz
+n=32 B=14400           pipelined depth=3          median     2.1 us/matrix (min 2.1 max 2.1)  1.68x vs single  bits identical  [chunk 4000 x 4, stage 22 ms, wait 7 ms]  SM 1410 MHz
+n=32 B=14400           pipelined depth=4          median     2.1 us/matrix (min 2.1 max 2.1)  1.66x vs single  bits identical  [chunk 4000 x 4, stage 23 ms, wait 7 ms]  SM 1410 MHz
+n=80 B=14400           single                     median    37.1 us/matrix (min 37.1 max 37.3)  SM 1410 MHz
+  ERROR rc=-1003
+  ERROR rc=-1003
+  ERROR rc=-1003
+n=128 B=14400          single                     median   195.4 us/matrix (min 194.9 max 195.5)  SM 1410 MHz
+  ERROR rc=-1003
+  ERROR rc=-1003
+  ERROR rc=-1003
+n=200 B=14400          single                     median   718.1 us/matrix (min 716.8 max 719.6)  SM 1410 MHz
+  ERROR rc=-1003
+  ERROR rc=-1003
+  ERROR rc=-1003

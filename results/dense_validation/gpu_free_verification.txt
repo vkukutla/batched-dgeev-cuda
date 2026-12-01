@@ -1,0 +1,8 @@
+Output of scripts/reproduce/verify_gpu_free.sh --quick (2026-10-11, Windows 11 / MSYS2 UCRT64 g++ and gfortran 16.2, reference LAPACK 3.12 with -ffp-contract=off, mpmath 1.4.1, numpy 2.5.3; no GPU used). Re-run: sh scripts/reproduce/verify_gpu_free.sh --quick
+PASS  CPU unit and end-to-end tests (10 test programs)
+PASS  441 LAPACK-type matrices: port == Fortran DGEBAL/DGEHD2/DLAHQR pipeline and == DGEEV (n <= 75) exactly as committed
+PASS  named matrices (Grcar, Kahan, Frank, Wilkinson companion, NEP): bitwise columns as committed
+PASS  GPU = CPU: 15 input files, CPU digests equal the GPU digests of the 4070 SUPER run
+PASS  backward/forward error of the dense path recomputes (882 values compared, 0 outside max(2e-3, 1e-3 relative))
+PASS  EA outputs: no inclusion violated; values equal results/ea_rigor/truth_results.csv (40 rows compared, 0 mismatching cells)
+== summary: 6 passed, 0 failed, 0 skipped

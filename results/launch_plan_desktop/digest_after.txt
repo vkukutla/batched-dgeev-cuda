@@ -1,0 +1,36 @@
+digest n=8 B=3000 storage=0 4a2a9a9a44442d86 info_nonzero=66
+digest n=8 B=3000 storage=1 4a2a9a9a44442d86 info_nonzero=66
+digest n=8 B=3000 storage=2 4a2a9a9a44442d86 info_nonzero=66
+digest n=16 B=700 storage=0 3370cef372f281e9 info_nonzero=14
+digest n=16 B=700 storage=1 3370cef372f281e9 info_nonzero=14
+digest n=16 B=700 storage=2 3370cef372f281e9 info_nonzero=14
+digest n=48 B=1000 storage=0 e68f7ae3e0c41435 info_nonzero=22
+digest n=48 B=1000 storage=1 e68f7ae3e0c41435 info_nonzero=22
+digest n=48 B=1000 storage=2 e68f7ae3e0c41435 info_nonzero=22
+digest n=80 B=1000 storage=0 4b54db31580d99e9 info_nonzero=36
+digest n=80 B=1000 storage=1 4b54db31580d99e9 info_nonzero=36
+digest n=80 B=1000 storage=2 4b54db31580d99e9 info_nonzero=36
+digest n=80 B=4000 storage=0 71cc7e4ad347e573 info_nonzero=144
+digest n=80 B=4000 storage=1 71cc7e4ad347e573 info_nonzero=144
+digest n=80 B=4000 storage=2 71cc7e4ad347e573 info_nonzero=144
+digest n=111 B=1500 storage=0 ce7ac3898c140b90 info_nonzero=54
+digest n=111 B=1500 storage=1 ce7ac3898c140b90 info_nonzero=54
+digest n=111 B=1500 storage=2 ce7ac3898c140b90 info_nonzero=54
+digest n=128 B=1 storage=0 71e590d0a4904a07 info_nonzero=0
+digest n=128 B=1 storage=2 71e590d0a4904a07 info_nonzero=0
+digest n=128 B=700 storage=0 694c97337b691925 info_nonzero=24
+digest n=128 B=700 storage=2 694c97337b691925 info_nonzero=24
+digest n=128 B=1400 storage=0 291160674a667a45 info_nonzero=50
+digest n=128 B=1400 storage=2 291160674a667a45 info_nonzero=50
+digest n=128 B=2000 storage=0 b409bf514ec84d04 info_nonzero=72
+digest n=128 B=2000 storage=2 b409bf514ec84d04 info_nonzero=72
+digest n=200 B=700 storage=0 34d4f7d9805550d4 info_nonzero=24
+digest n=200 B=700 storage=2 34d4f7d9805550d4 info_nonzero=24
+digest n=200 B=1300 storage=0 88304abdc576f8aa info_nonzero=46
+digest n=200 B=1300 storage=2 88304abdc576f8aa info_nonzero=46
+note n=400 storage=0: blocks_per_launch 56 below one wave (168 resident): scratch cap or display timeout
+digest n=400 B=60 storage=0 1114f6cecd1346b6 info_nonzero=2
+note n=400 storage=2: blocks_per_launch 56 below one wave (168 resident): scratch cap or display timeout
+digest n=400 B=60 storage=2 1114f6cecd1346b6 info_nonzero=2
+192 checks, 0 FAILURES
+PASS

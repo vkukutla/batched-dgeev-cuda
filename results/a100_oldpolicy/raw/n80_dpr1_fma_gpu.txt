@@ -1,0 +1,22 @@
+bench_gpu_eigvals: n=80 batch=14400 gen=dpr1 reps=5 (warm-up + median of reps)
+GPU: NVIDIA A100-SXM4-40GB (sm_80, 108 SMs, 1410 MHz boost, FP32:FP64 = 2:1, 163 KB shared/block opt-in)
+CUDA runtime 12090, driver 13000; CPU threads available 12; kernel build: default (FMA contraction on)
+
+== CPU, this binary (MSVC /O2 /fp:strict), same matrices ==
+
+== GPU (NVIDIA A100-SXM4-40GB) ==
+GPU shared, kernel only (data resident)          median     24.5 us/matrix (min 24.5 max 24.5)  [SM 1410 MHz (1095-1410), mem 1215, 134 W, 42 C]
+GPU shared, end-to-end, pageable host memory     median     36.4 us/matrix (min 36.3 max 36.4)  [SM 1410 MHz (1410-1410), mem 1215, 132 W, 40 C]
+GPU shared, end-to-end, pinned host memory       median     29.3 us/matrix (min 29.3 max 29.3)  [SM 1410 MHz (1410-1410), mem 1215, 133 W, 41 C]
+   (shared) GPU info != 0: 0 (CPU 0); info mismatches vs CPU: 0; worst rel. eigenvalue difference vs CPU: 3.97e-08
+GPU global, kernel only (data resident)          median     38.6 us/matrix (min 38.5 max 38.6)  [SM 1410 MHz (1410-1410), mem 1215, 252 W, 47 C]
+GPU global, end-to-end, pageable host memory     median     50.5 us/matrix (min 50.4 max 50.5)  [SM 1410 MHz (1410-1410), mem 1215, 237 W, 47 C]
+GPU global, end-to-end, pinned host memory       median     43.3 us/matrix (min 43.2 max 43.4)  [SM 1410 MHz (1410-1410), mem 1215, 183 W, 48 C]
+   (global) GPU info != 0: 0 (CPU 0); info mismatches vs CPU: 0; worst rel. eigenvalue difference vs CPU: 3.97e-08
+GPU auto, kernel only (data resident)            median     38.6 us/matrix (min 38.5 max 38.6)  [SM 1410 MHz (1410-1410), mem 1215, 247 W, 49 C]
+GPU auto, end-to-end, pageable host memory       median     50.5 us/matrix (min 50.4 max 50.5)  [SM 1410 MHz (1410-1410), mem 1215, 234 W, 48 C]
+GPU auto, end-to-end, pinned host memory         median     43.3 us/matrix (min 43.3 max 43.3)  [SM 1410 MHz (1410-1410), mem 1215, 195 W, 49 C]
+   (auto) GPU info != 0: 0 (CPU 0); info mismatches vs CPU: 0; worst rel. eigenvalue difference vs CPU: 3.97e-08
+GPU cuSOLVER Xgeev looped: 13187.9 us/matrix (measured over 30 matrices)
+
+(FP32:FP64 throughput ratio 2:1 on this GPU; figures do not transfer across GPU classes.)

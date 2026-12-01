@@ -1,0 +1,3 @@
+2026-12-01T01:44:57Z start bdc-laqr0-a100 a2-highgpu-1g spot=1 mode=docker stages=tests,tools,dvgpu
+2026-12-01T01:45:33Z created bdc-laqr0-a100 in us-central1-a
+2026-12-01T02:02:37Z deleted bdc-laqr0-a100

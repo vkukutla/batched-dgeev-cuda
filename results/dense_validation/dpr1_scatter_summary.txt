@@ -1,0 +1,26 @@
+matrices with condition numbers: 600 in 30 configurations (first 20 matrices of each bench_ea configuration)
+matrices with a 50-digit truth error: 150
+
+per band: kappa_max (max over matrices of max_i kappa_i), median of the prediction, max of diff/pred, max of diff_over_bound10
+  lin    kappa_max 51.3  median pred_rel 5.86e-13  max diff/pred 1.55  max diff/bound10 0.018
+  log4   kappa_max 101  median pred_rel 2.6e-12  max diff/pred 1.13  max diff/bound10 0.0214
+  wide7  kappa_max 187  median pred_rel 2.14e-09  max diff/pred 6.36  max diff/bound10 0.0247
+
+diff_over_bound10 over all 600 matrices: max 0.0247, fraction > 1: 0
+diff_over_pred over all matrices: max 6.36, median 0.128
+(accepted matrices only: 597) max diff/pred 6.36
+
+matrices with EA-dense difference > 1e-8: 45 of 600; all have pred_rel >= 2.13e-09 (kappa_max between 1.02 and 187, median ||H||_F 1.15e+12)
+
+truth subset (150 matrices): dense error / pred_rel  max 2.95, median 0.146
+                                  EA error / pred_rel     max 0.000608, median 3.33e-05
+  dense error larger than EA error in 149 of 150
+  Pearson correlation of log10(pred_rel) and log10(dense error): 0.978
+
+full-batch table (results/raw/ea_fma.csv, n = 80, 14,400 matrices per configuration):
+  accepted_over_1e8 max 12500 (config dpr1_wide7_s1_rf0.25_d1), maxrel_accepted max 0.00179, tol_violations total 0 over 30 configurations
+       accepted_over_1e8  maxrel_accepted
+band                                     
+lin                    3     4.120000e-08
+log4                  15     7.125000e-08
+wide7              12500     1.792000e-03

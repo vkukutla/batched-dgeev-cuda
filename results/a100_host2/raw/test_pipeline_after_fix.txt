@@ -1,0 +1,3 @@
+  pipelined depth=3 cnt=14400:   624.5 ms   43.4 us/matrix  chunk 1296 x 12  stage 156 ms wait 222 ms setup 106 ms
+7061 checks, 3576 runs, 2538 info>0 and 9828 info=-4 matrices seen, 0 FAILURES
+PASS

@@ -1,0 +1,4 @@
+mingw32-make: Entering directory '<repo>/bench'
+g++ -std=c++17 -O2 -ffp-contract=off -Wall -Wextra -D__USE_MINGW_ANSI_STDIO=1 -pthread -DBENCH_HAVE_VENDOR -DBENCH_HAVE_EIGEN -DVENDOR_SCIPY_OPENBLAS -I../include -I../tests/common -I. -isystem <home>/Documents/batched-dgeev-deps/eigen-3.4.0 -o build/bench_cpu.exe bench_cpu.cpp vendor_openblas.cpp <home>/lapack-3.12.1-pinned/ref/lib/liblapack.a <home>/lapack-3.12.1-pinned/ref/lib/libblas.a -lgfortran <home>/Documents/batched-dgeev-deps/openblas/scipy_openblas32/lib/libscipy_openblas.dll
+cp -f "<home>/Documents/batched-dgeev-deps/openblas/scipy_openblas32/lib/libscipy_openblas.dll" build/
+mingw32-make: Leaving directory '<repo>/bench'

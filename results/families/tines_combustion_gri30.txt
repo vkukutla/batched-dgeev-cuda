@@ -1,0 +1,18 @@
+﻿Kokkos::OpenMP::initialize WARNING: OMP_PROC_BIND environment variable not set
+  In general, for best performance with OpenMP 4.0 or better set OMP_PROC_BIND=spread and OMP_PLACES=threads
+  For best performance with OpenMP 3.1 set OMP_PROC_BIND=true
+  For unit testing set OMP_PROC_BIND=false
+.\build\win\bench_tines.exe : Kokkos::OpenMP::initialize WARNING: You are likely oversubscribing your CPU cores.
+At line:1 char:565
++ ... e {'1000'}; .\build\win\bench_tines.exe data/families/$f.bin --ref bu ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Kokkos::OpenMP:...your CPU cores.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+                                    Detected: -1 cores per node.
+                                    Detected: 1 MPI_ranks per node.
+                                    Requested: 20 threads per process.
+bench_tines combustion_gri30: n=54, 10000 matrices, 20 OpenMP threads (20 hardware)
+  Tines (Hessenberg + Schur with Q, Serial team): Schur not converged for 0 matrices; max matched |dlambda|/max|lambda| vs reference DGEEV: 0.000266
+  microseconds per matrix:  Tines 20 threads 21.55 | Tines 1 thread 211.30 | lapack_cpp port 20 threads 16.28 | port 1 thread 168.53
+  ratio Tines / port: 1.32 (20 threads), 1.25 (1 thread)

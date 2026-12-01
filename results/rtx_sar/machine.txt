@@ -1,0 +1,14 @@
+Fri Oct 16 22:08:03 EDT 2026
+name, driver_version, clocks.max.sm [MHz]
+NVIDIA GeForce RTX 4070 SUPER, 617.42, 3105 MHz
+load: other processes running during these runs:
+Docker Desktop.exe           19264 Console                    1     15,640 K
+com.docker.backend.exe        4792 Console                    1     24,892 K
+com.docker.backend.exe       24128 Console                    1    111,480 K
+com.docker.build.exe          3864 Console                    1     39,888 K
+Docker Desktop.exe           26112 Console                    1     43,124 K
+Docker Desktop.exe           15996 Console                    1     11,032 K
+Docker Desktop.exe            4920 Console                    1      7,704 K
+docker-agent.exe             19712 Console                    1     37,024 K
+convergence_survey.exe       35380 Console                    1    115,224 K
+docker.exe                   33864 Console                    1     24,236 K

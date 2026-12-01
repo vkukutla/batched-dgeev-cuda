@@ -1,0 +1,213 @@
+bench_fallback: NVIDIA GeForce RTX 4070 SUPER, n=80, batch=14400, gen=random, reps=5, fallback threads=20 (hardware 20), chunks=8, DGEEV: build/win/reflapack.dll:dgeev_, kernel build bit
+  hard7_TriB_x1e+200     n=80 seed 0: CPU port info = 80  (used)
+  hard7_TriB_x1e+139     n=80 seed 0: CPU port info = 80  (used)
+  hard7_TriB_x1e-200     n=80 seed 0: CPU port info = 0
+  hard7_BTri_x1e+200     n=80 seed 0: CPU port info = 7  (used)
+  hard7_BTri_x1e+139     n=80 seed 0: CPU port info = 7  (used)
+  hard7_BTri_x1e-200     n=80 seed 0: CPU port info = 0
+  hard7_TriBTri_x1e+200  n=80 seed 0: CPU port info = 43  (used)
+  hard7_TriBTri_x1e+139  n=80 seed 0: CPU port info = 43  (used)
+  hard7_TriBTri_x1e-200  n=80 seed 0: CPU port info = 0
+  hard7_BG_x1e+200       n=80 seed 0: CPU port info = 7  (used)
+  hard7_BG_x1e+139       n=80 seed 0: CPU port info = 7  (used)
+  hard7_BG_x1e-200       n=80 seed 0: CPU port info = 0
+  hard7_GB_x1e+200       n=80 seed 0: CPU port info = 80  (used)
+  hard7_GB_x1e+139       n=80 seed 0: CPU port info = 80  (used)
+  hard7_GB_x1e-200       n=80 seed 0: CPU port info = 0
+  hard7_GBG_x1e+200      n=80 seed 0: CPU port info = 43  (used)
+  hard7_GBG_x1e+139      n=80 seed 0: CPU port info = 43  (used)
+  hard7_GBG_x1e-200      n=80 seed 0: CPU port info = 0
+
+== fraction 0: 0 of 14400 matrices replaced by hard7 cases ==
+  failures: 0 (replaced 0, of them failing 0); fallback DGEEV info != 0 afterwards: 0; bit checks: OK
+  kernel only              1189.5 ms  (82.61 us/matrix)
+  GPU host interface       1408.9 ms  (97.84 us/matrix)
+  GPU pipelined            1185.4 ms  (82.32 us/matrix)
+  scan failed_indices       0.009 ms
+  fallback, 1 thread          0.0 ms  (0.0 us per failed matrix)
+  fallback, 20 threads        0.0 ms
+  total host+fb(1)         1408.9 ms  (97.84 us/matrix)
+  total host+fb(20)        1408.9 ms  (97.84 us/matrix)
+  total pipe+fb(20)        1185.4 ms  (82.32 us/matrix)
+  overlap, 8 chunks       1485.3 ms  (103.15 us/matrix)
+
+== fraction 0.0001: 1 of 14400 matrices replaced by hard7 cases ==
+  failures: 1 (replaced 1, of them failing 1); fallback DGEEV info != 0 afterwards: 0; bit checks: OK
+  kernel only              1187.8 ms  (82.49 us/matrix)
+  GPU host interface       1404.2 ms  (97.51 us/matrix)
+  GPU pipelined            1186.5 ms  (82.39 us/matrix)
+  scan failed_indices       0.010 ms
+  fallback, 1 thread          0.0 ms  (41.1 us per failed matrix)
+  fallback, 20 threads        0.0 ms
+  total host+fb(1)         1404.3 ms  (97.52 us/matrix)
+  total host+fb(20)        1404.3 ms  (97.52 us/matrix)
+  total pipe+fb(20)        1186.5 ms  (82.40 us/matrix)
+  overlap, 8 chunks       1499.9 ms  (104.16 us/matrix)
+
+== fraction 0.001: 14 of 14400 matrices replaced by hard7 cases ==
+  failures: 14 (replaced 14, of them failing 14); fallback DGEEV info != 0 afterwards: 0; bit checks: OK
+  kernel only              1450.1 ms  (100.70 us/matrix)
+  GPU host interface       1812.3 ms  (125.85 us/matrix)
+  GPU pipelined            1267.2 ms  (88.00 us/matrix)
+  scan failed_indices       0.009 ms
+  fallback, 1 thread         15.9 ms  (1132.3 us per failed matrix)
+  fallback, 20 threads       61.9 ms
+  total host+fb(1)         1828.2 ms  (126.96 us/matrix)
+  total host+fb(20)        1874.2 ms  (130.16 us/matrix)
+  total pipe+fb(20)        1329.1 ms  (92.30 us/matrix)
+  overlap, 8 chunks       1585.2 ms  (110.08 us/matrix)
+
+== fraction 0.01: 144 of 14400 matrices replaced by hard7 cases ==
+  failures: 144 (replaced 144, of them failing 144); fallback DGEEV info != 0 afterwards: 0; bit checks: OK
+  kernel only              1418.8 ms  (98.53 us/matrix)
+  GPU host interface       1645.0 ms  (114.24 us/matrix)
+  GPU pipelined            1392.7 ms  (96.72 us/matrix)
+  scan failed_indices       0.011 ms
+  fallback, 1 thread        245.0 ms  (1701.1 us per failed matrix)
+  fallback, 20 threads       64.0 ms
+  total host+fb(1)         1890.0 ms  (131.25 us/matrix)
+  total host+fb(20)        1709.1 ms  (118.68 us/matrix)
+  total pipe+fb(20)        1456.7 ms  (101.16 us/matrix)
+  overlap, 8 chunks       1927.4 ms  (133.85 us/matrix)
+bench_fallback: NVIDIA GeForce RTX 4070 SUPER, n=80, batch=14400, gen=dpr1, reps=5, fallback threads=20 (hardware 20), chunks=8, DGEEV: build/win/reflapack.dll:dgeev_, kernel build bit
+  hard7_TriB_x1e+200     n=80 seed 0: CPU port info = 80  (used)
+  hard7_TriB_x1e+139     n=80 seed 0: CPU port info = 80  (used)
+  hard7_TriB_x1e-200     n=80 seed 0: CPU port info = 0
+  hard7_BTri_x1e+200     n=80 seed 0: CPU port info = 7  (used)
+  hard7_BTri_x1e+139     n=80 seed 0: CPU port info = 7  (used)
+  hard7_BTri_x1e-200     n=80 seed 0: CPU port info = 0
+  hard7_TriBTri_x1e+200  n=80 seed 0: CPU port info = 43  (used)
+  hard7_TriBTri_x1e+139  n=80 seed 0: CPU port info = 43  (used)
+  hard7_TriBTri_x1e-200  n=80 seed 0: CPU port info = 0
+  hard7_BG_x1e+200       n=80 seed 0: CPU port info = 7  (used)
+  hard7_BG_x1e+139       n=80 seed 0: CPU port info = 7  (used)
+  hard7_BG_x1e-200       n=80 seed 0: CPU port info = 0
+  hard7_GB_x1e+200       n=80 seed 0: CPU port info = 80  (used)
+  hard7_GB_x1e+139       n=80 seed 0: CPU port info = 80  (used)
+  hard7_GB_x1e-200       n=80 seed 0: CPU port info = 0
+  hard7_GBG_x1e+200      n=80 seed 0: CPU port info = 43  (used)
+  hard7_GBG_x1e+139      n=80 seed 0: CPU port info = 43  (used)
+  hard7_GBG_x1e-200      n=80 seed 0: CPU port info = 0
+
+== fraction 0: 0 of 14400 matrices replaced by hard7 cases ==
+  failures: 0 (replaced 0, of them failing 0); fallback DGEEV info != 0 afterwards: 0; bit checks: OK
+  kernel only              1137.4 ms  (78.99 us/matrix)
+  GPU host interface       1255.0 ms  (87.16 us/matrix)
+  GPU pipelined            1066.0 ms  (74.02 us/matrix)
+  scan failed_indices       0.009 ms
+  fallback, 1 thread          0.0 ms  (0.0 us per failed matrix)
+  fallback, 20 threads        0.0 ms
+  total host+fb(1)         1255.1 ms  (87.16 us/matrix)
+  total host+fb(20)        1255.1 ms  (87.16 us/matrix)
+  total pipe+fb(20)        1066.0 ms  (74.03 us/matrix)
+  overlap, 8 chunks       1316.7 ms  (91.44 us/matrix)
+
+== fraction 0.0001: 1 of 14400 matrices replaced by hard7 cases ==
+  failures: 1 (replaced 1, of them failing 1); fallback DGEEV info != 0 afterwards: 0; bit checks: OK
+  kernel only              1073.9 ms  (74.58 us/matrix)
+  GPU host interface       1279.9 ms  (88.88 us/matrix)
+  GPU pipelined            1066.8 ms  (74.08 us/matrix)
+  scan failed_indices       0.009 ms
+  fallback, 1 thread          0.0 ms  (41.3 us per failed matrix)
+  fallback, 20 threads        0.0 ms
+  total host+fb(1)         1280.0 ms  (88.89 us/matrix)
+  total host+fb(20)        1280.0 ms  (88.89 us/matrix)
+  total pipe+fb(20)        1066.8 ms  (74.09 us/matrix)
+  overlap, 8 chunks       1351.3 ms  (93.84 us/matrix)
+
+== fraction 0.001: 14 of 14400 matrices replaced by hard7 cases ==
+  failures: 14 (replaced 14, of them failing 14); fallback DGEEV info != 0 afterwards: 0; bit checks: OK
+  kernel only              1207.2 ms  (83.84 us/matrix)
+  GPU host interface       1865.6 ms  (129.56 us/matrix)
+  GPU pipelined            1254.7 ms  (87.13 us/matrix)
+  scan failed_indices       0.010 ms
+  fallback, 1 thread         20.1 ms  (1436.1 us per failed matrix)
+  fallback, 20 threads       19.5 ms
+  total host+fb(1)         1885.7 ms  (130.95 us/matrix)
+  total host+fb(20)        1885.1 ms  (130.91 us/matrix)
+  total pipe+fb(20)        1274.3 ms  (88.49 us/matrix)
+  overlap, 8 chunks       1423.6 ms  (98.86 us/matrix)
+
+== fraction 0.01: 144 of 14400 matrices replaced by hard7 cases ==
+  failures: 144 (replaced 144, of them failing 144); fallback DGEEV info != 0 afterwards: 0; bit checks: OK
+  kernel only              1328.1 ms  (92.23 us/matrix)
+  GPU host interface       1607.1 ms  (111.60 us/matrix)
+  GPU pipelined            1399.4 ms  (97.18 us/matrix)
+  scan failed_indices       0.011 ms
+  fallback, 1 thread        229.6 ms  (1594.4 us per failed matrix)
+  fallback, 20 threads       58.8 ms
+  total host+fb(1)         1836.7 ms  (127.55 us/matrix)
+  total host+fb(20)        1665.9 ms  (115.69 us/matrix)
+  total pipe+fb(20)        1458.2 ms  (101.26 us/matrix)
+  overlap, 8 chunks       2386.9 ms  (165.75 us/matrix)
+bench_fallback: NVIDIA GeForce RTX 4070 SUPER, n=80, batch=14400, gen=random, reps=5, fallback threads=20 (hardware 20), chunks=8, DGEEV: bench/build/libscipy_openblas.dll:scipy_dgeev_, kernel build bit
+  hard7_TriB_x1e+200     n=80 seed 0: CPU port info = 80  (used)
+  hard7_TriB_x1e+139     n=80 seed 0: CPU port info = 80  (used)
+  hard7_TriB_x1e-200     n=80 seed 0: CPU port info = 0
+  hard7_BTri_x1e+200     n=80 seed 0: CPU port info = 7  (used)
+  hard7_BTri_x1e+139     n=80 seed 0: CPU port info = 7  (used)
+  hard7_BTri_x1e-200     n=80 seed 0: CPU port info = 0
+  hard7_TriBTri_x1e+200  n=80 seed 0: CPU port info = 43  (used)
+  hard7_TriBTri_x1e+139  n=80 seed 0: CPU port info = 43  (used)
+  hard7_TriBTri_x1e-200  n=80 seed 0: CPU port info = 0
+  hard7_BG_x1e+200       n=80 seed 0: CPU port info = 7  (used)
+  hard7_BG_x1e+139       n=80 seed 0: CPU port info = 7  (used)
+  hard7_BG_x1e-200       n=80 seed 0: CPU port info = 0
+  hard7_GB_x1e+200       n=80 seed 0: CPU port info = 80  (used)
+  hard7_GB_x1e+139       n=80 seed 0: CPU port info = 80  (used)
+  hard7_GB_x1e-200       n=80 seed 0: CPU port info = 0
+  hard7_GBG_x1e+200      n=80 seed 0: CPU port info = 43  (used)
+  hard7_GBG_x1e+139      n=80 seed 0: CPU port info = 43  (used)
+  hard7_GBG_x1e-200      n=80 seed 0: CPU port info = 0
+
+== fraction 0: 0 of 14400 matrices replaced by hard7 cases ==
+  failures: 0 (replaced 0, of them failing 0); fallback DGEEV info != 0 afterwards: 0; bit checks: OK
+  kernel only              1915.7 ms  (133.03 us/matrix)
+  GPU host interface       2066.5 ms  (143.50 us/matrix)
+  GPU pipelined            1555.3 ms  (108.01 us/matrix)
+  scan failed_indices       0.009 ms
+  fallback, 1 thread          0.0 ms  (0.0 us per failed matrix)
+  fallback, 20 threads        0.0 ms
+  total host+fb(1)         2066.5 ms  (143.50 us/matrix)
+  total host+fb(20)        2066.5 ms  (143.50 us/matrix)
+  total pipe+fb(20)        1555.3 ms  (108.01 us/matrix)
+  overlap, 8 chunks       2081.5 ms  (144.55 us/matrix)
+
+== fraction 0.0001: 1 of 14400 matrices replaced by hard7 cases ==
+  failures: 1 (replaced 1, of them failing 1); fallback DGEEV info != 0 afterwards: 0; bit checks: OK
+  kernel only              1691.6 ms  (117.48 us/matrix)
+  GPU host interface       1830.0 ms  (127.09 us/matrix)
+  GPU pipelined            1817.7 ms  (126.23 us/matrix)
+  scan failed_indices       0.009 ms
+  fallback, 1 thread          0.0 ms  (41.5 us per failed matrix)
+  fallback, 20 threads        0.0 ms
+  total host+fb(1)         1830.1 ms  (127.09 us/matrix)
+  total host+fb(20)        1830.1 ms  (127.09 us/matrix)
+  total pipe+fb(20)        1817.7 ms  (126.23 us/matrix)
+  overlap, 8 chunks       2012.5 ms  (139.76 us/matrix)
+
+== fraction 0.001: 14 of 14400 matrices replaced by hard7 cases ==
+  failures: 14 (replaced 14, of them failing 14); fallback DGEEV info != 0 afterwards: 0; bit checks: OK
+  kernel only              1449.5 ms  (100.66 us/matrix)
+  GPU host interface       1809.9 ms  (125.69 us/matrix)
+  GPU pipelined            1271.3 ms  (88.29 us/matrix)
+  scan failed_indices       0.008 ms
+  fallback, 1 thread         16.9 ms  (1210.4 us per failed matrix)
+  fallback, 20 threads      688.3 ms
+  total host+fb(1)         1826.9 ms  (126.87 us/matrix)
+  total host+fb(20)        2498.2 ms  (173.49 us/matrix)
+  total pipe+fb(20)        1959.6 ms  (136.09 us/matrix)
+  overlap, 8 chunks       2286.4 ms  (158.78 us/matrix)
+
+== fraction 0.01: 144 of 14400 matrices replaced by hard7 cases ==
+  failures: 144 (replaced 144, of them failing 144); fallback DGEEV info != 0 afterwards: 0; bit checks: OK
+  kernel only              1741.1 ms  (120.91 us/matrix)
+  GPU host interface       2053.0 ms  (142.57 us/matrix)
+  GPU pipelined            1425.6 ms  (99.00 us/matrix)
+  scan failed_indices       0.011 ms
+  fallback, 1 thread        514.9 ms  (3575.8 us per failed matrix)
+  fallback, 20 threads      194.9 ms
+  total host+fb(1)         2568.0 ms  (178.33 us/matrix)
+  total host+fb(20)        2248.0 ms  (156.11 us/matrix)
+  total pipe+fb(20)        1620.5 ms  (112.54 us/matrix)
+  overlap, 8 chunks       1904.9 ms  (132.29 us/matrix)

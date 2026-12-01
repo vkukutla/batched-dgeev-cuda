@@ -1,0 +1,8 @@
+lapack_types_n5: n=5, 63 matrices done
+lapack_types_n10: n=10, 63 matrices done
+lapack_types_n16: n=16, 63 matrices done
+lapack_types_n35: n=35, 63 matrices done
+lapack_types_n80: n=80, 63 matrices done
+lapack_types_n100: n=100, 63 matrices done
+lapack_types_n128: n=128, 63 matrices done
+TOTAL 441 matrices; port == Fortran DGEBAL/DGEHD2/DLAHQR pipeline bit for bit: 441; port == DGEEV bit for bit (n<=75): 252 of 252; worst DCHKHS ratio (1-4) 4.92

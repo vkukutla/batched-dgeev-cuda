@@ -1,0 +1,19 @@
+host clock: smallest tick 25 ns, steady 300.140 ms vs system 300.141 ms over a 300 ms sleep
+PASS  steady_clock is monotonic over 10^6 readings
+PASS  steady_clock resolution is below 1 us
+PASS  steady_clock and system_clock agree within 0.5 % over 300 ms
+PASS  a 300 ms sleep is timed as 299..330 ms
+device: NVIDIA A100-SXM4-40GB (sm_80)
+ target ms        wall ms       event ms  wall-event ms  wall/target
+       1.0          1.015          1.006          0.010       1.0152
+       2.0          2.016          2.006          0.010       1.0080
+      10.0         10.016         10.006          0.010       1.0016
+      50.0         50.020         50.008          0.012       1.0004
+     200.0        200.041        200.019          0.022       1.0002
+PASS  wall time (steady_clock + cudaDeviceSynchronize) equals the on-GPU duration within 1 % for T >= 10 ms
+PASS  cudaEvent time equals the on-GPU duration within 1 % for T >= 10 ms
+PASS  wall time minus event time (launch + synchronize overhead) is below 1 ms at every duration
+empty launch + cudaDeviceSynchronize: median 9.0 us, 10th percentile 8.6 us, 90th 9.4 us
+PASS  median launch + synchronize overhead is below 1 ms
+note: at 1 ms the overhead floor is 0.9 % of the timed region; the benchmarks time >= 1000 matrices per call
+TIMER CHECK PASSED

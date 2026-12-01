@@ -1,0 +1,4 @@
+cpu_ref_bench (MinGW g++ -O2 -ffp-contract=off): <repo>\build\win\n80_dpr1.bin n=80 batch=14400 threads=20
+CPU[mingw] 1 thread, burst (1000 matrices): median 867.5 us/matrix (min 843.9 max 876.5)
+CPU[mingw] 20 threads, burst (rest 4 s, 14400 matrices): median 80.5 us/matrix (min 80.2 max 81.5)
+CPU[mingw] 20 threads, sustained (20 passes, 30 s): median 107.6 us/matrix (first 80.8 last 106.6 min 80.8 max 110.6)

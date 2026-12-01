@@ -1,0 +1,14 @@
+==PROF== Connected to process 100 (/work/batched-dgeev-cuda/build/profile/prof_dense_bit)
+==PROF== Profiling "k_dgeev_eigvals" - 0 (1/1): 0%....50%....100% - 1 pass
+prof_dense : NVIDIA A100-SXM4-40GB, n=16 batch=256 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 3456 (108 SMs), blocks per launch 1048576, launches 1
+  median 4.390 us/matrix (min 4.390 max 4.390) over 1 runs
+==PROF== Disconnected from process 100
+[100] prof_dense_bit@127.0.0.1
+  void unnamed>::k_dgeev_eigvals<0>(unnamed>::KArgs) (256, 1, 1)x(32, 1, 1), Context 1, Stream 7, Device 0, CC 8.0
+    Section: Command line profiler metrics
+    ---------------------- ----------- ------------
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    gpu__time_duration.sum          us       743.68
+    ---------------------- ----------- ------------
+

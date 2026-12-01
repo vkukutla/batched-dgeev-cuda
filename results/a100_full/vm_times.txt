@@ -1,0 +1,4 @@
+2026-10-11T21:36:47Z start bdc-bench-1011-1736 a2-highgpu-1g spot=1 mode=docker stages=tests,dense,sweep,storage,ea,multigpu,rigor,timer,tools,n80cpu,cpu,cpuscale,cpupipe,dvbase,cputests,vfdata,eaeval,evfam,crossfield,secular,tines,dvgpu,scatter
+2026-10-11T21:37:15Z created bdc-bench-1011-1736 in us-central1-a
+2026-10-12T04:10:11Z deleted bdc-bench-1011-1736
+2026-10-12T04:09Z deleted bdc-bench-1011-1736 (time of the deletion from the driver log; the file was copied before the deletion, run length 6.5 h)

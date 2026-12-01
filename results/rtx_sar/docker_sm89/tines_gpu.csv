@@ -1,0 +1,9 @@
+family,n,matrices,path,team,vector,us_per_matrix,us_min,us_max,reps,not_converged,maxdiff_vs_port,maxdiff_vs_dgeev,gpu,kokkos,tines_commit,cuda_arch
+power_kundur,52,1000,team,16,16,89.779,89.544,93.010,5,7,2.92e-07,2.92e-07,NVIDIA GeForce RTX 4070 SUPER,30702,a718f2c,sm_89
+power_kundur,52,1000,device,16,16,92.595,92.098,94.604,5,-1,0.991,0.991,NVIDIA GeForce RTX 4070 SUPER,30702,a718f2c,sm_89
+power_ieee14,62,1000,team,16,16,143.101,142.615,148.343,5,0,3.77e-05,3.77e-05,NVIDIA GeForce RTX 4070 SUPER,30702,a718f2c,sm_89
+power_ieee14,62,1000,device,16,16,146.388,145.752,147.595,5,-1,3.77e-05,3.77e-05,NVIDIA GeForce RTX 4070 SUPER,30702,a718f2c,sm_89
+power_ieee39fix,190,1000,team,16,16,1080.828,1073.435,1106.297,5,7,0.00154,0.00154,NVIDIA GeForce RTX 4070 SUPER,30702,a718f2c,sm_89
+power_ieee39fix,190,1000,device,16,16,1186.211,1168.318,1200.632,5,-1,0.998,0.998,NVIDIA GeForce RTX 4070 SUPER,30702,a718f2c,sm_89
+combustion_gri30,54,10000,team,16,16,66.038,65.962,66.114,5,0,4.92e-05,4.92e-05,NVIDIA GeForce RTX 4070 SUPER,30702,a718f2c,sm_89
+combustion_gri30,54,10000,device,16,16,68.386,68.311,68.449,5,-1,4.92e-05,4.92e-05,NVIDIA GeForce RTX 4070 SUPER,30702,a718f2c,sm_89

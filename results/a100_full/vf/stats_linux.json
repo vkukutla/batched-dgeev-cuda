@@ -1,0 +1,175 @@
+{
+ "n": 50,
+ "iters": 5,
+ "max_samples": 3000,
+ "datasets": {
+  "ieee370": {
+   "elements": 95,
+   "failed": [],
+   "iterations": {
+    "1": {
+     "matrices": 95,
+     "safeguard_fired": 0,
+     "abs_d_min": 0.003558188713140027,
+     "abs_d_max": 0.39869020078806594,
+     "abs_d_below_1em4": 0,
+     "with_unstable_zero": 30,
+     "unstable_zeros_total": 128,
+     "real_poles_total": 0
+    },
+    "2": {
+     "matrices": 95,
+     "safeguard_fired": 0,
+     "abs_d_min": 0.0418177910081275,
+     "abs_d_max": 23.365484111333636,
+     "abs_d_below_1em4": 0,
+     "with_unstable_zero": 35,
+     "unstable_zeros_total": 135,
+     "real_poles_total": 234
+    },
+    "3": {
+     "matrices": 95,
+     "safeguard_fired": 0,
+     "abs_d_min": 0.0270020066400788,
+     "abs_d_max": 20.828760683082937,
+     "abs_d_below_1em4": 0,
+     "with_unstable_zero": 44,
+     "unstable_zeros_total": 126,
+     "real_poles_total": 232
+    },
+    "4": {
+     "matrices": 95,
+     "safeguard_fired": 0,
+     "abs_d_min": 0.023582804458987038,
+     "abs_d_max": 42.24111971958492,
+     "abs_d_below_1em4": 0,
+     "with_unstable_zero": 52,
+     "unstable_zeros_total": 148,
+     "real_poles_total": 230
+    },
+    "5": {
+     "matrices": 95,
+     "safeguard_fired": 0,
+     "abs_d_min": 0.017721081390674968,
+     "abs_d_max": 37.3243038964174,
+     "abs_d_below_1em4": 0,
+     "with_unstable_zero": 50,
+     "unstable_zeros_total": 105,
+     "real_poles_total": 226
+    }
+   }
+  },
+  "skrf": {
+   "elements": 25,
+   "failed": [],
+   "iterations": {
+    "1": {
+     "matrices": 25,
+     "safeguard_fired": 0,
+     "abs_d_min": 1.7984708379197903e-06,
+     "abs_d_max": 0.23385945792475044,
+     "abs_d_below_1em4": 8,
+     "with_unstable_zero": 14,
+     "unstable_zeros_total": 92,
+     "real_poles_total": 0
+    },
+    "2": {
+     "matrices": 25,
+     "safeguard_fired": 0,
+     "abs_d_min": 0.05944108790796369,
+     "abs_d_max": 1.267483140808628,
+     "abs_d_below_1em4": 0,
+     "with_unstable_zero": 10,
+     "unstable_zeros_total": 70,
+     "real_poles_total": 16
+    },
+    "3": {
+     "matrices": 25,
+     "safeguard_fired": 0,
+     "abs_d_min": 0.05420075866929494,
+     "abs_d_max": 3.081805773795001,
+     "abs_d_below_1em4": 0,
+     "with_unstable_zero": 11,
+     "unstable_zeros_total": 77,
+     "real_poles_total": 28
+    },
+    "4": {
+     "matrices": 25,
+     "safeguard_fired": 0,
+     "abs_d_min": 0.0891738927699323,
+     "abs_d_max": 0.9808660951562249,
+     "abs_d_below_1em4": 0,
+     "with_unstable_zero": 11,
+     "unstable_zeros_total": 94,
+     "real_poles_total": 50
+    },
+    "5": {
+     "matrices": 25,
+     "safeguard_fired": 0,
+     "abs_d_min": 0.06515844373132167,
+     "abs_d_max": 7.355725355224634,
+     "abs_d_below_1em4": 0,
+     "with_unstable_zero": 10,
+     "unstable_zeros_total": 105,
+     "real_poles_total": 54
+    }
+   }
+  },
+  "synth": {
+   "elements": 820,
+   "failed": [],
+   "iterations": {
+    "1": {
+     "matrices": 820,
+     "safeguard_fired": 0,
+     "abs_d_min": 0.018266581462635368,
+     "abs_d_max": 0.8949879355985835,
+     "abs_d_below_1em4": 0,
+     "with_unstable_zero": 24,
+     "unstable_zeros_total": 41,
+     "real_poles_total": 0
+    },
+    "2": {
+     "matrices": 820,
+     "safeguard_fired": 0,
+     "abs_d_min": 0.000738508745586489,
+     "abs_d_max": 56.85337333741944,
+     "abs_d_below_1em4": 0,
+     "with_unstable_zero": 360,
+     "unstable_zeros_total": 511,
+     "real_poles_total": 638
+    },
+    "3": {
+     "matrices": 820,
+     "safeguard_fired": 0,
+     "abs_d_min": 0.0006826370844202297,
+     "abs_d_max": 1485.9844844486975,
+     "abs_d_below_1em4": 0,
+     "with_unstable_zero": 457,
+     "unstable_zeros_total": 777,
+     "real_poles_total": 1308
+    },
+    "4": {
+     "matrices": 820,
+     "safeguard_fired": 0,
+     "abs_d_min": 0.0008543596800997693,
+     "abs_d_max": 1506.5704914620246,
+     "abs_d_below_1em4": 0,
+     "with_unstable_zero": 513,
+     "unstable_zeros_total": 1080,
+     "real_poles_total": 1292
+    },
+    "5": {
+     "matrices": 820,
+     "safeguard_fired": 0,
+     "abs_d_min": 0.005724911823781507,
+     "abs_d_max": 479.73938634412815,
+     "abs_d_below_1em4": 0,
+     "with_unstable_zero": 553,
+     "unstable_zeros_total": 1436,
+     "real_poles_total": 1316
+    }
+   }
+  }
+ }
+}

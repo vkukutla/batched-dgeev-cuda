@@ -1,0 +1,25 @@
+Test project /work/batched-dgeev-cuda/build/cmake
+      Start  1: gpu_vs_cpu
+ 1/10 Test  #1: gpu_vs_cpu .......................   Passed    6.06 sec
+      Start  2: global_path_forced
+ 2/10 Test  #2: global_path_forced ...............   Passed    1.12 sec
+      Start  3: multigpu
+ 3/10 Test  #3: multigpu .........................   Passed   37.76 sec
+      Start  4: pipeline
+ 4/10 Test  #4: pipeline .........................   Passed   52.65 sec
+      Start  5: launch_plan
+ 5/10 Test  #5: launch_plan ......................   Passed  107.40 sec
+      Start  6: hybrid_probe
+ 6/10 Test  #6: hybrid_probe .....................   Passed   22.43 sec
+      Start  7: ea
+ 7/10 Test  #7: ea ...............................   Passed    3.46 sec
+      Start  8: ea_rigor
+ 8/10 Test  #8: ea_rigor .........................   Passed    2.16 sec
+      Start  9: ea_rigor_sweeps64
+ 9/10 Test  #9: ea_rigor_sweeps64 ................   Passed    1.48 sec
+      Start 10: c_api
+10/10 Test #10: c_api ............................   Passed    0.43 sec
+
+100% tests passed, 0 tests failed out of 10
+
+Total Test time (real) = 234.96 sec

@@ -1,0 +1,142 @@
+mingw32-make: Entering directory '<repo>/tests'
+g++ -std=c++17 -O2 -ffp-contract=off -Wall -Wextra -D__USE_MINGW_ANSI_STDIO=1 -pthread -I../include -Icommon -I../bench -o build/test_batched_cpu.exe unit/test_batched_cpu.cpp <home>/lapack-3.12.1-pinned/ref/lib/liblapack.a <home>/lapack-3.12.1-pinned/ref/lib/libblas.a -lgfortran
+g++ -std=c++17 -O2 -ffp-contract=off -Wall -Wextra -D__USE_MINGW_ANSI_STDIO=1 -pthread -I../include -Icommon -I../bench -o build/test_blas.exe unit/test_blas.cpp <home>/lapack-3.12.1-pinned/ref/lib/liblapack.a <home>/lapack-3.12.1-pinned/ref/lib/libblas.a -lgfortran
+g++ -std=c++17 -O2 -ffp-contract=off -Wall -Wextra -D__USE_MINGW_ANSI_STDIO=1 -pthread -I../include -Icommon -I../bench -o build/test_dgebal.exe unit/test_dgebal.cpp <home>/lapack-3.12.1-pinned/ref/lib/liblapack.a <home>/lapack-3.12.1-pinned/ref/lib/libblas.a -lgfortran
+g++ -std=c++17 -O2 -ffp-contract=off -Wall -Wextra -D__USE_MINGW_ANSI_STDIO=1 -pthread -I../include -Icommon -I../bench -o build/test_dgeev_eigvals.exe e2e/test_dgeev_eigvals.cpp <home>/lapack-3.12.1-pinned/ref/lib/liblapack.a <home>/lapack-3.12.1-pinned/ref/lib/libblas.a -lgfortran
+g++ -std=c++17 -O2 -ffp-contract=off -Wall -Wextra -D__USE_MINGW_ANSI_STDIO=1 -pthread -I../include -Icommon -I../bench -o build/test_dlahqr.exe unit/test_dlahqr.cpp <home>/lapack-3.12.1-pinned/ref/lib/liblapack.a <home>/lapack-3.12.1-pinned/ref/lib/libblas.a -lgfortran
+g++ -std=c++17 -O2 -ffp-contract=off -Wall -Wextra -D__USE_MINGW_ANSI_STDIO=1 -pthread -I../include -Icommon -I../bench -o build/test_dlarfg.exe unit/test_dlarfg.cpp <home>/lapack-3.12.1-pinned/ref/lib/liblapack.a <home>/lapack-3.12.1-pinned/ref/lib/libblas.a -lgfortran
+g++ -std=c++17 -O2 -ffp-contract=off -Wall -Wextra -D__USE_MINGW_ANSI_STDIO=1 -pthread -I../include -Icommon -I../bench -o build/test_fpenv.exe unit/test_fpenv.cpp <home>/lapack-3.12.1-pinned/ref/lib/liblapack.a <home>/lapack-3.12.1-pinned/ref/lib/libblas.a -lgfortran
+g++ -std=c++17 -O2 -ffp-contract=off -Wall -Wextra -D__USE_MINGW_ANSI_STDIO=1 -pthread -I../include -Icommon -I../bench -o build/test_hard7_rescue.exe e2e/test_hard7_rescue.cpp <home>/lapack-3.12.1-pinned/ref/lib/liblapack.a <home>/lapack-3.12.1-pinned/ref/lib/libblas.a -lgfortran
+g++ -std=c++17 -O2 -ffp-contract=off -Wall -Wextra -D__USE_MINGW_ANSI_STDIO=1 -pthread -I../include -Icommon -I../bench -o build/test_harness_selfcheck.exe e2e/test_harness_selfcheck.cpp <home>/lapack-3.12.1-pinned/ref/lib/liblapack.a <home>/lapack-3.12.1-pinned/ref/lib/libblas.a -lgfortran
+g++ -std=c++17 -O2 -ffp-contract=off -Wall -Wextra -D__USE_MINGW_ANSI_STDIO=1 -pthread -I../include -Icommon -I../bench -o build/test_householder.exe unit/test_householder.cpp <home>/lapack-3.12.1-pinned/ref/lib/liblapack.a <home>/lapack-3.12.1-pinned/ref/lib/libblas.a -lgfortran
+g++ -std=c++17 -O2 -ffp-contract=off -Wall -Wextra -D__USE_MINGW_ANSI_STDIO=1 -pthread -I../include -Icommon -I../bench -o build/test_scaling.exe unit/test_scaling.cpp <home>/lapack-3.12.1-pinned/ref/lib/liblapack.a <home>/lapack-3.12.1-pinned/ref/lib/libblas.a -lgfortran
+In file included from unit/test_blas.cpp:25:
+unit/test_blas.cpp: In function 'void {anonymous}::test_dnrm2()':
+common/test_util.hpp:180:76: warning: zero-length ms_printf format string [-Wformat-zero-length]
+  180 | #define CHECK(cond, ...) ::tu::check_(!!(cond), __FILE__, __LINE__, #cond, "" __VA_ARGS__)
+      |                                                                            ^~
+unit/test_blas.cpp:118:3: note: in expansion of macro 'CHECK'
+  118 |   CHECK(same_scalar(lc::dnrm2(4, ov, 1), fref::dnrm2(4, ov, 1)));
+      |   ^~~~~
+common/test_util.hpp:180:76: warning: zero-length ms_printf format string [-Wformat-zero-length]
+  180 | #define CHECK(cond, ...) ::tu::check_(!!(cond), __FILE__, __LINE__, #cond, "" __VA_ARGS__)
+      |                                                                            ^~
+unit/test_blas.cpp:120:3: note: in expansion of macro 'CHECK'
+  120 |   CHECK(same_scalar(lc::dnrm2(3, inf2, 1), fref::dnrm2(3, inf2, 1)));
+      |   ^~~~~
+common/test_util.hpp:180:76: warning: zero-length ms_printf format string [-Wformat-zero-length]
+  180 | #define CHECK(cond, ...) ::tu::check_(!!(cond), __FILE__, __LINE__, #cond, "" __VA_ARGS__)
+      |                                                                            ^~
+unit/test_blas.cpp:122:3: note: in expansion of macro 'CHECK'
+  122 |   CHECK(same_scalar(lc::dnrm2(3, nan2, 1), fref::dnrm2(3, nan2, 1)));
+      |   ^~~~~
+unit/test_blas.cpp: In function 'void {anonymous}::test_idamax()':
+common/test_util.hpp:180:76: warning: zero-length ms_printf format string [-Wformat-zero-length]
+  180 | #define CHECK(cond, ...) ::tu::check_(!!(cond), __FILE__, __LINE__, #cond, "" __VA_ARGS__)
+      |                                                                            ^~
+unit/test_blas.cpp:213:3: note: in expansion of macro 'CHECK'
+  213 |   CHECK(lc::idamax(3, lead_nan, 1) == fref::idamax(3, lead_nan, 1));
+      |   ^~~~~
+common/test_util.hpp:180:76: warning: zero-length ms_printf format string [-Wformat-zero-length]
+  180 | #define CHECK(cond, ...) ::tu::check_(!!(cond), __FILE__, __LINE__, #cond, "" __VA_ARGS__)
+      |                                                                            ^~
+unit/test_blas.cpp:214:3: note: in expansion of macro 'CHECK'
+  214 |   CHECK(lc::idamax(-1, lead_nan, 1) == 0 && fref::idamax(-1, lead_nan, 1) == 0);
+      |   ^~~~~
+unit/test_blas.cpp: In function 'void {anonymous}::test_dgemv()':
+common/test_util.hpp:180:76: warning: zero-length ms_printf format string [-Wformat-zero-length]
+  180 | #define CHECK(cond, ...) ::tu::check_(!!(cond), __FILE__, __LINE__, #cond, "" __VA_ARGS__)
+      |                                                                            ^~
+unit/test_blas.cpp:317:3: note: in expansion of macro 'CHECK'
+  317 |   CHECK(tu::bits_equal(ya, yb, 3) && ya[0] == 1.0 && ya[2] == 3.0);
+      |   ^~~~~
+unit/test_blas.cpp: In function 'void {anonymous}::test_dger()':
+common/test_util.hpp:180:76: warning: zero-length ms_printf format string [-Wformat-zero-length]
+  180 | #define CHECK(cond, ...) ::tu::check_(!!(cond), __FILE__, __LINE__, #cond, "" __VA_ARGS__)
+      |                                                                            ^~
+unit/test_blas.cpp:353:3: note: in expansion of macro 'CHECK'
+  353 |   CHECK(tu::bits_equal_nan(aa, ab, 4) && aa[0] == 1.0 && aa[1] == 2.0);
+      |   ^~~~~
+In file included from common/compare.hpp:29,
+                 from e2e/test_harness_selfcheck.cpp:32:
+e2e/test_harness_selfcheck.cpp: In function 'void {anonymous}::check_generator_determinism_and_structure()':
+common/test_util.hpp:180:76: warning: unknown conversion type character 'z' in format [-Wformat=]
+  180 | #define CHECK(cond, ...) ::tu::check_(!!(cond), __FILE__, __LINE__, #cond, "" __VA_ARGS__)
+e2e/test_harness_selfcheck.cpp:174:3: note: in expansion of macro 'CHECK'
+  174 |   CHECK(t80.dpr1.p.size() == 40, "Lin band has %zu pairs", t80.dpr1.p.size());
+      |   ^~~~~
+e2e/test_harness_selfcheck.cpp:174:49: note: format string is defined here
+  174 |   CHECK(t80.dpr1.p.size() == 40, "Lin band has %zu pairs", t80.dpr1.p.size());
+      |                                                 ^
+common/test_util.hpp:180:76: warning: too many arguments for format [-Wformat-extra-args]
+  180 | #define CHECK(cond, ...) ::tu::check_(!!(cond), __FILE__, __LINE__, #cond, "" __VA_ARGS__)
+e2e/test_harness_selfcheck.cpp:174:3: note: in expansion of macro 'CHECK'
+  174 |   CHECK(t80.dpr1.p.size() == 40, "Lin band has %zu pairs", t80.dpr1.p.size());
+      |   ^~~~~
+In file included from common/generators.hpp:28,
+                 from ../bench/bench_common.hpp:34,
+                 from unit/test_batched_cpu.cpp:31:
+unit/test_batched_cpu.cpp: In function 'void {anonymous}::test_workspace_isolation()':
+common/test_util.hpp:180:76: warning: unknown conversion type character 'z' in format [-Wformat=]
+  180 | #define CHECK(cond, ...) ::tu::check_(!!(cond), __FILE__, __LINE__, #cond, "" __VA_ARGS__)
+unit/test_batched_cpu.cpp:166:3: note: in expansion of macro 'CHECK'
+  166 |   CHECK(slices.size() >= 2 && slices.size() <= 8, "%zu distinct workspaces", slices.size());
+      |   ^~~~~
+unit/test_batched_cpu.cpp:166:53: note: format string is defined here
+  166 |   CHECK(slices.size() >= 2 && slices.size() <= 8, "%zu distinct workspaces", slices.size());
+      |                                                     ^
+common/test_util.hpp:180:76: warning: too many arguments for format [-Wformat-extra-args]
+  180 | #define CHECK(cond, ...) ::tu::check_(!!(cond), __FILE__, __LINE__, #cond, "" __VA_ARGS__)
+unit/test_batched_cpu.cpp:166:3: note: in expansion of macro 'CHECK'
+  166 |   CHECK(slices.size() >= 2 && slices.size() <= 8, "%zu distinct workspaces", slices.size());
+      |   ^~~~~
+common/test_util.hpp:180:76: warning: unknown conversion type character 't' in format [-Wformat=]
+  180 | #define CHECK(cond, ...) ::tu::check_(!!(cond), __FILE__, __LINE__, #cond, "" __VA_ARGS__)
+unit/test_batched_cpu.cpp:171:7: note: in expansion of macro 'CHECK'
+  171 |       CHECK(gap >= wd, "workspaces overlap: gap %td doubles < %d", gap, wd);
+      |       ^~~~~
+unit/test_batched_cpu.cpp:171:50: note: format string is defined here
+  171 |       CHECK(gap >= wd, "workspaces overlap: gap %td doubles < %d", gap, wd);
+      |                                                  ^
+common/test_util.hpp:180:76: warning: format '%d' expects argument of type 'int', but argument 6 has type 'long long int' [-Wformat=]
+  180 | #define CHECK(cond, ...) ::tu::check_(!!(cond), __FILE__, __LINE__, #cond, "" __VA_ARGS__)
+unit/test_batched_cpu.cpp:171:7: note: in expansion of macro 'CHECK'
+  171 |       CHECK(gap >= wd, "workspaces overlap: gap %td doubles < %d", gap, wd);
+      |       ^~~~~
+unit/test_batched_cpu.cpp:171:64: note: format string is defined here
+  171 |       CHECK(gap >= wd, "workspaces overlap: gap %td doubles < %d", gap, wd);
+      |                                                               ~^
+      |                                                                |
+      |                                                                int
+      |                                                               %lld
+common/test_util.hpp:180:76: warning: too many arguments for format [-Wformat-extra-args]
+  180 | #define CHECK(cond, ...) ::tu::check_(!!(cond), __FILE__, __LINE__, #cond, "" __VA_ARGS__)
+unit/test_batched_cpu.cpp:171:7: note: in expansion of macro 'CHECK'
+  171 |       CHECK(gap >= wd, "workspaces overlap: gap %td doubles < %d", gap, wd);
+      |       ^~~~~
+common/test_util.hpp:180:76: warning: unknown conversion type character 't' in format [-Wformat=]
+  180 | #define CHECK(cond, ...) ::tu::check_(!!(cond), __FILE__, __LINE__, #cond, "" __VA_ARGS__)
+unit/test_batched_cpu.cpp:172:7: note: in expansion of macro 'CHECK'
+  172 |       CHECK(gap % 8 == 0, "workspace gap %td doubles is not a whole cache line", gap);
+      |       ^~~~~
+unit/test_batched_cpu.cpp:172:43: note: format string is defined here
+  172 |       CHECK(gap % 8 == 0, "workspace gap %td doubles is not a whole cache line", gap);
+      |                                           ^
+common/test_util.hpp:180:76: warning: too many arguments for format [-Wformat-extra-args]
+  180 | #define CHECK(cond, ...) ::tu::check_(!!(cond), __FILE__, __LINE__, #cond, "" __VA_ARGS__)
+unit/test_batched_cpu.cpp:172:7: note: in expansion of macro 'CHECK'
+  172 |       CHECK(gap % 8 == 0, "workspace gap %td doubles is not a whole cache line", gap);
+      |       ^~~~~
+PASS build/test_batched_cpu.exe: test_batched_cpu: 617 checks, 0 failures
+PASS build/test_blas.exe: test_blas: 247015 checks, 0 failures
+PASS build/test_dgebal.exe: test_dgebal: 338856 checks, 0 failures
+PASS build/test_dgeev_eigvals.exe: test_dgeev_eigvals: 47497 checks, 0 failures
+PASS build/test_dlahqr.exe: test_dlahqr: 2449335 checks, 0 failures
+PASS build/test_dlarfg.exe: test_dlarfg: 227592 checks, 0 failures
+PASS build/test_fpenv.exe: test_fpenv: 49 checks, 0 failures
+PASS build/test_hard7_rescue.exe: test_hard7_rescue: 1235 checks, 0 failures
+PASS build/test_harness_selfcheck.exe: test_harness_selfcheck: 148977 checks, 0 failures
+PASS build/test_householder.exe: test_householder: 229373 checks, 0 failures
+PASS build/test_scaling.exe: test_scaling: 210630 checks, 0 failures
+ALL PASSED
+mingw32-make: Leaving directory '<repo>/tests'

@@ -1,0 +1,1 @@
+﻿test_global_path on NVIDIA GeForce RTX 4070 SUPER (max shared n = 111)

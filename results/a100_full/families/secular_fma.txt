@@ -1,0 +1,27 @@
+bench_families secular: deg500, n=500 (real data), D=-1, batch 1000; GPU NVIDIA A100-SXM4-40GB; kernel build: fma (default); reference: reference file (mpmath 50 digits or MPSolve)
+  EA: status 1 (0 accepted, 1 not converged, 2 certificate failed), sweeps 16, certified bound -1, max rel error vs reference 2.04e+20 (normwise 1.25e+05), 40.729 us per instance
+  dense kernel on diag(p) - 1 r^T/D: info 0, max rel error vs reference 2.01e+20 (normwise 1.25e+05), 10134.758 us per instance
+bench_families secular: rand120, n=120 (complex data), D=-1, batch 1000; GPU NVIDIA A100-SXM4-40GB; kernel build: fma (default); reference: reference file (mpmath 50 digits or MPSolve)
+  EA: status 0 (0 accepted, 1 not converged, 2 certificate failed), sweeps 11, certified bound 1.04e-12, max rel error vs reference 1.49e-16 (normwise 1.18e-16), 2.115 us per instance
+bench_families secular: rand15, n=15 (complex data), D=-1, batch 1000; GPU NVIDIA A100-SXM4-40GB; kernel build: fma (default); reference: reference file (mpmath 50 digits or MPSolve)
+  EA: status 0 (0 accepted, 1 not converged, 2 certificate failed), sweeps 8, certified bound 3.44e-14, max rel error vs reference 1.59e-17 (normwise 1.36e-18), 0.129 us per instance
+bench_families secular: simple, n=4 (real data), D=-1, batch 1000; GPU NVIDIA A100-SXM4-40GB; kernel build: fma (default); reference: reference file (mpmath 50 digits or MPSolve)
+  EA: status 0 (0 accepted, 1 not converged, 2 certificate failed), sweeps 8, certified bound 2.49e-15, max rel error vs reference 0 (normwise 0), 0.060 us per instance
+  dense kernel on diag(p) - 1 r^T/D: info 0, max rel error vs reference 5.8e-16 (normwise 2.28e-16), 0.068 us per instance
+bench_families secular: test100, n=100 (real data), D=-1, batch 1000; GPU NVIDIA A100-SXM4-40GB; kernel build: fma (default); reference: reference file (mpmath 50 digits or MPSolve)
+  EA: status 1 (0 accepted, 1 not converged, 2 certificate failed), sweeps 16, certified bound -1, max rel error vs reference 6.19e-16 (normwise 4.41e-18), 2.080 us per instance
+  dense kernel on diag(p) - 1 r^T/D: info 0, max rel error vs reference 1.2e-14 (normwise 5.29e-15), 51.565 us per instance
+bench_families secular: test1000, n=1000 (real data), D=-1, batch 1000; GPU NVIDIA A100-SXM4-40GB; kernel build: fma (default); reference: reference file (mpmath 50 digits or MPSolve)
+  EA kernel launch failed for n=1000 (invalid argument): not run (shared memory per block 56n bytes = 56000)
+bench_families secular: wilk10, n=10 (real data), D=-1, batch 1000; GPU NVIDIA A100-SXM4-40GB; kernel build: fma (default); reference: reference file (mpmath 50 digits or MPSolve)
+  EA: status 1 (0 accepted, 1 not converged, 2 certificate failed), sweeps 16, certified bound -1, max rel error vs reference 0.0588 (normwise 0.0403), 0.133 us per instance
+  dense kernel on diag(p) - 1 r^T/D: info 0, max rel error vs reference 0.828 (normwise 0.497), 0.301 us per instance
+bench_families secular: wilk20, n=20 (real data), D=-1, batch 1000; GPU NVIDIA A100-SXM4-40GB; kernel build: fma (default); reference: reference file (mpmath 50 digits or MPSolve)
+  EA: status 1 (0 accepted, 1 not converged, 2 certificate failed), sweeps 16, certified bound -1, max rel error vs reference 3.18 (normwise 3.06), 0.225 us per instance
+  dense kernel on diag(p) - 1 r^T/D: info 0, max rel error vs reference 3.56e+05 (normwise 3.38e+05), 0.756 us per instance
+bench_families secular: wilk40, n=40 (real data), D=-1, batch 1000; GPU NVIDIA A100-SXM4-40GB; kernel build: fma (default); reference: reference file (mpmath 50 digits or MPSolve)
+  EA: status 1 (0 accepted, 1 not converged, 2 certificate failed), sweeps 15, certified bound -1, max rel error vs reference 1 (normwise 1), 0.518 us per instance
+  dense kernel on diag(p) - 1 r^T/D: info 0, max rel error vs reference 5.94e+12 (normwise 1.74e+03), 0.909 us per instance
+bench_families secular: wilk80, n=80 (real data), D=-1, batch 1000; GPU NVIDIA A100-SXM4-40GB; kernel build: fma (default); reference: reference file (mpmath 50 digits or MPSolve)
+  EA: status 1 (0 accepted, 1 not converged, 2 certificate failed), sweeps 13, certified bound -1, max rel error vs reference 15.7 (normwise 11.2), 1.094 us per instance
+  dense kernel on diag(p) - 1 r^T/D: info 0, max rel error vs reference 6.54e+44 (normwise 2.45e+43), 7.951 us per instance

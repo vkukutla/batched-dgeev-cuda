@@ -1,0 +1,9 @@
+source,kind,n,set_size,solver,streams,issue,matrices,us_per_matrix,us_min,us_max,reps,info_nonzero,max_err_vs_port,gpu,cuda_runtime,cusolver,magma,build,notes
+power_kundur,fam,52,1000,ours_kernel,1,batched,1000,6.903,6.883,7.080,5,0,0.000e+00,NVIDIA A100-SXM4-40GB,12090,11.7.5,none,bit,set repeated cyclically; data resident
+power_kundur,fam,52,1000,ours_e2e,1,batched,1000,12.256,12.220,12.445,5,0,0.000e+00,NVIDIA A100-SXM4-40GB,12090,11.7.5,none,bit,set repeated cyclically; host API pageable
+power_ieee14,fam,62,1000,ours_kernel,1,batched,1000,7.664,7.622,7.739,5,0,0.000e+00,NVIDIA A100-SXM4-40GB,12090,11.7.5,none,bit,set repeated cyclically; data resident
+power_ieee14,fam,62,1000,ours_e2e,1,batched,1000,15.616,15.465,15.657,5,0,0.000e+00,NVIDIA A100-SXM4-40GB,12090,11.7.5,none,bit,set repeated cyclically; host API pageable
+power_ieee39fix,fam,190,1000,ours_kernel,1,batched,1000,408.161,407.809,408.672,5,0,0.000e+00,NVIDIA A100-SXM4-40GB,12090,11.7.5,none,bit,set repeated cyclically; data resident
+power_ieee39fix,fam,190,1000,ours_e2e,1,batched,1000,478.193,477.805,478.271,5,0,0.000e+00,NVIDIA A100-SXM4-40GB,12090,11.7.5,none,bit,set repeated cyclically; host API pageable
+combustion_gri30,fam,54,10000,ours_kernel,1,batched,10000,4.393,4.388,4.398,5,0,0.000e+00,NVIDIA A100-SXM4-40GB,12090,11.7.5,none,bit,set repeated cyclically; data resident
+combustion_gri30,fam,54,10000,ours_e2e,1,batched,10000,10.369,10.347,10.377,5,0,0.000e+00,NVIDIA A100-SXM4-40GB,12090,11.7.5,none,bit,set repeated cyclically; host API pageable

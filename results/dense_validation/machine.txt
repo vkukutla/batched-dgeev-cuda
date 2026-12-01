@@ -1,0 +1,6 @@
+﻿Machine for the timings in this directory (recorded 2026-10-11)
+12th Gen Intel(R) Core(TM) i7-12700, 12 cores / 20 threads
+Microsoft Windows 11 Home 10.0.26300
+gfortran/g++ 16.2.0 (MSYS2 UCRT64), reference LAPACK 3.12 built with -O2 -ffp-contract=off (CMake Release), reference BLAS
+MSVC 19.44.35229; nvcc 13.4.59; RTX 4070 SUPER driver 610.88; OpenBLAS 0.3.34.237.0 (scipy-openblas32, Haswell kernels)
+Total CPU load samples now (5 x 1 s, after all runs; other agents share this machine): 16.8, 19.2, 18.5, 21.6, 17.4

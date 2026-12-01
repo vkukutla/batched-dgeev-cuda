@@ -1,0 +1,98 @@
+﻿test_gpu_vs_cpu: backend CUDA kernel, mode condition-scaled tolerance (10*N)
+GPU: NVIDIA GeForce RTX 4070 SUPER (sm_89), chunk 0 matrices per launch
+loaded 16980 matrices from build\win\cases400.bin
+MSVC CPU core vs MinGW-dumped results: 11095 matrices, 0 mismatches
+WARN hard7_TriB_x1e+200_s0 n=7: gpu converged, cpu info 7
+WARN hard7_TriB_x1e+200_s1 n=7: gpu converged, cpu info 7
+WARN hard7_TriB_x1e+139_s0 n=7: gpu converged, cpu info 7
+WARN hard7_TriB_x1e+139_s1 n=7: gpu converged, cpu info 7
+WARN hard7_BTri_x1e+200_s0 n=7: gpu converged, cpu info 7
+WARN hard7_BTri_x1e+200_s1 n=7: gpu converged, cpu info 7
+WARN hard7_BTri_x1e+139_s0 n=7: gpu converged, cpu info 7
+WARN hard7_BTri_x1e+139_s1 n=7: gpu converged, cpu info 7
+WARN hard7_TriBTri_x1e+200_s0 n=7: gpu converged, cpu info 7
+WARN hard7_TriBTri_x1e+200_s1 n=7: gpu converged, cpu info 7
+WARN hard7_TriBTri_x1e+139_s0 n=7: gpu converged, cpu info 7
+WARN hard7_TriBTri_x1e+139_s1 n=7: gpu converged, cpu info 7
+WARN hard7_BG_x1e+200_s0 n=7: gpu converged, cpu info 7
+WARN hard7_BG_x1e+200_s1 n=7: gpu converged, cpu info 7
+WARN hard7_BG_x1e+139_s0 n=7: gpu converged, cpu info 7
+WARN hard7_BG_x1e+139_s1 n=7: gpu converged, cpu info 7
+WARN hard7_GB_x1e+200_s0 n=7: gpu converged, cpu info 7
+WARN hard7_GB_x1e+200_s1 n=7: gpu converged, cpu info 7
+WARN hard7_GB_x1e+139_s0 n=7: gpu converged, cpu info 7
+WARN hard7_GB_x1e+139_s1 n=7: gpu converged, cpu info 7
+WARN hard7_GBG_x1e+200_s0 n=7: gpu converged, cpu info 7
+WARN hard7_GBG_x1e+200_s1 n=7: gpu converged, cpu info 7
+WARN hard7_GBG_x1e+139_s0 n=7: gpu converged, cpu info 7
+WARN hard7_GBG_x1e+139_s1 n=7: gpu converged, cpu info 7
+WARN hard7_GB_x1e+200_s2 n=7: gpu converged, cpu info 7
+WARN hard7_GB_x1e+139_s2 n=7: gpu converged, cpu info 7
+WARN hard7_GBG_x1e+200_s2 n=7: gpu converged, cpu info 7
+WARN hard7_GBG_x1e+139_s2 n=7: gpu converged, cpu info 7
+WARN hard7_TriB_x1e+200_s2 n=7: gpu converged, cpu info 7
+WARN hard7_TriB_x1e+139_s2 n=7: gpu converged, cpu info 7
+WARN hard7_BTri_x1e+200_s2 n=7: gpu converged, cpu info 7
+WARN hard7_BTri_x1e+139_s2 n=7: gpu converged, cpu info 7
+WARN hard7_TriBTri_x1e+200_s2 n=7: gpu converged, cpu info 7
+WARN hard7_TriBTri_x1e+139_s2 n=7: gpu converged, cpu info 7
+WARN hard7_BG_x1e+200_s2 n=7: gpu converged, cpu info 7
+WARN hard7_BG_x1e+139_s2 n=7: gpu converged, cpu info 7
+  n=  0:   1266 matrices,   1266 bit-identical,     0 with info!=0
+  n=  1:   1266 matrices,   1266 bit-identical,   114 with info!=0
+  n=  2:   1266 matrices,    984 bit-identical,    74 with info!=0
+  n=  3:   1266 matrices,    445 bit-identical,    16 with info!=0
+  n=  4:    844 matrices,    267 bit-identical,    12 with info!=0
+  n=  5:    844 matrices,    136 bit-identical,    12 with info!=0
+  n=  6:    844 matrices,     88 bit-identical,    12 with info!=0
+  n=  7:    844 matrices,     82 bit-identical,    12 with info!=0
+  n=  8:    844 matrices,     82 bit-identical,    12 with info!=0
+  n=  9:    844 matrices,     80 bit-identical,    12 with info!=0
+  n= 10:    844 matrices,     82 bit-identical,    12 with info!=0
+  n= 11:    844 matrices,     86 bit-identical,    12 with info!=0
+  n= 12:    844 matrices,     82 bit-identical,    12 with info!=0
+  n= 13:    844 matrices,     74 bit-identical,    12 with info!=0
+  n= 14:    844 matrices,     78 bit-identical,    12 with info!=0
+  n= 15:    844 matrices,     76 bit-identical,    12 with info!=0
+  n= 16:    844 matrices,     74 bit-identical,    12 with info!=0
+  n= 17:    422 matrices,     39 bit-identical,     4 with info!=0
+  n= 18:    422 matrices,     41 bit-identical,     4 with info!=0
+  n= 19:    422 matrices,     41 bit-identical,     4 with info!=0
+  n= 20:    422 matrices,     39 bit-identical,     4 with info!=0
+  n= 21:    422 matrices,     39 bit-identical,     4 with info!=0
+  n= 22:    422 matrices,     41 bit-identical,     4 with info!=0
+  n= 23:    422 matrices,     41 bit-identical,     4 with info!=0
+  n= 24:    422 matrices,     39 bit-identical,     4 with info!=0
+  n= 27:    422 matrices,     41 bit-identical,     4 with info!=0
+  n= 30:    422 matrices,     41 bit-identical,     4 with info!=0
+  n= 31:    422 matrices,     39 bit-identical,     4 with info!=0
+  n= 32:    422 matrices,     41 bit-identical,     4 with info!=0
+  n= 33:    422 matrices,     39 bit-identical,     4 with info!=0
+  n= 36:    422 matrices,     39 bit-identical,     4 with info!=0
+  n= 39:    422 matrices,     39 bit-identical,     4 with info!=0
+  n= 42:    422 matrices,     39 bit-identical,     4 with info!=0
+  n= 45:    422 matrices,     39 bit-identical,     4 with info!=0
+  n= 48:    422 matrices,     39 bit-identical,     4 with info!=0
+  n= 49:    422 matrices,     39 bit-identical,     4 with info!=0
+  n= 50:    422 matrices,     39 bit-identical,     4 with info!=0
+  n= 51:    422 matrices,     35 bit-identical,     8 with info!=0
+  n= 54:    422 matrices,     35 bit-identical,     8 with info!=0
+  n= 57:    422 matrices,     35 bit-identical,     8 with info!=0
+  n= 60:    422 matrices,     35 bit-identical,     8 with info!=0
+  n= 63:    422 matrices,     35 bit-identical,     8 with info!=0
+  n= 64:    422 matrices,     35 bit-identical,     8 with info!=0
+  n= 65:    422 matrices,     52 bit-identical,    10 with info!=0
+  n= 66:    422 matrices,     52 bit-identical,    10 with info!=0
+  n= 69:    422 matrices,     52 bit-identical,    10 with info!=0
+  n= 72:    422 matrices,     52 bit-identical,    10 with info!=0
+  n= 74:    422 matrices,     52 bit-identical,    10 with info!=0
+  n= 75:    422 matrices,     52 bit-identical,    10 with info!=0
+  n= 76:    422 matrices,     69 bit-identical,    20 with info!=0
+  n= 78:    422 matrices,     69 bit-identical,    20 with info!=0
+  n= 79:    422 matrices,     69 bit-identical,    20 with info!=0
+  n= 80:  14822 matrices,   2426 bit-identical,   544 with info!=0
+297 batches, 45628 matrices compared (9197 bit-identical to the CPU core, 1152 with info != 0), 297 launches
+max condition-scaled error 59.8 (companion_roots_s0), bound 10*N
+GPU interface time 3.03 s
+74 batches had a failing-matrix list different from the CPU core (info>0 near the convergence edge, FMA vs non-FMA); 36 distinct matrices warned
+test_gpu_vs_cpu[tol]: 191840 checks, 0 failures, 36 warnings -> PASS

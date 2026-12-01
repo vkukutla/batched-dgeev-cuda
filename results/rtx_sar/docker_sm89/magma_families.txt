@@ -1,0 +1,26 @@
+bench_vendor_gpu: NVIDIA GeForce RTX 4070 SUPER (sm_89, 56 SMs), CUDA runtime 12090, driver 13040, cuSOLVER 11.7.5, MAGMA 2.10.0; kernel build bit; dgeev_eigvals_max_n (shared path) = 111; host threads 6
+all solvers eigenvalues only: Xgeev jobvl=jobvr=CUSOLVER_EIG_MODE_NOVECTOR; XsyevBatched jobz=NOVECTOR (symmetric part, upper bound only); magma_dgeev(MagmaNoVec, MagmaNoVec)
+
+== power_kundur (fam), n = 52, 1000 matrices in the set ==
+  magma_dgeev  S=1  loop       992 matrices     4780.07 us/matrix (min 4780.07 max 4780.07, 1 rep)  info!=0: 0  max err vs port 2.90e-13  MagmaNoVec; host pointers; one host thread; lwork=3432
+
+== power_ieee14 (fam), n = 62, 1000 matrices in the set ==
+  magma_dgeev  S=1  loop       992 matrices     4889.34 us/matrix (min 4889.34 max 4889.34, 1 rep)  info!=0: 0  max err vs port 2.35e-13  MagmaNoVec; host pointers; one host thread; lwork=4092
+
+== power_ieee39fix (fam), n = 190, 1000 matrices in the set ==
+  magma_dgeev  S=1  loop       176 matrices    28607.40 us/matrix (min 28607.40 max 28607.40, 1 rep)  info!=0: 0  max err vs port 3.62e-05  MagmaNoVec; host pointers; one host thread; lwork=12540
+
+== combustion_gri30 (fam), n = 54, 10000 matrices in the set ==
+  magma_dgeev  S=1  loop       496 matrices     5972.90 us/matrix (min 5972.90 max 5972.90, 1 rep)  info!=0: 0  max err vs port 2.59e-14  MagmaNoVec; host pointers; one host thread; lwork=3564
+
+== vf_ieee370 (vfm), n = 50, 475 matrices in the set ==
+  magma_dgeev  S=1  loop       464 matrices     5348.02 us/matrix (min 5348.02 max 5348.02, 1 rep)  info!=0: 0  max err vs port 9.22e-04  MagmaNoVec; host pointers; one host thread; lwork=3300
+
+== vf_vfit3 (vfm), n = 50, 105 matrices in the set ==
+  magma_dgeev  S=1  loop        96 matrices     5493.71 us/matrix (min 5493.71 max 5493.71, 1 rep)  info!=0: 0  max err vs port 2.46e-10  MagmaNoVec; host pointers; one host thread; lwork=3300
+
+== vf_skrf (vfm), n = 50, 125 matrices in the set ==
+  magma_dgeev  S=1  loop       112 matrices     5974.73 us/matrix (min 5974.73 max 5974.73, 1 rep)  info!=0: 0  max err vs port 4.94e-03  MagmaNoVec; host pointers; one host thread; lwork=3300
+
+== vf_synth (vfm), n = 50, 4100 matrices in the set ==
+  magma_dgeev  S=1  loop       800 matrices     5750.35 us/matrix (min 5750.35 max 5750.35, 1 rep)  info!=0: 0  max err vs port 2.21e-14  MagmaNoVec; host pointers; one host thread; lwork=3300

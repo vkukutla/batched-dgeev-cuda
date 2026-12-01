@@ -1,0 +1,98 @@
+﻿old = c99ec19, new = working tree
+
+== n = 80 tables (median us per matrix, new / old)
+ n80_dpr1_bitbuild_msvc_cpu
+   CPU[msvc] 1 thread, burst (1000 matrices):         old    1024.3  new    1092.6  ratio 1.067
+   CPU[msvc] 20 threads, burst (rest 4 s, 14400 mat   old     104.7  new     114.7  ratio 1.096
+   GPU shared, kernel only (data resident)            old     181.3  new     182.0  ratio 1.004
+   GPU shared, end-to-end, pageable host memory       old     189.1  new     189.6  ratio 1.003
+   GPU shared, end-to-end, pinned host memory         old     186.3  new     187.1  ratio 1.004
+   GPU global, kernel only (data resident)            old      72.7  new      73.1  ratio 1.006
+   GPU global, end-to-end, pageable host memory       old      79.8  new      80.2  ratio 1.005
+   GPU global, end-to-end, pinned host memory         old      77.0  new      77.5  ratio 1.006
+   GPU auto, kernel only (data resident)              old      72.6  new      73.0  ratio 1.006
+   GPU auto, end-to-end, pageable host memory         old      79.6  new      80.0  ratio 1.005
+   GPU auto, end-to-end, pinned host memory           old      77.0  new      77.5  ratio 1.006
+ n80_dpr1_fma_gpu
+   GPU shared, kernel only (data resident)            old     165.1  new     164.6  ratio 0.997
+   GPU shared, end-to-end, pageable host memory       old     171.3  new     172.2  ratio 1.005
+   GPU shared, end-to-end, pinned host memory         old     168.8  new     169.5  ratio 1.004
+   GPU global, kernel only (data resident)            old      62.1  new      62.6  ratio 1.008
+   GPU global, end-to-end, pageable host memory       old      68.7  new      69.4  ratio 1.010
+   GPU global, end-to-end, pinned host memory         old      66.3  new      66.7  ratio 1.006
+   GPU auto, kernel only (data resident)              old      61.9  new      62.4  ratio 1.008
+   GPU auto, end-to-end, pageable host memory         old      68.9  new      69.4  ratio 1.007
+   GPU auto, end-to-end, pinned host memory           old      66.1  new      66.7  ratio 1.009
+ n80_dpr1_mingw_cpu
+   CPU[mingw] 1 thread, burst (1000 matrices):        old     823.0  new     867.5  ratio 1.054
+   CPU[mingw] 20 threads, burst (rest 4 s, 14400 ma   old      74.0  new      80.5  ratio 1.088
+ n80_random_bitbuild_msvc_cpu
+   CPU[msvc] 1 thread, burst (1000 matrices):         old    1155.5  new    1221.9  ratio 1.057
+   CPU[msvc] 20 threads, burst (rest 4 s, 14400 mat   old     115.4  new     126.5  ratio 1.096
+   GPU shared, kernel only (data resident)            old     199.5  new     200.0  ratio 1.003
+   GPU shared, end-to-end, pageable host memory       old     206.8  new     207.4  ratio 1.003
+   GPU shared, end-to-end, pinned host memory         old     204.4  new     205.4  ratio 1.005
+   GPU global, kernel only (data resident)            old      80.0  new      80.5  ratio 1.006
+   GPU global, end-to-end, pageable host memory       old      86.9  new      87.5  ratio 1.007
+   GPU global, end-to-end, pinned host memory         old      84.4  new      84.9  ratio 1.006
+   GPU auto, kernel only (data resident)              old      80.0  new      80.5  ratio 1.006
+   GPU auto, end-to-end, pageable host memory         old      87.0  new      87.4  ratio 1.005
+   GPU auto, end-to-end, pinned host memory           old      84.4  new      84.9  ratio 1.006
+ n80_random_fma_gpu
+   GPU shared, kernel only (data resident)            old     184.4  new     183.6  ratio 0.996
+   GPU shared, end-to-end, pageable host memory       old     199.5  new     191.6  ratio 0.960
+   GPU shared, end-to-end, pinned host memory         old     190.4  new     189.0  ratio 0.993
+   GPU global, kernel only (data resident)            old      69.7  new      69.8  ratio 1.001
+   GPU global, end-to-end, pageable host memory       old      76.4  new      76.8  ratio 1.005
+   GPU global, end-to-end, pinned host memory         old      74.1  new      74.1  ratio 1.000
+   GPU auto, kernel only (data resident)              old      69.7  new      69.7  ratio 1.000
+   GPU auto, end-to-end, pageable host memory         old      76.7  new      76.8  ratio 1.001
+   GPU auto, end-to-end, pinned host memory           old      74.0  new      74.2  ratio 1.003
+ n80_random_mingw_cpu
+   CPU[mingw] 1 thread, burst (1000 matrices):        old     918.1  new     936.5  ratio 1.020
+   CPU[mingw] 20 threads, burst (rest 4 s, 14400 ma   old      82.2  new      89.8  ratio 1.092
+
+== EA grid (results/raw/ea_fma.csv, 30 configurations, n = 80, 14,400 matrices each)
+ configurations: old 30, new 30, common 30
+   sum of flagged            old     3790  new     2493
+   sum of status1            old     3790  new     2493
+   sum of status2            old        0  new        0
+   sum of accepted_over_1e8  old    29156  new    29781
+   sum of tol_violations     old        0  new        0
+   us_ea_cert         new/old per configuration: median 1.169, min 1.108, max 1.362
+   us_dense           new/old per configuration: median 0.991, min 0.979, max 1.013
+   us_combined        new/old per configuration: median 1.161, min 1.041, max 1.337
+   sweeps_med         new/old per configuration: median 1.000, min 0.900, max 1.000
+   bound_med          new/old per configuration: median 0.170, min 0.090, max 1.015
+   bound_max          new/old per configuration: median 0.569, min 0.092, max 4.338
+   maxrel_accepted    new/old per configuration: median 1.093, min 0.906, max 32.923
+
+== EA order sweep (results/raw/ea_nsweep.csv)
+   n= 16 s=0.001: flagged old      0 new      0; combined us old   0.33 new   0.46
+   n= 16 s=    1: flagged old    188 new     79; combined us old   1.07 new   1.26
+   n= 32 s=0.001: flagged old      0 new      0; combined us old   0.64 new   0.83
+   n= 32 s=    1: flagged old    206 new    106; combined us old   2.19 new   2.46
+   n= 64 s=0.001: flagged old      0 new      0; combined us old   2.70 new   3.47
+   n= 64 s=    1: flagged old    492 new    395; combined us old   9.40 new  10.74
+   n=128 s=0.001: flagged old      0 new      0; combined us old  11.11 new  14.07
+   n=128 s=    1: flagged old   2172 new   2070; combined us old  63.56 new  69.31
+   n=256 s=0.001: flagged old      1 new      0; combined us old  53.33 new  57.17
+   n=256 s=    1: flagged old  10425 new  10331; combined us old 1946.01 new 2074.22
+
+== CPU sweep (results/raw/cpu_sweep.csv, us per matrix, new / old)
+   64 cells, ratio median 1.049, min 1.000, max 1.521
+   ours      median ratio 1.047  (min 1.013, max 1.222)
+   ref       median ratio 1.056  (min 1.012, max 1.430)
+   openblas  median ratio 1.027  (min 1.000, max 1.521)
+   eigen     median ratio 1.087  (min 1.015, max 1.392)
+
+== GPU order sweep (results/raw/gpu_sweep_auto.txt; ms per batch of 14,400, new / old)
+   n= 16: old    0.003 ms  new    0.003 ms  ratio 1.030
+   n= 32: old    0.011 ms  new    0.011 ms  ratio 1.000
+   n= 48: old    0.025 ms  new    0.025 ms  ratio 1.004
+   n= 64: old    0.044 ms  new    0.044 ms  ratio 1.005
+   n= 80: old    0.073 ms  new    0.073 ms  ratio 1.004
+   n=100: old    0.134 ms  new    0.135 ms  ratio 1.004
+   n=111: old    0.171 ms  new    0.173 ms  ratio 1.011
+   n=128: old    0.240 ms  new    0.241 ms  ratio 1.004
+   n=200: old    0.918 ms  new    0.920 ms  ratio 1.001

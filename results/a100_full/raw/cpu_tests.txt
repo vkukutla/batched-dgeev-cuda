@@ -1,0 +1,70 @@
+make: Entering directory '/work/batched-dgeev-cuda/tests'
+g++ -std=c++17 -O2 -ffp-contract=off -Wall -Wextra -pthread -I../include -Icommon -I../bench -o build/test_batched_cpu unit/test_batched_cpu.cpp /opt/lapack-ref/lib/liblapack.a /opt/lapack-ref/lib/libblas.a -lgfortran
+g++ -std=c++17 -O2 -ffp-contract=off -Wall -Wextra -pthread -I../include -Icommon -I../bench -o build/test_blas unit/test_blas.cpp /opt/lapack-ref/lib/liblapack.a /opt/lapack-ref/lib/libblas.a -lgfortran
+In file included from unit/test_blas.cpp:25:
+unit/test_blas.cpp: In function 'void {anonymous}::test_dnrm2()':
+common/test_util.hpp:180:76: warning: zero-length gnu_printf format string [-Wformat-zero-length]
+  180 | #define CHECK(cond, ...) ::tu::check_(!!(cond), __FILE__, __LINE__, #cond, "" __VA_ARGS__)
+      |                                                                            ^~
+unit/test_blas.cpp:118:3: note: in expansion of macro 'CHECK'
+  118 |   CHECK(same_scalar(lc::dnrm2(4, ov, 1), fref::dnrm2(4, ov, 1)));
+      |   ^~~~~
+common/test_util.hpp:180:76: warning: zero-length gnu_printf format string [-Wformat-zero-length]
+  180 | #define CHECK(cond, ...) ::tu::check_(!!(cond), __FILE__, __LINE__, #cond, "" __VA_ARGS__)
+      |                                                                            ^~
+unit/test_blas.cpp:120:3: note: in expansion of macro 'CHECK'
+  120 |   CHECK(same_scalar(lc::dnrm2(3, inf2, 1), fref::dnrm2(3, inf2, 1)));
+      |   ^~~~~
+common/test_util.hpp:180:76: warning: zero-length gnu_printf format string [-Wformat-zero-length]
+  180 | #define CHECK(cond, ...) ::tu::check_(!!(cond), __FILE__, __LINE__, #cond, "" __VA_ARGS__)
+      |                                                                            ^~
+unit/test_blas.cpp:122:3: note: in expansion of macro 'CHECK'
+  122 |   CHECK(same_scalar(lc::dnrm2(3, nan2, 1), fref::dnrm2(3, nan2, 1)));
+      |   ^~~~~
+unit/test_blas.cpp: In function 'void {anonymous}::test_idamax()':
+common/test_util.hpp:180:76: warning: zero-length gnu_printf format string [-Wformat-zero-length]
+  180 | #define CHECK(cond, ...) ::tu::check_(!!(cond), __FILE__, __LINE__, #cond, "" __VA_ARGS__)
+      |                                                                            ^~
+unit/test_blas.cpp:213:3: note: in expansion of macro 'CHECK'
+  213 |   CHECK(lc::idamax(3, lead_nan, 1) == fref::idamax(3, lead_nan, 1));
+      |   ^~~~~
+common/test_util.hpp:180:76: warning: zero-length gnu_printf format string [-Wformat-zero-length]
+  180 | #define CHECK(cond, ...) ::tu::check_(!!(cond), __FILE__, __LINE__, #cond, "" __VA_ARGS__)
+      |                                                                            ^~
+unit/test_blas.cpp:214:3: note: in expansion of macro 'CHECK'
+  214 |   CHECK(lc::idamax(-1, lead_nan, 1) == 0 && fref::idamax(-1, lead_nan, 1) == 0);
+      |   ^~~~~
+unit/test_blas.cpp: In function 'void {anonymous}::test_dgemv()':
+common/test_util.hpp:180:76: warning: zero-length gnu_printf format string [-Wformat-zero-length]
+  180 | #define CHECK(cond, ...) ::tu::check_(!!(cond), __FILE__, __LINE__, #cond, "" __VA_ARGS__)
+      |                                                                            ^~
+unit/test_blas.cpp:317:3: note: in expansion of macro 'CHECK'
+  317 |   CHECK(tu::bits_equal(ya, yb, 3) && ya[0] == 1.0 && ya[2] == 3.0);
+      |   ^~~~~
+unit/test_blas.cpp: In function 'void {anonymous}::test_dger()':
+common/test_util.hpp:180:76: warning: zero-length gnu_printf format string [-Wformat-zero-length]
+  180 | #define CHECK(cond, ...) ::tu::check_(!!(cond), __FILE__, __LINE__, #cond, "" __VA_ARGS__)
+      |                                                                            ^~
+unit/test_blas.cpp:353:3: note: in expansion of macro 'CHECK'
+  353 |   CHECK(tu::bits_equal_nan(aa, ab, 4) && aa[0] == 1.0 && aa[1] == 2.0);
+      |   ^~~~~
+g++ -std=c++17 -O2 -ffp-contract=off -Wall -Wextra -pthread -I../include -Icommon -I../bench -o build/test_dgebal unit/test_dgebal.cpp /opt/lapack-ref/lib/liblapack.a /opt/lapack-ref/lib/libblas.a -lgfortran
+g++ -std=c++17 -O2 -ffp-contract=off -Wall -Wextra -pthread -I../include -Icommon -I../bench -o build/test_dgeev_eigvals e2e/test_dgeev_eigvals.cpp /opt/lapack-ref/lib/liblapack.a /opt/lapack-ref/lib/libblas.a -lgfortran
+g++ -std=c++17 -O2 -ffp-contract=off -Wall -Wextra -pthread -I../include -Icommon -I../bench -o build/test_dlahqr unit/test_dlahqr.cpp /opt/lapack-ref/lib/liblapack.a /opt/lapack-ref/lib/libblas.a -lgfortran
+g++ -std=c++17 -O2 -ffp-contract=off -Wall -Wextra -pthread -I../include -Icommon -I../bench -o build/test_dlarfg unit/test_dlarfg.cpp /opt/lapack-ref/lib/liblapack.a /opt/lapack-ref/lib/libblas.a -lgfortran
+g++ -std=c++17 -O2 -ffp-contract=off -Wall -Wextra -pthread -I../include -Icommon -I../bench -o build/test_hard7_rescue e2e/test_hard7_rescue.cpp /opt/lapack-ref/lib/liblapack.a /opt/lapack-ref/lib/libblas.a -lgfortran
+g++ -std=c++17 -O2 -ffp-contract=off -Wall -Wextra -pthread -I../include -Icommon -I../bench -o build/test_harness_selfcheck e2e/test_harness_selfcheck.cpp /opt/lapack-ref/lib/liblapack.a /opt/lapack-ref/lib/libblas.a -lgfortran
+g++ -std=c++17 -O2 -ffp-contract=off -Wall -Wextra -pthread -I../include -Icommon -I../bench -o build/test_householder unit/test_householder.cpp /opt/lapack-ref/lib/liblapack.a /opt/lapack-ref/lib/libblas.a -lgfortran
+g++ -std=c++17 -O2 -ffp-contract=off -Wall -Wextra -pthread -I../include -Icommon -I../bench -o build/test_scaling unit/test_scaling.cpp /opt/lapack-ref/lib/liblapack.a /opt/lapack-ref/lib/libblas.a -lgfortran
+PASS build/test_batched_cpu: test_batched_cpu: 617 checks, 0 failures
+PASS build/test_blas: test_blas: 247015 checks, 0 failures
+PASS build/test_dgebal: test_dgebal: 338856 checks, 0 failures
+PASS build/test_dgeev_eigvals: test_dgeev_eigvals: 47495 checks, 0 failures
+PASS build/test_dlahqr: test_dlahqr: 2449335 checks, 0 failures
+PASS build/test_dlarfg: test_dlarfg: 227592 checks, 0 failures
+PASS build/test_hard7_rescue: test_hard7_rescue: 1235 checks, 0 failures
+PASS build/test_harness_selfcheck: test_harness_selfcheck: 148977 checks, 0 failures
+PASS build/test_householder: test_householder: 229373 checks, 0 failures
+PASS build/test_scaling: test_scaling: 210630 checks, 0 failures
+ALL PASSED
+make: Leaving directory '/work/batched-dgeev-cuda/tests'

@@ -1,0 +1,30 @@
+bench_multigpu: NVIDIA A100-SXM4-40GB, N=80, dpr1_lin_s1_d1, batches max 14400, reps 5, hardware threads 12
+GPU single call (host API)                   B=14400  median    37.4 us/matrix  (min 37.4 max 37.6)  SM 1410 MHz (1410-1410), 137 W, 39 C
+GPU multigpu, G=1 virtual device             B=14400  median    31.5 us/matrix  (min 31.4 max 31.5)  SM 1410 MHz (1410-1410), 126 W, 39 C
+                                             last run: staging 152 ms, device calls 442 ms, setup 0 ms (thread-seconds), chunks 15
+GPU multigpu, G=2 virtual devices            B=14400  median    27.4 us/matrix  (min 27.3 max 27.4)  SM 1410 MHz (1410-1410), 136 W, 40 C
+                                             last run: staging 151 ms, device calls 630 ms, setup 0 ms (thread-seconds), chunks 12 12
+                                             overhead vs G=1: -13.1%
+GPU multigpu, G=4 virtual devices            B=14400  median    26.4 us/matrix  (min 26.4 max 26.4)  SM 1410 MHz (1410-1410), 137 W, 41 C
+                                             last run: staging 152 ms, device calls 1352 ms, setup 0 ms (thread-seconds), chunks 8 9 8 9
+                                             overhead vs G=1: -16.2%
+GPU multigpu, G=8 virtual devices            B=14400  median    25.8 us/matrix  (min 25.8 max 25.8)  SM 1410 MHz (1410-1410), 137 W, 41 C
+                                             last run: staging 177 ms, device calls 2748 ms, setup 0 ms (thread-seconds), chunks 7 7 7 7 7 7 6 6
+                                             overhead vs G=1: -18.0%
+GPU single call (host API)                   B= 7260  median    37.8 us/matrix  (min 37.7 max 38.2)  SM 1410 MHz (1410-1410), 117 W, 40 C
+GPU multigpu, G=1 virtual device             B= 7260  median    32.7 us/matrix  (min 32.7 max 32.7)  SM 1410 MHz (1410-1410), 125 W, 40 C
+                                             last run: staging 76 ms, device calls 227 ms, setup 0 ms (thread-seconds), chunks 8
+GPU multigpu, G=2 virtual devices            B= 7260  median    30.4 us/matrix  (min 30.4 max 30.4)  SM 1410 MHz (1410-1410), 137 W, 41 C
+                                             last run: staging 77 ms, device calls 359 ms, setup 0 ms (thread-seconds), chunks 8 9
+                                             overhead vs G=1: -6.9%
+GPU multigpu, G=4 virtual devices            B= 7260  median    27.3 us/matrix  (min 27.2 max 27.3)  SM 1410 MHz (1410-1410), 137 W, 41 C
+                                             last run: staging 77 ms, device calls 705 ms, setup 0 ms (thread-seconds), chunks 6 7 7 7
+                                             overhead vs G=1: -16.6%
+GPU multigpu, G=8 virtual devices            B= 7260  median    26.3 us/matrix  (min 26.2 max 26.3)  SM 1410 MHz (1410-1410), 137 W, 42 C
+                                             last run: staging 90 ms, device calls 1377 ms, setup 0 ms (thread-seconds), chunks 5 6 6 5 5 6 5 5
+                                             overhead vs G=1: -19.6%
+CPU only 12 thr, burst (MSVC)                B=14400  median   275.6 us/matrix  (min 275.3 max 275.9)
+CPU only 12 thr, sustained                   B=14400  median   276.0 us/matrix  (first 276.0 last 280.0, 8 passes)
+hybrid G=1, burst                            B=14400  median    34.3 us/matrix  (min 33.6 max 34.9)  cpu 1521 gpu 12879 matrices, 10 CPU thr  SM 1095 MHz (1095-1410), 52 W, 37 C
+hybrid G=1, sustained                        B=14400  median    31.8 us/matrix  (first 31.7 last 32.2, 66 passes)  cpu 1411 gpu 12989  SM 1410 MHz (1410-1410), 120 W, 40 C
+GPU only multigpu G=1, sustained             B=14400  median    31.5 us/matrix  (first 31.5 last 31.5, 67 passes)  SM 1410 MHz (1410-1410), 122 W, 42 C

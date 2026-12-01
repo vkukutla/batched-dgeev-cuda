@@ -1,0 +1,49 @@
+source,kind,n,set_size,solver,streams,issue,matrices,us_per_matrix,us_min,us_max,reps,info_nonzero,max_err_vs_port,gpu,cuda_runtime,cusolver,magma,build,notes
+power_kundur,fam,52,1000,ours_kernel,1,batched,14400,5.538,5.528,6.090,5,0,0.000e+00,NVIDIA A100-SXM4-40GB,12090,11.7.5,none,bit,set repeated cyclically; data resident
+power_kundur,fam,52,1000,ours_e2e,1,batched,14400,11.110,11.073,11.123,5,0,0.000e+00,NVIDIA A100-SXM4-40GB,12090,11.7.5,none,bit,set repeated cyclically; host API pageable
+power_kundur,fam,52,1000,xgeev,1,threads,992,3138.660,3138.660,3138.660,1,0,3.661e-13,NVIDIA A100-SXM4-40GB,12090,11.7.5,none,bit,NOVECTOR; one handle+workspace+stream per lane; round robin; one host thread per lane
+power_kundur,fam,52,1000,xgeev,4,threads,992,1242.393,1242.393,1242.393,1,0,3.661e-13,NVIDIA A100-SXM4-40GB,12090,11.7.5,none,bit,NOVECTOR; one handle+workspace+stream per lane; round robin; one host thread per lane
+power_kundur,fam,52,1000,xgeev,8,threads,992,1273.530,1273.530,1273.530,1,0,3.661e-13,NVIDIA A100-SXM4-40GB,12090,11.7.5,none,bit,NOVECTOR; one handle+workspace+stream per lane; round robin; one host thread per lane
+power_kundur,fam,52,1000,xgeev,16,threads,992,1285.273,1285.273,1285.273,1,0,3.661e-13,NVIDIA A100-SXM4-40GB,12090,11.7.5,none,bit,NOVECTOR; one handle+workspace+stream per lane; round robin; one host thread per lane
+power_ieee14,fam,62,1000,ours_kernel,1,batched,14400,7.009,7.007,7.011,5,0,0.000e+00,NVIDIA A100-SXM4-40GB,12090,11.7.5,none,bit,set repeated cyclically; data resident
+power_ieee14,fam,62,1000,ours_e2e,1,batched,14400,14.695,14.657,14.732,5,0,0.000e+00,NVIDIA A100-SXM4-40GB,12090,11.7.5,none,bit,set repeated cyclically; host API pageable
+power_ieee14,fam,62,1000,xgeev,1,threads,992,3722.737,3722.737,3722.737,1,0,2.934e-13,NVIDIA A100-SXM4-40GB,12090,11.7.5,none,bit,NOVECTOR; one handle+workspace+stream per lane; round robin; one host thread per lane
+power_ieee14,fam,62,1000,xgeev,4,threads,992,1352.796,1352.796,1352.796,1,0,2.934e-13,NVIDIA A100-SXM4-40GB,12090,11.7.5,none,bit,NOVECTOR; one handle+workspace+stream per lane; round robin; one host thread per lane
+power_ieee14,fam,62,1000,xgeev,8,threads,992,1449.177,1449.177,1449.177,1,0,2.934e-13,NVIDIA A100-SXM4-40GB,12090,11.7.5,none,bit,NOVECTOR; one handle+workspace+stream per lane; round robin; one host thread per lane
+power_ieee14,fam,62,1000,xgeev,16,threads,992,1454.686,1454.686,1454.686,1,0,2.934e-13,NVIDIA A100-SXM4-40GB,12090,11.7.5,none,bit,NOVECTOR; one handle+workspace+stream per lane; round robin; one host thread per lane
+power_ieee39fix,fam,190,1000,ours_kernel,1,batched,3462,399.749,399.570,399.989,5,0,0.000e+00,NVIDIA A100-SXM4-40GB,12090,11.7.5,none,bit,set repeated cyclically; data resident
+power_ieee39fix,fam,190,1000,ours_e2e,1,batched,3462,466.557,465.346,466.770,5,0,0.000e+00,NVIDIA A100-SXM4-40GB,12090,11.7.5,none,bit,set repeated cyclically; host API pageable
+power_ieee39fix,fam,190,1000,xgeev,1,threads,928,21723.964,21723.964,21723.964,1,0,4.645e-05,NVIDIA A100-SXM4-40GB,12090,11.7.5,none,bit,NOVECTOR; one handle+workspace+stream per lane; round robin; one host thread per lane
+power_ieee39fix,fam,190,1000,xgeev,4,threads,928,6999.585,6999.585,6999.585,1,0,4.645e-05,NVIDIA A100-SXM4-40GB,12090,11.7.5,none,bit,NOVECTOR; one handle+workspace+stream per lane; round robin; one host thread per lane
+power_ieee39fix,fam,190,1000,xgeev,8,threads,928,5486.475,5486.475,5486.475,1,0,4.645e-05,NVIDIA A100-SXM4-40GB,12090,11.7.5,none,bit,NOVECTOR; one handle+workspace+stream per lane; round robin; one host thread per lane
+power_ieee39fix,fam,190,1000,xgeev,16,threads,928,nan,nan,nan,0,0,nan,NVIDIA A100-SXM4-40GB,12090,11.7.5,none,bit,NOVECTOR; one handle+workspace+stream per lane; round robin; one host thread per lane; FAILED
+combustion_gri30,fam,54,10000,ours_kernel,1,batched,14400,4.388,4.388,4.390,5,0,0.000e+00,NVIDIA A100-SXM4-40GB,12090,11.7.5,none,bit,set repeated cyclically; data resident
+combustion_gri30,fam,54,10000,ours_e2e,1,batched,14400,10.371,10.357,10.388,5,0,0.000e+00,NVIDIA A100-SXM4-40GB,12090,11.7.5,none,bit,set repeated cyclically; host API pageable
+combustion_gri30,fam,54,10000,xgeev,1,threads,5632,3393.829,3393.829,3393.829,1,0,7.008e-14,NVIDIA A100-SXM4-40GB,12090,11.7.5,none,bit,NOVECTOR; one handle+workspace+stream per lane; round robin; one host thread per lane
+combustion_gri30,fam,54,10000,xgeev,4,threads,5632,1378.571,1378.571,1378.571,1,0,7.008e-14,NVIDIA A100-SXM4-40GB,12090,11.7.5,none,bit,NOVECTOR; one handle+workspace+stream per lane; round robin; one host thread per lane
+combustion_gri30,fam,54,10000,xgeev,8,threads,5632,1456.857,1456.857,1456.857,1,0,7.008e-14,NVIDIA A100-SXM4-40GB,12090,11.7.5,none,bit,NOVECTOR; one handle+workspace+stream per lane; round robin; one host thread per lane
+combustion_gri30,fam,54,10000,xgeev,16,threads,5632,1462.543,1462.543,1462.543,1,0,7.008e-14,NVIDIA A100-SXM4-40GB,12090,11.7.5,none,bit,NOVECTOR; one handle+workspace+stream per lane; round robin; one host thread per lane
+vf_ieee370,vfm,50,475,ours_kernel,1,batched,14400,5.081,5.076,5.087,5,0,0.000e+00,NVIDIA A100-SXM4-40GB,12090,11.7.5,none,bit,set repeated cyclically; data resident
+vf_ieee370,vfm,50,475,ours_e2e,1,batched,14400,10.350,10.329,10.381,5,0,0.000e+00,NVIDIA A100-SXM4-40GB,12090,11.7.5,none,bit,set repeated cyclically; host API pageable
+vf_ieee370,vfm,50,475,xgeev,1,threads,464,2964.670,2964.670,2964.670,1,0,8.127e-04,NVIDIA A100-SXM4-40GB,12090,11.7.5,none,bit,NOVECTOR; one handle+workspace+stream per lane; round robin; one host thread per lane
+vf_ieee370,vfm,50,475,xgeev,4,threads,464,1101.178,1101.178,1101.178,1,0,8.127e-04,NVIDIA A100-SXM4-40GB,12090,11.7.5,none,bit,NOVECTOR; one handle+workspace+stream per lane; round robin; one host thread per lane
+vf_ieee370,vfm,50,475,xgeev,8,threads,464,1112.694,1112.694,1112.694,1,0,8.127e-04,NVIDIA A100-SXM4-40GB,12090,11.7.5,none,bit,NOVECTOR; one handle+workspace+stream per lane; round robin; one host thread per lane
+vf_ieee370,vfm,50,475,xgeev,16,threads,464,1122.803,1122.803,1122.803,1,0,8.127e-04,NVIDIA A100-SXM4-40GB,12090,11.7.5,none,bit,NOVECTOR; one handle+workspace+stream per lane; round robin; one host thread per lane
+vf_vfit3,vfm,50,105,ours_kernel,1,batched,14400,5.387,5.377,5.395,5,0,0.000e+00,NVIDIA A100-SXM4-40GB,12090,11.7.5,none,bit,set repeated cyclically; data resident
+vf_vfit3,vfm,50,105,ours_e2e,1,batched,14400,10.724,10.718,10.746,5,0,0.000e+00,NVIDIA A100-SXM4-40GB,12090,11.7.5,none,bit,set repeated cyclically; host API pageable
+vf_vfit3,vfm,50,105,xgeev,1,threads,96,3087.384,3087.384,3087.384,1,0,4.086e-10,NVIDIA A100-SXM4-40GB,12090,11.7.5,none,bit,NOVECTOR; one handle+workspace+stream per lane; round robin; one host thread per lane
+vf_vfit3,vfm,50,105,xgeev,4,threads,96,1170.839,1170.839,1170.839,1,0,4.086e-10,NVIDIA A100-SXM4-40GB,12090,11.7.5,none,bit,NOVECTOR; one handle+workspace+stream per lane; round robin; one host thread per lane
+vf_vfit3,vfm,50,105,xgeev,8,threads,96,1216.887,1216.887,1216.887,1,0,4.086e-10,NVIDIA A100-SXM4-40GB,12090,11.7.5,none,bit,NOVECTOR; one handle+workspace+stream per lane; round robin; one host thread per lane
+vf_vfit3,vfm,50,105,xgeev,16,threads,96,1246.993,1246.993,1246.993,1,0,4.086e-10,NVIDIA A100-SXM4-40GB,12090,11.7.5,none,bit,NOVECTOR; one handle+workspace+stream per lane; round robin; one host thread per lane
+vf_skrf,vfm,50,125,ours_kernel,1,batched,14400,5.830,5.820,5.834,5,0,0.000e+00,NVIDIA A100-SXM4-40GB,12090,11.7.5,none,bit,set repeated cyclically; data resident
+vf_skrf,vfm,50,125,ours_e2e,1,batched,14400,11.227,11.220,11.250,5,0,0.000e+00,NVIDIA A100-SXM4-40GB,12090,11.7.5,none,bit,set repeated cyclically; host API pageable
+vf_skrf,vfm,50,125,xgeev,1,threads,112,2888.475,2888.475,2888.475,1,0,4.777e-04,NVIDIA A100-SXM4-40GB,12090,11.7.5,none,bit,NOVECTOR; one handle+workspace+stream per lane; round robin; one host thread per lane
+vf_skrf,vfm,50,125,xgeev,4,threads,112,1053.059,1053.059,1053.059,1,0,4.777e-04,NVIDIA A100-SXM4-40GB,12090,11.7.5,none,bit,NOVECTOR; one handle+workspace+stream per lane; round robin; one host thread per lane
+vf_skrf,vfm,50,125,xgeev,8,threads,112,1044.745,1044.745,1044.745,1,0,4.777e-04,NVIDIA A100-SXM4-40GB,12090,11.7.5,none,bit,NOVECTOR; one handle+workspace+stream per lane; round robin; one host thread per lane
+vf_skrf,vfm,50,125,xgeev,16,threads,112,1031.117,1031.117,1031.117,1,0,4.777e-04,NVIDIA A100-SXM4-40GB,12090,11.7.5,none,bit,NOVECTOR; one handle+workspace+stream per lane; round robin; one host thread per lane
+vf_synth,vfm,50,4100,ours_kernel,1,batched,14400,5.136,5.133,5.139,5,0,0.000e+00,NVIDIA A100-SXM4-40GB,12090,11.7.5,none,bit,set repeated cyclically; data resident
+vf_synth,vfm,50,4100,ours_e2e,1,batched,14400,10.463,10.439,10.476,5,0,0.000e+00,NVIDIA A100-SXM4-40GB,12090,11.7.5,none,bit,set repeated cyclically; host API pageable
+vf_synth,vfm,50,4100,xgeev,1,threads,4096,3074.990,3074.990,3074.990,1,0,2.290e-13,NVIDIA A100-SXM4-40GB,12090,11.7.5,none,bit,NOVECTOR; one handle+workspace+stream per lane; round robin; one host thread per lane
+vf_synth,vfm,50,4100,xgeev,4,threads,4096,1187.412,1187.412,1187.412,1,0,2.290e-13,NVIDIA A100-SXM4-40GB,12090,11.7.5,none,bit,NOVECTOR; one handle+workspace+stream per lane; round robin; one host thread per lane
+vf_synth,vfm,50,4100,xgeev,8,threads,4096,1239.376,1239.376,1239.376,1,0,2.290e-13,NVIDIA A100-SXM4-40GB,12090,11.7.5,none,bit,NOVECTOR; one handle+workspace+stream per lane; round robin; one host thread per lane
+vf_synth,vfm,50,4100,xgeev,16,threads,4096,1250.698,1250.698,1250.698,1,0,2.290e-13,NVIDIA A100-SXM4-40GB,12090,11.7.5,none,bit,NOVECTOR; one handle+workspace+stream per lane; round robin; one host thread per lane

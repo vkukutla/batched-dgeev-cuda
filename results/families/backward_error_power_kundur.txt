@@ -1,0 +1,22 @@
+﻿data\families\power_kundur.bin: n=52, 1000 matrices, sample 20; info!=0 in file: 0
+  matrix 0: ||A||_F=2.275e+03, max eta/(n u): GPU 0.002, numpy dgeev 0.002
+  matrix 52: ||A||_F=2.275e+03, max eta/(n u): GPU 0.001, numpy dgeev 0.002
+  matrix 105: ||A||_F=2.275e+03, max eta/(n u): GPU 0.001, numpy dgeev 0.002
+  matrix 157: ||A||_F=2.275e+03, max eta/(n u): GPU 0.002, numpy dgeev 0.002
+  matrix 210: ||A||_F=2.275e+03, max eta/(n u): GPU 0.003, numpy dgeev 0.002
+  matrix 262: ||A||_F=2.275e+03, max eta/(n u): GPU 0.002, numpy dgeev 0.003
+  matrix 315: ||A||_F=2.275e+03, max eta/(n u): GPU 0.002, numpy dgeev 0.003
+  matrix 368: ||A||_F=2.275e+03, max eta/(n u): GPU 0.001, numpy dgeev 0.002
+  matrix 420: ||A||_F=2.275e+03, max eta/(n u): GPU 0.004, numpy dgeev 0.003
+  matrix 473: ||A||_F=2.275e+03, max eta/(n u): GPU 0.001, numpy dgeev 0.002
+  matrix 525: ||A||_F=2.275e+03, max eta/(n u): GPU 0.002, numpy dgeev 0.006
+  matrix 578: ||A||_F=2.275e+03, max eta/(n u): GPU 0.002, numpy dgeev 0.003
+  matrix 630: ||A||_F=2.275e+03, max eta/(n u): GPU 0.003, numpy dgeev 0.003
+  matrix 683: ||A||_F=2.275e+03, max eta/(n u): GPU 0.003, numpy dgeev 0.002
+  matrix 736: ||A||_F=2.275e+03, max eta/(n u): GPU 0.002, numpy dgeev 0.001
+  matrix 788: ||A||_F=2.275e+03, max eta/(n u): GPU 0.004, numpy dgeev 0.002
+  matrix 841: ||A||_F=2.275e+03, max eta/(n u): GPU 0.004, numpy dgeev 0.002
+  matrix 893: ||A||_F=2.275e+03, max eta/(n u): GPU 0.002, numpy dgeev 0.001
+  matrix 946: ||A||_F=2.275e+03, max eta/(n u): GPU 0.004, numpy dgeev 0.002
+  matrix 999: ||A||_F=2.275e+03, max eta/(n u): GPU 0.001, numpy dgeev 0.002
+SUMMARY backward error eta/(n u): GPU max 0.004 median 0.002; numpy dgeev max 0.006 median 0.002

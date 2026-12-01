@@ -1,0 +1,52 @@
+Kokkos::OpenMP::initialize WARNING: OMP_PROC_BIND environment variable not set
+  In general, for best performance with OpenMP 4.0 or better set OMP_PROC_BIND=spread and OMP_PLACES=threads
+  For best performance with OpenMP 3.1 set OMP_PROC_BIND=true
+  For unit testing set OMP_PROC_BIND=false
+bench_tines_gpu power_kundur: n=52, 1000 matrices; GPU NVIDIA A100-SXM4-40GB; Kokkos 3.7.2 (CUDA backend); Tines commit a718f2c; arch sm_80; team 16 x vector 16
+  Tines GPU team         17.06 us/matrix (min 17.05 max 17.40, 5 reps)  Schur not converged: 9  max |dlambda|/max|lambda| vs port 2.92e-07, vs DGEEV 2.92e-07  Hessenberg + Schur with Q, return code per matrix
+  Tines GPU device       17.65 us/matrix (min 17.59 max 18.12, 5 reps)  Schur not converged: n/a  max |dlambda|/max|lambda| vs port 0.991, vs DGEEV 0.991  HessenbergDevice (forms Q) + SchurDevice; return codes discarded by Tines
+bench_vendor_gpu: NVIDIA A100-SXM4-40GB (sm_80, 108 SMs), CUDA runtime 12090, driver 13000, cuSOLVER 11.7.5, MAGMA none; kernel build bit; dgeev_eigvals_max_n (shared path) = 143; host threads 12
+all solvers eigenvalues only: Xgeev jobvl=jobvr=CUSOLVER_EIG_MODE_NOVECTOR; XsyevBatched jobz=NOVECTOR (symmetric part, upper bound only); magma_dgeev(MagmaNoVec, MagmaNoVec)
+
+== power_kundur (fam), n = 52, 1000 matrices in the set ==
+  ours_kernel  S=1  batched   1000 matrices        6.90 us/matrix (min 6.88 max 7.08, 5 reps)  info!=0: 0  max err vs port 0.00e+00  set repeated cyclically; data resident
+  ours_e2e     S=1  batched   1000 matrices       12.26 us/matrix (min 12.22 max 12.45, 5 reps)  info!=0: 0  max err vs port 0.00e+00  set repeated cyclically; host API pageable
+Kokkos::OpenMP::initialize WARNING: OMP_PROC_BIND environment variable not set
+  In general, for best performance with OpenMP 4.0 or better set OMP_PROC_BIND=spread and OMP_PLACES=threads
+  For best performance with OpenMP 3.1 set OMP_PROC_BIND=true
+  For unit testing set OMP_PROC_BIND=false
+bench_tines_gpu power_ieee14: n=62, 1000 matrices; GPU NVIDIA A100-SXM4-40GB; Kokkos 3.7.2 (CUDA backend); Tines commit a718f2c; arch sm_80; team 16 x vector 16
+  Tines GPU team         25.99 us/matrix (min 25.76 max 26.15, 5 reps)  Schur not converged: 0  max |dlambda|/max|lambda| vs port 3.77e-05, vs DGEEV 3.77e-05  Hessenberg + Schur with Q, return code per matrix
+  Tines GPU device       28.88 us/matrix (min 28.84 max 29.12, 5 reps)  Schur not converged: n/a  max |dlambda|/max|lambda| vs port 3.77e-05, vs DGEEV 3.77e-05  HessenbergDevice (forms Q) + SchurDevice; return codes discarded by Tines
+bench_vendor_gpu: NVIDIA A100-SXM4-40GB (sm_80, 108 SMs), CUDA runtime 12090, driver 13000, cuSOLVER 11.7.5, MAGMA none; kernel build bit; dgeev_eigvals_max_n (shared path) = 143; host threads 12
+all solvers eigenvalues only: Xgeev jobvl=jobvr=CUSOLVER_EIG_MODE_NOVECTOR; XsyevBatched jobz=NOVECTOR (symmetric part, upper bound only); magma_dgeev(MagmaNoVec, MagmaNoVec)
+
+== power_ieee14 (fam), n = 62, 1000 matrices in the set ==
+  ours_kernel  S=1  batched   1000 matrices        7.66 us/matrix (min 7.62 max 7.74, 5 reps)  info!=0: 0  max err vs port 0.00e+00  set repeated cyclically; data resident
+  ours_e2e     S=1  batched   1000 matrices       15.62 us/matrix (min 15.47 max 15.66, 5 reps)  info!=0: 0  max err vs port 0.00e+00  set repeated cyclically; host API pageable
+Kokkos::OpenMP::initialize WARNING: OMP_PROC_BIND environment variable not set
+  In general, for best performance with OpenMP 4.0 or better set OMP_PROC_BIND=spread and OMP_PLACES=threads
+  For best performance with OpenMP 3.1 set OMP_PROC_BIND=true
+  For unit testing set OMP_PROC_BIND=false
+bench_tines_gpu power_ieee39fix: n=190, 1000 matrices; GPU NVIDIA A100-SXM4-40GB; Kokkos 3.7.2 (CUDA backend); Tines commit a718f2c; arch sm_80; team 16 x vector 16
+  Tines GPU team        529.67 us/matrix (min 527.84 max 529.95, 5 reps)  Schur not converged: 5  max |dlambda|/max|lambda| vs port 0.0052, vs DGEEV 0.0052  Hessenberg + Schur with Q, return code per matrix
+  Tines GPU device      622.55 us/matrix (min 611.14 max 626.09, 5 reps)  Schur not converged: n/a  max |dlambda|/max|lambda| vs port 0.998, vs DGEEV 0.998  HessenbergDevice (forms Q) + SchurDevice; return codes discarded by Tines
+bench_vendor_gpu: NVIDIA A100-SXM4-40GB (sm_80, 108 SMs), CUDA runtime 12090, driver 13000, cuSOLVER 11.7.5, MAGMA none; kernel build bit; dgeev_eigvals_max_n (shared path) = 143; host threads 12
+all solvers eigenvalues only: Xgeev jobvl=jobvr=CUSOLVER_EIG_MODE_NOVECTOR; XsyevBatched jobz=NOVECTOR (symmetric part, upper bound only); magma_dgeev(MagmaNoVec, MagmaNoVec)
+
+== power_ieee39fix (fam), n = 190, 1000 matrices in the set ==
+  ours_kernel  S=1  batched   1000 matrices      408.16 us/matrix (min 407.81 max 408.67, 5 reps)  info!=0: 0  max err vs port 0.00e+00  set repeated cyclically; data resident
+  ours_e2e     S=1  batched   1000 matrices      478.19 us/matrix (min 477.80 max 478.27, 5 reps)  info!=0: 0  max err vs port 0.00e+00  set repeated cyclically; host API pageable
+Kokkos::OpenMP::initialize WARNING: OMP_PROC_BIND environment variable not set
+  In general, for best performance with OpenMP 4.0 or better set OMP_PROC_BIND=spread and OMP_PLACES=threads
+  For best performance with OpenMP 3.1 set OMP_PROC_BIND=true
+  For unit testing set OMP_PROC_BIND=false
+bench_tines_gpu combustion_gri30: n=54, 10000 matrices; GPU NVIDIA A100-SXM4-40GB; Kokkos 3.7.2 (CUDA backend); Tines commit a718f2c; arch sm_80; team 16 x vector 16
+  Tines GPU team         11.14 us/matrix (min 11.10 max 11.17, 5 reps)  Schur not converged: 0  max |dlambda|/max|lambda| vs port 1.6e-05, vs DGEEV 1.6e-05  Hessenberg + Schur with Q, return code per matrix
+  Tines GPU device       13.15 us/matrix (min 13.14 max 13.19, 5 reps)  Schur not converged: n/a  max |dlambda|/max|lambda| vs port 1.6e-05, vs DGEEV 1.6e-05  HessenbergDevice (forms Q) + SchurDevice; return codes discarded by Tines
+bench_vendor_gpu: NVIDIA A100-SXM4-40GB (sm_80, 108 SMs), CUDA runtime 12090, driver 13000, cuSOLVER 11.7.5, MAGMA none; kernel build bit; dgeev_eigvals_max_n (shared path) = 143; host threads 12
+all solvers eigenvalues only: Xgeev jobvl=jobvr=CUSOLVER_EIG_MODE_NOVECTOR; XsyevBatched jobz=NOVECTOR (symmetric part, upper bound only); magma_dgeev(MagmaNoVec, MagmaNoVec)
+
+== combustion_gri30 (fam), n = 54, 10000 matrices in the set ==
+  ours_kernel  S=1  batched  10000 matrices        4.39 us/matrix (min 4.39 max 4.40, 5 reps)  info!=0: 0  max err vs port 0.00e+00  set repeated cyclically; data resident
+  ours_e2e     S=1  batched  10000 matrices       10.37 us/matrix (min 10.35 max 10.38, 5 reps)  info!=0: 0  max err vs port 0.00e+00  set repeated cyclically; host API pageable

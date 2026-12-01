@@ -1,0 +1,9 @@
+==WARNING== Note: Running with uncontrolled GPU caches. Profiling results may be inconsistent.
+==WARNING== Note: Running with unmodified GPU clocks. If not controlled otherwise, profiling results may be inconsistent.
+==PROF== Connected to process 1067 (/work/batched-dgeev-cuda/build/profile/prof_dense_bit)
+==PROF== Profiling "k_dgeev_eigvals": 0%....50%....100% - 49 passes
+prof_dense n80_lat: NVIDIA A100-SXM4-40GB, n=80 batch=108 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 324 (108 SMs), blocks per launch 5062, launches 1
+  median 73146.362 us/matrix (min 73146.362 max 73146.362) over 1 runs
+==PROF== Disconnected from process 1067
+==PROF== Report: /work/batched-dgeev-cuda/results/a100_profile/ncu/n80_auto_lat_bit.ncu-rep
+exit 0

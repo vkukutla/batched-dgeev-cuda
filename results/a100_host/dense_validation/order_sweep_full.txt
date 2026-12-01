@@ -1,0 +1,33 @@
+order sweep, run 2026-10-12 13:51:43
+compiler: 13.3.0
+generator: tests/common/generators.hpp (portable RNG, tests/common/test_util.hpp); matrix(family, n, k) = family.make(n, seed), seed = 20261012 * 1000003 + k
+families (5): random_normal dpr1_lin_s1_d1 dpr1_wide7_s0.1 graded_mild sparse_random
+low range : n = 2..75 (74 orders) x 5 families x 10 replicates = 3700 matrices
+high range: n = 76..400 step 1 (325 orders) x 5 families x 2 replicates = 3250 matrices
+total 6950 matrices
+
+Low range (DGEEV and the pipeline run the same DLAHQR: bit identity expected for both)
+  family                   matrices   ==pipeline      ==DGEEV   info!=0  dgeev!=0 info diff max abs diff max rel diff
+  dpr1_lin_s1_d1                740          740          740         0         0         0    0.000e+00    0.000e+00
+  dpr1_wide7_s0.1               740          740          740         0         0         0    0.000e+00    0.000e+00
+  graded_mild                   740          740          740         0         0         0    0.000e+00    0.000e+00
+  random_normal                 740          740          740         0         0         0    0.000e+00    0.000e+00
+  sparse_random                 740          740          740         0         0         0    0.000e+00    0.000e+00
+  ALL                          3700         3700         3700         0         0         0    0.000e+00    0.000e+00
+  (==pipeline: wr, wi, info bit for bit with DGEBAL/DGEHD2/DLAHQR; ==DGEEV: bit for bit with reference DGEEV, expected for all;
+   max diffs: over matrices where DGEEV differs and both returned info 0, after matching the eigenvalues; absolute and relative to |lambda|)
+
+High range (DGEEV uses DLAQR0: only the pipeline is expected to be identical)
+  family                   matrices   ==pipeline      ==DGEEV   info!=0  dgeev!=0 info diff max abs diff max rel diff
+  dpr1_lin_s1_d1                650          650            0         0         0         0    1.469e-04    1.179e-09
+  dpr1_wide7_s0.1               650          650            0         0         0         0    1.158e-02    1.580e-05
+  graded_mild                   650          650            0         0         0         0    1.267e-12    6.178e-11
+  random_normal                 650          650            0         0         0         0    1.405e-12    4.962e-12
+  sparse_random                 650          650            0         0         0         0    7.914e-13    4.266e-12
+  ALL                          3250         3250            0         0         0         0    1.158e-02    1.580e-05
+  (==pipeline: wr, wi, info bit for bit with DGEBAL/DGEHD2/DLAHQR; ==DGEEV: bit for bit with reference DGEEV, not expected;
+   max diffs: over matrices where DGEEV differs and both returned info 0, after matching the eigenvalues; absolute and relative to |lambda|)
+
+SUMMARY: 6950 matrices (3700 with n <= 75, 3250 above); port == Fortran DGEBAL/DGEHD2/DLAHQR pipeline: 6950 of 6950; port == reference DGEEV for n <= 75: 3700 of 3700;
+         for n > 75: port == DGEEV on 0 of 3250 matrices, max matched difference 1.158e-02 absolute, 1.580e-05 relative; info != 0: port 0, DGEEV 0; 676 s
+PASS

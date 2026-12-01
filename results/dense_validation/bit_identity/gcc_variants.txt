@@ -1,0 +1,13 @@
+compiler: g++.exe (Rev4, Built by MSYS2 project) 16.2.0
+reference variant: ref_O2_contractoff (TOTAL 328555bd37945c8b over 2542 matrices)
+NEG_O2_native_contractfast       -O2 -march=native -ffp-contract=fast DIFFERENT (first differing byte: 713)  ef517590b5b7c44d
+NEG_O3_native_fastmath           -O3 -march=native -ffast-math  DIFFERENT (first differing byte: 713)  4158ceea0911371f
+O0_contractoff                   -O0 -ffp-contract=off          IDENTICAL  328555bd37945c8b
+O1_contractoff                   -O1 -ffp-contract=off          IDENTICAL  328555bd37945c8b
+O2_default_contract_nomarch      -O2                            IDENTICAL  328555bd37945c8b
+O2_novec_contractoff             -O2 -fno-tree-vectorize -ffp-contract=off IDENTICAL  328555bd37945c8b
+O2_unroll_contractoff            -O2 -funroll-loops -ffp-contract=off IDENTICAL  328555bd37945c8b
+O3_contractoff                   -O3 -ffp-contract=off          IDENTICAL  328555bd37945c8b
+O3_native_contractoff            -O3 -march=native -ffp-contract=off IDENTICAL  328555bd37945c8b
+Os_contractoff                   -Os -ffp-contract=off          IDENTICAL  328555bd37945c8b
+ref_O2_contractoff               -O2 -ffp-contract=off          IDENTICAL  328555bd37945c8b

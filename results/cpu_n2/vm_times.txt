@@ -1,0 +1,4 @@
+2026-10-11T21:37:22Z start bdc-bench-1011-1737 n2-standard-32 spot=1 mode=docker stages=tools,cpuscale,cpupipe,survey
+2026-10-12T04:10:21Z start bdc-bench-1012-0010 n2-standard-8 spot=1 mode=docker stages=tools,cpupipe,cpuscale,survey
+2026-10-12T04:10:32Z created bdc-bench-1012-0010 in us-central1-a
+2026-10-12T06:30:31Z deleted bdc-bench-1012-0010

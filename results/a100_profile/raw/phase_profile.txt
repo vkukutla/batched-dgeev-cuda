@@ -1,0 +1,126 @@
+phase_profile n80_b14400_auto: NVIDIA A100-SXM4-40GB, n=80 batch=14400 gen=dpr1_lin_s1_d1 storage=auto threads=0, resident blocks/SM 3, blocks/launch 5062
+  instrumented kernel time 28.550 us/matrix (median of 3); nominal SM clock 1410 MHz
+  phase                       cycles/matrix  of total
+  total (block residency)          12573200    100.0%
+  load+anrm                           24890      0.2%
+  dgebal (perm + scaling)           1869449     14.9%
+    of which permutation             176643      1.4%
+  dgehd2 (Hessenberg)               1035807      8.2%
+  dlahqr (QR iteration)             9642860     76.7%
+    find_split                        74455      0.6%
+    shifts + find_start              337154      2.7%
+    reflector                       5580348     44.4%
+    apply_left                      1175511      9.3%
+    apply_right                     1490411     11.9%
+  QR iterations per matrix 155.4, bulge-chase steps per matrix 4886.6
+  check: residency / (SMs x blocks per SM) = 27.522 us/matrix implied by the cycle sum (a full GPU; compare the kernel time above)
+prof_dense n80_b14400_auto: NVIDIA A100-SXM4-40GB, n=80 batch=14400 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 324 (108 SMs), blocks per launch 5062, launches 3
+  median 25.496 us/matrix (min 25.492 max 25.499) over 5 runs
+phase_profile n80_b14400_global: NVIDIA A100-SXM4-40GB, n=80 batch=14400 gen=dpr1_lin_s1_d1 storage=global threads=0, resident blocks/SM 20, blocks/launch 2018
+  instrumented kernel time 52.325 us/matrix (median of 3); nominal SM clock 1410 MHz
+  phase                       cycles/matrix  of total
+  total (block residency)         135643598    100.0%
+  load+anrm                          386812      0.3%
+  dgebal (perm + scaling)          17568245     13.0%
+    of which permutation            1184046      0.9%
+  dgehd2 (Hessenberg)              48311005     35.6%
+  dlahqr (QR iteration)            69377324     51.1%
+    find_split                       696711      0.5%
+    shifts + find_start             2075195      1.5%
+    reflector                      24453089     18.0%
+    apply_left                     13388085      9.9%
+    apply_right                    26716907     19.7%
+  QR iterations per matrix 155.4, bulge-chase steps per matrix 4886.6
+  check: residency / (SMs x blocks per SM) = 44.538 us/matrix implied by the cycle sum (a full GPU; compare the kernel time above)
+prof_dense n80_b14400_global: NVIDIA A100-SXM4-40GB, n=80 batch=14400 gen=dpr1_lin_s1_d1 storage=global threads=0; resident blocks 2160 (108 SMs), blocks per launch 2018, launches 8
+  median 43.220 us/matrix (min 43.190 max 43.365) over 5 runs
+phase_profile n80_b108_auto: NVIDIA A100-SXM4-40GB, n=80 batch=108 gen=dpr1_lin_s1_d1 storage=auto threads=0, resident blocks/SM 3, blocks/launch 5062
+  instrumented kernel time 87.623 us/matrix (median of 3); nominal SM clock 1410 MHz
+  phase                       cycles/matrix  of total
+  total (block residency)          12280878    100.0%
+  load+anrm                           15899      0.1%
+  dgebal (perm + scaling)           1819793     14.8%
+    of which permutation             174385      1.4%
+  dgehd2 (Hessenberg)                971731      7.9%
+  dlahqr (QR iteration)             9473267     77.1%
+    find_split                        70988      0.6%
+    shifts + find_start              324113      2.6%
+    reflector                       5471962     44.6%
+    apply_left                      1154196      9.4%
+    apply_right                     1473545     12.0%
+  QR iterations per matrix 154.9, bulge-chase steps per matrix 4861.7
+  check: residency / (SMs x blocks per SM) = 26.882 us/matrix implied by the cycle sum (a full GPU; compare the kernel time above)
+prof_dense n80_b108_auto: NVIDIA A100-SXM4-40GB, n=80 batch=108 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 324 (108 SMs), blocks per launch 5062, launches 1
+  median 77.917 us/matrix (min 77.893 max 77.943) over 5 runs
+phase_profile n200_b14400_auto: NVIDIA A100-SXM4-40GB, n=200 batch=14400 gen=dpr1_lin_s1_d1 storage=auto threads=0, resident blocks/SM 5, blocks/launch 193
+  instrumented kernel time 800.502 us/matrix (median of 3); nominal SM clock 1410 MHz
+  phase                       cycles/matrix  of total
+  total (block residency)         203436059    100.0%
+  load+anrm                          391731      0.2%
+  dgebal (perm + scaling)          24215574     11.9%
+    of which permutation            4099317      2.0%
+  dgehd2 (Hessenberg)              78639943     38.7%
+  dlahqr (QR iteration)           100188615     49.2%
+    find_split                       431142      0.2%
+    shifts + find_start             1377625      0.7%
+    reflector                      35179488     17.3%
+    apply_left                     26829388     13.2%
+    apply_right                    30476389     15.0%
+  QR iterations per matrix 377.1, bulge-chase steps per matrix 28801.2
+  check: residency / (SMs x blocks per SM) = 267.187 us/matrix implied by the cycle sum (a full GPU; compare the kernel time above)
+prof_dense n200_b14400_auto: NVIDIA A100-SXM4-40GB, n=200 batch=14400 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 540 (108 SMs), blocks per launch 193, launches 75
+  median 774.284 us/matrix (min 774.090 max 774.381) over 5 runs
+phase_profile n200_b108_auto: NVIDIA A100-SXM4-40GB, n=200 batch=108 gen=dpr1_lin_s1_d1 storage=auto threads=0, resident blocks/SM 5, blocks/launch 193
+  instrumented kernel time 965.360 us/matrix (median of 3); nominal SM clock 1410 MHz
+  phase                       cycles/matrix  of total
+  total (block residency)         137592950    100.0%
+  load+anrm                          354959      0.3%
+  dgebal (perm + scaling)          20685309     15.0%
+    of which permutation            3303465      2.4%
+  dgehd2 (Hessenberg)              36247565     26.3%
+  dlahqr (QR iteration)            80304914     58.4%
+    find_split                       337668      0.2%
+    shifts + find_start             1119936      0.8%
+    reflector                      32964153     24.0%
+    apply_left                     18542142     13.5%
+    apply_right                    21536761     15.7%
+  QR iterations per matrix 376.6, bulge-chase steps per matrix 28712.3
+  check: residency / (SMs x blocks per SM) = 180.710 us/matrix implied by the cycle sum (a full GPU; compare the kernel time above)
+prof_dense n200_b108_auto: NVIDIA A100-SXM4-40GB, n=200 batch=108 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 540 (108 SMs), blocks per launch 193, launches 1
+  median 932.013 us/matrix (min 929.319 max 932.031) over 5 runs
+phase_profile n128_b14400_auto: NVIDIA A100-SXM4-40GB, n=128 batch=14400 gen=dpr1_lin_s1_d1 storage=auto threads=0, resident blocks/SM 6, blocks/launch 665
+  instrumented kernel time 227.674 us/matrix (median of 3); nominal SM clock 1410 MHz
+  phase                       cycles/matrix  of total
+  total (block residency)         149361748    100.0%
+  load+anrm                          321001      0.2%
+  dgebal (perm + scaling)          15971954     10.7%
+    of which permutation            2327017      1.6%
+  dgehd2 (Hessenberg)              66421308     44.5%
+  dlahqr (QR iteration)            66647288     44.6%
+    find_split                       434957      0.3%
+    shifts + find_start             1371508      0.9%
+    reflector                      21979727     14.7%
+    apply_left                     16543349     11.1%
+    apply_right                    22948195     15.4%
+  QR iterations per matrix 244.9, bulge-chase steps per matrix 12115.1
+  check: residency / (SMs x blocks per SM) = 163.473 us/matrix implied by the cycle sum (a full GPU; compare the kernel time above)
+prof_dense n128_b14400_auto: NVIDIA A100-SXM4-40GB, n=128 batch=14400 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 648 (108 SMs), blocks per launch 665, launches 22
+  median 219.916 us/matrix (min 219.053 max 220.076) over 5 runs
+phase_profile n40_b14400_auto: NVIDIA A100-SXM4-40GB, n=40 batch=14400 gen=dpr1_lin_s1_d1 storage=auto threads=0, resident blocks/SM 11, blocks/launch 148500
+  instrumented kernel time 5.032 us/matrix (median of 3); nominal SM clock 1410 MHz
+  phase                       cycles/matrix  of total
+  total (block residency)           8155394    100.0%
+  load+anrm                           79690      1.0%
+  dgebal (perm + scaling)            755052      9.3%
+    of which permutation              85307      1.0%
+  dgehd2 (Hessenberg)                786561      9.6%
+  dlahqr (QR iteration)             6533814     80.1%
+    find_split                        81691      1.0%
+    shifts + find_start              321298      3.9%
+    reflector                       4004977     49.1%
+    apply_left                       736360      9.0%
+    apply_right                      908678     11.1%
+  QR iterations per matrix 79.0, bulge-chase steps per matrix 1288.2
+  check: residency / (SMs x blocks per SM) = 4.869 us/matrix implied by the cycle sum (a full GPU; compare the kernel time above)
+prof_dense n40_b14400_auto: NVIDIA A100-SXM4-40GB, n=40 batch=14400 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 1188 (108 SMs), blocks per launch 148500, launches 1
+  median 2.590 us/matrix (min 2.586 max 2.592) over 5 runs

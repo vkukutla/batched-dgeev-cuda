@@ -1,0 +1,9 @@
+# Dependencies of the real-world test-family generators in this directory (power-system and combustion matrices).
+#   python -m pip install -r scripts/families/requirements.txt
+# ANDES is GPL-3.0 and Cantera is BSD-3: both are called from the scripts and are not distributed with this repository.
+# The generators are only needed to regenerate data/families/*.bin; the reported results do not need them.
+numpy>=2.0
+scipy>=1.13
+mpmath==1.3.0
+andes==2.0.0
+cantera==3.2.0

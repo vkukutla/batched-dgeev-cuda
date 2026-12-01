@@ -1,0 +1,3 @@
+2026-10-12T15:06:48Z start bdc-bench-1012-1106 a2-highgpu-1g spot=1 mode=docker stages=tests,dense,sweep,storage,ea,multigpu,hp_hybrid2,pf_setup,pf_ncu,pf_anomaly,pf_anomaly2,pf_plan,pf_phase,pf_energy,tools,crossfield
+2026-10-12T15:07:13Z created bdc-bench-1012-1106 in us-central1-a
+2026-10-12T17:41:05Z deleted bdc-bench-1012-1106

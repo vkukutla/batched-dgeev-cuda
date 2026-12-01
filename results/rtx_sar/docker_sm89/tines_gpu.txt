@@ -1,0 +1,60 @@
+Kokkos::OpenMP::initialize WARNING: OMP_PROC_BIND environment variable not set
+  In general, for best performance with OpenMP 4.0 or better set OMP_PROC_BIND=spread and OMP_PLACES=threads
+  For best performance with OpenMP 3.1 set OMP_PROC_BIND=true
+  For unit testing set OMP_PROC_BIND=false
+Kokkos::Cuda::initialize WARNING: running kernels compiled for compute capability 8.6 on device with compute capability 8.9 , this will likely reduce potential performance.
+Kokkos::Cuda::initialize WARNING: running kernels compiled for compute capability 8.6 on device with compute capability 8.9 , this will likely reduce potential performance.
+bench_tines_gpu power_kundur: n=52, 1000 matrices; GPU NVIDIA GeForce RTX 4070 SUPER; Kokkos 3.7.2 (CUDA backend); Tines commit a718f2c; arch sm_89; team 16 x vector 16
+  Tines GPU team         89.78 us/matrix (min 89.54 max 93.01, 5 reps)  Schur not converged: 7  max |dlambda|/max|lambda| vs port 2.92e-07, vs DGEEV 2.92e-07  Hessenberg + Schur with Q, return code per matrix
+  Tines GPU device       92.59 us/matrix (min 92.10 max 94.60, 5 reps)  Schur not converged: n/a  max |dlambda|/max|lambda| vs port 0.991, vs DGEEV 0.991  HessenbergDevice (forms Q) + SchurDevice; return codes discarded by Tines
+bench_vendor_gpu: NVIDIA GeForce RTX 4070 SUPER (sm_89, 56 SMs), CUDA runtime 12090, driver 13040, cuSOLVER 11.7.5, MAGMA none; kernel build bit; dgeev_eigvals_max_n (shared path) = 111; host threads 6
+all solvers eigenvalues only: Xgeev jobvl=jobvr=CUSOLVER_EIG_MODE_NOVECTOR; XsyevBatched jobz=NOVECTOR (symmetric part, upper bound only); magma_dgeev(MagmaNoVec, MagmaNoVec)
+
+== power_kundur (fam), n = 52, 1000 matrices in the set ==
+  ours_kernel  S=1  batched   1000 matrices       25.75 us/matrix (min 25.46 max 26.31, 5 reps)  info!=0: 0  max err vs port 0.00e+00  set repeated cyclically; data resident
+  ours_e2e     S=1  batched   1000 matrices       30.73 us/matrix (min 29.69 max 35.40, 5 reps)  info!=0: 0  max err vs port 0.00e+00  set repeated cyclically; host API pageable
+Kokkos::OpenMP::initialize WARNING: OMP_PROC_BIND environment variable not set
+  In general, for best performance with OpenMP 4.0 or better set OMP_PROC_BIND=spread and OMP_PLACES=threads
+  For best performance with OpenMP 3.1 set OMP_PROC_BIND=true
+  For unit testing set OMP_PROC_BIND=false
+Kokkos::Cuda::initialize WARNING: running kernels compiled for compute capability 8.6 on device with compute capability 8.9 , this will likely reduce potential performance.
+Kokkos::Cuda::initialize WARNING: running kernels compiled for compute capability 8.6 on device with compute capability 8.9 , this will likely reduce potential performance.
+bench_tines_gpu power_ieee14: n=62, 1000 matrices; GPU NVIDIA GeForce RTX 4070 SUPER; Kokkos 3.7.2 (CUDA backend); Tines commit a718f2c; arch sm_89; team 16 x vector 16
+  Tines GPU team        143.10 us/matrix (min 142.62 max 148.34, 5 reps)  Schur not converged: 0  max |dlambda|/max|lambda| vs port 3.77e-05, vs DGEEV 3.77e-05  Hessenberg + Schur with Q, return code per matrix
+  Tines GPU device      146.39 us/matrix (min 145.75 max 147.60, 5 reps)  Schur not converged: n/a  max |dlambda|/max|lambda| vs port 3.77e-05, vs DGEEV 3.77e-05  HessenbergDevice (forms Q) + SchurDevice; return codes discarded by Tines
+bench_vendor_gpu: NVIDIA GeForce RTX 4070 SUPER (sm_89, 56 SMs), CUDA runtime 12090, driver 13040, cuSOLVER 11.7.5, MAGMA none; kernel build bit; dgeev_eigvals_max_n (shared path) = 111; host threads 6
+all solvers eigenvalues only: Xgeev jobvl=jobvr=CUSOLVER_EIG_MODE_NOVECTOR; XsyevBatched jobz=NOVECTOR (symmetric part, upper bound only); magma_dgeev(MagmaNoVec, MagmaNoVec)
+
+== power_ieee14 (fam), n = 62, 1000 matrices in the set ==
+  ours_kernel  S=1  batched   1000 matrices       29.02 us/matrix (min 28.89 max 33.12, 5 reps)  info!=0: 0  max err vs port 0.00e+00  set repeated cyclically; data resident
+  ours_e2e     S=1  batched   1000 matrices       38.02 us/matrix (min 34.00 max 39.97, 5 reps)  info!=0: 0  max err vs port 0.00e+00  set repeated cyclically; host API pageable
+Kokkos::OpenMP::initialize WARNING: OMP_PROC_BIND environment variable not set
+  In general, for best performance with OpenMP 4.0 or better set OMP_PROC_BIND=spread and OMP_PLACES=threads
+  For best performance with OpenMP 3.1 set OMP_PROC_BIND=true
+  For unit testing set OMP_PROC_BIND=false
+Kokkos::Cuda::initialize WARNING: running kernels compiled for compute capability 8.6 on device with compute capability 8.9 , this will likely reduce potential performance.
+Kokkos::Cuda::initialize WARNING: running kernels compiled for compute capability 8.6 on device with compute capability 8.9 , this will likely reduce potential performance.
+bench_tines_gpu power_ieee39fix: n=190, 1000 matrices; GPU NVIDIA GeForce RTX 4070 SUPER; Kokkos 3.7.2 (CUDA backend); Tines commit a718f2c; arch sm_89; team 16 x vector 16
+  Tines GPU team       1080.83 us/matrix (min 1073.43 max 1106.30, 5 reps)  Schur not converged: 7  max |dlambda|/max|lambda| vs port 0.00154, vs DGEEV 0.00154  Hessenberg + Schur with Q, return code per matrix
+  Tines GPU device     1186.21 us/matrix (min 1168.32 max 1200.63, 5 reps)  Schur not converged: n/a  max |dlambda|/max|lambda| vs port 0.998, vs DGEEV 0.998  HessenbergDevice (forms Q) + SchurDevice; return codes discarded by Tines
+bench_vendor_gpu: NVIDIA GeForce RTX 4070 SUPER (sm_89, 56 SMs), CUDA runtime 12090, driver 13040, cuSOLVER 11.7.5, MAGMA none; kernel build bit; dgeev_eigvals_max_n (shared path) = 111; host threads 6
+all solvers eigenvalues only: Xgeev jobvl=jobvr=CUSOLVER_EIG_MODE_NOVECTOR; XsyevBatched jobz=NOVECTOR (symmetric part, upper bound only); magma_dgeev(MagmaNoVec, MagmaNoVec)
+
+== power_ieee39fix (fam), n = 190, 1000 matrices in the set ==
+  ours_kernel  S=1  batched   1000 matrices      461.56 us/matrix (min 457.79 max 463.45, 5 reps)  info!=0: 0  max err vs port 0.00e+00  set repeated cyclically; data resident
+  ours_e2e     S=1  batched   1000 matrices      511.99 us/matrix (min 508.35 max 516.16, 5 reps)  info!=0: 0  max err vs port 0.00e+00  set repeated cyclically; host API pageable
+Kokkos::OpenMP::initialize WARNING: OMP_PROC_BIND environment variable not set
+  In general, for best performance with OpenMP 4.0 or better set OMP_PROC_BIND=spread and OMP_PLACES=threads
+  For best performance with OpenMP 3.1 set OMP_PROC_BIND=true
+  For unit testing set OMP_PROC_BIND=false
+Kokkos::Cuda::initialize WARNING: running kernels compiled for compute capability 8.6 on device with compute capability 8.9 , this will likely reduce potential performance.
+Kokkos::Cuda::initialize WARNING: running kernels compiled for compute capability 8.6 on device with compute capability 8.9 , this will likely reduce potential performance.
+bench_tines_gpu combustion_gri30: n=54, 10000 matrices; GPU NVIDIA GeForce RTX 4070 SUPER; Kokkos 3.7.2 (CUDA backend); Tines commit a718f2c; arch sm_89; team 16 x vector 16
+  Tines GPU team         66.04 us/matrix (min 65.96 max 66.11, 5 reps)  Schur not converged: 0  max |dlambda|/max|lambda| vs port 4.92e-05, vs DGEEV 4.92e-05  Hessenberg + Schur with Q, return code per matrix
+  Tines GPU device       68.39 us/matrix (min 68.31 max 68.45, 5 reps)  Schur not converged: n/a  max |dlambda|/max|lambda| vs port 4.92e-05, vs DGEEV 4.92e-05  HessenbergDevice (forms Q) + SchurDevice; return codes discarded by Tines
+bench_vendor_gpu: NVIDIA GeForce RTX 4070 SUPER (sm_89, 56 SMs), CUDA runtime 12090, driver 13040, cuSOLVER 11.7.5, MAGMA none; kernel build bit; dgeev_eigvals_max_n (shared path) = 111; host threads 6
+all solvers eigenvalues only: Xgeev jobvl=jobvr=CUSOLVER_EIG_MODE_NOVECTOR; XsyevBatched jobz=NOVECTOR (symmetric part, upper bound only); magma_dgeev(MagmaNoVec, MagmaNoVec)
+
+== combustion_gri30 (fam), n = 54, 10000 matrices in the set ==
+  ours_kernel  S=1  batched  10000 matrices       20.16 us/matrix (min 20.10 max 20.39, 5 reps)  info!=0: 0  max err vs port 0.00e+00  set repeated cyclically; data resident
+  ours_e2e     S=1  batched  10000 matrices       24.81 us/matrix (min 24.76 max 25.26, 5 reps)  info!=0: 0  max err vs port 0.00e+00  set repeated cyclically; host API pageable

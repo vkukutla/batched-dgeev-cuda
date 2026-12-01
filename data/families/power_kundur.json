@@ -1,0 +1,17 @@
+{
+ "case": "kundur/kundur_full.xlsx",
+ "andes": "2.0.0",
+ "n": 52,
+ "batch": 1000,
+ "seed": 20261011,
+ "fix_ieeest": false,
+ "scale": [
+  0.8,
+  1.2
+ ],
+ "pf_failed": 0,
+ "gen_seconds": 252.50705409049988,
+ "max_re_lambda_min": -8.295206193888099e-14,
+ "max_re_lambda_max": 8.867871008186667e-14,
+ "nnz_frac": 0.21005917159763313
+}

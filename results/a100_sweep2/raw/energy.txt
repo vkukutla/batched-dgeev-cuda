@@ -1,0 +1,64 @@
+energy_bench dense80_auto_r1: NVIDIA A100-SXM4-40GB (driver 580.178.04, power limit 400 W), mode=dense n=80 batch=14400 storage=auto s=1 build fmad=false
+  idle: 50.8 W from the energy counter over 10.0 s (mean sampled power 51.4 W)
+  run : 792000 matrices in 20.12 s = 25.40 us/matrix; energy 2692.0 J; mean power 133.8 W from the counter, 133.9 W sampled (max 137.1 W); SM clock mean 1410 MHz; max temperature 42 C
+  energy per matrix: 3399.05 uJ total, 2107.75 uJ net of idle power
+energy_bench dense80_global_r1: NVIDIA A100-SXM4-40GB (driver 580.178.04, power limit 400 W), mode=dense n=80 batch=14400 storage=global s=1 build fmad=false
+  idle: 50.8 W from the energy counter over 10.0 s (mean sampled power 51.2 W)
+  run : 475200 matrices in 20.43 s = 42.99 us/matrix; energy 4683.5 J; mean power 229.2 W from the counter, 229.2 W sampled (max 267.2 W); SM clock mean 1410 MHz; max temperature 51 C
+  energy per matrix: 9855.82 uJ total, 7669.94 uJ net of idle power
+energy_bench dense80_fma_r1: NVIDIA A100-SXM4-40GB (driver 580.178.04, power limit 400 W), mode=dense n=80 batch=14400 storage=auto s=1 build fmad=true
+  idle: 52.3 W from the energy counter over 10.0 s (mean sampled power 52.1 W)
+  run : 820800 matrices in 20.02 s = 24.39 us/matrix; energy 2671.6 J; mean power 133.5 W from the counter, 133.6 W sampled (max 136.2 W); SM clock mean 1410 MHz; max temperature 43 C
+  energy per matrix: 3254.82 uJ total, 1978.82 uJ net of idle power
+energy_bench ea80_s1e-3_r1: NVIDIA A100-SXM4-40GB (driver 580.178.04, power limit 400 W), mode=ea n=80 batch=14400 storage=auto s=0.001 build fmad=true
+  idle: 51.3 W from the energy counter over 10.0 s (mean sampled power 51.7 W)
+  run : 45878400 matrices in 20.01 s = 0.44 us/matrix; energy 5064.9 J; mean power 253.2 W from the counter, 253.1 W sampled (max 258.7 W); SM clock mean 1410 MHz; max temperature 57 C
+  energy per matrix: 110.40 uJ total, 88.04 uJ net of idle power
+energy_bench eadense80_s1e-3_r1: NVIDIA A100-SXM4-40GB (driver 580.178.04, power limit 400 W), mode=ea_dense n=80 batch=14400 storage=auto s=0.001 build fmad=true
+  idle: 52.3 W from the energy counter over 10.0 s (mean sampled power 52.5 W)
+  run : 44812800 matrices in 20.01 s = 0.45 us/matrix; energy 5004.1 J; mean power 250.1 W from the counter, 250.0 W sampled (max 256.7 W); SM clock mean 1410 MHz; max temperature 57 C
+  energy per matrix: 111.67 uJ total, 88.34 uJ net of idle power
+energy_bench ea80_s1_r1: NVIDIA A100-SXM4-40GB (driver 580.178.04, power limit 400 W), mode=ea n=80 batch=14400 storage=auto s=1 build fmad=true
+  idle: 52.9 W from the energy counter over 10.0 s (mean sampled power 52.9 W)
+  run : 17755200 matrices in 20.01 s = 1.13 us/matrix; energy 4630.1 J; mean power 231.3 W from the counter, 231.5 W sampled (max 237.2 W); SM clock mean 1410 MHz; max temperature 56 C
+  energy per matrix: 260.78 uJ total, 201.11 uJ net of idle power
+energy_bench eadense80_s1_r1: NVIDIA A100-SXM4-40GB (driver 580.178.04, power limit 400 W), mode=ea_dense n=80 batch=14400 storage=auto s=1 build fmad=true
+  idle: 52.4 W from the energy counter over 10.0 s (mean sampled power 52.7 W)
+  run : 7401600 matrices in 20.03 s = 2.71 us/matrix; energy 3285.5 J; mean power 164.0 W from the counter, 164.6 W sampled (max 201.1 W); SM clock mean 1410 MHz; max temperature 48 C
+  energy per matrix: 443.88 uJ total, 302.17 uJ net of idle power
+energy_bench dense80_auto_r2: NVIDIA A100-SXM4-40GB (driver 580.178.04, power limit 400 W), mode=dense n=80 batch=14400 storage=auto s=1 build fmad=false
+  idle: 51.8 W from the energy counter over 10.0 s (mean sampled power 52.3 W)
+  run : 792000 matrices in 20.14 s = 25.43 us/matrix; energy 2711.3 J; mean power 134.6 W from the counter, 134.8 W sampled (max 138.3 W); SM clock mean 1410 MHz; max temperature 44 C
+  energy per matrix: 3423.33 uJ total, 2104.97 uJ net of idle power
+energy_bench dense80_global_r2: NVIDIA A100-SXM4-40GB (driver 580.178.04, power limit 400 W), mode=dense n=80 batch=14400 storage=global s=1 build fmad=false
+  idle: 51.9 W from the energy counter over 10.0 s (mean sampled power 51.8 W)
+  run : 475200 matrices in 20.44 s = 43.00 us/matrix; energy 4771.7 J; mean power 233.5 W from the counter, 232.3 W sampled (max 269.3 W); SM clock mean 1410 MHz; max temperature 52 C
+  energy per matrix: 10041.50 uJ total, 7807.79 uJ net of idle power
+energy_bench dense80_fma_r2: NVIDIA A100-SXM4-40GB (driver 580.178.04, power limit 400 W), mode=dense n=80 batch=14400 storage=auto s=1 build fmad=true
+  idle: 52.7 W from the energy counter over 10.0 s (mean sampled power 52.7 W)
+  run : 820800 matrices in 20.02 s = 24.40 us/matrix; energy 2676.4 J; mean power 133.7 W from the counter, 134.0 W sampled (max 136.5 W); SM clock mean 1410 MHz; max temperature 44 C
+  energy per matrix: 3260.68 uJ total, 1975.53 uJ net of idle power
+energy_bench ea80_s1e-3_r2: NVIDIA A100-SXM4-40GB (driver 580.178.04, power limit 400 W), mode=ea n=80 batch=14400 storage=auto s=0.001 build fmad=true
+  idle: 51.5 W from the energy counter over 10.0 s (mean sampled power 51.8 W)
+  run : 45864000 matrices in 20.01 s = 0.44 us/matrix; energy 5061.4 J; mean power 253.0 W from the counter, 253.0 W sampled (max 256.4 W); SM clock mean 1410 MHz; max temperature 57 C
+  energy per matrix: 110.36 uJ total, 87.91 uJ net of idle power
+energy_bench eadense80_s1e-3_r2: NVIDIA A100-SXM4-40GB (driver 580.178.04, power limit 400 W), mode=ea_dense n=80 batch=14400 storage=auto s=0.001 build fmad=true
+  idle: 52.3 W from the energy counter over 10.0 s (mean sampled power 52.9 W)
+  run : 44784000 matrices in 20.00 s = 0.45 us/matrix; energy 5015.6 J; mean power 250.7 W from the counter, 250.7 W sampled (max 258.2 W); SM clock mean 1410 MHz; max temperature 58 C
+  energy per matrix: 111.99 uJ total, 88.61 uJ net of idle power
+energy_bench ea80_s1_r2: NVIDIA A100-SXM4-40GB (driver 580.178.04, power limit 400 W), mode=ea n=80 batch=14400 storage=auto s=1 build fmad=true
+  idle: 53.0 W from the energy counter over 10.0 s (mean sampled power 52.9 W)
+  run : 17740800 matrices in 20.02 s = 1.13 us/matrix; energy 4619.6 J; mean power 230.8 W from the counter, 231.0 W sampled (max 233.9 W); SM clock mean 1410 MHz; max temperature 55 C
+  energy per matrix: 260.39 uJ total, 200.56 uJ net of idle power
+energy_bench eadense80_s1_r2: NVIDIA A100-SXM4-40GB (driver 580.178.04, power limit 400 W), mode=ea_dense n=80 batch=14400 storage=auto s=1 build fmad=true
+  idle: 52.4 W from the energy counter over 10.0 s (mean sampled power 52.7 W)
+  run : 7401600 matrices in 20.04 s = 2.71 us/matrix; energy 3306.0 J; mean power 165.0 W from the counter, 164.4 W sampled (max 199.3 W); SM clock mean 1410 MHz; max temperature 48 C
+  energy per matrix: 446.65 uJ total, 304.78 uJ net of idle power
+energy_bench dense200_auto: NVIDIA A100-SXM4-40GB (driver 580.178.04, power limit 400 W), mode=dense n=200 batch=2000 storage=auto s=1 build fmad=false
+  idle: 52.4 W from the energy counter over 10.0 s (mean sampled power 52.3 W)
+  run : 32000 matrices in 21.13 s = 660.37 us/matrix; energy 4295.3 J; mean power 203.3 W from the counter, 203.9 W sampled (max 243.6 W); SM clock mean 1410 MHz; max temperature 50 C
+  energy per matrix: 134229.25 uJ total, 99635.67 uJ net of idle power
+energy_bench dense16_auto: NVIDIA A100-SXM4-40GB (driver 580.178.04, power limit 400 W), mode=dense n=16 batch=100000 storage=auto s=1 build fmad=false
+  idle: 52.7 W from the energy counter over 10.0 s (mean sampled power 52.5 W)
+  run : 59200000 matrices in 20.02 s = 0.34 us/matrix; energy 4463.5 J; mean power 223.0 W from the counter, 223.1 W sampled (max 225.4 W); SM clock mean 1410 MHz; max temperature 54 C
+  energy per matrix: 75.40 uJ total, 57.59 uJ net of idle power

@@ -1,0 +1,13 @@
+.git
+build
+build-*
+**/build
+**/build-*
+out
+**/*.log
+**/__pycache__
+**/*.exe
+**/*.o
+**/*.obj
+**/*.a
+data/vf/raw

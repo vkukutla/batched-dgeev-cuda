@@ -1,0 +1,74 @@
+make: Entering directory '/work/batched-dgeev-cuda/tests'
+g++ -std=c++17 -O2 -ffp-contract=off -Wall -Wextra -pthread -I../include -Icommon -I../bench -o build/test_batched_cpu unit/test_batched_cpu.cpp /opt/lapack-ref/lib/liblapack.a /opt/lapack-ref/lib/libblas.a -lgfortran
+g++ -std=c++17 -O2 -ffp-contract=off -Wall -Wextra -pthread -I../include -Icommon -I../bench -o build/test_blas unit/test_blas.cpp /opt/lapack-ref/lib/liblapack.a /opt/lapack-ref/lib/libblas.a -lgfortran
+g++ -std=c++17 -O2 -ffp-contract=off -Wall -Wextra -pthread -I../include -Icommon -I../bench -o build/test_blas3 unit/test_blas3.cpp /opt/lapack-ref/lib/liblapack.a /opt/lapack-ref/lib/libblas.a -lgfortran
+g++ -std=c++17 -O2 -ffp-contract=off -Wall -Wextra -pthread -I../include -Icommon -I../bench -o build/test_dgebal unit/test_dgebal.cpp /opt/lapack-ref/lib/liblapack.a /opt/lapack-ref/lib/libblas.a -lgfortran
+g++ -std=c++17 -O2 -ffp-contract=off -Wall -Wextra -pthread -I../include -Icommon -I../bench -o build/test_dgeev_eigvals e2e/test_dgeev_eigvals.cpp /opt/lapack-ref/lib/liblapack.a /opt/lapack-ref/lib/libblas.a -lgfortran
+g++ -std=c++17 -O2 -ffp-contract=off -Wall -Wextra -pthread -I../include -Icommon -I../bench -o build/test_dgehrd unit/test_dgehrd.cpp /opt/lapack-ref/lib/liblapack.a /opt/lapack-ref/lib/libblas.a -lgfortran
+g++ -std=c++17 -O2 -ffp-contract=off -Wall -Wextra -pthread -I../include -Icommon -I../bench -o build/test_dlahqr unit/test_dlahqr.cpp /opt/lapack-ref/lib/liblapack.a /opt/lapack-ref/lib/libblas.a -lgfortran
+g++ -std=c++17 -O2 -ffp-contract=off -Wall -Wextra -pthread -I../include -Icommon -I../bench -o build/test_dlaqr0 unit/test_dlaqr0.cpp /opt/lapack-ref/lib/liblapack.a /opt/lapack-ref/lib/libblas.a -lgfortran
+In file included from unit/test_blas.cpp:25:
+unit/test_blas.cpp: In function 'void {anonymous}::test_dnrm2()':
+common/test_util.hpp:180:76: warning: zero-length gnu_printf format string [-Wformat-zero-length]
+  180 | #define CHECK(cond, ...) ::tu::check_(!!(cond), __FILE__, __LINE__, #cond, "" __VA_ARGS__)
+      |                                                                            ^~
+unit/test_blas.cpp:118:3: note: in expansion of macro 'CHECK'
+  118 |   CHECK(same_scalar(lc::dnrm2(4, ov, 1), fref::dnrm2(4, ov, 1)));
+      |   ^~~~~
+common/test_util.hpp:180:76: warning: zero-length gnu_printf format string [-Wformat-zero-length]
+  180 | #define CHECK(cond, ...) ::tu::check_(!!(cond), __FILE__, __LINE__, #cond, "" __VA_ARGS__)
+      |                                                                            ^~
+unit/test_blas.cpp:120:3: note: in expansion of macro 'CHECK'
+  120 |   CHECK(same_scalar(lc::dnrm2(3, inf2, 1), fref::dnrm2(3, inf2, 1)));
+      |   ^~~~~
+common/test_util.hpp:180:76: warning: zero-length gnu_printf format string [-Wformat-zero-length]
+  180 | #define CHECK(cond, ...) ::tu::check_(!!(cond), __FILE__, __LINE__, #cond, "" __VA_ARGS__)
+      |                                                                            ^~
+unit/test_blas.cpp:122:3: note: in expansion of macro 'CHECK'
+  122 |   CHECK(same_scalar(lc::dnrm2(3, nan2, 1), fref::dnrm2(3, nan2, 1)));
+      |   ^~~~~
+unit/test_blas.cpp: In function 'void {anonymous}::test_idamax()':
+common/test_util.hpp:180:76: warning: zero-length gnu_printf format string [-Wformat-zero-length]
+  180 | #define CHECK(cond, ...) ::tu::check_(!!(cond), __FILE__, __LINE__, #cond, "" __VA_ARGS__)
+      |                                                                            ^~
+unit/test_blas.cpp:213:3: note: in expansion of macro 'CHECK'
+  213 |   CHECK(lc::idamax(3, lead_nan, 1) == fref::idamax(3, lead_nan, 1));
+      |   ^~~~~
+common/test_util.hpp:180:76: warning: zero-length gnu_printf format string [-Wformat-zero-length]
+  180 | #define CHECK(cond, ...) ::tu::check_(!!(cond), __FILE__, __LINE__, #cond, "" __VA_ARGS__)
+      |                                                                            ^~
+unit/test_blas.cpp:214:3: note: in expansion of macro 'CHECK'
+  214 |   CHECK(lc::idamax(-1, lead_nan, 1) == 0 && fref::idamax(-1, lead_nan, 1) == 0);
+      |   ^~~~~
+unit/test_blas.cpp: In function 'void {anonymous}::test_dgemv()':
+common/test_util.hpp:180:76: warning: zero-length gnu_printf format string [-Wformat-zero-length]
+  180 | #define CHECK(cond, ...) ::tu::check_(!!(cond), __FILE__, __LINE__, #cond, "" __VA_ARGS__)
+      |                                                                            ^~
+unit/test_blas.cpp:317:3: note: in expansion of macro 'CHECK'
+  317 |   CHECK(tu::bits_equal(ya, yb, 3) && ya[0] == 1.0 && ya[2] == 3.0);
+      |   ^~~~~
+unit/test_blas.cpp: In function 'void {anonymous}::test_dger()':
+common/test_util.hpp:180:76: warning: zero-length gnu_printf format string [-Wformat-zero-length]
+  180 | #define CHECK(cond, ...) ::tu::check_(!!(cond), __FILE__, __LINE__, #cond, "" __VA_ARGS__)
+      |                                                                            ^~
+unit/test_blas.cpp:353:3: note: in expansion of macro 'CHECK'
+  353 |   CHECK(tu::bits_equal_nan(aa, ab, 4) && aa[0] == 1.0 && aa[1] == 2.0);
+      |   ^~~~~
+g++ -std=c++17 -O2 -ffp-contract=off -Wall -Wextra -pthread -I../include -Icommon -I../bench -o build/test_dlaqr1 unit/test_dlaqr1.cpp /opt/lapack-ref/lib/liblapack.a /opt/lapack-ref/lib/libblas.a -lgfortran
+g++ -std=c++17 -O2 -ffp-contract=off -Wall -Wextra -pthread -I../include -Icommon -I../bench -o build/test_dlaqr3 unit/test_dlaqr3.cpp /opt/lapack-ref/lib/liblapack.a /opt/lapack-ref/lib/libblas.a -lgfortran
+g++ -std=c++17 -O2 -ffp-contract=off -Wall -Wextra -pthread -I../include -Icommon -I../bench -o build/test_dlaqr5 unit/test_dlaqr5.cpp /opt/lapack-ref/lib/liblapack.a /opt/lapack-ref/lib/libblas.a -lgfortran
+g++ -std=c++17 -O2 -ffp-contract=off -Wall -Wextra -pthread -I../include -Icommon -I../bench -o build/test_dlarfg unit/test_dlarfg.cpp /opt/lapack-ref/lib/liblapack.a /opt/lapack-ref/lib/libblas.a -lgfortran
+g++ -std=c++17 -O2 -ffp-contract=off -Wall -Wextra -pthread -I../include -Icommon -I../bench -o build/test_dlarft unit/test_dlarft.cpp /opt/lapack-ref/lib/liblapack.a /opt/lapack-ref/lib/libblas.a -lgfortran
+g++ -std=c++17 -O2 -ffp-contract=off -Wall -Wextra -pthread -I../include -Icommon -I../bench -o build/test_dlarfx unit/test_dlarfx.cpp /opt/lapack-ref/lib/liblapack.a /opt/lapack-ref/lib/libblas.a -lgfortran
+g++ -std=c++17 -O2 -ffp-contract=off -Wall -Wextra -pthread -I../include -Icommon -I../bench -o build/test_dlartg unit/test_dlartg.cpp /opt/lapack-ref/lib/liblapack.a /opt/lapack-ref/lib/libblas.a -lgfortran
+g++ -std=c++17 -O2 -ffp-contract=off -Wall -Wextra -pthread -I../include -Icommon -I../bench -o build/test_dlasy2 unit/test_dlasy2.cpp /opt/lapack-ref/lib/liblapack.a /opt/lapack-ref/lib/libblas.a -lgfortran
+g++ -std=c++17 -O2 -ffp-contract=off -Wall -Wextra -pthread -I../include -Icommon -I../bench -o build/test_dormqr unit/test_dormqr.cpp /opt/lapack-ref/lib/liblapack.a /opt/lapack-ref/lib/libblas.a -lgfortran
+g++ -std=c++17 -O2 -ffp-contract=off -Wall -Wextra -pthread -I../include -Icommon -I../bench -o build/test_dtrexc unit/test_dtrexc.cpp /opt/lapack-ref/lib/liblapack.a /opt/lapack-ref/lib/libblas.a -lgfortran
+g++ -std=c++17 -O2 -ffp-contract=off -Wall -Wextra -pthread -I../include -Icommon -I../bench -o build/test_fpenv unit/test_fpenv.cpp /opt/lapack-ref/lib/liblapack.a /opt/lapack-ref/lib/libblas.a -lgfortran
+g++ -std=c++17 -O2 -ffp-contract=off -Wall -Wextra -pthread -I../include -Icommon -I../bench -o build/test_hard7_rescue e2e/test_hard7_rescue.cpp /opt/lapack-ref/lib/liblapack.a /opt/lapack-ref/lib/libblas.a -lgfortran
+g++ -std=c++17 -O2 -ffp-contract=off -Wall -Wextra -pthread -I../include -Icommon -I../bench -o build/test_harness_selfcheck e2e/test_harness_selfcheck.cpp /opt/lapack-ref/lib/liblapack.a /opt/lapack-ref/lib/libblas.a -lgfortran
+g++ -std=c++17 -O2 -ffp-contract=off -Wall -Wextra -pthread -I../include -Icommon -I../bench -o build/test_householder unit/test_householder.cpp /opt/lapack-ref/lib/liblapack.a /opt/lapack-ref/lib/libblas.a -lgfortran
+g++ -std=c++17 -O2 -ffp-contract=off -Wall -Wextra -pthread -I../include -Icommon -I../bench -o build/test_iparmq unit/test_iparmq.cpp /opt/lapack-ref/lib/liblapack.a /opt/lapack-ref/lib/libblas.a -lgfortran
+g++ -std=c++17 -O2 -ffp-contract=off -Wall -Wextra -pthread -I../include -Icommon -I../bench -o build/test_lacpy unit/test_lacpy.cpp /opt/lapack-ref/lib/liblapack.a /opt/lapack-ref/lib/libblas.a -lgfortran
+g++ -std=c++17 -O2 -ffp-contract=off -Wall -Wextra -pthread -I../include -Icommon -I../bench -o build/test_scaling unit/test_scaling.cpp /opt/lapack-ref/lib/liblapack.a /opt/lapack-ref/lib/libblas.a -lgfortran
+make: Leaving directory '/work/batched-dgeev-cuda/tests'

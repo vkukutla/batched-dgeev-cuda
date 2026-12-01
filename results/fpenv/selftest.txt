@@ -1,0 +1,82 @@
+Build guards and run-time self-test. Desktop: i7-12700 (alderlake), RTX 4070 SUPER (sm_89),
+Windows 11, GCC 16.2.0 / Clang 22.1.8 (MSYS2 UCRT64), MSVC 19.44, CUDA 13.4. Date 2026-10-16.
+
+== CPU: lapack_cpp::check_bit_identical_build() (include/lapack_cpp/selftest.hpp) under compiler flags ==
+program: digests of the 4 self-test matrices, reference dgeev_ (LAPACK 3.12, -ffp-contract=off) next to the port
+g++.exe (Rev4, Built by MSYS2 project) 16.2.0
+clang version 22.1.8 (https://github.com/msys2/MINGW-packages d34feaaa1d0aff624c870910b6f2589aa40d20de)
+-- g++ -O2 -ffp-contract=off, with reference dgeev_:
+case 0 n= 8 port 0x894cb5bc1b893b94ull  ref 0x894cb5bc1b893b94ull
+case 1 n=12 port 0x36985887812b5f3eull  ref 0x36985887812b5f3eull
+case 2 n=16 port 0x1abef4635e55cf6dull  ref 0x1abef4635e55cf6dull
+case 3 n=20 port 0xab879f7c8b1893bbull  ref 0xab879f7c8b1893bbull
+check_bit_identical_build: 1 (mismatches 0)
+-- g++ -O2 -ffp-contract=fast -march=native (alderlake, FMA3):
+case 0 n= 8 port 0x44618cccf650e339ull
+case 1 n=12 port 0x4caa82673f1ab590ull
+case 2 n=16 port 0x9b646e6d5ccfdff7ull
+case 3 n=20 port 0xab844eceaca2ef45ull
+check_bit_identical_build: 0 (mismatches 4)
+g++      -O2 -ffp-contract=off                                      check_bit_identical_build: 1 (mismatches 0)
+g++      -O0 -ffp-contract=off                                      check_bit_identical_build: 1 (mismatches 0)
+g++      -O3 -ffp-contract=off -march=native                        check_bit_identical_build: 1 (mismatches 0)
+g++      -O2                                                        check_bit_identical_build: 1 (mismatches 0)
+g++      -O2 -march=native                                          check_bit_identical_build: 0 (mismatches 4)
+g++      -O2 -ffp-contract=fast -march=native                       check_bit_identical_build: 0 (mismatches 4)
+g++      -O3 -ffp-contract=fast -march=native                       check_bit_identical_build: 0 (mismatches 4)
+g++      -O2 -ffp-contract=on -march=native                         check_bit_identical_build: 0 (mismatches 4)
+g++      -O2 -ffast-math                                            COMPILE ERROR: #error "lapack_cpp: compiled with -ffast-math; bit identity with LAPACK needs IEEE arithme
+g++      -Ofast                                                     COMPILE ERROR: #error "lapack_cpp: compiled with -ffast-math; bit identity with LAPACK needs IEEE arithme
+g++      -O2 -ffinite-math-only                                     COMPILE ERROR: #error "lapack_cpp: compiled with -ffinite-math-only; the NaN checks would be removed (def
+g++      -O2 -ffast-math -march=native -DLAPACK_CPP_ALLOW_INEXACT   check_bit_identical_build: 0 (mismatches 4)
+clang++  -O2 -ffp-contract=off                                      check_bit_identical_build: 1 (mismatches 0)
+clang++  -O0 -ffp-contract=off                                      check_bit_identical_build: 1 (mismatches 0)
+clang++  -O3 -ffp-contract=off -march=native                        check_bit_identical_build: 1 (mismatches 0)
+clang++  -O2                                                        check_bit_identical_build: 1 (mismatches 0)
+clang++  -O2 -march=native                                          check_bit_identical_build: 0 (mismatches 4)
+clang++  -O2 -ffp-contract=fast -march=native                       check_bit_identical_build: 0 (mismatches 4)
+clang++  -O3 -ffp-contract=fast -march=native                       check_bit_identical_build: 0 (mismatches 4)
+clang++  -O2 -ffp-contract=on -march=native                         check_bit_identical_build: 0 (mismatches 4)
+clang++  -O2 -ffast-math                                            COMPILE ERROR: #error "lapack_cpp: compiled with -ffast-math; bit identity with LAPACK needs IEEE arithme
+clang++  -Ofast                                                     COMPILE ERROR: #error "lapack_cpp: compiled with -ffast-math; bit identity with LAPACK needs IEEE arithme
+clang++  -O2 -ffinite-math-only                                     COMPILE ERROR: #error "lapack_cpp: compiled with -ffinite-math-only; the NaN checks would be removed (def
+clang++  -O2 -ffast-math -march=native -DLAPACK_CPP_ALLOW_INEXACT   check_bit_identical_build: 0 (mismatches 4)
+
+== CPU: MSVC 19.44 (cl), same program ==
+cl /O2 /fp:strict :: check_bit_identical_build: 1 (mismatches 0)
+cl /O2 /fp:precise :: check_bit_identical_build: 1 (mismatches 0)
+cl /O2 :: check_bit_identical_build: 1 (mismatches 0)
+cl /O2 /arch:AVX2 :: check_bit_identical_build: 1 (mismatches 0)
+cl /O2 /fp:precise /arch:AVX2 :: check_bit_identical_build: 1 (mismatches 0)
+cl /O2 /fp:strict /arch:AVX2 :: check_bit_identical_build: 1 (mismatches 0)
+cl /O2 /fp:contract /arch:AVX2 :: COMPILE ERROR <repo>\include\lapack_cpp\config.hpp(27): fatal error C1189: #error:  "lapack_cpp: compiled with /fp:fast or /fp:contract; use /fp:strict or /fp:precise (define LAPACK_CPP_ALLOW_INEXACT to build anyway)"
+cl /O2 /fp:fast :: COMPILE ERROR <repo>\include\lapack_cpp\config.hpp(27): fatal error C1189: #error:  "lapack_cpp: compiled with /fp:fast or /fp:contract; use /fp:strict or /fp:precise (define LAPACK_CPP_ALLOW_INEXACT to build anyway)"
+cl /O2 /fp:fast /arch:AVX2 /DLAPACK_CPP_ALLOW_INEXACT :: check_bit_identical_build: 0 (mismatches 4)
+cl /O2 /fp:precise /fp:contract /arch:AVX2 /DLAPACK_CPP_ALLOW_INEXACT :: check_bit_identical_build: 0 (mismatches 4)
+MSVC predefines (cl probe): /fp:strict -> _M_FP_STRICT; /fp:precise -> _M_FP_PRECISE; /fp:fast -> _M_FP_FAST + _M_FP_CONTRACT;
+/fp:contract -> _M_FP_CONTRACT; /arch:AVX2 alone -> none (and no contraction: self-test passes).
+
+== nvcc 13.4 predefined macros ==
+Probe kernel/host code testing __CUDACC_FTZ__, __CUDACC_PREC_DIV__, __CUDACC_PREC_SQRT__, __USE_FAST_MATH__, __FAST_MATH__,
+__CUDACC_FMAD__ under default, --fmad=false, --fmad=true, --use_fast_math, -ftz=true, -prec-div=false, -prec-sqrt=false:
+none of them is defined in any configuration, on the host or the device pass. nvcc --dryrun shows that the device
+preprocessing (cl -E) gets the same -D list (__CUDA_ARCH__, __CUDACC__, __NVCC__, __CUDACC_VER_*__, ...) with and
+without --use_fast_math; the options reach only cicc/fatbinary as '-ftz=0|1 -prec_div=0|1 -prec_sqrt=0|1 -fmad=0|1'
+(plus '-fast-math' for --use_fast_math). Default: -ftz=0 -prec_div=1 -prec_sqrt=1 -fmad=1.
+No CUDA 13.4 header references __USE_FAST_MATH__ / __CUDA_PREC_DIV / __CUDA_FTZ (grep of include/).
+=> nvcc flags cannot be refused at compile time; run-time probes instead.
+
+== GPU: lapack_cpp::cuda::check_bit_identical_build() (bits: 1 digest, 2 fmad) and cuda::ea::build_flags()
+   (bits: 1 FP64 fmad, 2 FP32 ftz, 4 FP32 approx div/sqrt); dense kernel digest over the GPU test pool
+   (tests/gpu/gpu_cases.hpp build_pool(80), 10772 matrices with n >= 1), kernel TUs built with the flags shown ==
+fmadfalse: check_bit_identical_build 0  ea::build_flags 0 pool 10772 matrices, digest 713d8aa8f9d2ac5d 
+fmadtrue: check_bit_identical_build 3  ea::build_flags 1 pool 10772 matrices, digest 7e160f718c480adf 
+fastmath: check_bit_identical_build 3  ea::build_flags 7 pool 10772 matrices, digest 7e160f718c480adf 
+fastmath_fmadfalse: check_bit_identical_build 0  ea::build_flags 6 pool 10772 matrices, digest 713d8aa8f9d2ac5d 
+ftz_prec: check_bit_identical_build 0  ea::build_flags 6 pool 10772 matrices, digest 713d8aa8f9d2ac5d 
+ftzonly: check_bit_identical_build 0  ea::build_flags 2 pool 10772 matrices, digest 713d8aa8f9d2ac5d 
+(fmadfalse = --fmad=false; fmadtrue = --fmad=true; fastmath = --use_fast_math; fastmath_fmadfalse = --use_fast_math --fmad=false;
+ ftz_prec = --fmad=false -ftz=true -prec-div=false -prec-sqrt=false; ftzonly = --fmad=false -ftz=true)
+Per-matrix digests: --fmad=true and --use_fast_math each differ from --fmad=false on 9118 of 10772 matrices, and
+--use_fast_math is bit-identical to --fmad=true on all 10772: its only effect on the FP64 dense kernel is the FMA
+contraction it implies. -ftz/-prec-div/-prec-sqrt (FP32 only) change no FP64 result.

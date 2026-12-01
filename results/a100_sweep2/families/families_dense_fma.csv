@@ -1,0 +1,5 @@
+family,n,matrices,gpu,build,gpu_eq_host_port_all,info_nonzero,gpu_eq_host_port,gpu_eq_mingw_port,gpu_eq_dgeev,ref_count,maxdiff_vs_dgeev_rel,timing_batch,us_per_matrix_kernel,us_per_matrix_e2e,us_per_matrix_cpu_port
+power_kundur,52,1000,NVIDIA A100-SXM4-40GB,fma,0,0,0,0,0,1000,4e-13,14400,5.265,7.847,63.464
+power_ieee14,62,1000,NVIDIA A100-SXM4-40GB,fma,0,0,0,0,0,1000,7.92e-14,14400,6.731,10.000,97.003
+power_ieee39fix,190,1000,NVIDIA A100-SXM4-40GB,fma,0,0,0,0,0,1000,4.39e-05,3462,340.541,367.108,1809.901
+combustion_gri30,54,10000,NVIDIA A100-SXM4-40GB,fma,0,0,0,0,0,10000,2.3e-13,14400,4.218,6.859,69.863

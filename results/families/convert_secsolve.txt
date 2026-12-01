@@ -1,0 +1,11 @@
+deg500: n=500 real; no reference (n > max-ref-n)
+integer: skipped (poles collide when rounded to double; needs multiprecision)
+rand120: n=120 complex; ref ok, final rel step 5.78e-74, max|dense - ref|/|ref| 9.36e-15
+rand15: n=15 complex; ref ok, final rel step 2.42e-122, max|dense - ref|/|ref| 5.30e-15
+simple: n=4 real; ref ok, final rel step 3.78e-160, max|dense - ref|/|ref| 1.16e-15
+test100: n=100 real; ref ok, final rel step 4.21e-77, max|dense - ref|/|ref| 5.00e-14
+test1000: n=1000 real; no reference (n > max-ref-n)
+wilk10: n=10 real; ref ok, final rel step 1.83e-97, max|dense - ref|/|ref| 5.30e-01
+wilk20: n=20 real; ref ok, final rel step 6.95e-135, max|dense - ref|/|ref| 2.00e+00
+wilk40: n=40 real; ref ok, final rel step 2.52e-72, max|dense - ref|/|ref| 1.00e+00
+wilk80: n=80 real; ref ok, final rel step 0.0312, max|dense - ref|/|ref| 1.00e+00

@@ -1,0 +1,5 @@
+# docker run --rm --gpus all  (no --cap-add=SYS_ADMIN) on the A100 VM; driver parameter RmProfilingAdminOnly: 1
+# ncu --metrics gpu__time_duration.sum -c 1 build/profile/prof_dense_bit --n 16 --batch 256 --reps 1
+==PROF== Connected to process 50 (/work/batched-dgeev-cuda/build/profile/prof_dense_bit)
+==ERROR== ERR_NVGPUCTRPERM - The user does not have permission to access NVIDIA GPU Performance Counters on the target device 0. For instructions on enabling permissions and to get more information see https://developer.nvidia.com/ERR_NVGPUCTRPERM
+# with --cap-add=SYS_ADMIN the same command succeeds (raw/ncu_access_test.txt); no modprobe option and no reboot was needed

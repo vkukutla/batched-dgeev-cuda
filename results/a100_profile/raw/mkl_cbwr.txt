@@ -1,0 +1,67 @@
+bench_mkl_cbwr: n=80 batch=2000 gen=dpr1_log4_jitter; Intel oneMKL 2026.0.1 (20260612), MKL_CBWR=COMPATIBLE, MKL_NUM_THREADS=1, threading layer SEQUENTIAL
+  MKL_CBWR env=COMPATIBLE; branch in effect: COMPATIBLE (code 3); MKL failures 0
+  MKL digest e7ca2ae36d773240   port digest 8f1abf799f6c3fb7   matrices with MKL bits == port bits: 0 of 2000   MKL 1491.68 us/matrix (1 thread)
+bench_mkl_cbwr: n=80 batch=2000 gen=dpr1_log4_jitter; Intel oneMKL 2026.0.1 (20260612), MKL_CBWR=SSE4_2, MKL_NUM_THREADS=1, threading layer SEQUENTIAL
+  MKL_CBWR env=SSE4_2; branch in effect: SSE4_2 (code 8); MKL failures 0
+  MKL digest f5d964df730ed8cf   port digest 8f1abf799f6c3fb7   matrices with MKL bits == port bits: 0 of 2000   MKL 1406.98 us/matrix (1 thread)
+bench_mkl_cbwr: n=80 batch=2000 gen=dpr1_log4_jitter; Intel oneMKL 2026.0.1 (20260612), MKL_CBWR=AVX2, MKL_NUM_THREADS=1, threading layer SEQUENTIAL
+  MKL_CBWR env=AVX2; branch in effect: AVX2 (code 10); MKL failures 0
+  MKL digest abbdd89c61293c89   port digest 8f1abf799f6c3fb7   matrices with MKL bits == port bits: 0 of 2000   MKL 935.82 us/matrix (1 thread)
+bench_mkl_cbwr: n=80 batch=2000 gen=dpr1_log4_jitter; Intel oneMKL 2026.0.1 (20260612), MKL_CBWR=AVX512, MKL_NUM_THREADS=1, threading layer SEQUENTIAL
+  MKL_CBWR env=AVX512; branch in effect: AVX512 (code 12); MKL failures 0
+  MKL digest 8688648af58e10fb   port digest 8f1abf799f6c3fb7   matrices with MKL bits == port bits: 0 of 2000   MKL 1094.46 us/matrix (1 thread)
+bench_mkl_cbwr: n=80 batch=2000 gen=dpr1_log4_jitter; Intel oneMKL 2026.0.1 (20260612), MKL_CBWR=AUTO, MKL_NUM_THREADS=1, threading layer SEQUENTIAL
+  MKL_CBWR env=AUTO; branch in effect: AUTO (code 2); MKL failures 0
+  MKL digest 8688648af58e10fb   port digest 8f1abf799f6c3fb7   matrices with MKL bits == port bits: 0 of 2000   MKL 1086.65 us/matrix (1 thread)
+bench_mkl_cbwr: n=80 batch=2000 gen=dpr1_log4_jitter; Intel oneMKL 2026.0.1 (20260612), MKL_CBWR=AVX2,STRICT, MKL_NUM_THREADS=1, threading layer SEQUENTIAL
+  MKL_CBWR env=AVX2,STRICT; branch in effect: AVX2 (code 10); MKL failures 0
+  MKL digest abbdd89c61293c89   port digest 8f1abf799f6c3fb7   matrices with MKL bits == port bits: 0 of 2000   MKL 932.07 us/matrix (1 thread)
+bench_mkl_cbwr: n=80 batch=2000 gen=dpr1_log4_jitter; Intel oneMKL 2026.0.1 (20260612), MKL_CBWR=AVX512,STRICT, MKL_NUM_THREADS=1, threading layer SEQUENTIAL
+  MKL_CBWR env=AVX512,STRICT; branch in effect: AVX512 (code 12); MKL failures 0
+  MKL digest 8688648af58e10fb   port digest 8f1abf799f6c3fb7   matrices with MKL bits == port bits: 0 of 2000   MKL 1086.57 us/matrix (1 thread)
+cmp /tmp/mkl_n80_COMPATIBLE.bin vs /tmp/mkl_n80_SSE4_2.bin: n=80 batch=2000, matrices with different eigenvalue bits: 2000 (100.0%), of which with a different eigenvalue order: 25; max |dlambda| / spectral radius (matched) 1.353e-14
+cmp /tmp/mkl_n80_COMPATIBLE.bin vs /tmp/mkl_n80_AVX2.bin: n=80 batch=2000, matrices with different eigenvalue bits: 2000 (100.0%), of which with a different eigenvalue order: 23; max |dlambda| / spectral radius (matched) 1.615e-14
+cmp /tmp/mkl_n80_COMPATIBLE.bin vs /tmp/mkl_n80_AVX512.bin: n=80 batch=2000, matrices with different eigenvalue bits: 2000 (100.0%), of which with a different eigenvalue order: 30; max |dlambda| / spectral radius (matched) 2.156e-14
+cmp /tmp/mkl_n80_COMPATIBLE.bin vs /tmp/mkl_n80_AUTO.bin: n=80 batch=2000, matrices with different eigenvalue bits: 2000 (100.0%), of which with a different eigenvalue order: 30; max |dlambda| / spectral radius (matched) 2.156e-14
+cmp /tmp/mkl_n80_AVX2.bin vs /tmp/mkl_n80_AVX512.bin: n=80 batch=2000, matrices with different eigenvalue bits: 2000 (100.0%), of which with a different eigenvalue order: 27; max |dlambda| / spectral radius (matched) 8.305e-15
+cmp /tmp/mkl_n80_AVX2_STRICT.bin vs /tmp/mkl_n80_AVX2.bin: n=80 batch=2000, matrices with different eigenvalue bits: 0 (0.0%), of which with a different eigenvalue order: 0; max |dlambda| / spectral radius (matched) 0.000e+00
+bench_mkl_cbwr: n=200 batch=300 gen=dpr1_log4_jitter; Intel oneMKL 2026.0.1 (20260612), MKL_CBWR=COMPATIBLE, MKL_NUM_THREADS=1, threading layer SEQUENTIAL
+  MKL_CBWR env=COMPATIBLE; branch in effect: COMPATIBLE (code 3); MKL failures 0
+  MKL digest c1d9ebb2580d17b2   port digest 3fde761b64a2d60b   matrices with MKL bits == port bits: 0 of 300   MKL 12213.52 us/matrix (1 thread)
+bench_mkl_cbwr: n=200 batch=300 gen=dpr1_log4_jitter; Intel oneMKL 2026.0.1 (20260612), MKL_CBWR=SSE4_2, MKL_NUM_THREADS=1, threading layer SEQUENTIAL
+  MKL_CBWR env=SSE4_2; branch in effect: SSE4_2 (code 8); MKL failures 0
+  MKL digest 8fdb6948634a6ebc   port digest 3fde761b64a2d60b   matrices with MKL bits == port bits: 0 of 300   MKL 11177.21 us/matrix (1 thread)
+bench_mkl_cbwr: n=200 batch=300 gen=dpr1_log4_jitter; Intel oneMKL 2026.0.1 (20260612), MKL_CBWR=AVX2, MKL_NUM_THREADS=1, threading layer SEQUENTIAL
+  MKL_CBWR env=AVX2; branch in effect: AVX2 (code 10); MKL failures 0
+  MKL digest ffdfa31040757fbb   port digest 3fde761b64a2d60b   matrices with MKL bits == port bits: 0 of 300   MKL 7837.38 us/matrix (1 thread)
+bench_mkl_cbwr: n=200 batch=300 gen=dpr1_log4_jitter; Intel oneMKL 2026.0.1 (20260612), MKL_CBWR=AVX512, MKL_NUM_THREADS=1, threading layer SEQUENTIAL
+  MKL_CBWR env=AVX512; branch in effect: AVX512 (code 12); MKL failures 0
+  MKL digest e606793a0a420b9d   port digest 3fde761b64a2d60b   matrices with MKL bits == port bits: 0 of 300   MKL 8608.79 us/matrix (1 thread)
+bench_mkl_cbwr: n=200 batch=300 gen=dpr1_log4_jitter; Intel oneMKL 2026.0.1 (20260612), MKL_CBWR=AUTO, MKL_NUM_THREADS=1, threading layer SEQUENTIAL
+  MKL_CBWR env=AUTO; branch in effect: AUTO (code 2); MKL failures 0
+  MKL digest e606793a0a420b9d   port digest 3fde761b64a2d60b   matrices with MKL bits == port bits: 0 of 300   MKL 8590.27 us/matrix (1 thread)
+bench_mkl_cbwr: n=200 batch=300 gen=dpr1_log4_jitter; Intel oneMKL 2026.0.1 (20260612), MKL_CBWR=AVX2,STRICT, MKL_NUM_THREADS=1, threading layer SEQUENTIAL
+  MKL_CBWR env=AVX2,STRICT; branch in effect: AVX2 (code 10); MKL failures 0
+  MKL digest 07776213644a1569   port digest 3fde761b64a2d60b   matrices with MKL bits == port bits: 0 of 300   MKL 7871.18 us/matrix (1 thread)
+bench_mkl_cbwr: n=200 batch=300 gen=dpr1_log4_jitter; Intel oneMKL 2026.0.1 (20260612), MKL_CBWR=AVX512,STRICT, MKL_NUM_THREADS=1, threading layer SEQUENTIAL
+  MKL_CBWR env=AVX512,STRICT; branch in effect: AVX512 (code 12); MKL failures 0
+  MKL digest a94af437073a5a33   port digest 3fde761b64a2d60b   matrices with MKL bits == port bits: 0 of 300   MKL 8709.05 us/matrix (1 thread)
+cmp /tmp/mkl_n200_COMPATIBLE.bin vs /tmp/mkl_n200_SSE4_2.bin: n=200 batch=300, matrices with different eigenvalue bits: 300 (100.0%), of which with a different eigenvalue order: 152; max |dlambda| / spectral radius (matched) 8.615e-15
+cmp /tmp/mkl_n200_COMPATIBLE.bin vs /tmp/mkl_n200_AVX2.bin: n=200 batch=300, matrices with different eigenvalue bits: 300 (100.0%), of which with a different eigenvalue order: 158; max |dlambda| / spectral radius (matched) 1.122e-14
+cmp /tmp/mkl_n200_COMPATIBLE.bin vs /tmp/mkl_n200_AVX512.bin: n=200 batch=300, matrices with different eigenvalue bits: 300 (100.0%), of which with a different eigenvalue order: 159; max |dlambda| / spectral radius (matched) 8.130e-15
+cmp /tmp/mkl_n200_COMPATIBLE.bin vs /tmp/mkl_n200_AUTO.bin: n=200 batch=300, matrices with different eigenvalue bits: 300 (100.0%), of which with a different eigenvalue order: 159; max |dlambda| / spectral radius (matched) 8.130e-15
+cmp /tmp/mkl_n200_AVX2.bin vs /tmp/mkl_n200_AVX512.bin: n=200 batch=300, matrices with different eigenvalue bits: 300 (100.0%), of which with a different eigenvalue order: 158; max |dlambda| / spectral radius (matched) 1.056e-14
+cmp /tmp/mkl_n200_AVX2_STRICT.bin vs /tmp/mkl_n200_AVX2.bin: n=200 batch=300, matrices with different eigenvalue bits: 300 (100.0%), of which with a different eigenvalue order: 164; max |dlambda| / spectral radius (matched) 1.570e-14
+bench_mkl_cbwr: n=200 batch=300 gen=dpr1_log4_jitter; Intel oneMKL 2026.0.1 (20260612), MKL_CBWR=(unset), MKL_NUM_THREADS=1, threading layer GNU
+  MKL_CBWR env=(unset); branch in effect: other (code 1); MKL failures 0
+  MKL digest e606793a0a420b9d   port digest 3fde761b64a2d60b   matrices with MKL bits == port bits: 0 of 300   MKL 8770.37 us/matrix (1 thread)
+bench_mkl_cbwr: n=200 batch=300 gen=dpr1_log4_jitter; Intel oneMKL 2026.0.1 (20260612), MKL_CBWR=(unset), MKL_NUM_THREADS=6, threading layer GNU
+  MKL_CBWR env=(unset); branch in effect: other (code 1); MKL failures 0
+  MKL digest e606793a0a420b9d   port digest 3fde761b64a2d60b   matrices with MKL bits == port bits: 0 of 300   MKL 9094.39 us/matrix (1 thread)
+bench_mkl_cbwr: n=200 batch=300 gen=dpr1_log4_jitter; Intel oneMKL 2026.0.1 (20260612), MKL_CBWR=(unset), MKL_NUM_THREADS=12, threading layer GNU
+  MKL_CBWR env=(unset); branch in effect: other (code 1); MKL failures 0
+  MKL digest e606793a0a420b9d   port digest 3fde761b64a2d60b   matrices with MKL bits == port bits: 0 of 300   MKL 9115.62 us/matrix (1 thread)
+cmp /tmp/mkl_thr1.bin vs /tmp/mkl_thr6.bin: n=200 batch=300, matrices with different eigenvalue bits: 0 (0.0%), of which with a different eigenvalue order: 0; max |dlambda| / spectral radius (matched) 0.000e+00
+cmp /tmp/mkl_thr1.bin vs /tmp/mkl_thr12.bin: n=200 batch=300, matrices with different eigenvalue bits: 0 (0.0%), of which with a different eigenvalue order: 0; max |dlambda| / spectral radius (matched) 0.000e+00
+Model name:                              Intel(R) Xeon(R) CPU @ 2.20GHz
+Flags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch ssbd ibrs ibpb stibp ibrs_enhanced fsgsbase tsc_adjust bmi1 hle avx2 smep bmi2 erms invpcid rtm mpx avx512f avx512dq rdseed adx smap clflushopt clwb avx512cd avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves arat avx512_vnni md_clear arch_capabilities

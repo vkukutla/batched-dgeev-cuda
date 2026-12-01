@@ -1,0 +1,41 @@
+file,family,n,note
+named_grcar_n10.bin,grcar,10,
+named_grcar_n16.bin,grcar,16,
+named_grcar_n35.bin,grcar,35,
+named_grcar_n80.bin,grcar,80,
+named_grcar_n100.bin,grcar,100,
+named_kahan_n10.bin,kahan,10,upper triangular: eigenvalues = diagonal
+named_kahanrot_n10.bin,kahan,10,orthogonally rotated (seed 110)
+named_kahan_n16.bin,kahan,16,upper triangular: eigenvalues = diagonal
+named_kahanrot_n16.bin,kahan,16,orthogonally rotated (seed 116)
+named_kahan_n35.bin,kahan,35,upper triangular: eigenvalues = diagonal
+named_kahanrot_n35.bin,kahan,35,orthogonally rotated (seed 135)
+named_kahan_n80.bin,kahan,80,upper triangular: eigenvalues = diagonal
+named_kahanrot_n80.bin,kahan,80,orthogonally rotated (seed 180)
+named_frank_n10.bin,frank,10,
+named_frank_n12.bin,frank,12,
+named_frank_n14.bin,frank,14,
+named_frank_n16.bin,frank,16,
+named_frank_n20.bin,frank,20,
+named_forsythe_n10.bin,forsythe,10,eigenvalues: n-th roots of sqrt(eps)
+named_forsythe_n16.bin,forsythe,16,eigenvalues: n-th roots of sqrt(eps)
+named_forsythe_n35.bin,forsythe,35,eigenvalues: n-th roots of sqrt(eps)
+named_lesp_n16.bin,lesp,16,
+named_lesp_n35.bin,lesp,35,
+named_lesp_n80.bin,lesp,80,
+named_pei_n10.bin,pei,10,"eigenvalues: 1 (n-1 times), n+1"
+named_pei_n35.bin,pei,35,"eigenvalues: 1 (n-1 times), n+1"
+named_clement_n16.bin,clement,16,"eigenvalues: n-1, n-3, ..., -(n-1)"
+named_clement_n35.bin,clement,35,"eigenvalues: n-1, n-3, ..., -(n-1)"
+named_triw_n16.bin,triw,16,upper triangular: eigenvalues all 1
+named_triwrot_n16.bin,triw,16,orthogonally rotated (seed 216)
+named_triw_n35.bin,triw,35,upper triangular: eigenvalues all 1
+named_triwrot_n35.bin,triw,35,orthogonally rotated (seed 235)
+named_wilk_n10.bin,wilkinson,10,"companion of prod(x-k), double-rounded coefficients"
+named_wilk_n15.bin,wilkinson,15,"companion of prod(x-k), double-rounded coefficients"
+named_wilk_n20.bin,wilkinson,20,"companion of prod(x-k), double-rounded coefficients"
+named_nep_tols90.bin,nep,90,Matrix Market NEP collection
+named_nep_bwm200.bin,nep,200,Matrix Market NEP collection
+named_nep_olm100.bin,nep,100,Matrix Market NEP collection
+named_nep_bfw62a.bin,nep,62,Matrix Market NEP collection
+named_nep_bfw62b.bin,nep,62,Matrix Market NEP collection

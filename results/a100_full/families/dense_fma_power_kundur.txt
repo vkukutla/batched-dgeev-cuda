@@ -1,0 +1,8 @@
+bench_families dense: power_kundur, n=52, 1000 matrices; GPU NVIDIA A100-SXM4-40GB; kernel build: fma (default)
+  GPU vs CPU port (this binary): bit-identical 0 / 1000
+  info flags: info=0: 1000;  not converged/failed: 0
+  GPU vs MinGW CPU port (g++ -ffp-contract=off): bit-identical 0 / 1000
+  GPU vs reference LAPACK DGEEV: bit-identical 0 / 1000; max matched |dlambda| / max|lambda| over the differing matrices: 4e-13
+  timing on 14400 matrices (file repeated cyclically), median of 5 (CPU: 3) runs, microseconds per matrix:
+    (host: 12 hardware threads)
+    GPU kernel only 5.27 (min 5.26, max 5.27);  GPU end to end (pinned) 7.85;  CPU port, all threads: 63.89

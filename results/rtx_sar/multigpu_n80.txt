@@ -1,0 +1,21 @@
+bench_multigpu: NVIDIA GeForce RTX 4070 SUPER, N=80, dpr1_lin_s1_d1, batches max 14400, reps 3, hardware threads 20
+digest reference: CPU core (this binary), 20 threads, info != 0 on 0 matrices
+GPU single call (host API)                   B=14400  median   110.7 us/matrix  (min 105.2 max 159.1)  SM 2760 MHz (2760-2760), 112 W, 58 C
+digest GPU single call (host API)                       B=14400 496489782b6f509b same as CPU (496489782b6f509b)
+real devices: 1 visible
+REAL multigpu, G=1 GPUs (14400 matrices/GPU) B=14400  median   126.3 us/matrix  (min 121.6 max 131.4)  SM 2760 MHz (2760-2760), 95 W, 62 C
+                                             speedup 1.00x, parallel efficiency 100% (T1/(G*TG))
+                                             last run: per device matrices 14400, chunks 5
+digest REAL multigpu, G=1 GPUs (14400 matrices/GPU)     B=14400 496489782b6f509b same as CPU (496489782b6f509b)
+CHUNK sweep, G=1 GPU, chunk=0 (default)      B=14400  median   130.7 us/matrix  (min 130.1 max 133.9)  SM 2760 MHz (2760-2760), 97 W, 57 C
+                                             last run: per device matrices 14400, chunks 5, device-share spread 0 matrices (0.0% of B/G)
+digest CHUNK sweep, G=1 GPU, chunk=0 (default)          B=14400 496489782b6f509b same as CPU (496489782b6f509b)
+CHUNK sweep, G=1 GPU, chunk=256              B=14400  median   210.9 us/matrix  (min 203.1 max 250.9)  SM 2760 MHz (2760-2760), 73 W, 54 C
+                                             last run: per device matrices 14400, chunks 57, device-share spread 0 matrices (0.0% of B/G)
+digest CHUNK sweep, G=1 GPU, chunk=256                  B=14400 496489782b6f509b same as CPU (496489782b6f509b)
+CHUNK sweep, G=1 GPU, chunk=1024             B=14400  median   180.3 us/matrix  (min 171.0 max 181.3)  SM 2760 MHz (2760-2760), 82 W, 56 C
+                                             last run: per device matrices 14400, chunks 15, device-share spread 0 matrices (0.0% of B/G)
+digest CHUNK sweep, G=1 GPU, chunk=1024                 B=14400 496489782b6f509b same as CPU (496489782b6f509b)
+hybrid REAL G=1, burst                       B=14400  median    97.3 us/matrix  (min 94.5 max 195.7)  cpu 4061 matrices, 18 CPU thr, gpu 10339  SM 2535 MHz (210-2775), 32 W, 51 C
+hybrid REAL G=1, sustained                   B=14400  median    93.0 us/matrix  (first 92.9 last 92.6, 8 passes)  cpu 4425 gpu 9975  SM 2760 MHz (2760-2775), 96 W, 56 C
+digest hybrid REAL G=1, sustained                       B=14400 496489782b6f509b same as CPU (496489782b6f509b)

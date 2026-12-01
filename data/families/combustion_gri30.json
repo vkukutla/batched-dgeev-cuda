@@ -1,0 +1,12 @@
+{
+ "mechanism": "gri30.yaml",
+ "cantera": "3.2.0",
+ "n": 54,
+ "batch": 10000,
+ "seed": 20261011,
+ "trajectories": 200,
+ "nnz_frac": 0.9666339849108367,
+ "nnz_frac_abs_gt_1em12": 0.8305902949245542,
+ "max_re_lambda_sampled": 24447.729593966844,
+ "gen_seconds": 45.766334772109985
+}

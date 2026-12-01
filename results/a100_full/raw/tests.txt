@@ -1,0 +1,48 @@
+test_global_path on NVIDIA A100-SXM4-40GB (max shared n = 143)
+  forced-global n=2 done
+  forced-global n=7 done
+  forced-global n=16 done
+  forced-global n=40 done
+  forced-global n=80 done
+forced: 1676 matrices (global == shared == CPU core)
+test_global_path: 3352 checks, 0 failures -> PASS
+test_global_path on NVIDIA A100-SXM4-40GB (max shared n = 143)
+  auto n=112: 10 cases, shared bytes 103040 (max shared n 143)
+  auto n=128: 10 cases, shared bytes 134144 (max shared n 143)
+  auto n=160: 10 cases, shared bytes 208640 (max shared n 143)
+  auto n=200: 10 cases, shared bytes 324800 (max shared n 143)
+  auto n=256: 10 cases, shared bytes 530432 (max shared n 143)
+  auto n=400: 10 cases, shared bytes 1289600 (max shared n 143)
+large: 60 matrices (auto == CPU core)
+test_global_path: 60 checks, 0 failures -> PASS
+multi-GPU test: 1 visible CUDA device(s); virtual devices all map to device 0
+edges: done
+mixed: done
+hard7: done (info>0 seen so far: 892)
+stress: 6 trials done
+916 checks, 899 runs, 1042 info>0 and 3833 info=-4 matrices seen, 0 FAILURES
+PASS
+test_ea on NVIDIA A100-SXM4-40GB: n = 8 33 80 , batch 64 per configuration
+  n= 8 dpr1_lin_s0.001_d1           accepted  64/64 (status1   0, status2   0) max rel 1.37e-14 (>1e-8: 0) worst ratio 0.073
+  n= 8 dpr1_lin_s1_d1               accepted  64/64 (status1   0, status2   0) max rel 1.21e-11 (>1e-8: 0) worst ratio 0.073
+  n= 8 dpr1_log4_s0.001             accepted  64/64 (status1   0, status2   0) max rel 1.56e-12 (>1e-8: 0) worst ratio 0.083
+  n= 8 dpr1_log4_s1                 accepted  64/64 (status1   0, status2   0) max rel 5.39e-10 (>1e-8: 0) worst ratio 0.12
+  n= 8 dpr1_wide7_s0.001_rf0_d1     accepted  64/64 (status1   0, status2   0) max rel 1.20e-09 (>1e-8: 0) worst ratio 0.074
+  n= 8 dpr1_wide7_s1_rf0_d1         accepted  63/64 (status1   1, status2   0) max rel 7.85e-08 (>1e-8: 10) worst ratio 0.058
+  n=33 dpr1_lin_s0.001_d1           accepted  64/64 (status1   0, status2   0) max rel 1.01e-13 (>1e-8: 0) worst ratio 0.025
+  n=33 dpr1_lin_s1_d1               accepted  64/64 (status1   0, status2   0) max rel 6.22e-12 (>1e-8: 0) worst ratio 0.0039
+  n=33 dpr1_log4_s0.001             accepted  64/64 (status1   0, status2   0) max rel 5.49e-13 (>1e-8: 0) worst ratio 0.034
+  n=33 dpr1_log4_s1                 accepted  64/64 (status1   0, status2   0) max rel 1.29e-10 (>1e-8: 0) worst ratio 0.005
+  n=33 dpr1_wide7_s0.001_rf0_d1     accepted  64/64 (status1   0, status2   0) max rel 1.47e-09 (>1e-8: 0) worst ratio 0.029
+  n=33 dpr1_wide7_s1_rf0_d1         accepted  64/64 (status1   0, status2   0) max rel 2.86e-07 (>1e-8: 31) worst ratio 0.014
+  n=80 dpr1_lin_s0.001_d1           accepted  64/64 (status1   0, status2   0) max rel 4.15e-14 (>1e-8: 0) worst ratio 0.011
+  n=80 dpr1_lin_s1_d1               accepted  62/64 (status1   2, status2   0) max rel 1.55e-10 (>1e-8: 0) worst ratio 0.0013
+  n=80 dpr1_log4_s0.001             accepted  64/64 (status1   0, status2   0) max rel 8.18e-13 (>1e-8: 0) worst ratio 0.018
+  n=80 dpr1_log4_s1                 accepted  61/64 (status1   3, status2   0) max rel 1.97e-10 (>1e-8: 0) worst ratio 0.0013
+  n=80 dpr1_wide7_s0.001_rf0_d1     accepted  64/64 (status1   0, status2   0) max rel 2.03e-09 (>1e-8: 0) worst ratio 0.019
+  n=80 dpr1_wide7_s1_rf0_d1         accepted  63/64 (status1   1, status2   0) max rel 3.10e-05 (>1e-8: 54) worst ratio 0.011
+total 1152 matrices: 1145 accepted by EA + certificate, 7 status 1, 0 status 2
+accepted: worst |x - lambda| / |lambda| = 3.10e-05, 95 matrices above 1e-8; worst tolerance ratio 0.119 (dpr1_log4_s1)
+convergence test only (no certificate): 1145 accepted, 95 of them above 1e-8
+negative control (D -> -D): 188 accepted, 188 violate the tolerance
+test_ea: 2299 checks, 0 failures -> PASS

@@ -1,0 +1,4 @@
+n,batch,row,share_requested,median_us_per_matrix,min_us,max_us,vs_gpu,bits_equal_gpu,cpu_matrices,decision,share_used,probe_cpu_rate,probe_gpu_rate
+80,14400,gpu only (multigpu G=1),0.000,34.037,33.082,35.211,1.0000,-1,0,0,0.0000,0.0,0.0
+80,14400,hybrid dynamic,0.000,37.777,36.503,38.239,0.9010,1,270,0,0.0000,0.0,0.0
+80,14400,probe,-1.000,38.129,36.987,39.137,0.8927,1,43,1,0.0186,495.2,26115.6

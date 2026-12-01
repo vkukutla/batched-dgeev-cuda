@@ -1,0 +1,9 @@
+family,n,matrices,path,team,vector,us_per_matrix,us_min,us_max,reps,not_converged,maxdiff_vs_port,maxdiff_vs_dgeev,gpu,kokkos,tines_commit,cuda_arch
+power_kundur,52,1000,team,16,16,17.062,17.048,17.399,5,9,2.92e-07,2.92e-07,NVIDIA A100-SXM4-40GB,30702,a718f2c,sm_80
+power_kundur,52,1000,device,16,16,17.653,17.593,18.119,5,-1,0.991,0.991,NVIDIA A100-SXM4-40GB,30702,a718f2c,sm_80
+power_ieee14,62,1000,team,16,16,25.986,25.764,26.150,5,0,3.77e-05,3.77e-05,NVIDIA A100-SXM4-40GB,30702,a718f2c,sm_80
+power_ieee14,62,1000,device,16,16,28.879,28.836,29.118,5,-1,3.77e-05,3.77e-05,NVIDIA A100-SXM4-40GB,30702,a718f2c,sm_80
+power_ieee39fix,190,1000,team,16,16,529.671,527.840,529.949,5,5,0.0052,0.0052,NVIDIA A100-SXM4-40GB,30702,a718f2c,sm_80
+power_ieee39fix,190,1000,device,16,16,622.551,611.137,626.094,5,-1,0.998,0.998,NVIDIA A100-SXM4-40GB,30702,a718f2c,sm_80
+combustion_gri30,54,10000,team,16,16,11.136,11.101,11.169,5,0,1.6e-05,1.6e-05,NVIDIA A100-SXM4-40GB,30702,a718f2c,sm_80
+combustion_gri30,54,10000,device,16,16,13.145,13.137,13.189,5,-1,1.6e-05,1.6e-05,NVIDIA A100-SXM4-40GB,30702,a718f2c,sm_80

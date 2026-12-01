@@ -1,0 +1,119 @@
+﻿[20:10:24] date 2026-11-30
+[20:10:24] cpu 12th Gen Intel(R) Core(TM) i7-12700, 12 cores, 20 logical
+[20:10:24] Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Balanced)
+[20:10:24] git 78730279b4fddc25ec4e851f8b6e3355f07f23eb
+[20:10:24] g++.exe (Rev4, Built by MSYS2 project) 16.2.0
+[20:10:24] total CPU load before: 11 %
+[20:10:25] gen dpr1_log4_jitter, threads 1, process affinity mask 0x4 (inherited by bench_cpu)
+bench_cpu: eigenvalues only, gen=dpr1_log4_jitter seed=1 reps=5 (median) warmup=1, hardware threads=1
+  vendor: OpenBLAS (scipy-openblas32: OpenBLAS 0.3.34.237.0 DYNAMIC_ARCH NO_AFFINITY Haswell MAX_THREADS=24)
+  Eigen 3.4.0
+  OPENBLAS_NUM_THREADS=1
+  OMP_NUM_THREADS=(unset)
+
+N=80 batch=14400 (737.3 MB per copy)
+  impl            threads    ms/batch     min ms     max ms   us/matrix  failed    vs ref  max|dl|/|l|  identical
+  ref                   1    10638.84   10610.89   10738.15      738.81       0     1.00x    0.000e+00 14400/14400
+  ours                  1     9831.42    9824.56    9846.57      682.74       0     1.08x    8.088e-09     0/14400
+  ours_laqr0            1    11198.44   11195.30   11233.60      777.67       0     0.95x    0.000e+00 14400/14400
+  openblas              1     9366.61    9356.97    9380.55      650.46       0     1.14x    4.375e-08     0/14400
+  openblas_lahqr        1     7136.59    7119.81    7172.39      495.60       0     1.49x    4.818e-08     0/14400
+  eigen                 1     9408.17    9397.86    9447.37      653.35       0     1.13x    8.190e-08     0/14400
+  vs ref = reference dgeev_ time / this time at the same thread count; max|dl|/|l| and identical
+  against reference dgeev_ over matrices with info == 0 on both sides.
+
+N=128 batch=3516 (460.8 MB per copy)
+  impl            threads    ms/batch     min ms     max ms   us/matrix  failed    vs ref  max|dl|/|l|  identical
+  ref                   1     7621.76    7597.89    7629.90     2167.74       0     1.00x    0.000e+00  3516/3516 
+  ours                  1     8350.92    8340.55    8420.22     2375.12       0     0.91x    5.866e-10     0/3516 
+  ours_laqr0            1     8383.94    8361.79    8387.40     2384.51       0     0.91x    0.000e+00  3516/3516 
+  openblas              1     6323.76    6318.99    6331.69     1798.57       0     1.21x    4.968e-08     0/3516 
+  openblas_lahqr        1     6061.12    6042.34    6083.92     1723.87       0     1.26x    4.924e-08     0/3516 
+  eigen                 1    13706.34   13696.08   13722.39     3898.28       0     0.56x    1.522e-08     0/3516 
+  vs ref = reference dgeev_ time / this time at the same thread count; max|dl|/|l| and identical
+  against reference dgeev_ over matrices with info == 0 on both sides.
+[20:21:38] gen dpr1_log4_jitter, threads 0, process affinity mask 0xFFFFF (inherited by bench_cpu)
+bench_cpu: eigenvalues only, gen=dpr1_log4_jitter seed=1 reps=5 (median) warmup=1, hardware threads=20
+  vendor: OpenBLAS (scipy-openblas32: OpenBLAS 0.3.34.237.0 DYNAMIC_ARCH NO_AFFINITY Haswell MAX_THREADS=24)
+  Eigen 3.4.0
+  OPENBLAS_NUM_THREADS=1
+  OMP_NUM_THREADS=(unset)
+
+N=80 batch=14400 (737.3 MB per copy)
+  impl            threads    ms/batch     min ms     max ms   us/matrix  failed    vs ref  max|dl|/|l|  identical
+  ref                  20     1022.72    1021.80    1047.07       71.02       0     1.00x    0.000e+00 14400/14400
+  ours                 20      909.37     903.62    1222.62       63.15       0     1.12x    8.088e-09     0/14400
+  ours_laqr0           20     1323.89    1315.83    1326.30       91.94       0     0.77x    0.000e+00 14400/14400
+  openblas             20     1286.25    1273.70    1326.58       89.32       0     0.80x    4.375e-08     0/14400
+  openblas_lahqr       20      989.54     987.24     992.63       68.72       0     1.03x    4.818e-08     0/14400
+  eigen                20     1327.81    1316.80    1333.04       92.21       0     0.77x    8.190e-08     0/14400
+  vs ref = reference dgeev_ time / this time at the same thread count; max|dl|/|l| and identical
+  against reference dgeev_ over matrices with info == 0 on both sides.
+
+N=128 batch=3516 (460.8 MB per copy)
+  impl            threads    ms/batch     min ms     max ms   us/matrix  failed    vs ref  max|dl|/|l|  identical
+  ref                  20      983.48     982.89     990.72      279.71       0     1.00x    0.000e+00  3516/3516 
+  ours                 20     1087.65    1080.73    1108.19      309.34       0     0.90x    5.866e-10     0/3516 
+  ours_laqr0           20     1038.69    1035.70    1053.98      295.42       0     0.95x    0.000e+00  3516/3516 
+  openblas             20      846.69     845.53     858.52      240.81       0     1.16x    4.968e-08     0/3516 
+  openblas_lahqr       20      862.11     860.42     868.04      245.19       0     1.14x    4.924e-08     0/3516 
+  eigen                20     1631.68    1623.06    1657.00      464.07       0     0.60x    1.522e-08     0/3516 
+  vs ref = reference dgeev_ time / this time at the same thread count; max|dl|/|l| and identical
+  against reference dgeev_ over matrices with info == 0 on both sides.
+[20:23:05] gen random, threads 1, process affinity mask 0x4 (inherited by bench_cpu)
+bench_cpu: eigenvalues only, gen=random seed=1 reps=5 (median) warmup=1, hardware threads=1
+  vendor: OpenBLAS (scipy-openblas32: OpenBLAS 0.3.34.237.0 DYNAMIC_ARCH NO_AFFINITY Haswell MAX_THREADS=24)
+  Eigen 3.4.0
+  OPENBLAS_NUM_THREADS=1
+  OMP_NUM_THREADS=(unset)
+
+N=80 batch=14400 (737.3 MB per copy)
+  impl            threads    ms/batch     min ms     max ms   us/matrix  failed    vs ref  max|dl|/|l|  identical
+  ref                   1    17519.00   17495.11   17587.43     1216.60       0     1.00x    0.000e+00 14400/14400
+  ours                  1    13014.91   12983.19   13047.08      903.81       0     1.35x    2.758e-11     0/14400
+  ours_laqr0            1    17689.78   17485.67   17967.40     1228.46       0     0.99x    0.000e+00 14400/14400
+  openblas              1    17149.16   16950.98   17487.53     1190.91       0     1.02x    5.462e-11     0/14400
+  openblas_lahqr        1    10945.16   10855.76   10992.99      760.08       0     1.60x    7.402e-11     0/14400
+  eigen                 1    17937.99   17891.98   17998.40     1245.69       0     0.98x    3.961e-11     0/14400
+  vs ref = reference dgeev_ time / this time at the same thread count; max|dl|/|l| and identical
+  against reference dgeev_ over matrices with info == 0 on both sides.
+
+N=128 batch=3516 (460.8 MB per copy)
+  impl            threads    ms/batch     min ms     max ms   us/matrix  failed    vs ref  max|dl|/|l|  identical
+  ref                   1    12286.08   12262.18   12302.51     3494.33       0     1.00x    0.000e+00  3516/3516 
+  ours                  1    11541.07   11532.34   11577.38     3282.44       0     1.06x    2.944e-11     0/3516 
+  ours_laqr0            1    12708.47   12704.50   12762.13     3614.47       0     0.97x    0.000e+00  3516/3516 
+  openblas              1    10965.69   10964.43   11004.29     3118.80       0     1.12x    2.075e-10     0/3516 
+  openblas_lahqr        1     9326.47    9305.55    9422.96     2652.58       0     1.32x    2.932e-10     0/3516 
+  eigen                 1    29141.26   29112.97   29168.91     8288.19       0     0.42x    3.234e-10     0/3516 
+  vs ref = reference dgeev_ time / this time at the same thread count; max|dl|/|l| and identical
+  against reference dgeev_ over matrices with info == 0 on both sides.
+[20:41:47] gen random, threads 0, process affinity mask 0xFFFFF (inherited by bench_cpu)
+bench_cpu: eigenvalues only, gen=random seed=1 reps=5 (median) warmup=1, hardware threads=20
+  vendor: OpenBLAS (scipy-openblas32: OpenBLAS 0.3.34.237.0 DYNAMIC_ARCH NO_AFFINITY Haswell MAX_THREADS=24)
+  Eigen 3.4.0
+  OPENBLAS_NUM_THREADS=1
+  OMP_NUM_THREADS=(unset)
+
+N=80 batch=14400 (737.3 MB per copy)
+  impl            threads    ms/batch     min ms     max ms   us/matrix  failed    vs ref  max|dl|/|l|  identical
+  ref                  20     1721.79    1647.50    1884.00      119.57       0     1.00x    0.000e+00 14400/14400
+  ours                 20     1549.11    1546.03    1594.89      107.58       0     1.11x    2.758e-11     0/14400
+  ours_laqr0           20     2002.56    1972.30    2046.97      139.07       0     0.86x    0.000e+00 14400/14400
+  openblas             20     2233.72    2224.97    2244.27      155.12       0     0.77x    5.462e-11     0/14400
+  openblas_lahqr       20     1500.19    1483.52    1566.36      104.18       0     1.15x    7.402e-11     0/14400
+  eigen                20     2562.49    2504.58    2645.55      177.95       0     0.67x    3.961e-11     0/14400
+  vs ref = reference dgeev_ time / this time at the same thread count; max|dl|/|l| and identical
+  against reference dgeev_ over matrices with info == 0 on both sides.
+
+N=128 batch=3516 (460.8 MB per copy)
+  impl            threads    ms/batch     min ms     max ms   us/matrix  failed    vs ref  max|dl|/|l|  identical
+  ref                  20     1541.00    1532.09    1551.98      438.28       0     1.00x    0.000e+00  3516/3516 
+  ours                 20     1436.47    1431.02    1440.47      408.55       0     1.07x    2.944e-11     0/3516 
+  ours_laqr0           20     1503.05    1498.77    1505.42      427.49       0     1.03x    0.000e+00  3516/3516 
+  openblas             20     1449.41    1444.03    1453.99      412.23       0     1.06x    2.075e-10     0/3516 
+  openblas_lahqr       20     1296.02    1287.10    1313.25      368.61       0     1.19x    2.932e-10     0/3516 
+  eigen                20     3417.80    3402.03    3431.41      972.07       0     0.45x    3.234e-10     0/3516 
+  vs ref = reference dgeev_ time / this time at the same thread count; max|dl|/|l| and identical
+  against reference dgeev_ over matrices with info == 0 on both sides.
+[20:44:08] done

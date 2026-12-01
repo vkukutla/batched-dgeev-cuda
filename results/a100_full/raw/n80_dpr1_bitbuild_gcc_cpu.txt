@@ -1,0 +1,25 @@
+bench_gpu_eigvals: n=80 batch=14400 gen=dpr1 reps=5 (warm-up + median of reps)
+GPU: NVIDIA A100-SXM4-40GB (sm_80, 108 SMs, 1410 MHz boost, FP32:FP64 = 2:1, 163 KB shared/block opt-in)
+CUDA runtime 12090, driver 13000; CPU threads available 12; kernel build: --fmad=false (bit-identical to CPU core)
+dumped 14400 matrices to /work/batched-dgeev-cuda/build/cloud/n80_dpr1.bin
+
+== CPU, this binary (MSVC /O2 /fp:strict), same matrices ==
+CPU[msvc] 1 thread, burst (1000 matrices): median 1969.8 us/matrix (min 1955.0 max 1975.3)
+CPU[msvc] 12 threads, burst (rest 4 s, 14400 matrices): median 276.1 us/matrix (min 275.7 max 276.6)
+CPU[msvc] 12 threads, sustained (8 passes, 30 s): median 276.1 us/matrix (first 276.0 last 279.6 min 275.8 max 279.6)
+
+== GPU (NVIDIA A100-SXM4-40GB) ==
+GPU shared, kernel only (data resident)          median     25.6 us/matrix (min 25.6 max 25.6)  [SM 1410 MHz (1095-1410), mem 1215, 129 W, 36 C]
+GPU shared, end-to-end, pageable host memory     median     37.4 us/matrix (min 37.3 max 37.6)  [SM 1410 MHz (1410-1410), mem 1215, 129 W, 36 C]
+GPU shared, end-to-end, pinned host memory       median     30.5 us/matrix (min 30.5 max 30.5)  [SM 1410 MHz (1410-1410), mem 1215, 107 W, 37 C]
+   (shared) GPU info != 0: 0 (CPU 0); info mismatches vs CPU: 0; worst rel. eigenvalue difference vs CPU: 0.00e+00
+GPU global, kernel only (data resident)          median     43.3 us/matrix (min 43.3 max 43.3)  [SM 1410 MHz (1410-1410), mem 1215, 201 W, 42 C]
+GPU global, end-to-end, pageable host memory     median     55.0 us/matrix (min 55.0 max 55.1)  [SM 1410 MHz (1410-1410), mem 1215, 179 W, 42 C]
+GPU global, end-to-end, pinned host memory       median     48.0 us/matrix (min 48.0 max 48.1)  [SM 1410 MHz (1410-1410), mem 1215, 221 W, 43 C]
+   (global) GPU info != 0: 0 (CPU 0); info mismatches vs CPU: 0; worst rel. eigenvalue difference vs CPU: 0.00e+00
+GPU auto, kernel only (data resident)            median     25.6 us/matrix (min 25.6 max 25.6)  [SM 1410 MHz (1410-1410), mem 1215, 119 W, 41 C]
+GPU auto, end-to-end, pageable host memory       median     37.6 us/matrix (min 37.5 max 37.9)  [SM 1410 MHz (1410-1410), mem 1215, 123 W, 40 C]
+GPU auto, end-to-end, pinned host memory         median     30.5 us/matrix (min 30.4 max 30.5)  [SM 1410 MHz (1410-1410), mem 1215, 123 W, 40 C]
+   (auto) GPU info != 0: 0 (CPU 0); info mismatches vs CPU: 0; worst rel. eigenvalue difference vs CPU: 0.00e+00
+
+(FP32:FP64 throughput ratio 2:1 on this GPU; figures do not transfer across GPU classes.)

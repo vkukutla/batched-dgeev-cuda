@@ -1,0 +1,59 @@
+== FTZ/DAZ experiment: CPU port (dgeev_eigvals), x86-64 MXCSR ==
+input: the matrices of tests/e2e/test_dgeev_eigvals.cpp (107 generator families, n in {0} + kSizes,
+the same seeds and lda) plus fixed_edge_cases with lda = n and n + 3
+
+columns: cases | with a subnormal entry | default run touched subnormals (MXCSR DE or UE raised) |
+         changed (wr, wi or info bits) under FTZ+DAZ, FTZ alone, DAZ alone | changed without touching
+
+family                              cases  subIn touched     chg chgFTZ chgDAZ chgUnt
+anrm_smlnum_x0.51                      84      0      78       0      0      0      0
+anrm_smlnum_x0.7                       84      0      78       0      0      0      0
+anrm_smlnum_x0.7_iso                   84      0      78       0      0      0      0
+anrm_smlnum_x0.9                       84      0      78       0      0      0      0
+anrm_smlnum_x1-ulp                     84      0      78       0      0      0      0
+dpr1_lin_x1e-170                      101      0      95       0      0      0      0
+fixed_edge_cases                       58      2       8       0      2      0      0
+graded_wild                           101      0      76      59     59     59      0
+hard7_BG_x1e+139                       90      0      54       0      0      0      0
+hard7_BG_x1e+200                       90      0      54       0      0      0      0
+hard7_BG_x1e-200                       90      0      84       0      0      0      0
+hard7_BTri_x1e+139                     90      0      54       0      0      0      0
+hard7_BTri_x1e+200                     90      0      54       0      0      0      0
+hard7_BTri_x1e-200                     90      0      84       0      0      0      0
+hard7_GBG_x1e+139                      90      0      48       0      0      0      0
+hard7_GBG_x1e+200                      90      0      48       0      0      0      0
+hard7_GBG_x1e-200                      90      0      84       0      0      0      0
+hard7_GB_x1e+139                       90      0      48       0      0      0      0
+hard7_GB_x1e+200                       90      0      48       0      0      0      0
+hard7_GB_x1e-200                       90      0      84       0      0      0      0
+hard7_TriBTri_x1e+139                  90      0      54       0      0      0      0
+hard7_TriBTri_x1e+200                  90      0      54       0      0      0      0
+hard7_TriBTri_x1e-200                  90      0      84       0      0      0      0
+hard7_TriB_x1e+139                     90      0      54       0      0      0      0
+hard7_TriB_x1e+200                     90      0      54       0      0      0      0
+hard7_TriB_x1e-200                     90      0      84       0      0      0      0
+random_x1e-138                        101      0       2       0      0      0      0
+random_x1e-139                        101      0      95       0      0      0      0
+random_x1e-150                        101      0      95       0      0      0      0
+random_x1e-300                        101      0      95       0      0      0      0
+random_x1e-310                        101     95      95      89     95     89      0
+random_x2e-139                        101      0      57       0      0      0      0
+random_x5e-139                        101      0       7       0      0      0      0
+skew_symmetric                        101      0       6       1      1      1      0
+(74 other families, 6981 cases: no subnormal entry, none touched, none changed)
+
+TOTAL                               10089     97    2149     149    157    149      0
+fixed_edge_cases changed under FTZ+DAZ (0):
+
+== environment check (fp_environment_status) and the batched driver ==
+FTZ      fp_environment_status  1   dgeev_eigvals_batched returns -1004 (kErrFpEnv = -1004), info[0] -1004
+DAZ      fp_environment_status  2   dgeev_eigvals_batched returns -1004 (kErrFpEnv = -1004), info[0] -1004
+FTZ+DAZ  fp_environment_status  3   dgeev_eigvals_batched returns -1004 (kErrFpEnv = -1004), info[0] -1004
+RC up    fp_environment_status 12   dgeev_eigvals_batched returns -1004 (kErrFpEnv = -1004), info[0] -1004
+FTZ+DAZ, check off, 1 thread(s), 3 runs: changed 256 256 256 of 256 matrices of random_x1e-310 (n = 32)
+FTZ+DAZ, check off, 4 thread(s), 3 runs: changed 249 80 213 of 256 matrices of random_x1e-310 (n = 32)
+FTZ+DAZ, check off, 8 thread(s), 3 runs: changed 0 0 0 of 256 matrices of random_x1e-310 (n = 32)
+(the calling thread is worker 0 and has FTZ+DAZ; the threads the driver starts get the OS's initial
+MXCSR here, so the count is the share of the batch worker 0 happened to take: scheduling-dependent)
+pool of 4 workers under FTZ+DAZ: (matrices, MXCSR) w0 (249, 0x9fc0) w1 (7, 0x1f80) w2 (0, 0x0000) w3 (0, 0x0000)
+pool of 8 workers under FTZ+DAZ: (matrices, MXCSR) w0 (0, 0x0000) w1 (130, 0x1f80) w2 (99, 0x1f80) w3 (27, 0x1f80) w4 (0, 0x0000) w5 (0, 0x0000) w6 (0, 0x0000) w7 (0, 0x0000)

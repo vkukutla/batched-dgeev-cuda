@@ -1,0 +1,30 @@
+bench_multigpu: NVIDIA GeForce RTX 4070 SUPER, N=80, dpr1_lin_s1_d1, batches max 14400, reps 5, hardware threads 20
+GPU single call (host API)                   B=14400  median    80.0 us/matrix  (min 79.8 max 80.1)  SM 2760 MHz (2760-2775), 123 W, 57 C
+GPU multigpu, G=1 virtual device             B=14400  median    79.9 us/matrix  (min 79.7 max 80.1)  SM 2760 MHz (2760-2760), 124 W, 58 C
+                                             last run: staging 95 ms, device calls 1135 ms, setup 0 ms (thread-seconds), chunks 8
+GPU multigpu, G=2 virtual devices            B=14400  median    84.8 us/matrix  (min 84.5 max 85.2)  SM 2760 MHz (2760-2760), 119 W, 59 C
+                                             last run: staging 113 ms, device calls 2312 ms, setup 0 ms (thread-seconds), chunks 7 8
+                                             overhead vs G=1: +6.1%
+GPU multigpu, G=4 virtual devices            B=14400  median    86.0 us/matrix  (min 85.6 max 86.4)  SM 2760 MHz (2760-2760), 116 W, 59 C
+                                             last run: staging 149 ms, device calls 4680 ms, setup 0 ms (thread-seconds), chunks 5 5 6 6
+                                             overhead vs G=1: +7.6%
+GPU multigpu, G=8 virtual devices            B=14400  median    86.7 us/matrix  (min 86.4 max 86.9)  SM 2760 MHz (2760-2760), 112 W, 58 C
+                                             last run: staging 264 ms, device calls 9404 ms, setup 0 ms (thread-seconds), chunks 5 4 4 5 5 4 4 4
+                                             overhead vs G=1: +8.5%
+GPU single call (host API)                   B= 7260  median    82.3 us/matrix  (min 81.9 max 82.4)  SM 2760 MHz (2760-2760), 122 W, 59 C
+GPU multigpu, G=1 virtual device             B= 7260  median    82.4 us/matrix  (min 82.3 max 82.7)  SM 2760 MHz (2760-2760), 122 W, 59 C
+                                             last run: staging 51 ms, device calls 582 ms, setup 0 ms (thread-seconds), chunks 4
+GPU multigpu, G=2 virtual devices            B= 7260  median    88.5 us/matrix  (min 88.3 max 88.7)  SM 2760 MHz (2760-2760), 116 W, 59 C
+                                             last run: staging 56 ms, device calls 1213 ms, setup 0 ms (thread-seconds), chunks 5 6
+                                             overhead vs G=1: +7.3%
+GPU multigpu, G=4 virtual devices            B= 7260  median    87.4 us/matrix  (min 87.2 max 87.6)  SM 2760 MHz (2760-2760), 112 W, 59 C
+                                             last run: staging 75 ms, device calls 2388 ms, setup 0 ms (thread-seconds), chunks 5 4 4 4
+                                             overhead vs G=1: +6.0%
+GPU multigpu, G=8 virtual devices            B= 7260  median    92.3 us/matrix  (min 91.9 max 92.7)  SM 2760 MHz (2760-2760), 106 W, 58 C
+                                             last run: staging 130 ms, device calls 5216 ms, setup 0 ms (thread-seconds), chunks 3 3 3 3 3 3 3 3
+                                             overhead vs G=1: +12.0%
+CPU only 20 thr, burst (MSVC)                B=14400  median   111.2 us/matrix  (min 110.2 max 111.5)
+CPU only 20 thr, sustained                   B=14400  median   143.2 us/matrix  (first 126.0 last 142.1, 15 passes)
+hybrid G=1, burst                            B=14400  median    61.4 us/matrix  (min 58.0 max 67.1)  cpu 6896 gpu 7504 matrices, 18 CPU thr  SM 525 MHz (210-2775), 25 W, 53 C
+hybrid G=1, sustained                        B=14400  median    60.5 us/matrix  (first 51.1 last 59.6, 35 passes)  cpu 5481 gpu 8919  SM 2760 MHz (2760-2775), 107 W, 61 C
+GPU only multigpu G=1, sustained             B=14400  median    80.1 us/matrix  (first 79.9 last 80.0, 27 passes)  SM 2760 MHz (2760-2760), 125 W, 61 C

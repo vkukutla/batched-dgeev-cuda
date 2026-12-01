@@ -1,0 +1,568 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>body{margin:0}</style>
+<title>Vector Fitting Explorer</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* layout: controls bar, then a 2-column grid of charts (1 column on phones), pole editor and notes below */
+:root{--bg:#f6f7f9;--card:#ffffff;--fg:#17202b;--mut:#5d6773;--line:#e3e6ea;--axis:#b9c0c8;
+  --orig:#2a78d6;--fit:#eb6834;--accent:#1d5fae;--accent-fg:#ffffff;
+  --sans:system-ui,-apple-system,"Segoe UI",sans-serif;--mono:ui-monospace,"Cascadia Mono",Consolas,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1116;--card:#191919;--fg:#eef0f3;--mut:#9aa3ad;--line:#2f343b;--axis:#4a525c;
+  --orig:#3987e5;--fit:#d95926;--accent:#7fb2f0;--accent-fg:#0e1116;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1116;--card:#191919;--fg:#eef0f3;--mut:#9aa3ad;--line:#2f343b;--axis:#4a525c;
+  --orig:#3987e5;--fit:#d95926;--accent:#7fb2f0;--accent-fg:#0e1116;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:14px/1.5 var(--sans)}
+.wrap{max-width:1120px;margin:0 auto;padding-block:20px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font-size:24px;margin:0 0 4px;letter-spacing:-.01em}
+h2{font-size:14px;margin:0 0 6px}
+p{margin:0 0 8px;max-width:70ch;color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px;min-width:0}
+.controls{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:end;margin:12px 0}
+.ctl{display:flex;flex-direction:column;gap:4px;min-width:0}
+.ctl label,.ctl .lab{font-size:12px;color:var(--mut)}
+.ctl output{font-variant-numeric:tabular-nums;color:var(--fg);font-weight:600}
+input[type=range]{width:190px;max-width:100%;accent-color:var(--accent)}
+button,select{font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--axis);border-radius:5px;padding:5px 10px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+button.on{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+button:focus-visible,select:focus-visible,input:focus-visible,canvas:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.seg{display:flex;flex-wrap:wrap;gap:4px}
+.stats{display:flex;flex-wrap:wrap;gap:8px 28px;margin:0 0 12px;font-variant-numeric:tabular-nums}
+.stats div span{display:block;font-size:12px;color:var(--mut)}
+.stats div b{font-size:18px}
+.legend{display:flex;gap:16px;font-size:12px;color:var(--mut);margin-bottom:8px;flex-wrap:wrap}
+.legend i{display:inline-block;width:22px;border-top:2px solid var(--orig);vertical-align:middle;margin-right:6px}
+.legend i.f{border-top:2px dashed var(--fit)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}}
+canvas{display:block;width:100%;height:230px;touch-action:pan-y}
+.tip{font:12px var(--mono);color:var(--mut);min-height:18px;overflow-wrap:anywhere}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:3px 8px 3px 0;text-align:left;font-weight:normal}
+th{font-size:12px;color:var(--mut)}
+td input{width:92px;font:13px var(--mono);color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:3px 6px}
+ol{margin:0;padding-left:20px;color:var(--mut)} ol li{margin-bottom:4px} ol b{color:var(--fg);font-weight:600}
+.warn{color:var(--fit)}
+details summary{cursor:pointer;font-weight:600}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <h1>Vector Fitting Explorer</h1>
+  <p>Vector fitting approximates a frequency response with a rational function by moving a set of trial poles until they land on the right places. Pick a method and a number of poles, then step through the iterations.</p>
+
+  <div class="card controls">
+    <div class="ctl"><span class="lab">Method</span>
+      <div class="seg" id="method" role="group" aria-label="Method">
+        <button data-m="relaxed" class="on">Relaxed VF</button>
+        <button data-m="original">Original VF</button>
+        <button data-m="sk">Sanathanan–Koerner</button>
+      </div></div>
+    <div class="ctl"><label for="np">Poles in the fit: <output id="npOut">8</output></label>
+      <input id="np" type="range" min="1" max="30" value="8"></div>
+    <div class="ctl"><label for="it">Iteration: <output id="itOut">0</output> of 20</label>
+      <input id="it" type="range" min="0" max="20" value="0"></div>
+    <div class="ctl"><span class="lab">Animate</span><button id="play">Play iterations</button></div>
+    <div class="ctl"><span class="lab">Original response</span><button id="shuffle">New random response</button></div>
+  </div>
+
+  <div class="stats">
+    <div><span>Relative RMS error</span><b id="sRms"></b></div>
+    <div><span>Largest error</span><b id="sMax"></b></div>
+    <div><span>Poles: original / fit</span><b id="sN"></b></div>
+    <div><span>Unstable zeros mirrored this step</span><b id="sFlip"></b></div>
+  </div>
+  <div class="legend"><span><i></i>original response</span><span><i class="f"></i>fitted rational function</span></div>
+
+  <div class="grid">
+    <div class="card"><h2>Magnitude (dB)</h2><canvas id="cMag" tabindex="0" aria-label="Magnitude of original and fit against frequency"></canvas><div class="tip" id="tMag"></div></div>
+    <div class="card"><h2>Phase (degrees)</h2><canvas id="cPh" tabindex="0" aria-label="Phase of original and fit against frequency"></canvas><div class="tip" id="tPh"></div></div>
+    <div class="card"><h2>Error |original − fit| (dB)</h2><canvas id="cErr" tabindex="0" aria-label="Fit error against frequency"></canvas><div class="tip" id="tErr"></div></div>
+    <div class="card"><h2>Weighting function |σ| (dB)</h2><canvas id="cSig" tabindex="0" aria-label="Magnitude of sigma against frequency"></canvas><div class="tip" id="tSig"></div></div>
+    <div class="card"><h2>Relative RMS error by iteration</h2><canvas id="cHist" tabindex="0" aria-label="Error for each iteration"></canvas><div class="tip" id="tHist">Click to jump to an iteration.</div></div>
+    <div class="card"><h2>Pole map: × original, ○ fit</h2><canvas id="cPole" tabindex="0" aria-label="Original and fitted poles"></canvas><div class="tip" id="tPole">Horizontal: pole magnitude |p|. Vertical: damping −Re p / |p|.</div></div>
+  </div>
+
+  <div class="card" style="margin-top:12px"><h2>What this iteration did</h2><ol id="steps"></ol></div>
+
+  <div class="card" style="margin-top:12px">
+    <details open><summary>Define the original response</summary>
+      <p style="margin-top:8px">f(s) = d + Σ r / (s − p), evaluated at s = jω for ω from 1 to 1000. A row with Im p &gt; 0 also adds its complex-conjugate partner. A row with Im p = 0 is a real pole, so its Im r is ignored. Re p must be negative.</p>
+      <div class="scroll"><table><thead><tr><th>Re p</th><th>Im p</th><th>Re r</th><th>Im r</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+      <div class="controls" style="margin:8px 0 0">
+        <button id="add">Add pole</button>
+        <div class="ctl"><label for="d">Constant term d</label><input id="d" type="number" step="0.05" style="width:110px"></div>
+        <span class="warn" id="msg" role="status"></span>
+      </div>
+    </details>
+  </div>
+</div>
+
+<script>
+"use strict";
+// <core>  (no DOM below: this block is also run under Node as a test)
+const W = (() => { const w = [], K = 240; for (let k = 0; k < K; k++) w.push(Math.pow(10, 3 * k / (K - 1))); return w; })();
+
+// complex numbers as [re, im]
+const cadd = (a, b) => [a[0] + b[0], a[1] + b[1]];
+const csub = (a, b) => [a[0] - b[0], a[1] - b[1]];
+const cmul = (a, b) => [a[0] * b[0] - a[1] * b[1], a[0] * b[1] + a[1] * b[0]];
+const cdiv = (a, b) => { // Smith's division
+  if (Math.abs(b[0]) >= Math.abs(b[1])) { const t = b[1] / b[0], d = b[0] + b[1] * t; return [(a[0] + a[1] * t) / d, (a[1] - a[0] * t) / d]; }
+  const t = b[0] / b[1], d = b[0] * t + b[1]; return [(a[0] * t + a[1]) / d, (a[1] * t - a[0]) / d];
+};
+const cabs = a => Math.hypot(a[0], a[1]);
+
+// A pole list holds {re, im}; im > 0 means a conjugate pair, im == 0 a real pole.
+const order = poles => poles.reduce((n, p) => n + (p.im > 0 ? 2 : 1), 0);
+
+// Real-coefficient partial-fraction basis at s = jw.
+function basis(w, poles) {
+  const s = [0, w], out = [];
+  for (const p of poles) {
+    const a = cdiv([1, 0], csub(s, [p.re, p.im]));
+    if (p.im > 0) {
+      const b = cdiv([1, 0], csub(s, [p.re, -p.im]));
+      out.push(cadd(a, b), cmul([0, 1], csub(a, b)));
+    } else out.push(a);
+  }
+  return out;
+}
+
+// Least squares by Householder QR with column scaling. rows: arrays [a_1..a_n, rhs].
+function lstsq(rows, n) {
+  const m = rows.length, A = rows.map(r => r.slice()), scale = new Array(n).fill(0);
+  for (let j = 0; j < n; j++) {
+    let s = 0; for (let i = 0; i < m; i++) s = Math.hypot(s, A[i][j]);
+    scale[j] = s || 1; for (let i = 0; i < m; i++) A[i][j] /= scale[j];
+  }
+  const diag = new Array(n).fill(0);
+  for (let k = 0; k < n; k++) {
+    let nrm = 0; for (let i = k; i < m; i++) nrm = Math.hypot(nrm, A[i][k]);
+    if (nrm < 1e-13) continue;
+    const alpha = A[k][k] > 0 ? -nrm : nrm, v = [];
+    for (let i = k; i < m; i++) v.push(A[i][k]);
+    v[0] -= alpha;
+    let vv = 0; for (const x of v) vv += x * x;
+    for (let j = k; j <= n; j++) {
+      let dot = 0; for (let i = k; i < m; i++) dot += v[i - k] * A[i][j];
+      const f = 2 * dot / vv; for (let i = k; i < m; i++) A[i][j] -= f * v[i - k];
+    }
+    diag[k] = A[k][k];
+  }
+  const x = new Array(n).fill(0);
+  for (let k = n - 1; k >= 0; k--) {
+    if (Math.abs(diag[k]) < 1e-12) continue;
+    let s = A[k][n]; for (let j = k + 1; j < n; j++) s -= A[k][j] * x[j];
+    x[k] = s / diag[k];
+  }
+  return x.map((v, j) => v / scale[j]);
+}
+
+// With more poles than the data needs, the sigma problem is rank deficient. A very light pull of its unknowns
+// towards sigma = 1 (rows mu*x = mu*target, mu tiny against the column norm) picks the harmless solution, in which
+// the spare poles are cancelled by zeros of sigma.
+function regularize(rows, n, first, target) {
+  for (let j = first; j < n; j++) {
+    let s = 0; for (const r of rows) s = Math.hypot(s, r[j]);
+    const mu = 1e-11 * s, row = new Array(n + 1).fill(0);
+    row[j] = mu; row[n] = mu * target(j);
+    rows.push(row);
+  }
+}
+
+// Value of d + sum c_n phi_n at one frequency.
+function evalBasis(phi, c, d) { let r = [d, 0]; for (let n = 0; n < phi.length; n++) { r[0] += c[n] * phi[n][0]; r[1] += c[n] * phi[n][1]; } return r; }
+
+// Residues and constant term for fixed poles (ordinary linear least squares).
+function identify(f, poles) {
+  const N = order(poles), rows = [];
+  W.forEach((w, k) => {
+    const phi = basis(w, poles);
+    rows.push([...phi.map(z => z[0]), 1, f[k][0]], [...phi.map(z => z[1]), 0, f[k][1]]);
+  });
+  const x = lstsq(rows, N + 1), c = x.slice(0, N), d = x[N];
+  return { c, d, h: W.map(w => evalBasis(basis(w, poles), c, d)) };
+}
+
+// Linearised problem  p(s) - sigma(s) f(s) = 0  with sigma in the basis of `poles`.
+function solveSigma(f, poles, relaxed, weight) {
+  const N = order(poles), rows = [], K = W.length;
+  const sumRe = new Array(N).fill(0);
+  W.forEach((w, k) => {
+    const phi = basis(w, poles), q = weight ? weight[k] : 1, fk = f[k];
+    const re = [], im = [];
+    for (const z of phi) { re.push(q * z[0]); im.push(q * z[1]); }
+    re.push(q); im.push(0);
+    for (const z of phi) { const t = cmul(z, fk); re.push(-q * t[0]); im.push(-q * t[1]); }
+    if (relaxed) { re.push(-q * fk[0]); im.push(-q * fk[1]); re.push(0); im.push(0); }
+    else { re.push(q * fk[0]); im.push(q * fk[1]); }
+    rows.push(re, im);
+    for (let n = 0; n < N; n++) sumRe[n] += phi[n][0];
+  });
+  if (!relaxed) {
+    regularize(rows, 2 * N + 1, N + 1, () => 0);
+    const x = lstsq(rows, 2 * N + 1);
+    return { ct: x.slice(N + 1), dt: 1 };
+  }
+  // Non-triviality row of relaxed VF: sum_k Re sigma(s_k) = K, weighted like the data.
+  let nf = 0; for (const z of f) nf += z[0] * z[0] + z[1] * z[1];
+  const wt = Math.sqrt(nf) / K;
+  const row = new Array(N + 1).fill(0);
+  for (let n = 0; n < N; n++) row.push(wt * sumRe[n]);
+  row.push(wt * K, wt * K);
+  rows.push(row);
+  regularize(rows, 2 * N + 2, N + 1, j => j === 2 * N + 1 ? 1 : 0);
+  const x = lstsq(rows, 2 * N + 2), ct = x.slice(N + 1, 2 * N + 1);
+  let dt = x[2 * N + 1];
+  if (Math.abs(dt) < 1e-8) dt = dt < 0 ? -1e-8 : 1e-8;
+  return { ct, dt };
+}
+
+// Zeros of sigma(z) = d + sum r_k/(z - p_k) by the Ehrlich-Aberth iteration.
+function sigmaZeros(poles, ct, dt) {
+  const p = [], r = [];
+  let i = 0;
+  for (const q of poles) {
+    if (q.im > 0) { p.push([q.re, q.im], [q.re, -q.im]); r.push([ct[i], ct[i + 1]], [ct[i], -ct[i + 1]]); i += 2; }
+    else { p.push([q.re, 0]); r.push([ct[i], 0]); i += 1; }
+  }
+  const N = p.length;
+  const z = p.map((q, k) => { const m = cabs(q) || 1; return [q[0] + 1e-3 * m * Math.cos(2.4 * k + .4), q[1] + 1e-3 * m * Math.sin(2.4 * k + .4)]; });
+  let sweeps = 0, moved = true;
+  while (moved && sweeps < 200) {
+    moved = false; sweeps++;
+    for (let a = 0; a < N; a++) {
+      let sig = [dt, 0], dsig = [0, 0], sp = [0, 0], sz = [0, 0];
+      for (let k = 0; k < N; k++) {
+        let diff = csub(z[a], p[k]);
+        if (diff[0] === 0 && diff[1] === 0) diff = [1e-12 * (cabs(p[k]) || 1), 0];
+        const inv = cdiv([1, 0], diff), t = cmul(r[k], inv);
+        sig = cadd(sig, t); dsig = csub(dsig, cmul(t, inv)); sp = cadd(sp, inv);
+      }
+      for (let k = 0; k < N; k++) if (k !== a) { const diff = csub(z[a], z[k]); if (diff[0] || diff[1]) sz = cadd(sz, cdiv([1, 0], diff)); }
+      if (sig[0] === 0 && sig[1] === 0) continue;
+      const den = csub(cadd(cdiv(dsig, sig), sp), sz);
+      if (!(cabs(den) > 0)) continue;
+      const step = cdiv([1, 0], den);
+      if (!isFinite(step[0]) || !isFinite(step[1])) continue;
+      z[a] = csub(z[a], step);
+      if (cabs(step) > 1e-11 * (cabs(z[a]) + 1e-30)) moved = true;
+    }
+  }
+  return { z, sweeps, converged: !moved };
+}
+
+// Group zeros into pairs and real poles, mirroring unstable ones into the left half plane.
+function toPoles(z) {
+  const N = z.length;
+  const sorted = z.slice().sort((a, b) => b[1] - a[1]);
+  const up = sorted.filter(v => v[1] > 1e-7 * cabs(v));
+  const pairs = Math.min(up.length, Math.floor(N / 2));
+  const rest = sorted.slice().sort((a, b) => Math.abs(a[1]) - Math.abs(b[1])).slice(0, N - 2 * pairs);
+  let flipped = 0;
+  const fix = (re, m, count) => { if (re > 0) { flipped += count; re = -re; } return re === 0 ? -1e-6 * (m || 1) : re; };
+  const out = [];
+  for (const v of up.slice(0, pairs)) out.push({ re: fix(v[0], cabs(v), 2), im: v[1] });
+  for (const v of rest) out.push({ re: fix(v[0], Math.abs(v[0]), 1), im: 0 });
+  out.sort((a, b) => Math.hypot(a.re, a.im) - Math.hypot(b.re, b.im));
+  return { poles: out, flipped };
+}
+
+function startPoles(N) {
+  const out = [], pairs = Math.floor(N / 2);
+  for (let k = 0; k < pairs; k++) {
+    const beta = Math.pow(10, pairs === 1 ? 1.5 : 3 * k / (pairs - 1));
+    out.push({ re: -beta / 100, im: beta });
+  }
+  if (N % 2) out.push({ re: -Math.sqrt(1000), im: 0 });
+  return out;
+}
+
+function errors(f, h) {
+  let se = 0, sf = 0, max = 0;
+  const err = f.map((z, k) => { const e = cabs(csub(z, h[k])); se += e * e; sf += z[0] * z[0] + z[1] * z[1]; max = Math.max(max, e); return e; });
+  return { err, max, rms: Math.sqrt(se / (sf || 1)) };
+}
+
+// All iterations 0..maxIt for one method and pole count.
+function fitHistory(f, method, N, maxIt) {
+  const start = startPoles(N), hist = [];
+  const snap = (poles, sigma, info) => {
+    const id = identify(f, poles);
+    hist.push({ poles, h: id.h, ...errors(f, id.h), sigma, ...info });
+  };
+  snap(start, W.map(() => [1, 0]), { flipped: 0 });
+  let poles = start, weight = null;
+  for (let it = 1; it <= maxIt; it++) {
+    const base = method === "sk" ? start : poles;
+    const s = solveSigma(f, base, method === "relaxed", method === "sk" ? weight : null);
+    const sigma = W.map(w => evalBasis(basis(w, base), s.ct, s.dt));
+    const zr = sigmaZeros(base, s.ct, s.dt), tp = toPoles(zr.z);
+    poles = tp.poles;
+    if (method === "sk") weight = sigma.map(v => 1 / Math.max(cabs(v), 1e-8));
+    snap(poles, sigma, { flipped: tp.flipped, dt: s.dt, sweeps: zr.sweeps, converged: zr.converged });
+  }
+  return hist;
+}
+
+function response(model) {
+  return W.map(w => {
+    let h = [model.d, 0];
+    for (const q of model.terms) {
+      const a = cdiv([q.rre, q.im > 0 ? q.rim : 0], csub([0, w], [q.re, q.im]));
+      h = cadd(h, a);
+      if (q.im > 0) h = cadd(h, cdiv([q.rre, -q.rim], csub([0, w], [q.re, -q.im])));
+    }
+    return h;
+  });
+}
+
+function randomModel(rand) {
+  const u = (a, b) => a + (b - a) * rand(), terms = [];
+  const pairs = 2 + Math.floor(u(0, 3));
+  for (let k = 0; k < pairs; k++) {
+    const w = Math.pow(10, 0.35 + (2.3 * (k + u(0.15, 0.85))) / pairs), z = u(0.03, 0.18);
+    const mag = z * w * u(0.5, 2.5), ang = u(-1.2, 1.2);
+    terms.push({ re: -z * w, im: w * Math.sqrt(1 - z * z), rre: mag * Math.cos(ang), rim: mag * Math.sin(ang) });
+  }
+  if (rand() < 0.6) { const a = Math.pow(10, u(0.3, 2.3)); terms.push({ re: -a, im: 0, rre: a * u(-1.2, 1.2), rim: 0 }); }
+  return { terms, d: u(0.05, 0.6) };
+}
+// </core>
+
+// ---------------------------------------------------------------- page ----
+const $ = id => document.getElementById(id);
+const MAXIT = 20;
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let model = randomModel(Math.random), f = response(model), method = "relaxed", hist = [], it = 0, timer = null;
+let shown = null, target = null, from = null, t0 = 0, hoverK = null;
+
+const db = v => 20 * Math.log10(Math.max(v, 1e-16));
+const phaseDeg = arr => { let off = 0, prev = null; return arr.map(z => { let a = Math.atan2(z[1], z[0]) * 180 / Math.PI; if (prev !== null) { while (a + off - prev > 180) off -= 360; while (a + off - prev < -180) off += 360; } prev = a + off; return prev; }); };
+const sig3 = v => Math.abs(v) >= 1e4 || (v !== 0 && Math.abs(v) < 1e-3) ? v.toExponential(2) : +v.toPrecision(3) + "";
+
+function curves() {
+  const s = hist[it];
+  return {
+    magO: f.map(z => db(cabs(z))), magF: s.h.map(z => db(cabs(z))),
+    phO: phaseDeg(f), phF: phaseDeg(s.h),
+    err: s.err.map(db), sig: s.sigma.map(z => db(cabs(z))),
+  };
+}
+
+function css(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
+function setup(canvas) {
+  const dpr = window.devicePixelRatio || 1, r = canvas.getBoundingClientRect();
+  if (canvas.width !== Math.round(r.width * dpr) || canvas.height !== Math.round(r.height * dpr)) { canvas.width = Math.round(r.width * dpr); canvas.height = Math.round(r.height * dpr); }
+  const g = canvas.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, r.width, r.height);
+  g.font = "11px " + css("--sans"); return { g, w: r.width, h: r.height };
+}
+function ticks(lo, hi, n) {
+  const raw = (hi - lo) / n, p = Math.pow(10, Math.floor(Math.log10(raw))), step = p * [1, 2, 5, 10].find(m => m * p >= raw), out = [];
+  for (let v = Math.ceil(lo / step) * step; v <= hi + 1e-9; v += step) out.push(Math.abs(v) < step / 1e6 ? 0 : v);
+  return out;
+}
+const L = 46, R = 8, T = 6, B = 20;
+function frame(g, w, h, yt, y, xt, x, xlabel) {
+  g.lineWidth = 1; g.fillStyle = css("--mut");
+  g.textAlign = "right"; g.textBaseline = "middle";
+  for (const v of yt) { g.strokeStyle = css("--line"); g.beginPath(); g.moveTo(L, y(v)); g.lineTo(w - R, y(v)); g.stroke(); g.fillText(sig3(v), L - 6, y(v)); }
+  g.textAlign = "center"; g.textBaseline = "top";
+  for (const v of xt) g.fillText(xlabel(v), x(v), h - B + 5);
+  g.strokeStyle = css("--axis"); g.beginPath(); g.moveTo(L, h - B); g.lineTo(w - R, h - B); g.stroke();
+}
+function freqChart(id, series, minSpan) {
+  const { g, w, h } = setup($(id));
+  let lo = Infinity, hi = -Infinity;
+  for (const s of series) for (const v of s.y) { lo = Math.min(lo, v); hi = Math.max(hi, v); }
+  if (hi - lo < minSpan) { const m = (hi + lo) / 2; lo = m - minSpan / 2; hi = m + minSpan / 2; }
+  const pad = (hi - lo) * .06; lo -= pad; hi += pad;
+  const x = f_ => L + (Math.log10(f_) / 3) * (w - L - R), y = v => T + (hi - v) / (hi - lo) * (h - T - B);
+  frame(g, w, h, ticks(lo, hi, 4), y, [1, 10, 100, 1000], v => Math.min(Math.max(x(v), L + 8), w - R - 14), v => "ω=" + v);
+  for (const s of series) {
+    g.strokeStyle = css(s.c); g.lineWidth = 2; g.setLineDash(s.dash || []); g.beginPath();
+    s.y.forEach((v, k) => { const X = x(W[k]), Y = y(v); k ? g.lineTo(X, Y) : g.moveTo(X, Y); });
+    g.stroke(); g.setLineDash([]);
+  }
+  if (hoverK !== null) {
+    g.strokeStyle = css("--axis"); g.lineWidth = 1; g.beginPath(); g.moveTo(x(W[hoverK]), T); g.lineTo(x(W[hoverK]), h - B); g.stroke();
+    for (const s of series) { g.fillStyle = css(s.c); g.beginPath(); g.arc(x(W[hoverK]), y(s.y[hoverK]), 4, 0, 7); g.fill(); }
+  }
+}
+function histChart() {
+  const { g, w, h } = setup($("cHist"));
+  const v = hist.map(s => Math.log10(Math.max(s.rms, 1e-16)));
+  const lo = Math.floor(Math.min(...v) - .2), hi = Math.ceil(Math.max(...v) + .2);
+  const x = i => L + 6 + i / MAXIT * (w - L - R - 12), y = u => T + (hi - u) / (hi - lo) * (h - T - B);
+  const step = Math.max(1, Math.round((hi - lo) / 4)), yt = []; for (let u = lo; u <= hi; u += step) yt.push(u);
+  g.lineWidth = 1; g.textBaseline = "middle"; g.textAlign = "right";
+  for (const u of yt) { g.strokeStyle = css("--line"); g.beginPath(); g.moveTo(L, y(u)); g.lineTo(w - R, y(u)); g.stroke(); g.fillStyle = css("--mut"); g.fillText("1e" + u, L - 6, y(u)); }
+  g.textAlign = "center"; g.textBaseline = "top"; for (const i of [0, 5, 10, 15, 20]) g.fillText(i, x(i), h - B + 5);
+  g.strokeStyle = css("--fit"); g.lineWidth = 2; g.beginPath(); v.forEach((u, i) => i ? g.lineTo(x(i), y(u)) : g.moveTo(x(i), y(u))); g.stroke();
+  v.forEach((u, i) => { g.fillStyle = css(i === it ? "--fg" : "--fit"); g.beginPath(); g.arc(x(i), y(u), i === it ? 6 : 3, 0, 7); g.fill(); });
+}
+function poleList() {
+  return model.terms.map(t => ({ m: Math.hypot(t.re, t.im), z: -t.re / Math.hypot(t.re, t.im) }));
+}
+let shownPoles = [];
+function poleChart() {
+  const { g, w, h } = setup($("cPole"));
+  const orig = poleList();
+  const all = orig.concat(shownPoles);
+  const xlo = Math.floor(Math.min(0, ...all.map(p => Math.log10(p.m)))), xhi = Math.ceil(Math.max(3, ...all.map(p => Math.log10(p.m))));
+  const ylo = Math.floor(Math.min(-2, ...all.map(p => Math.log10(Math.max(p.z, 1e-8))))), yhi = 0;
+  const x = m => L + (Math.log10(m) - xlo) / (xhi - xlo) * (w - L - R - 6), y = z => T + 6 + (yhi - Math.log10(Math.max(z, 1e-8))) / (yhi - ylo) * (h - T - B - 8);
+  const xt = []; for (let e = xlo; e <= xhi; e++) xt.push(Math.pow(10, e));
+  const yt = []; for (let e = ylo; e <= yhi; e++) yt.push(Math.pow(10, e));
+  const every = Math.max(1, Math.ceil(xt.length / Math.max(2, Math.floor((w - L) / 44))));
+  frame(g, w, h, yt, y, xt.filter((v, i) => i % every === 0), v => Math.min(Math.max(x(v), L + 6), w - R - 12), v => v >= 1000 ? "1e" + Math.round(Math.log10(v)) : sig3(v));
+  g.strokeStyle = css("--orig"); g.lineWidth = 2;
+  for (const p of orig) { const X = x(p.m), Y = y(p.z); g.beginPath(); g.moveTo(X - 5, Y - 5); g.lineTo(X + 5, Y + 5); g.moveTo(X + 5, Y - 5); g.lineTo(X - 5, Y + 5); g.stroke(); }
+  g.strokeStyle = css("--fit");
+  for (const p of shownPoles) { g.beginPath(); g.arc(x(p.m), y(p.z), 5, 0, 7); g.stroke(); }
+}
+function draw() {
+  const c = shown;
+  const two = (o, ff) => [{ y: o, c: "--orig" }, { y: ff, c: "--fit", dash: [6, 4] }];
+  freqChart("cMag", two(c.magO, c.magF), 6);
+  freqChart("cPh", two(c.phO, c.phF), 30);
+  freqChart("cErr", [{ y: c.err, c: "--fit" }], 20);
+  freqChart("cSig", [{ y: c.sig, c: "--fit" }], 2);
+  histChart();
+  poleChart();
+  if (hoverK !== null) {
+    const w = "ω = " + sig3(W[hoverK]) + "   ";
+    $("tMag").textContent = w + "original " + sig3(c.magO[hoverK]) + " dB, fit " + sig3(c.magF[hoverK]) + " dB";
+    $("tPh").textContent = w + "original " + sig3(c.phO[hoverK]) + "°, fit " + sig3(c.phF[hoverK]) + "°";
+    $("tErr").textContent = w + "error " + sig3(c.err[hoverK]) + " dB";
+    $("tSig").textContent = w + "|σ| " + sig3(c.sig[hoverK]) + " dB";
+  } else for (const id of ["tMag", "tPh", "tErr", "tSig"]) $(id).textContent = "";
+}
+
+// Smooth transition from what is on screen to the current iteration.
+function animate(now) {
+  const u = reduceMotion ? 1 : Math.min(1, (now - t0) / 320), e = u * u * (3 - 2 * u);
+  shown = {};
+  for (const k in target.c) shown[k] = target.c[k].map((v, i) => from.c[k][i] + (v - from.c[k][i]) * e);
+  shownPoles = target.p.map((p, i) => { const q = from.p[i] || p; return { m: Math.exp(Math.log(q.m) + (Math.log(p.m) - Math.log(q.m)) * e), z: Math.exp(Math.log(Math.max(q.z, 1e-8)) + (Math.log(Math.max(p.z, 1e-8)) - Math.log(Math.max(q.z, 1e-8))) * e) }; });
+  draw();
+  if (u < 1) requestAnimationFrame(animate); else from = null;
+}
+function show() {
+  const s = hist[it];
+  const next = { c: curves(), p: s.poles.map(p => { const m = Math.hypot(p.re, p.im) || 1e-6; return { m, z: -p.re / m }; }) };
+  const running = from !== null && from !== undefined;
+  from = shown ? { c: shown, p: shownPoles } : next;
+  target = next; t0 = performance.now();
+  if (!running) requestAnimationFrame(animate);
+  $("it").value = it; $("itOut").textContent = it;
+  $("sRms").textContent = s.rms.toExponential(2);
+  $("sMax").textContent = sig3(s.max);
+  $("sN").textContent = order(model.terms.map(t => ({ im: t.im }))) + " / " + order(s.poles);
+  $("sFlip").textContent = s.flipped;
+  explain(s);
+}
+function explain(s) {
+  const N = order(s.poles);
+  let items;
+  if (it === 0) items = [
+    "<b>Starting poles:</b> " + N + " lightly damped poles spread logarithmically over the frequency range.",
+    "<b>Residues:</b> with these poles held fixed, a linear least-squares solve finds the best residues and constant term. The fit is usually poor because the poles are in the wrong places."];
+  else items = [
+    "<b>Linear solve:</b> find p(s) and σ(s), both written over " + (method === "sk" ? "the fixed starting poles, weighted by 1/|σ| from the previous step" : "the poles of iteration " + (it - 1)) + ", so that p(s) ≈ σ(s)·f(s)." + (method === "relaxed" ? " The constant term of σ is free (here " + sig3(s.dt) + "), with one extra row to rule out σ = 0." : " The constant term of σ is fixed at 1."),
+    "<b>New poles:</b> the zeros of σ become the poles of the fit, found by the Ehrlich–Aberth iteration in " + s.sweeps + " sweeps" + (s.converged ? "." : " <span class='warn'>without fully converging.</span>"),
+    "<b>Stability:</b> " + (s.flipped ? s.flipped + " pole(s) had a positive real part and were mirrored into the left half plane." : "every new pole was already stable."),
+    "<b>Residues:</b> solve for residues and the constant term with the new poles. " + (method === "sk" ? "Here σ does not flatten: its basis stays on the starting poles, so it keeps approximating the denominator of the response." : "As the poles settle, σ flattens towards a constant.") ];
+  const n0 = order(model.terms.map(t => ({ im: t.im })));
+  if (N < n0) items.push("<b>Too few poles:</b> the original has " + n0 + ", so no choice of " + N + " can match it exactly.");
+  $("steps").innerHTML = items.map(t => "<li>" + t + "</li>").join("");
+}
+function refit() {
+  f = response(model);
+  hist = fitHistory(f, method, +$("np").value, MAXIT);
+  $("npOut").textContent = $("np").value;
+  show();
+}
+let pending = false;
+function refitSoon() { if (pending) return; pending = true; requestAnimationFrame(() => { pending = false; refit(); }); }
+function stop() { if (timer) clearInterval(timer); timer = null; $("play").textContent = "Play iterations"; $("play").classList.remove("on"); }
+
+$("method").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  method = b.dataset.m;
+  for (const x of $("method").children) x.classList.toggle("on", x === b);
+  refit();
+});
+$("np").addEventListener("input", () => { $("npOut").textContent = $("np").value; refitSoon(); });
+$("it").addEventListener("input", () => { stop(); it = +$("it").value; show(); });
+$("play").addEventListener("click", () => {
+  if (timer) { stop(); return; }
+  it = 0; show(); $("play").textContent = "Pause"; $("play").classList.add("on");
+  timer = setInterval(() => { if (it >= MAXIT) { stop(); return; } it++; show(); }, 650);
+});
+$("shuffle").addEventListener("click", () => { stop(); model = randomModel(Math.random); renderRows(); it = 0; refit(); });
+
+function renderRows() {
+  $("rows").innerHTML = model.terms.map((t, i) => "<tr>" + ["re", "im", "rre", "rim"].map(k =>
+    "<td><input type='number' step='any' id='p" + i + k + "' data-i='" + i + "' data-k='" + k + "' aria-label='pole " + (i + 1) + " " + k + "' value='" + +t[k].toPrecision(5) + "'></td>").join("") +
+    "<td><button data-del='" + i + "' aria-label='Remove pole " + (i + 1) + "'>Remove</button></td></tr>").join("");
+  $("d").value = +model.d.toPrecision(4);
+}
+$("rows").addEventListener("input", e => {
+  const i = +e.target.dataset.i, k = e.target.dataset.k, v = parseFloat(e.target.value);
+  if (!isFinite(v)) return;
+  if (k === "re" && v >= 0) { $("msg").textContent = "Re p must be negative for a stable response."; return; }
+  if (k === "im" && v < 0) { $("msg").textContent = "Use Im p ≥ 0; the conjugate is added for you."; return; }
+  $("msg").textContent = "";
+  model.terms[i][k] = v; refitSoon();
+});
+$("rows").addEventListener("click", e => {
+  const d = e.target.dataset.del; if (d === undefined) return;
+  if (model.terms.length === 1) { $("msg").textContent = "Keep at least one pole."; return; }
+  model.terms.splice(+d, 1); renderRows(); refit();
+});
+$("add").addEventListener("click", () => {
+  if (model.terms.length >= 15) { $("msg").textContent = "15 rows is the limit."; return; }
+  const w = Math.round(Math.pow(10, 0.5 + 2 * Math.random()));
+  model.terms.push({ re: -w / 20, im: w, rre: w / 20, rim: 0 }); renderRows(); refit();
+});
+$("d").addEventListener("input", () => { const v = parseFloat($("d").value); if (isFinite(v)) { model.d = v; refitSoon(); } });
+
+for (const id of ["cMag", "cPh", "cErr", "cSig"]) {
+  const c = $(id);
+  c.addEventListener("pointermove", e => {
+    const r = c.getBoundingClientRect(), u = (e.clientX - r.left - L) / (r.width - L - R);
+    hoverK = Math.round(Math.min(1, Math.max(0, u)) * (W.length - 1)); if (!from) draw();
+  });
+  c.addEventListener("pointerleave", () => { hoverK = null; if (!from) draw(); });
+  c.addEventListener("keydown", e => {
+    if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+    e.preventDefault(); hoverK = Math.min(W.length - 1, Math.max(0, (hoverK ?? 120) + (e.key === "ArrowRight" ? 3 : -3))); draw();
+  });
+}
+$("cHist").addEventListener("click", e => {
+  const r = $("cHist").getBoundingClientRect(), u = (e.clientX - r.left - L - 6) / (r.width - L - R - 12);
+  stop(); it = Math.min(MAXIT, Math.max(0, Math.round(u * MAXIT))); show();
+});
+$("cHist").addEventListener("keydown", e => {
+  if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+  e.preventDefault(); stop(); it = Math.min(MAXIT, Math.max(0, it + (e.key === "ArrowRight" ? 1 : -1))); show();
+});
+window.addEventListener("resize", () => { if (shown) draw(); });
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { if (shown) draw(); });
+new MutationObserver(() => { if (shown) draw(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+
+renderRows();
+$("np").value = order(model.terms.map(t => ({ im: t.im })));   // start with the original's order
+it = 1;   // open after one iteration, so the first view shows a fit that has started moving
+refit();
+</script>
+</body>
+</html>

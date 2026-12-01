@@ -1,0 +1,21 @@
+bench_multigpu: NVIDIA GeForce RTX 4070 SUPER, N=160, dpr1_lin_s1_d1, batches max 14400, reps 3, hardware threads 20
+digest reference: CPU core (this binary), 20 threads, info != 0 on 0 matrices
+GPU single call (host API)                   B=14400  median   535.9 us/matrix  (min 530.1 max 545.8)  SM 2760 MHz (2760-2775), 118 W, 57 C
+digest GPU single call (host API)                       B=14400 cab422502ea18ccb same as CPU (cab422502ea18ccb)
+real devices: 1 visible
+REAL multigpu, G=1 GPUs (14400 matrices/GPU) B=14400  median   617.2 us/matrix  (min 602.1 max 622.9)  SM 2760 MHz (2760-2760), 110 W, 60 C
+                                             speedup 1.00x, parallel efficiency 100% (T1/(G*TG))
+                                             last run: per device matrices 14400, chunks 18
+digest REAL multigpu, G=1 GPUs (14400 matrices/GPU)     B=14400 cab422502ea18ccb same as CPU (cab422502ea18ccb)
+CHUNK sweep, G=1 GPU, chunk=0 (default)      B=14400  median   462.4 us/matrix  (min 460.1 max 465.4)  SM 2760 MHz (2760-2760), 137 W, 61 C
+                                             last run: per device matrices 14400, chunks 18, device-share spread 0 matrices (0.0% of B/G)
+digest CHUNK sweep, G=1 GPU, chunk=0 (default)          B=14400 cab422502ea18ccb same as CPU (cab422502ea18ccb)
+CHUNK sweep, G=1 GPU, chunk=256              B=14400  median   519.2 us/matrix  (min 514.7 max 556.0)  SM 2760 MHz (2760-2760), 123 W, 61 C
+                                             last run: per device matrices 14400, chunks 57, device-share spread 0 matrices (0.0% of B/G)
+digest CHUNK sweep, G=1 GPU, chunk=256                  B=14400 cab422502ea18ccb same as CPU (cab422502ea18ccb)
+CHUNK sweep, G=1 GPU, chunk=1024             B=14400  median   471.8 us/matrix  (min 468.2 max 478.6)  SM 2760 MHz (2760-2760), 134 W, 62 C
+                                             last run: per device matrices 14400, chunks 18, device-share spread 0 matrices (0.0% of B/G)
+digest CHUNK sweep, G=1 GPU, chunk=1024                 B=14400 cab422502ea18ccb same as CPU (cab422502ea18ccb)
+hybrid REAL G=1, burst                       B=14400  median   462.9 us/matrix  (min 452.3 max 464.2)  cpu 3384 matrices, 18 CPU thr, gpu 11016  SM 2760 MHz (225-2760), 63 W, 59 C
+hybrid REAL G=1, sustained                   B=14400  median   430.3 us/matrix  (first 466.1 last 430.3, 5 passes)  cpu 3062 gpu 11338  SM 2760 MHz (2760-2760), 110 W, 60 C
+digest hybrid REAL G=1, sustained                       B=14400 cab422502ea18ccb same as CPU (cab422502ea18ccb)

@@ -1,0 +1,18 @@
+﻿
+nvcc --fmad=false -DGPU_TEST_EXPECT_BITS -o "<repo>\build\win\test_gpu_vs_cpu_bit.exe" "<repo>\tests\gpu\test_gpu_vs_cpu.cu" "<repo>\cuda\dgeev_eigvals_batched.cu"
+'vswhere.exe' is not recognized as an internal or external command,
+operable program or batch file.
+test_gpu_vs_cpu.cu
+dgeev_eigvals_batched.cu
+nvcc --fmad=false -o "<repo>\build\win\test_global_path.exe" "<repo>\tests\gpu\test_global_path.cu" "<repo>\cuda\dgeev_eigvals_batched.cu"
+'vswhere.exe' is not recognized as an internal or external command,
+operable program or batch file.
+test_global_path.cu
+dgeev_eigvals_batched.cu
+nvcc --fmad=false -o "<repo>\build\win\test_ea.exe" "<repo>\tests\gpu\test_ea.cu" "<repo>\cuda\dpr1_eigvals_ea.cu" "<repo>\cuda\dpr1_eigvals_driver.cu" "<repo>\cuda\dgeev_eigvals_batched.cu"
+'vswhere.exe' is not recognized as an internal or external command,
+operable program or batch file.
+test_ea.cu
+dpr1_eigvals_ea.cu
+dpr1_eigvals_driver.cu
+dgeev_eigvals_batched.cu

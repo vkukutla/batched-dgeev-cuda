@@ -1,0 +1,9 @@
+﻿174 of 174 matrices verified; inclusion violated in 0
+family       count  max err/R med bound/true med rel err med dgeev rel  med berr bound/true
+cluster         24  6.250e-02      1.179e+03   1.243e-16     3.384e-15            1.152e+00
+coalesce        30  7.994e-03      1.004e+03   4.123e-12     5.470e-11            1.651e+01
+heavy           12  6.250e-02      1.449e+03   2.428e-16     6.791e-14            1.155e+00
+nearmult        11  7.965e-03      1.195e+03   4.301e-11     3.480e-10            1.705e+01
+realspd          9  6.244e-02      4.279e+02   1.019e-16     6.583e-15            1.416e+00
+smalld          60  5.966e-02      1.101e+03   2.308e-16     2.386e-14            1.759e+00
+zero0           28  9.507e-03      2.773e+03   7.743e-04     2.658e-02            1.525e+01

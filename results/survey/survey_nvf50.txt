@@ -1,0 +1,4 @@
+convergence_survey: 20 (family, n) cells, 4805 matrices, 20 threads
+mix                  matrices  port fail  nonfinite   !=pipeline   DGEEV fail !=DGEEV(n<=75)  95% upper bound / matrix
+vf_relocation            4805          0          0            0            0       0/4805     6.23e-04
+ALL                      4805          0          0            0            0       0/4805     6.23e-04

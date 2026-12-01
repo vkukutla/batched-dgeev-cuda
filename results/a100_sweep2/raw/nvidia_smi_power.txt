@@ -1,0 +1,35 @@
+
+==============NVSMI LOG==============
+
+Timestamp                                              : Mon Oct 12 17:01:17 2026
+Driver Version                                         : 580.178.04
+CUDA Version                                           : 13.0
+
+Attached GPUs                                          : 1
+GPU 00000000:00:04.0
+    GPU Power Readings
+        Average Power Draw                             : N/A
+        Instantaneous Power Draw                       : 45.46 W
+        Current Power Limit                            : 400.00 W
+        Requested Power Limit                          : 400.00 W
+        Default Power Limit                            : 400.00 W
+        Min Power Limit                                : 100.00 W
+        Max Power Limit                                : 400.00 W
+    Power Samples
+        Duration                                       : 2.37 sec
+        Number of Samples                              : 119
+        Max                                            : 45.51 W
+        Min                                            : 45.09 W
+        Avg                                            : 45.35 W
+    GPU Memory Power Readings 
+        Average Power Draw                             : N/A
+        Instantaneous Power Draw                       : N/A
+    Module Power Readings
+        Average Power Draw                             : N/A
+        Instantaneous Power Draw                       : N/A
+        Current Power Limit                            : N/A
+        Requested Power Limit                          : N/A
+        Default Power Limit                            : N/A
+        Min Power Limit                                : N/A
+        Max Power Limit                                : N/A
+

@@ -1,0 +1,30 @@
+======================================================================
+coverage after: unit-tests+gate-sweep
+blas3          lines  235/235  branches  351/352 
+dgehrd         lines   66/66   branches   53/54  
+    lines with an untaken branch (line:untaken/total): 103:1/4
+dgeev_eigvals  lines  123/123  branches   96/104 
+    lines with an untaken branch (line:untaken/total): 88:1/4 179:1/2 301:3/4 314:1/2 319:1/2 327:1/2
+dlaexc         lines  209/209  branches  166/166 
+dlange         lines    8/8    branches   10/10  
+dlaqr0         lines   18/18   branches    4/4   
+dlaqr1         lines   27/27   branches   10/10  
+dlaqr3         lines   14/14   branches    4/4   
+dlaqr5         lines  225/225  branches  121/124 
+    lines with an untaken branch (line:untaken/total): 57:1/2 243:1/8
+dlahr2         lines   38/38   branches    8/8   
+dlaqr2         lines  170/176  branches   98/102 
+    never executed lines: 121 122 278 279 292 293
+    lines with an untaken branch (line:untaken/total): 120:1/2 160:1/2 277:1/2 291:1/2
+dlaqr4         lines  166/174  branches   81/84  
+    never executed lines: 170 171 194 195 196 197 211 212
+    lines with an untaken branch (line:untaken/total): 169:1/2 193:1/2 210:1/2
+dlarfb         lines   35/35   branches   42/42  
+dlarft         lines   42/42   branches   32/32  
+dlarfx         lines   52/52   branches   28/28  
+dlartg         lines   30/30   branches   12/12  
+dlasy2         lines  192/192  branches   82/82  
+dormqr         lines  172/172  branches  177/178 
+    lines with an untaken branch (line:untaken/total): 178:1/4
+iparmq         lines   23/23   branches   22/22  
+lacpy          lines   26/26   branches   33/34  

@@ -1,0 +1,3 @@
+2026-10-17T03:15:26Z start bdc-sar-a100 a2-highgpu-1g spot=1 mode=docker stages=sar_build,sar_famdata,sar_cusolver,sar_cusolver_fam,sar_fallback,sar_tines_gpu,sar_magma
+2026-10-17T03:15:50Z created bdc-sar-a100 in us-central1-a
+2026-10-17T04:30:21Z deleted bdc-sar-a100

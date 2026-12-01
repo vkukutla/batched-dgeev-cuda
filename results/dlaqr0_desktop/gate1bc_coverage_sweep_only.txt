@@ -1,0 +1,57 @@
+======================================================================
+coverage after: gate-sweep
+blas3          lines  145/235  branches  184/352 
+    never executed lines: 59 60 61 63 64 66 76 102 104 113 114 115 116 117 118 120 164 165 166 184 185 186 187 188 189 190 197 198 199 200 201 202 203 207 208 209 210 211 212 248 249 250 251 252 255 256 257 258 272 324 325 326 327 328 329 330 331 333 335 348 349 350 351 352 353 354 355 356 358 360 375 376 377 378 379 380 381 382 384 385 397 398 399 400 401 402 403 404 406 407
+    lines with an untaken branch (line:untaken/total): 38:2/8 39:3/8 40:1/2 41:1/2 42:1/2 43:1/2 44:1/2 45:1/2 48:4/10 58:1/2 75:1/2 98:1/2 101:1/2 103:1/2 147:2/6 148:2/6 149:4/8 150:2/6 151:1/2 152:1/2 153:1/2 154:1/2 156:2/4 163:1/2 170:1/2 172:1/2 175:1/2 178:1/2 223:1/2 235:1/2 247:1/2 270:1/2 271:1/2 293:2/6 294:4/8 295:2/6 296:1/2 297:1/2 298:1/2 305:1/2 315:1/2 320:1/2 339:1/2 344:1/2 367:1/2 370:1/2 389:1/2 392:1/2
+dgehrd         lines   57/66   branches   34/54  
+    never executed lines: 65 67 69 71 73 84 86 93 94
+    lines with an untaken branch (line:untaken/total): 42:1/2 64:1/2 66:3/6 68:3/6 70:1/2 72:4/6 78:1/2 83:1/2 85:1/2 89:1/2 92:1/2 103:1/4 106:1/2
+dgeev_eigvals  lines   98/120  branches   58/104 
+    never executed lines: 77 78 85 86 87 90 91 92 95 96 97 143 145 147 149 160 161 170 171 172 340 341
+    lines with an untaken branch (line:untaken/total): 56:2/4 57:1/2 58:2/4 59:1/2 61:2/4 74:1/2 83:1/2 88:3/4 93:1/2 105:1/2 118:1/2 142:1/2 144:3/6 146:3/6 148:1/2 151:1/2 152:1/2 159:1/2 169:1/2 179:1/2 217:1/2 227:1/2 247:1/2 248:1/2 250:1/2 253:1/2 276:1/2 282:1/4 301:3/4 314:1/2 316:1/2 319:1/2 327:1/2 336:1/2 356:1/2
+dlaexc         lines  153/209  branches   96/166 
+    never executed lines: 107 108 138 139 177 178 237 239 241 243 245 247 291 292 303 304 305 307 308 309 310 312 314 315 318 319 321 322 323 324 326 329 330 331 349 350 361 362 363 365 366 367 368 370 372 373 376 377 379 380 381 382 384 387 388 389
+    lines with an untaken branch (line:untaken/total): 37:3/6 38:1/2 60:1/2 106:1/2 119:1/2 137:1/2 149:1/2 176:1/2 191:1/2 204:1/2 214:1/2 236:4/6 238:1/2 240:1/2 242:4/8 244:4/6 246:4/6 249:1/2 251:1/2 264:1/2 283:1/4 286:1/2 290:1/2 298:1/2 335:1/2 341:1/4 348:1/2 356:1/2
+dlange         lines    8/8    branches    8/10  
+    lines with an untaken branch (line:untaken/total): 19:1/2 28:1/4
+dlaqr0         lines   12/18   branches    1/4   
+    never executed lines: 51 53 54 55 57 59
+    lines with an untaken branch (line:untaken/total): 32:1/2
+dlaqr1         lines   16/27   branches    4/10  
+    never executed lines: 32 33 34 35 37 38 39 40 46 47 48
+    lines with an untaken branch (line:untaken/total): 29:2/4 31:1/2 45:1/2
+dlaqr3         lines   14/14   branches    4/4   
+dlaqr5         lines  198/225  branches   97/124 
+    never executed lines: 54 55 56 57 58 59 99 100 101 102 104 105 106 107 155 156 157 158 265 266 267 368 369 395 396 397 399
+    lines with an untaken branch (line:untaken/total): 53:1/2 69:1/6 92:1/2 93:1/2 98:1/2 117:1/4 119:1/2 154:1/2 194:1/2 243:1/8 263:1/2 367:1/2 394:1/2
+dlahr2         lines   38/38   branches    6/8   
+    lines with an untaken branch (line:untaken/total): 39:1/2 100:1/2
+dlaqr2         lines  168/176  branches   87/102 
+    never executed lines: 66 121 122 221 278 279 292 293
+    lines with an untaken branch (line:untaken/total): 65:1/2 74:1/2 75:1/2 103:1/2 106:1/2 120:1/2 147:1/2 160:1/2 190:1/6 218:1/2 260:1/4 261:1/4 277:1/2 289:1/4 291:1/2
+dlaqr4         lines  136/174  branches   63/84  
+    never executed lines: 87 88 92 93 94 95 103 104 170 171 194 195 196 197 203 204 205 206 208 210 211 212 214 215 216 217 218 219 221 222 262 263 264 266 309 311 312 313
+    lines with an untaken branch (line:untaken/total): 86:1/2 91:1/2 102:1/2 122:1/2 152:1/4 154:1/2 169:1/2 193:1/2 202:1/2 261:1/2 295:1/2
+dlarfb         lines   34/35   branches   33/42  
+    never executed lines: 48
+    lines with an untaken branch (line:untaken/total): 46:2/6 47:3/8 51:2/4 63:1/2 70:1/2
+dlarft         lines   42/42   branches   24/32  
+    lines with an untaken branch (line:untaken/total): 82:3/6 84:2/4 85:1/4 89:2/4
+dlarfx         lines   32/52   branches   13/28  
+    never executed lines: 32 33 35 36 37 38 39 40 41 42 60 61 63 64 65 66 67 68 69 70
+    lines with an untaken branch (line:untaken/total): 27:1/2 31:1/2 34:1/2 44:1/2 59:1/2 62:1/2 72:1/2
+dlartg         lines   16/30   branches    6/12  
+    never executed lines: 30 31 32 34 35 36 45 46 47 48 49 50 51 52
+    lines with an untaken branch (line:untaken/total): 29:1/2 33:1/2 37:4/8
+dlasy2         lines  150/192  branches   60/82  
+    never executed lines: 70 71 72 73 74 75 78 79 80 82 83 84 103 104 125 126 140 141 149 150 162 163 164 205 206 207 208 216 217 218 219 256 257 266 267 274 275 276 277 278 279 280
+    lines with an untaken branch (line:untaken/total): 55:2/4 66:1/6 102:1/2 124:1/2 139:1/2 148:1/2 160:1/2 161:1/2 204:1/2 215:1/2 255:1/2 265:1/2 271:1/2 272:3/6 273:1/2
+dormqr         lines  116/168  branches   85/176 
+    never executed lines: 57 59 61 63 65 67 69 81 82 83 88 89 99 100 141 143 145 147 149 151 153 155 166 168 172 173 182 183 199 200 201 205 206 219 220 266 268 270 272 274 276 278 280 282 293 295 299 300 305 306 307 308
+    lines with an untaken branch (line:untaken/total): 55:1/2 56:3/6 58:4/6 60:1/2 62:1/2 64:2/4 66:1/2 68:1/2 71:1/2 73:3/6 76:5/8 87:1/2 97:1/4 98:1/2 138:1/2 139:1/2 140:3/6 142:4/6 144:1/2 146:1/2 148:2/4 150:1/2 152:1/2 154:3/4 159:1/2 165:1/2 167:1/2 171:3/6 178:1/4 179:1/2 187:1/4 194:5/8 204:1/2 212:1/4 218:1/2 241:1/2 263:1/2 264:1/2 265:3/6 267:4/6 269:1/2 271:1/2 273:3/6 275:3/6 277:1/2 279:1/2 281:3/4 286:1/2 292:1/2 294:1/2 298:3/6 304:1/2
+iparmq         lines   22/23   branches   18/22  
+    never executed lines: 52
+    lines with an untaken branch (line:untaken/total): 40:1/2 41:1/2 42:1/2 51:1/2
+lacpy          lines   22/26   branches   24/34  
+    never executed lines: 24 25 39 40
+    lines with an untaken branch (line:untaken/total): 23:1/2 38:1/2

@@ -1,0 +1,87 @@
+bench_vendor_gpu: NVIDIA A100-SXM4-40GB (sm_80, 108 SMs), CUDA runtime 12090, driver 13000, cuSOLVER 11.7.5, MAGMA none; kernel build bit; dgeev_eigvals_max_n (shared path) = 143; host threads 12
+all solvers eigenvalues only: Xgeev jobvl=jobvr=CUSOLVER_EIG_MODE_NOVECTOR; XsyevBatched jobz=NOVECTOR (symmetric part, upper bound only); magma_dgeev(MagmaNoVec, MagmaNoVec)
+(MAGMA rows: not in this build; build with -DBENCH_HAVE_MAGMA)
+
+== random (random), n = 32, 1000 matrices in the set ==
+  ours_kernel  S=1  batched  14400 matrices        1.28 us/matrix (min 1.28 max 1.28, 5 reps)  info!=0: 0  max err vs port 0.00e+00  set repeated cyclically; data resident
+  ours_e2e     S=1  batched  14400 matrices        3.43 us/matrix (min 3.42 max 3.43, 5 reps)  info!=0: 0  max err vs port 0.00e+00  set repeated cyclically; host API pageable
+  xgeev: single call 1687.6 us; timing 992 matrices per pass (budget 20 s)
+  xgeev        S=1  threads    992 matrices     1660.27 us/matrix (min 1660.27 max 1660.27, 1 rep)  info!=0: 0  max err vs port 3.04e-14  NOVECTOR; one handle+workspace+stream per lane; round robin; one host thread per lane
+  xgeev        S=4  threads    992 matrices      588.13 us/matrix (min 588.13 max 588.13, 1 rep)  info!=0: 0  max err vs port 3.04e-14  NOVECTOR; one handle+workspace+stream per lane; round robin; one host thread per lane
+  xgeev        S=8  threads    992 matrices      585.00 us/matrix (min 585.00 max 585.00, 1 rep)  info!=0: 0  max err vs port 3.04e-14  NOVECTOR; one handle+workspace+stream per lane; round robin; one host thread per lane
+  xgeev        S=16 threads    992 matrices      598.46 us/matrix (min 598.46 max 598.46, 1 rep)  info!=0: 0  max err vs port 3.04e-14  NOVECTOR; one handle+workspace+stream per lane; round robin; one host thread per lane
+  xgeev        S=4  serial     992 matrices     1666.25 us/matrix (min 1666.25 max 1666.25, 1 rep)  info!=0: 0  max err vs port 3.04e-14  NOVECTOR; one handle+workspace+stream per lane; round robin; one host thread for all lanes
+  xgeev        S=8  serial     992 matrices     1627.55 us/matrix (min 1627.55 max 1627.55, 1 rep)  info!=0: 0  max err vs port 3.04e-14  NOVECTOR; one handle+workspace+stream per lane; round robin; one host thread for all lanes
+  xgeev        S=16 serial     992 matrices     1628.45 us/matrix (min 1628.45 max 1628.45, 1 rep)  info!=0: 0  max err vs port 3.04e-14  NOVECTOR; one handle+workspace+stream per lane; round robin; one host thread for all lanes
+  syevbatched  S=1  batched  14400 matrices        1.05 us/matrix (min 1.05 max 1.06, 5 reps)  info!=0: 0  max err vs port 9.20e-15  SYMMETRIC part (A+A^T)/2: different problem; upper bound only; jobz=NOVECTOR; err checked on the first 64 matrices
+
+== random (random), n = 80, 1000 matrices in the set ==
+  ours_kernel  S=1  batched  14400 matrices       26.72 us/matrix (min 26.72 max 26.73, 5 reps)  info!=0: 0  max err vs port 0.00e+00  set repeated cyclically; data resident
+  ours_e2e     S=1  batched  14400 matrices       38.60 us/matrix (min 38.59 max 38.64, 5 reps)  info!=0: 0  max err vs port 0.00e+00  set repeated cyclically; host API pageable
+  xgeev: single call 17316.4 us; timing 992 matrices per pass (budget 20 s)
+  xgeev        S=1  threads    992 matrices    16723.51 us/matrix (min 16723.51 max 16723.51, 1 rep)  info!=0: 0  max err vs port 3.78e-14  NOVECTOR; one handle+workspace+stream per lane; round robin; one host thread per lane
+  xgeev        S=4  threads    992 matrices     6899.35 us/matrix (min 6899.35 max 6899.35, 1 rep)  info!=0: 0  max err vs port 3.78e-14  NOVECTOR; one handle+workspace+stream per lane; round robin; one host thread per lane
+  xgeev        S=8  threads    992 matrices     6389.45 us/matrix (min 6389.45 max 6389.45, 1 rep)  info!=0: 0  max err vs port 3.78e-14  NOVECTOR; one handle+workspace+stream per lane; round robin; one host thread per lane
+  xgeev        S=16 threads    992 matrices     6401.77 us/matrix (min 6401.77 max 6401.77, 1 rep)  info!=0: 0  max err vs port 3.78e-14  NOVECTOR; one handle+workspace+stream per lane; round robin; one host thread per lane
+  xgeev        S=4  serial     992 matrices    16615.16 us/matrix (min 16615.16 max 16615.16, 1 rep)  info!=0: 0  max err vs port 3.78e-14  NOVECTOR; one handle+workspace+stream per lane; round robin; one host thread for all lanes
+  xgeev        S=8  serial     992 matrices    16514.96 us/matrix (min 16514.96 max 16514.96, 1 rep)  info!=0: 0  max err vs port 3.78e-14  NOVECTOR; one handle+workspace+stream per lane; round robin; one host thread for all lanes
+  xgeev        S=16 serial     992 matrices    16454.13 us/matrix (min 16454.13 max 16454.13, 1 rep)  info!=0: 0  max err vs port 3.78e-14  NOVECTOR; one handle+workspace+stream per lane; round robin; one host thread for all lanes
+  syevbatched  S=1  batched  14400 matrices        9.45 us/matrix (min 9.44 max 9.45, 5 reps)  info!=0: 0  max err vs port 1.03e-14  SYMMETRIC part (A+A^T)/2: different problem; upper bound only; jobz=NOVECTOR; err checked on the first 64 matrices
+
+== random (random), n = 160, 1000 matrices in the set ==
+  ours_kernel  S=1  batched   4882 matrices      362.40 us/matrix (min 362.17 max 363.05, 5 reps)  info!=0: 0  max err vs port 0.00e+00  set repeated cyclically; data resident
+  ours_e2e     S=1  batched   4882 matrices      408.63 us/matrix (min 407.23 max 409.18, 5 reps)  info!=0: 0  max err vs port 0.00e+00  set repeated cyclically; host API pageable
+  xgeev: single call 33285.8 us; timing 592 matrices per pass (budget 20 s)
+  xgeev        S=1  threads    592 matrices    33684.58 us/matrix (min 33684.58 max 33684.58, 1 rep)  info!=0: 0  max err vs port 2.78e-14  NOVECTOR; one handle+workspace+stream per lane; round robin; one host thread per lane
+cuSOLVER error 7 in cusolverDnXgeev(h, params, CUSOLVER_EIG_MODE_NOVECTOR, CUSOLVER_EIG_MODE_NOVECTOR, n, CUDA_R_64F, d_a, n, CUDA_C_64F, d_w + (size_t)n * m, CUDA_R_64F, nullptr, 1, CUDA_R_64F, nullptr, 1, CUDA_R_64F, d_buf, wdev, h_buf.data(), whost, d_info + m) at bench/bench_vendor_gpu.cu:341
+  xgeev        S=4  threads    592 matrices         nan us/matrix (min nan max nan, 0 reps)  info!=0: 0  max err vs port nan  NOVECTOR; one handle+workspace+stream per lane; round robin; one host thread per lane; FAILED
+cuSOLVER error 7 in cusolverDnXgeev(h, params, CUSOLVER_EIG_MODE_NOVECTOR, CUSOLVER_EIG_MODE_NOVECTOR, n, CUDA_R_64F, d_a, n, CUDA_C_64F, d_w + (size_t)n * m, CUDA_R_64F, nullptr, 1, CUDA_R_64F, nullptr, 1, CUDA_R_64F, d_buf, wdev, h_buf.data(), whost, d_info + m) at bench/bench_vendor_gpu.cu:341
+  xgeev        S=8  threads    592 matrices         nan us/matrix (min nan max nan, 0 reps)  info!=0: 0  max err vs port nan  NOVECTOR; one handle+workspace+stream per lane; round robin; one host thread per lane; FAILED
+cuSOLVER error 7 in cusolverDnXgeev(h, params, CUSOLVER_EIG_MODE_NOVECTOR, CUSOLVER_EIG_MODE_NOVECTOR, n, CUDA_R_64F, d_a, n, CUDA_C_64F, d_w + (size_t)n * m, CUDA_R_64F, nullptr, 1, CUDA_R_64F, nullptr, 1, CUDA_R_64F, d_buf, wdev, h_buf.data(), whost, d_info + m) at bench/bench_vendor_gpu.cu:341
+  xgeev        S=16 threads    592 matrices         nan us/matrix (min nan max nan, 0 reps)  info!=0: 0  max err vs port nan  NOVECTOR; one handle+workspace+stream per lane; round robin; one host thread per lane; FAILED
+  xgeev        S=4  serial     592 matrices    33729.09 us/matrix (min 33729.09 max 33729.09, 1 rep)  info!=0: 0  max err vs port 2.78e-14  NOVECTOR; one handle+workspace+stream per lane; round robin; one host thread for all lanes
+  xgeev        S=8  serial     592 matrices    33811.75 us/matrix (min 33811.75 max 33811.75, 1 rep)  info!=0: 0  max err vs port 2.78e-14  NOVECTOR; one handle+workspace+stream per lane; round robin; one host thread for all lanes
+  xgeev        S=16 serial     592 matrices    33643.06 us/matrix (min 33643.06 max 33643.06, 1 rep)  info!=0: 0  max err vs port 2.78e-14  NOVECTOR; one handle+workspace+stream per lane; round robin; one host thread for all lanes
+  syevbatched  S=1  batched   7324 matrices       54.35 us/matrix (min 54.34 max 54.35, 5 reps)  info!=0: 0  max err vs port 1.91e-14  SYMMETRIC part (A+A^T)/2: different problem; upper bound only; jobz=NOVECTOR; err checked on the first 64 matrices
+
+== dpr1 (dpr1), n = 32, 1000 matrices in the set ==
+  ours_kernel  S=1  batched  14400 matrices        1.31 us/matrix (min 1.31 max 1.31, 5 reps)  info!=0: 0  max err vs port 0.00e+00  set repeated cyclically; data resident
+  ours_e2e     S=1  batched  14400 matrices        3.45 us/matrix (min 3.44 max 3.46, 5 reps)  info!=0: 0  max err vs port 0.00e+00  set repeated cyclically; host API pageable
+  xgeev: single call 1858.0 us; timing 992 matrices per pass (budget 20 s)
+  xgeev        S=1  threads    992 matrices     1840.28 us/matrix (min 1840.28 max 1840.28, 1 rep)  info!=0: 0  max err vs port 1.76e-14  NOVECTOR; one handle+workspace+stream per lane; round robin; one host thread per lane
+  xgeev        S=4  threads    992 matrices      731.01 us/matrix (min 731.01 max 731.01, 1 rep)  info!=0: 0  max err vs port 1.76e-14  NOVECTOR; one handle+workspace+stream per lane; round robin; one host thread per lane
+  xgeev        S=8  threads    992 matrices      786.82 us/matrix (min 786.82 max 786.82, 1 rep)  info!=0: 0  max err vs port 1.76e-14  NOVECTOR; one handle+workspace+stream per lane; round robin; one host thread per lane
+  xgeev        S=16 threads    992 matrices      801.42 us/matrix (min 801.42 max 801.42, 1 rep)  info!=0: 0  max err vs port 1.76e-14  NOVECTOR; one handle+workspace+stream per lane; round robin; one host thread per lane
+  xgeev        S=4  serial     992 matrices     1809.34 us/matrix (min 1809.34 max 1809.34, 1 rep)  info!=0: 0  max err vs port 1.76e-14  NOVECTOR; one handle+workspace+stream per lane; round robin; one host thread for all lanes
+  xgeev        S=8  serial     992 matrices     1842.93 us/matrix (min 1842.93 max 1842.93, 1 rep)  info!=0: 0  max err vs port 1.76e-14  NOVECTOR; one handle+workspace+stream per lane; round robin; one host thread for all lanes
+  xgeev        S=16 serial     992 matrices     1833.59 us/matrix (min 1833.59 max 1833.59, 1 rep)  info!=0: 0  max err vs port 1.76e-14  NOVECTOR; one handle+workspace+stream per lane; round robin; one host thread for all lanes
+  syevbatched  S=1  batched  14400 matrices        1.08 us/matrix (min 1.08 max 1.08, 5 reps)  info!=0: 0  max err vs port 1.62e-15  SYMMETRIC part (A+A^T)/2: different problem; upper bound only; jobz=NOVECTOR; err checked on the first 64 matrices
+
+== dpr1 (dpr1), n = 80, 1000 matrices in the set ==
+  ours_kernel  S=1  batched  14400 matrices       25.40 us/matrix (min 25.39 max 25.41, 5 reps)  info!=0: 0  max err vs port 0.00e+00  set repeated cyclically; data resident
+  ours_e2e     S=1  batched  14400 matrices       37.09 us/matrix (min 37.07 max 37.21, 5 reps)  info!=0: 0  max err vs port 0.00e+00  set repeated cyclically; host API pageable
+  xgeev: single call 13447.7 us; timing 992 matrices per pass (budget 20 s)
+  xgeev        S=1  threads    992 matrices    13296.53 us/matrix (min 13296.53 max 13296.53, 1 rep)  info!=0: 0  max err vs port 5.57e-14  NOVECTOR; one handle+workspace+stream per lane; round robin; one host thread per lane
+  xgeev        S=4  threads    992 matrices     5502.25 us/matrix (min 5502.25 max 5502.25, 1 rep)  info!=0: 0  max err vs port 5.57e-14  NOVECTOR; one handle+workspace+stream per lane; round robin; one host thread per lane
+  xgeev        S=8  threads    992 matrices     4923.66 us/matrix (min 4923.66 max 4923.66, 1 rep)  info!=0: 0  max err vs port 5.57e-14  NOVECTOR; one handle+workspace+stream per lane; round robin; one host thread per lane
+  xgeev        S=16 threads    992 matrices     5016.79 us/matrix (min 5016.79 max 5016.79, 1 rep)  info!=0: 0  max err vs port 5.57e-14  NOVECTOR; one handle+workspace+stream per lane; round robin; one host thread per lane
+  xgeev        S=4  serial     992 matrices    13120.24 us/matrix (min 13120.24 max 13120.24, 1 rep)  info!=0: 0  max err vs port 5.57e-14  NOVECTOR; one handle+workspace+stream per lane; round robin; one host thread for all lanes
+  xgeev        S=8  serial     992 matrices    13211.43 us/matrix (min 13211.43 max 13211.43, 1 rep)  info!=0: 0  max err vs port 5.57e-14  NOVECTOR; one handle+workspace+stream per lane; round robin; one host thread for all lanes
+  xgeev        S=16 serial     992 matrices    13167.07 us/matrix (min 13167.07 max 13167.07, 1 rep)  info!=0: 0  max err vs port 5.57e-14  NOVECTOR; one handle+workspace+stream per lane; round robin; one host thread for all lanes
+  syevbatched  S=1  batched  14400 matrices        9.73 us/matrix (min 9.72 max 9.73, 5 reps)  info!=0: 0  max err vs port 1.50e-15  SYMMETRIC part (A+A^T)/2: different problem; upper bound only; jobz=NOVECTOR; err checked on the first 64 matrices
+
+== dpr1 (dpr1), n = 160, 1000 matrices in the set ==
+  ours_kernel  S=1  batched   4882 matrices      355.14 us/matrix (min 355.06 max 355.89, 5 reps)  info!=0: 0  max err vs port 0.00e+00  set repeated cyclically; data resident
+  ours_e2e     S=1  batched   4882 matrices      401.98 us/matrix (min 401.02 max 402.66, 5 reps)  info!=0: 0  max err vs port 0.00e+00  set repeated cyclically; host API pageable
+  xgeev: single call 26647.7 us; timing 736 matrices per pass (budget 20 s)
+  xgeev        S=1  threads    736 matrices    27392.16 us/matrix (min 27392.16 max 27392.16, 1 rep)  info!=0: 0  max err vs port 6.13e-14  NOVECTOR; one handle+workspace+stream per lane; round robin; one host thread per lane
+cuSOLVER error 7 in cusolverDnXgeev(h, params, CUSOLVER_EIG_MODE_NOVECTOR, CUSOLVER_EIG_MODE_NOVECTOR, n, CUDA_R_64F, d_a, n, CUDA_C_64F, d_w + (size_t)n * m, CUDA_R_64F, nullptr, 1, CUDA_R_64F, nullptr, 1, CUDA_R_64F, d_buf, wdev, h_buf.data(), whost, d_info + m) at bench/bench_vendor_gpu.cu:341
+  xgeev        S=4  threads    736 matrices         nan us/matrix (min nan max nan, 0 reps)  info!=0: 0  max err vs port nan  NOVECTOR; one handle+workspace+stream per lane; round robin; one host thread per lane; FAILED
+cuSOLVER error 7 in cusolverDnXgeev(h, params, CUSOLVER_EIG_MODE_NOVECTOR, CUSOLVER_EIG_MODE_NOVECTOR, n, CUDA_R_64F, d_a, n, CUDA_C_64F, d_w + (size_t)n * m, CUDA_R_64F, nullptr, 1, CUDA_R_64F, nullptr, 1, CUDA_R_64F, d_buf, wdev, h_buf.data(), whost, d_info + m) at bench/bench_vendor_gpu.cu:341
+  xgeev        S=8  threads    736 matrices         nan us/matrix (min nan max nan, 0 reps)  info!=0: 0  max err vs port nan  NOVECTOR; one handle+workspace+stream per lane; round robin; one host thread per lane; FAILED
+cuSOLVER error 7 in cusolverDnXgeev(h, params, CUSOLVER_EIG_MODE_NOVECTOR, CUSOLVER_EIG_MODE_NOVECTOR, n, CUDA_R_64F, d_a, n, CUDA_C_64F, d_w + (size_t)n * m, CUDA_R_64F, nullptr, 1, CUDA_R_64F, nullptr, 1, CUDA_R_64F, d_buf, wdev, h_buf.data(), whost, d_info + m) at bench/bench_vendor_gpu.cu:341
+  xgeev        S=16 threads    736 matrices         nan us/matrix (min nan max nan, 0 reps)  info!=0: 0  max err vs port nan  NOVECTOR; one handle+workspace+stream per lane; round robin; one host thread per lane; FAILED
+  xgeev        S=4  serial     736 matrices    27490.38 us/matrix (min 27490.38 max 27490.38, 1 rep)  info!=0: 0  max err vs port 6.13e-14  NOVECTOR; one handle+workspace+stream per lane; round robin; one host thread for all lanes
+  xgeev        S=8  serial     736 matrices    27601.18 us/matrix (min 27601.18 max 27601.18, 1 rep)  info!=0: 0  max err vs port 6.13e-14  NOVECTOR; one handle+workspace+stream per lane; round robin; one host thread for all lanes
+  xgeev        S=16 serial     736 matrices    27539.08 us/matrix (min 27539.08 max 27539.08, 1 rep)  info!=0: 0  max err vs port 6.13e-14  NOVECTOR; one handle+workspace+stream per lane; round robin; one host thread for all lanes
+  syevbatched  S=1  batched   7324 matrices       55.08 us/matrix (min 55.07 max 55.09, 5 reps)  info!=0: 0  max err vs port 1.56e-15  SYMMETRIC part (A+A^T)/2: different problem; upper bound only; jobz=NOVECTOR; err checked on the first 64 matrices

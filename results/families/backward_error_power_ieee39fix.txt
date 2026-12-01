@@ -1,0 +1,7 @@
+﻿data\families\power_ieee39fix.bin: n=190, 1000 matrices, sample 5; info!=0 in file: 0
+  matrix 0: ||A||_F=2.219e+05, max eta/(n u): GPU 0.001, numpy dgeev 0.001
+  matrix 249: ||A||_F=2.210e+05, max eta/(n u): GPU 0.000, numpy dgeev 0.001
+  matrix 499: ||A||_F=2.215e+05, max eta/(n u): GPU 0.000, numpy dgeev 0.001
+  matrix 749: ||A||_F=2.215e+05, max eta/(n u): GPU 0.000, numpy dgeev 0.000
+  matrix 999: ||A||_F=2.215e+05, max eta/(n u): GPU 0.000, numpy dgeev 0.000
+SUMMARY backward error eta/(n u): GPU max 0.001 median 0.000; numpy dgeev max 0.001 median 0.001

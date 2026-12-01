@@ -1,0 +1,8 @@
+bench_families dense: power_ieee14, n=62, 1000 matrices; GPU NVIDIA A100-SXM4-40GB; kernel build: bit (--fmad=false)
+  GPU vs CPU port (this binary): bit-identical 1000 / 1000
+  info flags: info=0: 1000;  not converged/failed: 0
+  GPU vs MinGW CPU port (g++ -ffp-contract=off): bit-identical 1000 / 1000
+  GPU vs reference LAPACK DGEEV: bit-identical 1000 / 1000; max matched |dlambda| / max|lambda| over the differing matrices: 0
+  timing on 14400 matrices (file repeated cyclically), median of 5 (CPU: 3) runs, microseconds per matrix:
+    (host: 12 hardware threads)
+    GPU kernel only 7.04 (min 7.03, max 7.41);  GPU end to end (pinned) 10.28;  CPU port, all threads: 94.63

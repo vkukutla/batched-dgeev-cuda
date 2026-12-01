@@ -1,0 +1,9 @@
+gen,n,matrices,variant,us_per_matrix_median,us_min,us_max,variant_over_port,bitequal_port
+random_normal,80,357,port,2144.19,2141.80,2147.44,1.0000,-1
+random_normal,80,357,fpipe,2394.42,2392.75,2398.80,1.1167,357
+random_normal,80,357,fpipe_hrd,2395.44,2393.01,2397.91,1.1172,-1
+random_normal,80,357,fdgeev,3526.66,3522.84,3527.52,1.6448,0
+random_normal,128,95,port,8067.75,8063.79,8081.03,1.0000,-1
+random_normal,128,95,fpipe,8663.02,8659.06,8676.80,1.0738,95
+random_normal,128,95,fpipe_hrd,8660.13,8643.97,8667.10,1.0734,-1
+random_normal,128,95,fdgeev,10320.28,10316.91,10329.76,1.2792,0

@@ -1,0 +1,38 @@
+﻿multi-GPU test: 1 visible CUDA device(s); virtual devices all map to device 0
+edges: done
+mixed: done
+hard7: done (info>0 seen so far: 892)
+stress: 30 trials done
+big: generating 14,400 80x80 DPR1 matrices ...
+big: CPU reference done (0 of 14400 matrices with info != 0)
+  multi  G=1 cnt=    1     46.8 ms  46773.4 us/matrix  chunks/device 1
+  multi  G=1 cnt=    7     50.9 ms  7270.7 us/matrix  chunks/device 1
+  multi  G=1 cnt=  100     76.8 ms   767.9 us/matrix  chunks/device 1
+  multi  G=1 cnt= 7260    869.1 ms   119.7 us/matrix  chunks/device 4
+  multi  G=1 cnt=14400   1155.7 ms    80.3 us/matrix  chunks/device 8
+  multi  G=2 cnt=    1     11.3 ms  11294.0 us/matrix  chunks/device 1,0
+  multi  G=2 cnt=    7     11.3 ms  1615.5 us/matrix  chunks/device 1,0
+  multi  G=2 cnt=  100     26.6 ms   266.1 us/matrix  chunks/device 1,1
+  multi  G=2 cnt= 7260    638.0 ms    87.9 us/matrix  chunks/device 5,6
+  multi  G=2 cnt=14400   1221.1 ms    84.8 us/matrix  chunks/device 7,8
+  multi  G=4 cnt=    1     11.1 ms  11112.3 us/matrix  chunks/device 0,1,0,0
+  multi  G=4 cnt=    7     11.0 ms  1570.9 us/matrix  chunks/device 0,1,0,0
+  multi  G=4 cnt=  100     27.9 ms   278.7 us/matrix  chunks/device 1,0,1,0
+  multi  G=4 cnt= 7260    656.7 ms    90.5 us/matrix  chunks/device 4,4,5,4
+  multi  G=4 cnt=14400   1270.0 ms    88.2 us/matrix  chunks/device 5,6,5,6
+  multi  G=8 cnt=    1     10.6 ms  10632.5 us/matrix  chunks/device 1,0,0,0,0,0,0,0
+  multi  G=8 cnt=    7     11.1 ms  1586.9 us/matrix  chunks/device 0,1,0,0,0,0,0,0
+  multi  G=8 cnt=  100     26.0 ms   260.0 us/matrix  chunks/device 1,1,0,0,0,0,0,0
+  multi  G=8 cnt= 7260    696.2 ms    95.9 us/matrix  chunks/device 3,3,3,3,4,2,4,2
+  multi  G=8 cnt=14400   1281.2 ms    89.0 us/matrix  chunks/device 5,5,5,2,6,5,3,4
+  hybrid G=0 cnt=  100     14.1 ms   141.1 us/matrix  cpu 100 (18 threads) gpu 0
+  hybrid G=1 cnt=  100     27.4 ms   274.3 us/matrix  cpu 2 (18 threads) gpu 98
+  hybrid G=2 cnt=  100     26.4 ms   263.8 us/matrix  cpu 3 (18 threads) gpu 97
+  hybrid G=0 cnt= 7260    781.6 ms   107.7 us/matrix  cpu 7260 (18 threads) gpu 0
+  hybrid G=1 cnt= 7260    374.7 ms    51.6 us/matrix  cpu 3175 (18 threads) gpu 4085
+  hybrid G=2 cnt= 7260    387.0 ms    53.3 us/matrix  cpu 3155 (18 threads) gpu 4105
+  hybrid G=0 cnt=14400   1571.3 ms   109.1 us/matrix  cpu 14400 (18 threads) gpu 0
+  hybrid G=1 cnt=14400    900.5 ms    62.5 us/matrix  cpu 7107 (18 threads) gpu 7293
+  hybrid G=2 cnt=14400    842.2 ms    58.5 us/matrix  cpu 5450 (18 threads) gpu 8950
+1017 checks, 1000 runs, 1675 info>0 and 5654 info=-4 matrices seen, 0 FAILURES
+PASS

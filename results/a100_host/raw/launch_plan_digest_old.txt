@@ -1,0 +1,74 @@
+FAIL n=8 B=3000 storage=0: blocks_per_launch 1048576 is not a multiple of 3456 resident
+digest n=8 B=3000 storage=0 4a2a9a9a44442d86 info_nonzero=66
+FAIL n=8 B=3000 storage=1: blocks_per_launch 1048576 is not a multiple of 3456 resident
+digest n=8 B=3000 storage=1 4a2a9a9a44442d86 info_nonzero=66
+FAIL n=8 B=3000 storage=2: blocks_per_launch 330464 is not a multiple of 2160 resident
+digest n=8 B=3000 storage=2 4a2a9a9a44442d86 info_nonzero=66
+FAIL n=16 B=700 storage=0: blocks_per_launch 1048576 is not a multiple of 3456 resident
+digest n=16 B=700 storage=0 3370cef372f281e9 info_nonzero=14
+FAIL n=16 B=700 storage=1: blocks_per_launch 1048576 is not a multiple of 3456 resident
+digest n=16 B=700 storage=1 3370cef372f281e9 info_nonzero=14
+FAIL n=16 B=700 storage=2: blocks_per_launch 71887 is not a multiple of 648 resident
+digest n=16 B=700 storage=2 3370cef372f281e9 info_nonzero=14
+FAIL n=48 B=1000 storage=0: blocks_per_launch 62500 is not a multiple of 864 resident
+digest n=48 B=1000 storage=0 e68f7ae3e0c41435 info_nonzero=22
+FAIL n=48 B=1000 storage=1: blocks_per_launch 62500 is not a multiple of 864 resident
+digest n=48 B=1000 storage=1 e68f7ae3e0c41435 info_nonzero=22
+FAIL n=48 B=1000 storage=2: blocks_per_launch 6357 is not a multiple of 2160 resident
+digest n=48 B=1000 storage=2 e68f7ae3e0c41435 info_nonzero=22
+FAIL n=80 B=1000 storage=0: blocks_per_launch 5062 is not a multiple of 324 resident
+digest n=80 B=1000 storage=0 4b54db31580d99e9 info_nonzero=36
+FAIL n=80 B=1000 storage=1: blocks_per_launch 5062 is not a multiple of 324 resident
+digest n=80 B=1000 storage=1 4b54db31580d99e9 info_nonzero=36
+note n=80 storage=2: blocks_per_launch 2018 below one wave (2160 resident): scratch cap or display timeout
+digest n=80 B=1000 storage=2 4b54db31580d99e9 info_nonzero=36
+FAIL n=80 B=4000 storage=0: blocks_per_launch 5062 is not a multiple of 324 resident
+digest n=80 B=4000 storage=0 71cc7e4ad347e573 info_nonzero=144
+FAIL n=80 B=4000 storage=1: blocks_per_launch 5062 is not a multiple of 324 resident
+digest n=80 B=4000 storage=1 71cc7e4ad347e573 info_nonzero=144
+note n=80 storage=2: blocks_per_launch 2018 below one wave (2160 resident): scratch cap or display timeout
+digest n=80 B=4000 storage=2 71cc7e4ad347e573 info_nonzero=144
+FAIL n=111 B=1500 storage=0: blocks_per_launch 941 is not a multiple of 648 resident
+digest n=111 B=1500 storage=0 ce7ac3898c140b90 info_nonzero=54
+FAIL n=111 B=1500 storage=1: blocks_per_launch 631 is not a multiple of 108 resident
+digest n=111 B=1500 storage=1 ce7ac3898c140b90 info_nonzero=54
+FAIL n=111 B=1500 storage=2: blocks_per_launch 941 is not a multiple of 648 resident
+digest n=111 B=1500 storage=2 ce7ac3898c140b90 info_nonzero=54
+FAIL n=128 B=1 storage=0: blocks_per_launch 411 is not a multiple of 108 resident
+digest n=128 B=1 storage=0 71e590d0a4904a07 info_nonzero=0
+FAIL n=128 B=1 storage=1: blocks_per_launch 411 is not a multiple of 108 resident
+digest n=128 B=1 storage=1 71e590d0a4904a07 info_nonzero=0
+FAIL n=128 B=1 storage=2: blocks_per_launch 665 is not a multiple of 648 resident
+digest n=128 B=1 storage=2 71e590d0a4904a07 info_nonzero=0
+FAIL n=128 B=700 storage=0: blocks_per_launch 665 is not a multiple of 648 resident
+digest n=128 B=700 storage=0 694c97337b691925 info_nonzero=24
+FAIL n=128 B=700 storage=1: blocks_per_launch 411 is not a multiple of 108 resident
+digest n=128 B=700 storage=1 694c97337b691925 info_nonzero=24
+FAIL n=128 B=700 storage=2: blocks_per_launch 665 is not a multiple of 648 resident
+digest n=128 B=700 storage=2 694c97337b691925 info_nonzero=24
+FAIL n=128 B=1400 storage=0: blocks_per_launch 665 is not a multiple of 648 resident
+digest n=128 B=1400 storage=0 291160674a667a45 info_nonzero=50
+FAIL n=128 B=1400 storage=1: blocks_per_launch 411 is not a multiple of 108 resident
+digest n=128 B=1400 storage=1 291160674a667a45 info_nonzero=50
+FAIL n=128 B=1400 storage=2: blocks_per_launch 665 is not a multiple of 648 resident
+digest n=128 B=1400 storage=2 291160674a667a45 info_nonzero=50
+FAIL n=128 B=2000 storage=0: blocks_per_launch 665 is not a multiple of 648 resident
+digest n=128 B=2000 storage=0 b409bf514ec84d04 info_nonzero=72
+FAIL n=128 B=2000 storage=1: blocks_per_launch 411 is not a multiple of 108 resident
+digest n=128 B=2000 storage=1 b409bf514ec84d04 info_nonzero=72
+FAIL n=128 B=2000 storage=2: blocks_per_launch 665 is not a multiple of 648 resident
+digest n=128 B=2000 storage=2 b409bf514ec84d04 info_nonzero=72
+note n=200 storage=0: blocks_per_launch 193 below one wave (540 resident): scratch cap or display timeout
+digest n=200 B=700 storage=0 34d4f7d9805550d4 info_nonzero=24
+note n=200 storage=2: blocks_per_launch 193 below one wave (540 resident): scratch cap or display timeout
+digest n=200 B=700 storage=2 34d4f7d9805550d4 info_nonzero=24
+note n=200 storage=0: blocks_per_launch 193 below one wave (540 resident): scratch cap or display timeout
+digest n=200 B=1300 storage=0 88304abdc576f8aa info_nonzero=46
+note n=200 storage=2: blocks_per_launch 193 below one wave (540 resident): scratch cap or display timeout
+digest n=200 B=1300 storage=2 88304abdc576f8aa info_nonzero=46
+note n=400 storage=0: blocks_per_launch 108 below one wave (324 resident): scratch cap or display timeout
+digest n=400 B=60 storage=0 1114f6cecd1346b6 info_nonzero=2
+note n=400 storage=2: blocks_per_launch 108 below one wave (324 resident): scratch cap or display timeout
+digest n=400 B=60 storage=2 1114f6cecd1346b6 info_nonzero=2
+216 checks, 28 FAILURES
+FAIL

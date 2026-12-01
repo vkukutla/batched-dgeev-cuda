@@ -1,0 +1,72 @@
+﻿test_ea_rigor on NVIDIA GeForce RTX 4070 SUPER
+
+family                              count    acc    st1    st2 | bound_med bound_max |  berr_med | swmed |  reals
+cluster                                96     95      1      0 |  1.25e-13  1.39e-10 |  6.21e-11 |    24 |     48
+cluster_c4_w1e-03                      24     23      1      0 |  1.25e-13  8.91e-13 |  2.12e-13 |    16 |     10
+cluster_c4_w1e-06                      24     24      0      0 |  1.34e-13  1.38e-10 |  2.42e-10 |    24 |     14
+cluster_c8_w1e-04                      24     24      0      0 |  1.32e-13  1.38e-10 |  2.20e-12 |    26 |     12
+cluster_c8_w1e-08                      24     24      0      0 |  1.35e-13  1.39e-10 |  2.40e-08 |    40 |     12
+coalesce                              288     29    259      0 |  5.88e-12  1.08e-09 |  2.04e-15 |    64 |    135
+coalesce_cplx_e1e-02                   24     12     12      0 |  3.46e-12  8.02e-11 |  2.11e-15 |    64 |     44
+coalesce_cplx_e1e-04                   24      1     23      0 |  1.82e-11  1.82e-11 |  2.68e-15 |    64 |      2
+coalesce_cplx_e1e-06                   24      0     24      0 |  0.00e+00  0.00e+00 |  0.00e+00 |    64 |      0
+coalesce_cplx_e1e-08                   24      0     24      0 |  0.00e+00  0.00e+00 |  0.00e+00 |    64 |      0
+coalesce_cplx_e1e-10                   24      0     24      0 |  0.00e+00  0.00e+00 |  0.00e+00 |    64 |      0
+coalesce_cplx_e1e-12                   24      0     24      0 |  0.00e+00  0.00e+00 |  0.00e+00 |    64 |      0
+coalesce_real_e1e-02                   24     13     11      0 |  3.75e-12  1.03e-10 |  2.03e-15 |    61 |     77
+coalesce_real_e1e-04                   24      3     21      0 |  8.17e-11  1.08e-09 |  2.04e-15 |    64 |     12
+coalesce_real_e1e-06                   24      0     24      0 |  0.00e+00  0.00e+00 |  0.00e+00 |    64 |      0
+coalesce_real_e1e-08                   24      0     24      0 |  0.00e+00  0.00e+00 |  0.00e+00 |    64 |      0
+coalesce_real_e1e-10                   24      0     24      0 |  0.00e+00  0.00e+00 |  0.00e+00 |    64 |      0
+coalesce_real_e1e-12                   24      0     24      0 |  0.00e+00  0.00e+00 |  0.00e+00 |    64 |      0
+dup                                     6      0      6      0 |  0.00e+00  0.00e+00 |  0.00e+00 |    64 |      0
+dup_poles                               6      0      6      0 |  0.00e+00  0.00e+00 |  0.00e+00 |    64 |      0
+heavy                                  48     48      0      0 |  3.34e-13  4.87e-11 |  8.90e-11 |    11 |    336
+heavy_tail                             48     48      0      0 |  3.34e-13  4.87e-11 |  8.90e-11 |    11 |    336
+nearmult                              240      0    240      0 |  0.00e+00  0.00e+00 |  0.00e+00 |    64 |      0
+nearmult_k2_e1e-03                     24      0     24      0 |  0.00e+00  0.00e+00 |  0.00e+00 |    64 |      0
+nearmult_k2_e1e-05                     24      0     24      0 |  0.00e+00  0.00e+00 |  0.00e+00 |    64 |      0
+nearmult_k2_e1e-07                     24      0     24      0 |  0.00e+00  0.00e+00 |  0.00e+00 |    64 |      0
+nearmult_k2_e1e-09                     24      0     24      0 |  0.00e+00  0.00e+00 |  0.00e+00 |    64 |      0
+nearmult_k2_e1e-11                     24      0     24      0 |  0.00e+00  0.00e+00 |  0.00e+00 |    64 |      0
+nearmult_k3_e1e-03                     24      0     24      0 |  0.00e+00  0.00e+00 |  0.00e+00 |    64 |      0
+nearmult_k3_e1e-05                     24      0     24      0 |  0.00e+00  0.00e+00 |  0.00e+00 |    64 |      0
+nearmult_k3_e1e-07                     24      0     24      0 |  0.00e+00  0.00e+00 |  0.00e+00 |    64 |      0
+nearmult_k3_e1e-09                     24      0     24      0 |  0.00e+00  0.00e+00 |  0.00e+00 |    64 |      0
+nearmult_k3_e1e-11                     24      0     24      0 |  0.00e+00  0.00e+00 |  0.00e+00 |    64 |      0
+realspd                                24     24      0      0 |  4.42e-14  2.50e-13 |  1.38e-12 |    14 |   1032
+smalld                                240    240      0      0 |  6.36e-13  3.01e-11 |  5.19e-15 |    12 |   2382
+smalld_D1e+00_s1e+00                   24     24      0      0 |  6.16e-13  1.23e-11 |  4.11e-15 |    12 |    228
+smalld_D1e+00_s1e-02                   24     24      0      0 |  6.04e-15  1.21e-13 |  2.39e-14 |    10 |    258
+smalld_D1e-01_s1e+00                   24     24      0      0 |  9.83e-13  1.80e-11 |  4.41e-15 |    13 |    238
+smalld_D1e-01_s1e-02                   24     24      0      0 |  1.49e-13  1.92e-11 |  5.05e-15 |    11 |    214
+smalld_D1e-02_s1e+00                   24     24      0      0 |  1.10e-12  1.74e-11 |  4.87e-15 |    12 |    244
+smalld_D1e-02_s1e-02                   24     24      0      0 |  6.22e-13  1.24e-11 |  4.16e-15 |    12 |    228
+smalld_D1e-03_s1e+00                   24     24      0      0 |  1.13e-12  3.01e-11 |  4.05e-15 |    13 |    244
+smalld_D1e-03_s1e-02                   24     24      0      0 |  9.83e-13  1.79e-11 |  4.35e-15 |    13 |    238
+smalld_D1e-04_s1e+00                   24     24      0      0 |  1.14e-12  2.02e-11 |  6.12e-15 |    13 |    246
+smalld_D1e-04_s1e-02                   24     24      0      0 |  1.12e-12  1.74e-11 |  4.88e-15 |    12 |    244
+zero0                                 144      6    138      0 |  5.53e+00  8.55e+01 |  2.20e-15 |    64 |     24
+zero0_pair_1e-11                       24      0     24      0 |  0.00e+00  0.00e+00 |  0.00e+00 |    64 |      0
+zero0_pair_1e-14                       24      0     24      0 |  0.00e+00  0.00e+00 |  0.00e+00 |    64 |      0
+zero0_pair_1e-8                        24      0     24      0 |  0.00e+00  0.00e+00 |  0.00e+00 |    64 |      0
+zero0_real_1e-11                       24      2     22      0 |  1.81e-01  1.81e-01 |  2.27e-15 |    64 |      8
+zero0_real_1e-14                       24      3     21      0 |  3.29e+01  8.55e+01 |  2.20e-15 |    64 |     12
+zero0_real_1e-8                        24      1     23      0 |  2.96e-06  2.96e-06 |  2.07e-15 |    64 |      4
+
+total 1086 matrices: 442 accepted; naturally flagged status 2: 0
+worst certified-inclusion ratio dist/(R + dense bound) = 0.0551 (smalld_D1e-03_s1e+00)
+perturbed outputs (certify-only), per relative perturbation:
+  delta 1e-13: certified 442, rejected (status 2) 0
+  delta 1e-10: certified 431, rejected (status 2) 11
+  delta 1e-07: certified 394, rejected (status 2) 48
+  delta 1e-05: certified 345, rejected (status 2) 97
+  delta 1e-03: certified 156, rejected (status 2) 286
+  certified-but-wrong (outside radius + dense bound): 0
+controls with the original zeros on a modified problem: D -> -D rejected 442 of 442
+  r -> r (1 + 1e-12): rejected 0 of 442, certified-but-wrong 0
+  r -> r (1 + 1e-09): rejected 0 of 442, certified-but-wrong 0
+  r -> r (1 + 1e-06): rejected 4 of 442, certified-but-wrong 0
+  r -> r (1 + 1e-03): rejected 35 of 442, certified-but-wrong 0
+driver routes: EA 442, status1 644, status2 0, small D 0, invalid 0
+test_ea_rigor: 13328 checks, 0 failures -> PASS

@@ -1,0 +1,13 @@
+compiler: g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+reference variant: ref_O2_contractoff (TOTAL 5262bf90d9da9b33 over 4697 matrices)
+NEG_O2_native_contractfast       -O2 -march=native -ffp-contract=fast DIFFERENT (first differing byte: 713)  4e112c9ccd4ad231
+NEG_O3_native_fastmath           -O3 -march=native -ffast-math  DIFFERENT (first differing byte: 713)  dd53d8fe3c99b5d6
+O0_contractoff                   -O0 -ffp-contract=off          IDENTICAL  5262bf90d9da9b33
+O1_contractoff                   -O1 -ffp-contract=off          IDENTICAL  5262bf90d9da9b33
+O2_default_contract_nomarch      -O2                            IDENTICAL  5262bf90d9da9b33
+O2_novec_contractoff             -O2 -fno-tree-vectorize -ffp-contract=off IDENTICAL  5262bf90d9da9b33
+O2_unroll_contractoff            -O2 -funroll-loops -ffp-contract=off IDENTICAL  5262bf90d9da9b33
+O3_contractoff                   -O3 -ffp-contract=off          IDENTICAL  5262bf90d9da9b33
+O3_native_contractoff            -O3 -march=native -ffp-contract=off IDENTICAL  5262bf90d9da9b33
+Os_contractoff                   -Os -ffp-contract=off          IDENTICAL  5262bf90d9da9b33
+ref_O2_contractoff               -O2 -ffp-contract=off          IDENTICAL  5262bf90d9da9b33

@@ -1,0 +1,4 @@
+cpu_ref_bench (MinGW g++ -O2 -ffp-contract=off): /work/batched-dgeev-cuda/build/cloud/n80_dpr1.bin n=80 batch=14400 threads=12
+CPU[mingw] 1 thread, burst (1000 matrices): median 1988.1 us/matrix (min 1952.5 max 1994.0)
+CPU[mingw] 12 threads, burst (rest 4 s, 14400 matrices): median 276.4 us/matrix (min 276.0 max 276.6)
+CPU[mingw] 12 threads, sustained (8 passes, 30 s): median 276.3 us/matrix (first 280.0 last 276.0 min 276.0 max 280.0)

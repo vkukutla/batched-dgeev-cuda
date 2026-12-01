@@ -1,0 +1,1020 @@
+Note: switching to '1a0c2ff6daf1068c65529ec04c2c046177847869'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+Tines commit: a718f2c67e9e77059ccf39558846f69e18fa9737
+Kokkos: 3.7.02 (1a0c2ff6daf1068c65529ec04c2c046177847869)
+Kokkos configure flags: -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_STANDARD=14 -DCMAKE_CXX_COMPILER=/tmp/w/tines_gpu/kokkos/bin/nvcc_wrapper -DKokkos_ENABLE_CUDA=ON -DKokkos_ENABLE_CUDA_LAMBDA=ON -DKokkos_ENABLE_OPENMP=ON -DKokkos_ENABLE_SERIAL=ON -DKokkos_ARCH_AMPERE86=ON
+nvcc: Build cuda_12.9.r12.9/compiler.36037853_0
+host compiler: g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+ARCH: sm_89
+-- Setting default Kokkos CXX standard to 14
+-- The CXX compiler identification is GNU 13.3.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /tmp/w/tines_gpu/kokkos/bin/nvcc_wrapper - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- The project name is: Kokkos
+-- Compiler Version: 12.9.86
+-- Using -std=c++14 for C++14 standard as feature
+-- Built-in Execution Spaces:
+--     Device Parallel: Kokkos::Cuda
+--     Host Parallel: Kokkos::OpenMP
+--       Host Serial: SERIAL
+-- 
+-- Architectures:
+--  AMPERE86
+-- Found CUDAToolkit: /usr/local/cuda/targets/x86_64-linux/include (found version "12.9.86") 
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE  
+-- Found TPLCUDA: TRUE  
+-- Found TPLLIBDL: /usr/include  
+-- Using internal desul_atomics copy
+-- Kokkos Devices: OPENMP;CUDA;SERIAL, Kokkos Backends: OPENMP;CUDA;SERIAL
+-- Configuring done (2.5s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/w/tines_gpu/kokkos-build
+[1/31] Building CXX object core/src/CMakeFiles/kokkoscore.dir/impl/Kokkos_CPUDiscovery.cpp.o
+[2/31] Building CXX object core/src/CMakeFiles/kokkoscore.dir/impl/Kokkos_HostBarrier.cpp.o
+[3/31] Building CXX object core/src/CMakeFiles/kokkoscore.dir/impl/Kokkos_Error.cpp.o
+[4/31] Building CXX object core/src/CMakeFiles/kokkoscore.dir/impl/Kokkos_HostSpace.cpp.o
+[5/31] Building CXX object core/src/CMakeFiles/kokkoscore.dir/impl/Kokkos_HostThreadTeam.cpp.o
+[6/31] Building CXX object core/src/CMakeFiles/kokkoscore.dir/impl/Kokkos_MemoryPool.cpp.o
+[7/31] Building CXX object core/src/CMakeFiles/kokkoscore.dir/impl/Kokkos_ExecPolicy.cpp.o
+[8/31] Building CXX object core/src/CMakeFiles/kokkoscore.dir/impl/Kokkos_MemorySpace.cpp.o
+[9/31] Building CXX object core/src/CMakeFiles/kokkoscore.dir/impl/Kokkos_NumericTraits.cpp.o
+[10/31] Building CXX object core/src/CMakeFiles/kokkoscore.dir/impl/Kokkos_HostSpace_deepcopy.cpp.o
+[11/31] Building CXX object core/src/CMakeFiles/kokkoscore.dir/impl/Kokkos_Command_Line_Parsing.cpp.o
+[12/31] Building CXX object core/src/CMakeFiles/kokkoscore.dir/impl/Kokkos_Spinwait.cpp.o
+[13/31] Building CXX object core/src/CMakeFiles/kokkoscore.dir/impl/Kokkos_Stacktrace.cpp.o
+[14/31] Building CXX object core/src/CMakeFiles/kokkoscore.dir/impl/Kokkos_Core.cpp.o
+[15/31] Building CXX object core/src/CMakeFiles/kokkoscore.dir/impl/Kokkos_SharedAlloc.cpp.o
+[16/31] Building CXX object core/src/CMakeFiles/kokkoscore.dir/Cuda/Kokkos_Cuda_Task.cpp.o
+[17/31] Building CXX object core/src/CMakeFiles/kokkoscore.dir/impl/Kokkos_Profiling.cpp.o
+[18/31] Building CXX object core/src/CMakeFiles/kokkoscore.dir/impl/Kokkos_hwloc.cpp.o
+[19/31] Building CXX object core/src/CMakeFiles/kokkoscore.dir/OpenMP/Kokkos_OpenMP_Task.cpp.o
+[20/31] Building CXX object core/src/CMakeFiles/kokkoscore.dir/Serial/Kokkos_Serial_Task.cpp.o
+[21/31] Building CXX object core/src/CMakeFiles/kokkoscore.dir/Cuda/Kokkos_CudaSpace.cpp.o
+[22/31] Building CXX object core/src/CMakeFiles/kokkoscore.dir/Cuda/Kokkos_Cuda_Instance.cpp.o
+[23/31] Building CXX object core/src/CMakeFiles/kokkoscore.dir/Cuda/Kokkos_Cuda_Locks.cpp.o
+[24/31] Building CXX object core/src/CMakeFiles/kokkoscore.dir/__/__/tpls/desul/src/Lock_Array_CUDA.cpp.o
+[25/31] Building CXX object core/src/CMakeFiles/kokkoscore.dir/__/__/tpls/desul/src/Lock_Array_HIP.cpp.o
+[26/31] Building CXX object core/src/CMakeFiles/kokkoscore.dir/Serial/Kokkos_Serial.cpp.o
+[27/31] Building CXX object core/src/CMakeFiles/kokkoscore.dir/OpenMP/Kokkos_OpenMP_Instance.cpp.o
+[28/31] Linking CXX static library core/src/libkokkoscore.a
+[29/31] Building CXX object containers/src/CMakeFiles/kokkoscontainers.dir/impl/Kokkos_UnorderedMap_impl.cpp.o
+[30/31] Linking CXX static library containers/src/libkokkoscontainers.a
+[30/31] Install the project...
+-- Install configuration: "Release"
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/Kokkos_Crs.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/Kokkos_HPX.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/Kokkos_HBWSpace.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/Kokkos_Core_fwd.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/Kokkos_Future.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/SYCL
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/SYCL/Kokkos_SYCL_Abort.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/SYCL/Kokkos_SYCL_Parallel_Reduce.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/SYCL/Kokkos_SYCL_Parallel_Scan.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/SYCL/Kokkos_SYCL_Instance.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/SYCL/Kokkos_SYCL_Team.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/SYCL/Kokkos_SYCL_Parallel_Team.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/SYCL/Kokkos_SYCL_Parallel_Range.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/SYCL/Kokkos_SYCL_Half_Conversion.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/SYCL/Kokkos_SYCL_UniqueToken.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/SYCL/Kokkos_SYCL_DeepCopy.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/SYCL/Kokkos_SYCL_Half_Impl_Type.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/SYCL/Kokkos_SYCL_MDRangePolicy.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/Kokkos_Parallel.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/Kokkos_View.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/Kokkos_ExecPolicy.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/Kokkos_MinMaxClamp.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/Kokkos_Tuners.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/View
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/View/Hooks
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/View/Hooks/Kokkos_ViewHooks.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/Kokkos_Timer.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/Kokkos_SYCL_Space.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/Kokkos_UniqueToken.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/OpenMPTarget
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/OpenMPTarget/Kokkos_OpenMPTarget_Parallel_MDRange.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/OpenMPTarget/Kokkos_OpenMPTarget_Exec.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/OpenMPTarget/Kokkos_OpenMPTarget_Parallel.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/OpenMPTarget/Kokkos_OpenMPTarget_Instance.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/OpenMPTarget/Kokkos_OpenMPTarget_Error.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/OpenMPTarget/Kokkos_OpenMPTarget_Task.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/OpenMPTarget/Kokkos_OpenMPTarget_Abort.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/OpenMPTarget/Kokkos_OpenMPTarget_UniqueToken.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/Kokkos_Half.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/Kokkos_Atomics_Desul_Wrapper.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/Kokkos_DetectionIdiom.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/decl
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/decl/Kokkos_Declare_OPENACC.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/decl/Kokkos_Declare_SERIAL.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/decl/Kokkos_Declare_OPENMPTARGET.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/decl/Kokkos_Declare_HBWSpace.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/decl/Kokkos_Declare_SYCL.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/decl/Kokkos_Declare_CUDA.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/decl/Kokkos_Declare_HIP.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/decl/Kokkos_Declare_THREADS.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/decl/Kokkos_Declare_HPX.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/decl/Kokkos_Declare_OPENMP.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/Kokkos_Macros.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/Kokkos_Threads.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/Kokkos_Profiling_ProfileSection.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/Kokkos_Cuda.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/Kokkos_LogicalSpaces.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/Kokkos_HostSpace.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/Kokkos_WorkGraphPolicy.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/Kokkos_Atomic.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/Kokkos_ScratchSpace.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/Kokkos_Atomics_Desul_Volatile_Wrapper.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/Kokkos_MemoryPool.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/Kokkos_Array.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/Kokkos_MathematicalSpecialFunctions.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/Threads
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/Threads/Kokkos_Threads_Parallel_Team.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/Threads/Kokkos_ThreadsTeam.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/Threads/Kokkos_Threads_Parallel_MDRange.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/Threads/Kokkos_Threads_UniqueToken.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/Threads/Kokkos_Threads_WorkGraphPolicy.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/Threads/Kokkos_Threads_Parallel_Range.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/Threads/Kokkos_ThreadsExec.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/Kokkos_hwloc.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/Kokkos_Serial.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/Kokkos_GraphNode.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/Kokkos_NumericTraits.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/KokkosExp_MDRangePolicy.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/Kokkos_Extents.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/Kokkos_MemoryTraits.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/Kokkos_Atomics_Desul_Config.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/HPX
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/HPX/Kokkos_HPX_WorkGraphPolicy.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/HPX/Kokkos_HPX_Task.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/Cuda
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/Cuda/Kokkos_Cuda_Parallel_MDRange.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/Cuda/Kokkos_Cuda_Graph_Impl.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/Cuda/Kokkos_Cuda_Parallel_Range.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/Cuda/Kokkos_Cuda_Atomic_Intrinsics_Restore_Builtins.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/Cuda/Kokkos_Cuda_Atomic_Intrinsics.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/Cuda/Kokkos_Cuda_Parallel_Team.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/Cuda/Kokkos_Cuda_GraphNodeKernel.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/Cuda/Kokkos_Cuda_BlockSize_Deduction.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/Cuda/Kokkos_Cuda_Vectorization.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/Cuda/Kokkos_Cuda_MDRangePolicy.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/Cuda/Kokkos_Cuda_Error.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/Cuda/Kokkos_Cuda_GraphNode_Impl.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/Cuda/Kokkos_Cuda_Team.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/Cuda/Kokkos_Cuda_Half_Conversion.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/Cuda/Kokkos_Cuda_ReduceScan.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/Cuda/Kokkos_Cuda_KernelLaunch.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/Cuda/Kokkos_Cuda_View.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/Cuda/Kokkos_Cuda_Locks.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/Cuda/Kokkos_Cuda_Alloc.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/Cuda/Kokkos_Cuda_Instance.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/Cuda/Kokkos_Cuda_Half_Impl_Type.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/Cuda/Kokkos_Cuda_UniqueToken.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/Cuda/Kokkos_Cuda_Task.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/Cuda/Kokkos_Cuda_abort.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/Cuda/Kokkos_Cuda_WorkGraphPolicy.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/Kokkos_SYCL.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/Kokkos_Vectorization.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/traits
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/traits/Kokkos_ExecutionSpaceTrait.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/traits/Kokkos_PolicyTraitAdaptor.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/traits/Kokkos_Traits_fwd.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/traits/Kokkos_WorkItemPropertyTrait.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/traits/Kokkos_GraphKernelTrait.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/traits/Kokkos_OccupancyControlTrait.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/traits/Kokkos_ScheduleTrait.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/traits/Kokkos_IndexTypeTrait.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/traits/Kokkos_PolicyTraitMatcher.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/traits/Kokkos_WorkTagTrait.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/traits/Kokkos_IterationPatternTrait.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/traits/Kokkos_LaunchBoundsTrait.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/Kokkos_Graph.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/OpenACC
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/OpenACC/Kokkos_OpenACC_Instance.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/OpenACC/Kokkos_OpenACC_Traits.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/OpenACC/Kokkos_OpenACC.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/OpenACC/Kokkos_OpenACCSpace.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/Kokkos_OpenMPTarget.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/Kokkos_AnonymousSpace.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/impl
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/impl/Kokkos_HostSpace_deepcopy.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/impl/Kokkos_Atomic_Store.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/impl/Kokkos_TaskQueue.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/impl/Kokkos_HostBarrier.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/impl/Kokkos_Default_Graph_Impl.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/impl/Kokkos_ViewTracker.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/impl/Kokkos_ExecSpaceManager.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/impl/Kokkos_InitializationSettings.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/impl/Kokkos_SingleTaskQueue.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/impl/Kokkos_Error.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/impl/Kokkos_Profiling_DeviceInfo.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/impl/Kokkos_Volatile_Load.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/impl/Kokkos_GraphImpl.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/impl/Kokkos_DeviceManagement.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/impl/Kokkos_StringManipulation.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/impl/Kokkos_Timer.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/impl/Kokkos_Profiling_Interface.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/impl/Kokkos_TaskQueueMultiple_impl.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/impl/Kokkos_HostThreadTeam.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/impl/Kokkos_TaskQueueCommon.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/impl/Kokkos_MultipleTaskQueue.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/impl/Kokkos_TaskResult.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/impl/Kokkos_Atomic_Compare_Exchange_Strong.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/impl/Kokkos_ParseCommandLineArgumentsAndEnvironmentVariables.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/impl/Kokkos_SharedAlloc_timpl.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/impl/Kokkos_Profiling.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/impl/Kokkos_Utilities.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/impl/Kokkos_Atomic_Decrement.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/impl/Kokkos_QuadPrecisionMath.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/impl/Kokkos_Tools_Generic.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/impl/Kokkos_Atomic_Fetch_Or.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/impl/Kokkos_ViewUniformType.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/impl/Kokkos_ViewCtor.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/impl/Kokkos_AnalyzePolicy.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/impl/Kokkos_ViewLayoutTiled.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/impl/Kokkos_Atomic_MinMax.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/impl/Kokkos_GraphNodeImpl.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/impl/Kokkos_Atomic_Increment.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/impl/Kokkos_Atomic_Windows.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/impl/Kokkos_TaskQueueMemoryManager.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/impl/Kokkos_GraphImpl_Utilities.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/impl/Kokkos_Profiling_C_Interface.h
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/impl/Kokkos_ViewArray.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/impl/Kokkos_LIFO.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/impl/KokkosExp_ViewMapping.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/impl/Kokkos_Atomic_Fetch_Sub.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/impl/Kokkos_TaskBase.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/impl/Kokkos_Default_GraphNode_Impl.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/impl/Kokkos_Atomic_Compare_Exchange_Weak.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/impl/Kokkos_SharedAlloc.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/impl/Kokkos_Atomic_View.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/impl/Kokkos_Tools.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/impl/Kokkos_Atomic_Exchange.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/impl/Kokkos_VLAEmulation.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/impl/Kokkos_FixedBufferMemoryPool.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/impl/Kokkos_Atomic_Fetch_And.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/impl/Kokkos_Spinwait.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/impl/Kokkos_Atomic_Load.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/impl/Kokkos_Combined_Reducer.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/impl/Kokkos_ViewMapping.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/impl/Kokkos_Atomic_Generic_Secondary.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/impl/Kokkos_PhysicalLayout.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/impl/Kokkos_Traits.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/impl/Kokkos_Atomic_Assembly.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/impl/Kokkos_ClockTic.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/impl/Kokkos_Stacktrace.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/impl/KokkosExp_IterateTileGPU.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/impl/Kokkos_Default_Graph_fwd.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/impl/Kokkos_OptionalRef.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/impl/Kokkos_TaskNode.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/impl/Kokkos_TaskTeamMember.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/impl/Kokkos_LinkedListNode.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/impl/Kokkos_Atomic_Generic.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/impl/Kokkos_TaskQueue_impl.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/impl/Kokkos_ChaseLev.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/impl/Kokkos_EBO.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/impl/Kokkos_FunctorAnalysis.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/impl/Kokkos_TaskQueueMultiple.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/impl/Kokkos_GraphImpl_fwd.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/impl/KokkosExp_Host_IterateTile.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/impl/Kokkos_Atomic_Fetch_Add.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/impl/Kokkos_MemorySpace.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/impl/Kokkos_HostSharedPtr.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/impl/Kokkos_Atomic_Memory_Order.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/impl/Kokkos_SimpleTaskScheduler.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/impl/Kokkos_Memory_Fence.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/impl/Kokkos_MemoryPoolAllocator.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/impl/Kokkos_Default_GraphNodeKernel.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/impl/Kokkos_Command_Line_Parsing.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/impl/Kokkos_GraphNodeCustomization.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/impl/Kokkos_CPUDiscovery.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/impl/Kokkos_ConcurrentBitset.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/impl/Kokkos_TaskPolicyData.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/impl/Kokkos_BitOps.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/Kokkos_Complex.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/Kokkos_MathematicalFunctions.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/Kokkos_Graph_fwd.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/Kokkos_MasterLock.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/Kokkos_Rank.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/Kokkos_Parallel_Reduce.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/Kokkos_AcquireUniqueTokenImpl.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/KokkosExp_InterOp.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/Kokkos_TaskScheduler_fwd.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/setup
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/setup/Kokkos_Setup_HIP.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/setup/Kokkos_Setup_SYCL.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/setup/Kokkos_Setup_Cuda.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/Kokkos_TaskScheduler.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/Kokkos_OpenMP.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/fwd
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/fwd/Kokkos_Fwd_HBWSpace.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/fwd/Kokkos_Fwd_OPENMPTARGET.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/fwd/Kokkos_Fwd_CUDA.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/fwd/Kokkos_Fwd_OPENMP.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/fwd/Kokkos_Fwd_HIP.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/fwd/Kokkos_Fwd_THREADS.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/fwd/Kokkos_Fwd_OPENACC.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/fwd/Kokkos_Fwd_SERIAL.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/fwd/Kokkos_Fwd_HPX.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/fwd/Kokkos_Fwd_SYCL.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/HIP
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/HIP/Kokkos_HIP_Locks.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/HIP/Kokkos_HIP_BlockSize_Deduction.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/HIP/Kokkos_HIP_Abort.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/HIP/Kokkos_HIP_KernelLaunch.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/HIP/Kokkos_HIP_Parallel_Range.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/HIP/Kokkos_HIP_Half_Conversion.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/HIP/Kokkos_HIP_MDRangePolicy.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/HIP/Kokkos_HIP_Vectorization.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/HIP/Kokkos_HIP_WorkGraphPolicy.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/HIP/Kokkos_HIP_Error.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/HIP/Kokkos_HIP_Shuffle_Reduce.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/HIP/Kokkos_HIP_Half_Impl_Type.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/HIP/Kokkos_HIP_Atomic.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/HIP/Kokkos_HIP_Instance.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/HIP/Kokkos_HIP_ReduceScan.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/HIP/Kokkos_HIP_Parallel_MDRange.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/HIP/Kokkos_HIP_Team.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/HIP/Kokkos_HIP_UniqueToken.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/HIP/Kokkos_HIP_Parallel_Team.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/Serial
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/Serial/Kokkos_Serial_Parallel_MDRange.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/Serial/Kokkos_Serial_WorkGraphPolicy.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/Serial/Kokkos_Serial_Task.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/Serial/Kokkos_Serial_Parallel_Team.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/Serial/Kokkos_Serial_Parallel_Range.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/Serial/Kokkos_Serial_UniqueToken.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/Kokkos_Layout.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/Kokkos_Concepts.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/Kokkos_CopyViews.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/OpenMP
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/OpenMP/Kokkos_OpenMP_Task.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/OpenMP/Kokkos_OpenMP_Parallel.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/OpenMP/Kokkos_OpenMP_Instance.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/OpenMP/Kokkos_OpenMP_WorkGraphPolicy.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/OpenMP/Kokkos_OpenMP_Team.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/Kokkos_CudaSpace.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/Kokkos_Pair.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/Kokkos_HIP_Space.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/Kokkos_OpenMPTargetSpace.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/Kokkos_MathematicalConstants.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/Kokkos_HIP.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/Kokkos_PointerOwnership.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/Kokkos_Core.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/Kokkos_TaskPolicy.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/desul
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/desul/atomics.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/desul/atomics
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/desul/atomics/Compare_Exchange_MSVC.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/desul/atomics/SYCL.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/desul/atomics/Compare_Exchange_GCC.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/desul/atomics/Compare_Exchange_SYCL.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/desul/atomics/SYCLConversions.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/desul/atomics/Compare_Exchange_HIP.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/desul/atomics/Atomic_Ref.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/desul/atomics/Compare_Exchange.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/desul/atomics/GCC.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/desul/atomics/Common.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/desul/atomics/HIP.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/desul/atomics/CUDA.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/desul/atomics/Compare_Exchange_ScopeCaller.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/desul/atomics/cuda
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/desul/atomics/cuda/cuda_cc7_asm_exchange_memorder.inc
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/desul/atomics/cuda/cuda_cc7_asm_atomic_op.inc_generic
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/desul/atomics/cuda/cuda_cc7_asm_atomic_op.inc_forceglobal
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/desul/atomics/cuda/cuda_cc7_asm_atomic_fetch_op.inc_generic
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/desul/atomics/cuda/CUDA_asm.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/desul/atomics/cuda/cuda_cc7_asm.inc
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/desul/atomics/cuda/cuda_cc7_asm_memorder.inc
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/desul/atomics/cuda/cuda_cc7_asm_atomic_op.inc_isglobal
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/desul/atomics/cuda/cuda_cc7_asm_exchange_op.inc
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/desul/atomics/cuda/cuda_cc7_asm_atomic_fetch_op.inc_isglobal
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/desul/atomics/cuda/cuda_cc7_asm_atomic_fetch_op.inc_predicate
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/desul/atomics/cuda/cuda_cc7_asm_atomic_fetch_op.inc
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/desul/atomics/cuda/cuda_cc7_asm_exchange.inc
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/desul/atomics/cuda/cuda_cc7_asm_atomic_fetch_op.inc_forceglobal
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/desul/atomics/cuda/cuda_cc7_asm_atomic_op.inc_predicate
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/desul/atomics/cuda/CUDA_asm_exchange.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/desul/atomics/cuda/cuda_cc7_asm_atomic_op.inc
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/desul/atomics/Compare_Exchange_OpenMP.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/desul/atomics/OpenMP.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/desul/atomics/Compare_Exchange_Serial.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/desul/atomics/Generic.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/desul/atomics/Lock_Array_HIP.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/desul/atomics/openmp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/desul/atomics/openmp/OpenMP_40.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/desul/atomics/openmp/OpenMP_40_op.inc
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/desul/atomics/Macros.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/desul/atomics/Lock_Array.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/desul/atomics/Lock_Array_Cuda.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/desul/atomics/Compare_Exchange_CUDA.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/lib/libkokkoscore.a
+-- Up-to-date: /tmp/w/tines_gpu/kokkos-install/lib/libkokkoscore.a
+-- Up-to-date: /tmp/w/tines_gpu/kokkos-install/include
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/Kokkos_OffsetView.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/Kokkos_ScatterView.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/Kokkos_UnorderedMap.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/Kokkos_DualView.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/Kokkos_DynRankView.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/Kokkos_Bitset.hpp
+-- Up-to-date: /tmp/w/tines_gpu/kokkos-install/include/impl
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/impl/Kokkos_StaticCrsGraph_factory.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/impl/Kokkos_UnorderedMap_impl.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/impl/Kokkos_Functional_impl.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/impl/Kokkos_Bitset_impl.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/Kokkos_ErrorReporter.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/Kokkos_Vector.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/Kokkos_StaticCrsGraph.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/Kokkos_DynamicView.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/Kokkos_Functional.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/lib/libkokkoscontainers.a
+-- Up-to-date: /tmp/w/tines_gpu/kokkos-install/lib/libkokkoscontainers.a
+-- Up-to-date: /tmp/w/tines_gpu/kokkos-install/include
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/Kokkos_Random.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/Kokkos_Sort.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/std_algorithms
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/std_algorithms/Kokkos_ReverseCopy.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/std_algorithms/Kokkos_Remove.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/std_algorithms/Kokkos_Count.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/std_algorithms/Kokkos_Distance.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/std_algorithms/Kokkos_FindIfNot.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/std_algorithms/Kokkos_Move.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/std_algorithms/Kokkos_PartitionPoint.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/std_algorithms/Kokkos_ShiftLeft.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/std_algorithms/Kokkos_BeginEnd.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/std_algorithms/Kokkos_Rotate.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/std_algorithms/Kokkos_UniqueCopy.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/std_algorithms/Kokkos_SwapRanges.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/std_algorithms/Kokkos_CopyBackward.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/std_algorithms/Kokkos_ForEach.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/std_algorithms/Kokkos_Transform.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/std_algorithms/Kokkos_AdjacentDifference.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/std_algorithms/Kokkos_ExclusiveScan.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/std_algorithms/Kokkos_MoveBackward.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/std_algorithms/Kokkos_FindFirstOf.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/std_algorithms/Kokkos_CountIf.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/std_algorithms/Kokkos_ReplaceCopy.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/std_algorithms/Kokkos_GenerateN.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/std_algorithms/Kokkos_MaxElement.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/std_algorithms/Kokkos_TransformInclusiveScan.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/std_algorithms/Kokkos_Copy.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/std_algorithms/impl
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/std_algorithms/impl/Kokkos_RandomAccessIterator.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/std_algorithms/impl/Kokkos_FindIfOrNot.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/std_algorithms/impl/Kokkos_ReverseCopy.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/std_algorithms/impl/Kokkos_Move.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/std_algorithms/impl/Kokkos_PartitionPoint.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/std_algorithms/impl/Kokkos_ValueWrapperForNoNeutralElement.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/std_algorithms/impl/Kokkos_ShiftLeft.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/std_algorithms/impl/Kokkos_Rotate.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/std_algorithms/impl/Kokkos_UniqueCopy.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/std_algorithms/impl/Kokkos_FillFillN.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/std_algorithms/impl/Kokkos_SwapRanges.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/std_algorithms/impl/Kokkos_CountCountIf.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/std_algorithms/impl/Kokkos_CopyBackward.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/std_algorithms/impl/Kokkos_Transform.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/std_algorithms/impl/Kokkos_AdjacentDifference.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/std_algorithms/impl/Kokkos_ExclusiveScan.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/std_algorithms/impl/Kokkos_MoveBackward.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/std_algorithms/impl/Kokkos_FindFirstOf.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/std_algorithms/impl/Kokkos_ReplaceCopy.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/std_algorithms/impl/Kokkos_ReducerWithArbitraryJoinerNoNeutralElement.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/std_algorithms/impl/Kokkos_CopyCopyN.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/std_algorithms/impl/Kokkos_TransformInclusiveScan.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/std_algorithms/impl/Kokkos_AdjacentFind.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/std_algorithms/impl/Kokkos_Replace.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/std_algorithms/impl/Kokkos_Reduce.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/std_algorithms/impl/Kokkos_HelperPredicates.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/std_algorithms/impl/Kokkos_ReplaceCopyIf.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/std_algorithms/impl/Kokkos_FindEnd.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/std_algorithms/impl/Kokkos_RemoveAllVariants.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/std_algorithms/impl/Kokkos_Constraints.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/std_algorithms/impl/Kokkos_IdentityReferenceUnaryFunctor.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/std_algorithms/impl/Kokkos_SearchN.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/std_algorithms/impl/Kokkos_InclusiveScan.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/std_algorithms/impl/Kokkos_PartitionCopy.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/std_algorithms/impl/Kokkos_ShiftRight.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/std_algorithms/impl/Kokkos_ForEachForEachN.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/std_algorithms/impl/Kokkos_Mismatch.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/std_algorithms/impl/Kokkos_RotateCopy.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/std_algorithms/impl/Kokkos_TransformExclusiveScan.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/std_algorithms/impl/Kokkos_MinMaxMinmaxElement.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/std_algorithms/impl/Kokkos_Reverse.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/std_algorithms/impl/Kokkos_IsSorted.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/std_algorithms/impl/Kokkos_Equal.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/std_algorithms/impl/Kokkos_GenerateGenerateN.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/std_algorithms/impl/Kokkos_Search.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/std_algorithms/impl/Kokkos_ReplaceIf.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/std_algorithms/impl/Kokkos_CopyIf.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/std_algorithms/impl/Kokkos_IsPartitioned.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/std_algorithms/impl/Kokkos_IsSortedUntil.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/std_algorithms/impl/Kokkos_LexicographicalCompare.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/std_algorithms/impl/Kokkos_Unique.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/std_algorithms/impl/Kokkos_TransformReduce.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/std_algorithms/impl/Kokkos_AllOfAnyOfNoneOf.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/std_algorithms/Kokkos_MinElement.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/std_algorithms/Kokkos_AdjacentFind.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/std_algorithms/Kokkos_Replace.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/std_algorithms/Kokkos_NoneOf.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/std_algorithms/Kokkos_Reduce.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/std_algorithms/Kokkos_ReplaceCopyIf.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/std_algorithms/Kokkos_FindIf.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/std_algorithms/Kokkos_FindEnd.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/std_algorithms/Kokkos_RemoveCopy.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/std_algorithms/Kokkos_RemoveIf.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/std_algorithms/Kokkos_Swap.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/std_algorithms/Kokkos_AnyOf.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/std_algorithms/Kokkos_CopyN.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/std_algorithms/Kokkos_SearchN.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/std_algorithms/Kokkos_RemoveCopyIf.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/std_algorithms/Kokkos_InclusiveScan.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/std_algorithms/Kokkos_PartitionCopy.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/std_algorithms/Kokkos_ShiftRight.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/std_algorithms/Kokkos_ForEachN.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/std_algorithms/Kokkos_Mismatch.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/std_algorithms/Kokkos_Find.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/std_algorithms/Kokkos_RotateCopy.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/std_algorithms/Kokkos_TransformExclusiveScan.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/std_algorithms/Kokkos_AllOf.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/std_algorithms/Kokkos_Reverse.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/std_algorithms/Kokkos_IsSorted.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/std_algorithms/Kokkos_Generate.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/std_algorithms/Kokkos_Equal.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/std_algorithms/Kokkos_Fill.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/std_algorithms/Kokkos_Search.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/std_algorithms/Kokkos_ReplaceIf.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/std_algorithms/Kokkos_CopyIf.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/std_algorithms/Kokkos_IsPartitioned.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/std_algorithms/Kokkos_IsSortedUntil.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/std_algorithms/Kokkos_LexicographicalCompare.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/std_algorithms/Kokkos_Unique.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/std_algorithms/Kokkos_TransformReduce.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/std_algorithms/Kokkos_IterSwap.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/std_algorithms/Kokkos_MinMaxElement.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/std_algorithms/Kokkos_FillN.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/Kokkos_StdAlgorithms.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/lib/cmake/Kokkos/KokkosConfig.cmake
+-- Installing: /tmp/w/tines_gpu/kokkos-install/lib/cmake/Kokkos/KokkosConfigCommon.cmake
+-- Installing: /tmp/w/tines_gpu/kokkos-install/lib/cmake/Kokkos/KokkosConfigVersion.cmake
+-- Installing: /tmp/w/tines_gpu/kokkos-install/lib/cmake/Kokkos/KokkosTargets.cmake
+-- Installing: /tmp/w/tines_gpu/kokkos-install/lib/cmake/Kokkos/KokkosTargets-release.cmake
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/KokkosCore_config.h
+-- Installing: /tmp/w/tines_gpu/kokkos-install/bin/nvcc_wrapper
+-- Installing: /tmp/w/tines_gpu/kokkos-install/bin/hpcbind
+-- Installing: /tmp/w/tines_gpu/kokkos-install/bin/kokkos_launch_compiler
+-- Up-to-date: /tmp/w/tines_gpu/kokkos-install/include/KokkosCore_config.h
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/KokkosCore_Config_FwdBackend.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/KokkosCore_Config_SetupBackend.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/KokkosCore_Config_DeclareBackend.hpp
+-- Installing: /tmp/w/tines_gpu/kokkos-install/include/KokkosCore_Config_PostInclude.hpp
+-- The C compiler identification is GNU 13.3.0
+-- The CXX compiler identification is GNU 13.3.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /tmp/w/tines_gpu/kokkos-install/bin/nvcc_wrapper - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- CMAKE_INSTALL_LIBDIR is set lib
+-- TINES uses CMAKE_MODULE_PATH /tmp/w/tines_gpu/Tines/src;/tmp/w/tines_gpu/Tines/src/core/cmake/modules
+-- TINES uses Kokkos installed at /tmp/w/tines_gpu/kokkos-install
+-- Kokkos install path : /tmp/w/tines_gpu/kokkos-install
+-- Kokkos found cmake config : /tmp/w/tines_gpu/kokkos-install/lib/cmake/Kokkos/KokkosConfig.cmake
+-- Enabled Kokkos devices: OPENMP;CUDA;SERIAL
+CMake Warning at /tmp/w/tines_gpu/kokkos-install/lib/cmake/Kokkos/KokkosConfigCommon.cmake:35 (MESSAGE):
+  The installed Kokkos configuration does not support CXX extensions.
+  Forcing -DCMAKE_CXX_EXTENSIONS=Off
+Call Stack (most recent call first):
+  /tmp/w/tines_gpu/kokkos-install/lib/cmake/Kokkos/KokkosConfig.cmake:55 (INCLUDE)
+  core/cmake/modules/FindKokkos.cmake:8 (INCLUDE)
+  CMakeLists.txt:81 (FIND_PACKAGE)
+
+
+CMake Warning at CMakeLists.txt:181 (MESSAGE):
+  -- YAML_INSTALL_PATH is not provided; YAML TPL is not enabled
+
+
+CMake Warning at CMakeLists.txt:195 (MESSAGE):
+  -- SUNDIALS_INSTALL_PATH is not provided; SUNDIALS TPL is not enabled
+
+
+CMake Warning at CMakeLists.txt:218 (MESSAGE):
+  -- There no dense linear algebra packages are detected
+
+
+-- TINES_LINK_LIBRARIES = tines;Kokkos::kokkos
+-- Configuring done (1.5s)
+CMake Warning (dev) in CMakeLists.txt:
+  Policy CMP0111 is not set: An imported target missing its location property
+  fails during generation.  Run "cmake --help-policy CMP0111" for policy
+  details.  Use the cmake_policy command to set the policy and suppress this
+  warning.
+
+  IMPORTED_LOCATION not set for imported target "CUDA::cuda_driver"
+  configuration "Release".
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/w/tines_gpu/tines-build
+[1/24] Building CXX object core/CMakeFiles/tines.dir/Tines.cpp.o
+[2/24] Building CXX object core/CMakeFiles/tines.dir/Tines_Progress.cpp.o
+[3/24] Building CXX object core/CMakeFiles/tines.dir/linear-algebra/Tines_ApplyQ_HostTPL.cpp.o
+/tmp/w/tines_gpu/kokkos-install/include/Kokkos_Layout.hpp:54:82: note: '#pragma message: "Including non-public Kokkos header files is not allowed."'
+   54 | KOKKOS_IMPL_WARNING("Including non-public Kokkos header files is not allowed.")
+      |                                                                                  ^
+/tmp/w/tines_gpu/kokkos-install/include/Kokkos_View.hpp:51:82: note: '#pragma message: "Including non-public Kokkos header files is not allowed."'
+   51 | KOKKOS_IMPL_WARNING("Including non-public Kokkos header files is not allowed.")
+      |                                                                                  ^
+/tmp/w/tines_gpu/kokkos-install/include/Kokkos_Layout.hpp:54:82: note: '#pragma message: "Including non-public Kokkos header files is not allowed."'
+   54 | KOKKOS_IMPL_WARNING("Including non-public Kokkos header files is not allowed.")
+      |                                                                                  ^
+/tmp/w/tines_gpu/kokkos-install/include/Kokkos_Layout.hpp:54:82: note: '#pragma message: "Including non-public Kokkos header files is not allowed."'
+   54 | KOKKOS_IMPL_WARNING("Including non-public Kokkos header files is not allowed.")
+      |                                                                                  ^
+/tmp/w/tines_gpu/kokkos-install/include/Kokkos_MemoryPool.hpp:51:82: note: '#pragma message: "Including non-public Kokkos header files is not allowed."'
+   51 | KOKKOS_IMPL_WARNING("Including non-public Kokkos header files is not allowed.")
+      |                                                                                  ^
+[4/24] Building CXX object core/CMakeFiles/tines.dir/linear-algebra/Tines_Gemm_HostTPL.cpp.o
+/tmp/w/tines_gpu/kokkos-install/include/Kokkos_Layout.hpp:54:82: note: '#pragma message: "Including non-public Kokkos header files is not allowed."'
+   54 | KOKKOS_IMPL_WARNING("Including non-public Kokkos header files is not allowed.")
+      |                                                                                  ^
+/tmp/w/tines_gpu/kokkos-install/include/Kokkos_View.hpp:51:82: note: '#pragma message: "Including non-public Kokkos header files is not allowed."'
+   51 | KOKKOS_IMPL_WARNING("Including non-public Kokkos header files is not allowed.")
+      |                                                                                  ^
+/tmp/w/tines_gpu/kokkos-install/include/Kokkos_Layout.hpp:54:82: note: '#pragma message: "Including non-public Kokkos header files is not allowed."'
+   54 | KOKKOS_IMPL_WARNING("Including non-public Kokkos header files is not allowed.")
+      |                                                                                  ^
+/tmp/w/tines_gpu/kokkos-install/include/Kokkos_Layout.hpp:54:82: note: '#pragma message: "Including non-public Kokkos header files is not allowed."'
+   54 | KOKKOS_IMPL_WARNING("Including non-public Kokkos header files is not allowed.")
+      |                                                                                  ^
+/tmp/w/tines_gpu/kokkos-install/include/Kokkos_MemoryPool.hpp:51:82: note: '#pragma message: "Including non-public Kokkos header files is not allowed."'
+   51 | KOKKOS_IMPL_WARNING("Including non-public Kokkos header files is not allowed.")
+      |                                                                                  ^
+[5/24] Building CXX object core/CMakeFiles/tines.dir/linear-algebra/Tines_ComputeConditionNumber_HostTPL.cpp.o
+/tmp/w/tines_gpu/kokkos-install/include/Kokkos_Layout.hpp:54:82: note: '#pragma message: "Including non-public Kokkos header files is not allowed."'
+   54 | KOKKOS_IMPL_WARNING("Including non-public Kokkos header files is not allowed.")
+      |                                                                                  ^
+/tmp/w/tines_gpu/kokkos-install/include/Kokkos_View.hpp:51:82: note: '#pragma message: "Including non-public Kokkos header files is not allowed."'
+   51 | KOKKOS_IMPL_WARNING("Including non-public Kokkos header files is not allowed.")
+      |                                                                                  ^
+/tmp/w/tines_gpu/kokkos-install/include/Kokkos_Layout.hpp:54:82: note: '#pragma message: "Including non-public Kokkos header files is not allowed."'
+   54 | KOKKOS_IMPL_WARNING("Including non-public Kokkos header files is not allowed.")
+      |                                                                                  ^
+/tmp/w/tines_gpu/kokkos-install/include/Kokkos_Layout.hpp:54:82: note: '#pragma message: "Including non-public Kokkos header files is not allowed."'
+   54 | KOKKOS_IMPL_WARNING("Including non-public Kokkos header files is not allowed.")
+      |                                                                                  ^
+/tmp/w/tines_gpu/kokkos-install/include/Kokkos_MemoryPool.hpp:51:82: note: '#pragma message: "Including non-public Kokkos header files is not allowed."'
+   51 | KOKKOS_IMPL_WARNING("Including non-public Kokkos header files is not allowed.")
+      |                                                                                  ^
+[6/24] Building CXX object core/CMakeFiles/tines.dir/linear-algebra/Tines_Gemv_HostTPL.cpp.o
+/tmp/w/tines_gpu/kokkos-install/include/Kokkos_Layout.hpp:54:82: note: '#pragma message: "Including non-public Kokkos header files is not allowed."'
+   54 | KOKKOS_IMPL_WARNING("Including non-public Kokkos header files is not allowed.")
+      |                                                                                  ^
+/tmp/w/tines_gpu/kokkos-install/include/Kokkos_View.hpp:51:82: note: '#pragma message: "Including non-public Kokkos header files is not allowed."'
+   51 | KOKKOS_IMPL_WARNING("Including non-public Kokkos header files is not allowed.")
+      |                                                                                  ^
+/tmp/w/tines_gpu/kokkos-install/include/Kokkos_Layout.hpp:54:82: note: '#pragma message: "Including non-public Kokkos header files is not allowed."'
+   54 | KOKKOS_IMPL_WARNING("Including non-public Kokkos header files is not allowed.")
+      |                                                                                  ^
+/tmp/w/tines_gpu/kokkos-install/include/Kokkos_Layout.hpp:54:82: note: '#pragma message: "Including non-public Kokkos header files is not allowed."'
+   54 | KOKKOS_IMPL_WARNING("Including non-public Kokkos header files is not allowed.")
+      |                                                                                  ^
+/tmp/w/tines_gpu/kokkos-install/include/Kokkos_MemoryPool.hpp:51:82: note: '#pragma message: "Including non-public Kokkos header files is not allowed."'
+   51 | KOKKOS_IMPL_WARNING("Including non-public Kokkos header files is not allowed.")
+      |                                                                                  ^
+[7/24] Building CXX object core/CMakeFiles/tines.dir/linear-algebra/Tines_HessenbergFormQ_HostTPL.cpp.o
+/tmp/w/tines_gpu/kokkos-install/include/Kokkos_Layout.hpp:54:82: note: '#pragma message: "Including non-public Kokkos header files is not allowed."'
+   54 | KOKKOS_IMPL_WARNING("Including non-public Kokkos header files is not allowed.")
+      |                                                                                  ^
+/tmp/w/tines_gpu/kokkos-install/include/Kokkos_View.hpp:51:82: note: '#pragma message: "Including non-public Kokkos header files is not allowed."'
+   51 | KOKKOS_IMPL_WARNING("Including non-public Kokkos header files is not allowed.")
+      |                                                                                  ^
+/tmp/w/tines_gpu/kokkos-install/include/Kokkos_Layout.hpp:54:82: note: '#pragma message: "Including non-public Kokkos header files is not allowed."'
+   54 | KOKKOS_IMPL_WARNING("Including non-public Kokkos header files is not allowed.")
+      |                                                                                  ^
+/tmp/w/tines_gpu/kokkos-install/include/Kokkos_Layout.hpp:54:82: note: '#pragma message: "Including non-public Kokkos header files is not allowed."'
+   54 | KOKKOS_IMPL_WARNING("Including non-public Kokkos header files is not allowed.")
+      |                                                                                  ^
+/tmp/w/tines_gpu/kokkos-install/include/Kokkos_MemoryPool.hpp:51:82: note: '#pragma message: "Including non-public Kokkos header files is not allowed."'
+   51 | KOKKOS_IMPL_WARNING("Including non-public Kokkos header files is not allowed.")
+      |                                                                                  ^
+[8/24] Building CXX object core/CMakeFiles/tines.dir/linear-algebra/Tines_Gemm_Device.cpp.o
+/tmp/w/tines_gpu/kokkos-install/include/Kokkos_Layout.hpp:54:82: note: '#pragma message: "Including non-public Kokkos header files is not allowed."'
+   54 | KOKKOS_IMPL_WARNING("Including non-public Kokkos header files is not allowed.")
+      |                                                                                  ^
+/tmp/w/tines_gpu/kokkos-install/include/Kokkos_View.hpp:51:82: note: '#pragma message: "Including non-public Kokkos header files is not allowed."'
+   51 | KOKKOS_IMPL_WARNING("Including non-public Kokkos header files is not allowed.")
+      |                                                                                  ^
+/tmp/w/tines_gpu/kokkos-install/include/Kokkos_Layout.hpp:54:82: note: '#pragma message: "Including non-public Kokkos header files is not allowed."'
+   54 | KOKKOS_IMPL_WARNING("Including non-public Kokkos header files is not allowed.")
+      |                                                                                  ^
+/tmp/w/tines_gpu/kokkos-install/include/Kokkos_Layout.hpp:54:82: note: '#pragma message: "Including non-public Kokkos header files is not allowed."'
+   54 | KOKKOS_IMPL_WARNING("Including non-public Kokkos header files is not allowed.")
+      |                                                                                  ^
+/tmp/w/tines_gpu/kokkos-install/include/Kokkos_MemoryPool.hpp:51:82: note: '#pragma message: "Including non-public Kokkos header files is not allowed."'
+   51 | KOKKOS_IMPL_WARNING("Including non-public Kokkos header files is not allowed.")
+      |                                                                                  ^
+[9/24] Building CXX object core/CMakeFiles/tines.dir/linear-algebra/Tines_Hessenberg_HostTPL.cpp.o
+/tmp/w/tines_gpu/kokkos-install/include/Kokkos_Layout.hpp:54:82: note: '#pragma message: "Including non-public Kokkos header files is not allowed."'
+   54 | KOKKOS_IMPL_WARNING("Including non-public Kokkos header files is not allowed.")
+      |                                                                                  ^
+/tmp/w/tines_gpu/kokkos-install/include/Kokkos_View.hpp:51:82: note: '#pragma message: "Including non-public Kokkos header files is not allowed."'
+   51 | KOKKOS_IMPL_WARNING("Including non-public Kokkos header files is not allowed.")
+      |                                                                                  ^
+/tmp/w/tines_gpu/kokkos-install/include/Kokkos_Layout.hpp:54:82: note: '#pragma message: "Including non-public Kokkos header files is not allowed."'
+   54 | KOKKOS_IMPL_WARNING("Including non-public Kokkos header files is not allowed.")
+      |                                                                                  ^
+/tmp/w/tines_gpu/kokkos-install/include/Kokkos_Layout.hpp:54:82: note: '#pragma message: "Including non-public Kokkos header files is not allowed."'
+   54 | KOKKOS_IMPL_WARNING("Including non-public Kokkos header files is not allowed.")
+      |                                                                                  ^
+/tmp/w/tines_gpu/kokkos-install/include/Kokkos_MemoryPool.hpp:51:82: note: '#pragma message: "Including non-public Kokkos header files is not allowed."'
+   51 | KOKKOS_IMPL_WARNING("Including non-public Kokkos header files is not allowed.")
+      |                                                                                  ^
+[10/24] Building CXX object core/CMakeFiles/tines.dir/linear-algebra/Tines_InvertMatrix_HostTPL.cpp.o
+/tmp/w/tines_gpu/kokkos-install/include/Kokkos_Layout.hpp:54:82: note: '#pragma message: "Including non-public Kokkos header files is not allowed."'
+   54 | KOKKOS_IMPL_WARNING("Including non-public Kokkos header files is not allowed.")
+      |                                                                                  ^
+/tmp/w/tines_gpu/kokkos-install/include/Kokkos_View.hpp:51:82: note: '#pragma message: "Including non-public Kokkos header files is not allowed."'
+   51 | KOKKOS_IMPL_WARNING("Including non-public Kokkos header files is not allowed.")
+      |                                                                                  ^
+/tmp/w/tines_gpu/kokkos-install/include/Kokkos_Layout.hpp:54:82: note: '#pragma message: "Including non-public Kokkos header files is not allowed."'
+   54 | KOKKOS_IMPL_WARNING("Including non-public Kokkos header files is not allowed.")
+      |                                                                                  ^
+/tmp/w/tines_gpu/kokkos-install/include/Kokkos_Layout.hpp:54:82: note: '#pragma message: "Including non-public Kokkos header files is not allowed."'
+   54 | KOKKOS_IMPL_WARNING("Including non-public Kokkos header files is not allowed.")
+      |                                                                                  ^
+/tmp/w/tines_gpu/kokkos-install/include/Kokkos_MemoryPool.hpp:51:82: note: '#pragma message: "Including non-public Kokkos header files is not allowed."'
+   51 | KOKKOS_IMPL_WARNING("Including non-public Kokkos header files is not allowed.")
+      |                                                                                  ^
+[11/24] Building CXX object core/CMakeFiles/tines.dir/linear-algebra/Tines_QR_FormQ_HostTPL.cpp.o
+/tmp/w/tines_gpu/kokkos-install/include/Kokkos_Layout.hpp:54:82: note: '#pragma message: "Including non-public Kokkos header files is not allowed."'
+   54 | KOKKOS_IMPL_WARNING("Including non-public Kokkos header files is not allowed.")
+      |                                                                                  ^
+/tmp/w/tines_gpu/kokkos-install/include/Kokkos_View.hpp:51:82: note: '#pragma message: "Including non-public Kokkos header files is not allowed."'
+   51 | KOKKOS_IMPL_WARNING("Including non-public Kokkos header files is not allowed.")
+      |                                                                                  ^
+/tmp/w/tines_gpu/kokkos-install/include/Kokkos_Layout.hpp:54:82: note: '#pragma message: "Including non-public Kokkos header files is not allowed."'
+   54 | KOKKOS_IMPL_WARNING("Including non-public Kokkos header files is not allowed.")
+      |                                                                                  ^
+/tmp/w/tines_gpu/kokkos-install/include/Kokkos_Layout.hpp:54:82: note: '#pragma message: "Including non-public Kokkos header files is not allowed."'
+   54 | KOKKOS_IMPL_WARNING("Including non-public Kokkos header files is not allowed.")
+      |                                                                                  ^
+/tmp/w/tines_gpu/kokkos-install/include/Kokkos_MemoryPool.hpp:51:82: note: '#pragma message: "Including non-public Kokkos header files is not allowed."'
+   51 | KOKKOS_IMPL_WARNING("Including non-public Kokkos header files is not allowed.")
+      |                                                                                  ^
+[12/24] Building CXX object core/CMakeFiles/tines.dir/linear-algebra/Tines_QR_HostTPL.cpp.o
+/tmp/w/tines_gpu/kokkos-install/include/Kokkos_Layout.hpp:54:82: note: '#pragma message: "Including non-public Kokkos header files is not allowed."'
+   54 | KOKKOS_IMPL_WARNING("Including non-public Kokkos header files is not allowed.")
+      |                                                                                  ^
+/tmp/w/tines_gpu/kokkos-install/include/Kokkos_View.hpp:51:82: note: '#pragma message: "Including non-public Kokkos header files is not allowed."'
+   51 | KOKKOS_IMPL_WARNING("Including non-public Kokkos header files is not allowed.")
+      |                                                                                  ^
+/tmp/w/tines_gpu/kokkos-install/include/Kokkos_Layout.hpp:54:82: note: '#pragma message: "Including non-public Kokkos header files is not allowed."'
+   54 | KOKKOS_IMPL_WARNING("Including non-public Kokkos header files is not allowed.")
+      |                                                                                  ^
+/tmp/w/tines_gpu/kokkos-install/include/Kokkos_Layout.hpp:54:82: note: '#pragma message: "Including non-public Kokkos header files is not allowed."'
+   54 | KOKKOS_IMPL_WARNING("Including non-public Kokkos header files is not allowed.")
+      |                                                                                  ^
+/tmp/w/tines_gpu/kokkos-install/include/Kokkos_MemoryPool.hpp:51:82: note: '#pragma message: "Including non-public Kokkos header files is not allowed."'
+   51 | KOKKOS_IMPL_WARNING("Including non-public Kokkos header files is not allowed.")
+      |                                                                                  ^
+[13/24] Building CXX object core/CMakeFiles/tines.dir/linear-algebra/Tines_QR_WithColumnPivoting_HostTPL.cpp.o
+/tmp/w/tines_gpu/kokkos-install/include/Kokkos_Layout.hpp:54:82: note: '#pragma message: "Including non-public Kokkos header files is not allowed."'
+   54 | KOKKOS_IMPL_WARNING("Including non-public Kokkos header files is not allowed.")
+      |                                                                                  ^
+/tmp/w/tines_gpu/kokkos-install/include/Kokkos_View.hpp:51:82: note: '#pragma message: "Including non-public Kokkos header files is not allowed."'
+   51 | KOKKOS_IMPL_WARNING("Including non-public Kokkos header files is not allowed.")
+      |                                                                                  ^
+/tmp/w/tines_gpu/kokkos-install/include/Kokkos_Layout.hpp:54:82: note: '#pragma message: "Including non-public Kokkos header files is not allowed."'
+   54 | KOKKOS_IMPL_WARNING("Including non-public Kokkos header files is not allowed.")
+      |                                                                                  ^
+/tmp/w/tines_gpu/kokkos-install/include/Kokkos_Layout.hpp:54:82: note: '#pragma message: "Including non-public Kokkos header files is not allowed."'
+   54 | KOKKOS_IMPL_WARNING("Including non-public Kokkos header files is not allowed.")
+      |                                                                                  ^
+/tmp/w/tines_gpu/kokkos-install/include/Kokkos_MemoryPool.hpp:51:82: note: '#pragma message: "Including non-public Kokkos header files is not allowed."'
+   51 | KOKKOS_IMPL_WARNING("Including non-public Kokkos header files is not allowed.")
+      |                                                                                  ^
+[14/24] Building CXX object core/CMakeFiles/tines.dir/linear-algebra/Tines_Hessenberg_Device.cpp.o
+/tmp/w/tines_gpu/kokkos-install/include/Kokkos_Layout.hpp:54:82: note: '#pragma message: "Including non-public Kokkos header files is not allowed."'
+   54 | KOKKOS_IMPL_WARNING("Including non-public Kokkos header files is not allowed.")
+      |                                                                                  ^
+/tmp/w/tines_gpu/kokkos-install/include/Kokkos_View.hpp:51:82: note: '#pragma message: "Including non-public Kokkos header files is not allowed."'
+   51 | KOKKOS_IMPL_WARNING("Including non-public Kokkos header files is not allowed.")
+      |                                                                                  ^
+/tmp/w/tines_gpu/kokkos-install/include/Kokkos_Layout.hpp:54:82: note: '#pragma message: "Including non-public Kokkos header files is not allowed."'
+   54 | KOKKOS_IMPL_WARNING("Including non-public Kokkos header files is not allowed.")
+      |                                                                                  ^
+/tmp/w/tines_gpu/kokkos-install/include/Kokkos_Layout.hpp:54:82: note: '#pragma message: "Including non-public Kokkos header files is not allowed."'
+   54 | KOKKOS_IMPL_WARNING("Including non-public Kokkos header files is not allowed.")
+      |                                                                                  ^
+/tmp/w/tines_gpu/kokkos-install/include/Kokkos_MemoryPool.hpp:51:82: note: '#pragma message: "Including non-public Kokkos header files is not allowed."'
+   51 | KOKKOS_IMPL_WARNING("Including non-public Kokkos header files is not allowed.")
+      |                                                                                  ^
+[15/24] Building CXX object core/CMakeFiles/tines.dir/linear-algebra/Tines_Schur_HostTPL.cpp.o
+/tmp/w/tines_gpu/kokkos-install/include/Kokkos_Layout.hpp:54:82: note: '#pragma message: "Including non-public Kokkos header files is not allowed."'
+   54 | KOKKOS_IMPL_WARNING("Including non-public Kokkos header files is not allowed.")
+      |                                                                                  ^
+/tmp/w/tines_gpu/kokkos-install/include/Kokkos_View.hpp:51:82: note: '#pragma message: "Including non-public Kokkos header files is not allowed."'
+   51 | KOKKOS_IMPL_WARNING("Including non-public Kokkos header files is not allowed.")
+      |                                                                                  ^
+/tmp/w/tines_gpu/kokkos-install/include/Kokkos_Layout.hpp:54:82: note: '#pragma message: "Including non-public Kokkos header files is not allowed."'
+   54 | KOKKOS_IMPL_WARNING("Including non-public Kokkos header files is not allowed.")
+      |                                                                                  ^
+/tmp/w/tines_gpu/kokkos-install/include/Kokkos_Layout.hpp:54:82: note: '#pragma message: "Including non-public Kokkos header files is not allowed."'
+   54 | KOKKOS_IMPL_WARNING("Including non-public Kokkos header files is not allowed.")
+      |                                                                                  ^
+/tmp/w/tines_gpu/kokkos-install/include/Kokkos_MemoryPool.hpp:51:82: note: '#pragma message: "Including non-public Kokkos header files is not allowed."'
+   51 | KOKKOS_IMPL_WARNING("Including non-public Kokkos header files is not allowed.")
+      |                                                                                  ^
+[16/24] Building CXX object core/CMakeFiles/tines.dir/linear-algebra/Tines_SolveLinearSystem_HostTPL.cpp.o
+/tmp/w/tines_gpu/kokkos-install/include/Kokkos_Layout.hpp:54:82: note: '#pragma message: "Including non-public Kokkos header files is not allowed."'
+   54 | KOKKOS_IMPL_WARNING("Including non-public Kokkos header files is not allowed.")
+      |                                                                                  ^
+/tmp/w/tines_gpu/kokkos-install/include/Kokkos_View.hpp:51:82: note: '#pragma message: "Including non-public Kokkos header files is not allowed."'
+   51 | KOKKOS_IMPL_WARNING("Including non-public Kokkos header files is not allowed.")
+      |                                                                                  ^
+/tmp/w/tines_gpu/kokkos-install/include/Kokkos_Layout.hpp:54:82: note: '#pragma message: "Including non-public Kokkos header files is not allowed."'
+   54 | KOKKOS_IMPL_WARNING("Including non-public Kokkos header files is not allowed.")
+      |                                                                                  ^
+/tmp/w/tines_gpu/kokkos-install/include/Kokkos_Layout.hpp:54:82: note: '#pragma message: "Including non-public Kokkos header files is not allowed."'
+   54 | KOKKOS_IMPL_WARNING("Including non-public Kokkos header files is not allowed.")
+      |                                                                                  ^
+/tmp/w/tines_gpu/kokkos-install/include/Kokkos_MemoryPool.hpp:51:82: note: '#pragma message: "Including non-public Kokkos header files is not allowed."'
+   51 | KOKKOS_IMPL_WARNING("Including non-public Kokkos header files is not allowed.")
+      |                                                                                  ^
+[17/24] Building CXX object core/CMakeFiles/tines.dir/linear-algebra/Tines_SolveEigenvaluesNonSymmetricProblem_HostTPL.cpp.o
+/tmp/w/tines_gpu/kokkos-install/include/Kokkos_Layout.hpp:54:82: note: '#pragma message: "Including non-public Kokkos header files is not allowed."'
+   54 | KOKKOS_IMPL_WARNING("Including non-public Kokkos header files is not allowed.")
+      |                                                                                  ^
+/tmp/w/tines_gpu/kokkos-install/include/Kokkos_View.hpp:51:82: note: '#pragma message: "Including non-public Kokkos header files is not allowed."'
+   51 | KOKKOS_IMPL_WARNING("Including non-public Kokkos header files is not allowed.")
+      |                                                                                  ^
+/tmp/w/tines_gpu/kokkos-install/include/Kokkos_Layout.hpp:54:82: note: '#pragma message: "Including non-public Kokkos header files is not allowed."'
+   54 | KOKKOS_IMPL_WARNING("Including non-public Kokkos header files is not allowed.")
+      |                                                                                  ^
+/tmp/w/tines_gpu/kokkos-install/include/Kokkos_Layout.hpp:54:82: note: '#pragma message: "Including non-public Kokkos header files is not allowed."'
+   54 | KOKKOS_IMPL_WARNING("Including non-public Kokkos header files is not allowed.")
+      |                                                                                  ^
+/tmp/w/tines_gpu/kokkos-install/include/Kokkos_MemoryPool.hpp:51:82: note: '#pragma message: "Including non-public Kokkos header files is not allowed."'
+   51 | KOKKOS_IMPL_WARNING("Including non-public Kokkos header files is not allowed.")
+      |                                                                                  ^
+[18/24] Building CXX object core/CMakeFiles/tines.dir/linear-algebra/Tines_RightEigenvectorSchur_Device.cpp.o
+/tmp/w/tines_gpu/kokkos-install/include/Kokkos_Layout.hpp:54:82: note: '#pragma message: "Including non-public Kokkos header files is not allowed."'
+   54 | KOKKOS_IMPL_WARNING("Including non-public Kokkos header files is not allowed.")
+      |                                                                                  ^
+/tmp/w/tines_gpu/kokkos-install/include/Kokkos_View.hpp:51:82: note: '#pragma message: "Including non-public Kokkos header files is not allowed."'
+   51 | KOKKOS_IMPL_WARNING("Including non-public Kokkos header files is not allowed.")
+      |                                                                                  ^
+/tmp/w/tines_gpu/kokkos-install/include/Kokkos_Layout.hpp:54:82: note: '#pragma message: "Including non-public Kokkos header files is not allowed."'
+   54 | KOKKOS_IMPL_WARNING("Including non-public Kokkos header files is not allowed.")
+      |                                                                                  ^
+/tmp/w/tines_gpu/kokkos-install/include/Kokkos_Layout.hpp:54:82: note: '#pragma message: "Including non-public Kokkos header files is not allowed."'
+   54 | KOKKOS_IMPL_WARNING("Including non-public Kokkos header files is not allowed.")
+      |                                                                                  ^
+/tmp/w/tines_gpu/kokkos-install/include/Kokkos_MemoryPool.hpp:51:82: note: '#pragma message: "Including non-public Kokkos header files is not allowed."'
+   51 | KOKKOS_IMPL_WARNING("Including non-public Kokkos header files is not allowed.")
+      |                                                                                  ^
+[19/24] Building CXX object core/CMakeFiles/tines.dir/linear-algebra/Tines_Schur_Device.cpp.o
+/tmp/w/tines_gpu/kokkos-install/include/Kokkos_Layout.hpp:54:82: note: '#pragma message: "Including non-public Kokkos header files is not allowed."'
+   54 | KOKKOS_IMPL_WARNING("Including non-public Kokkos header files is not allowed.")
+      |                                                                                  ^
+/tmp/w/tines_gpu/kokkos-install/include/Kokkos_View.hpp:51:82: note: '#pragma message: "Including non-public Kokkos header files is not allowed."'
+   51 | KOKKOS_IMPL_WARNING("Including non-public Kokkos header files is not allowed.")
+      |                                                                                  ^
+/tmp/w/tines_gpu/kokkos-install/include/Kokkos_Layout.hpp:54:82: note: '#pragma message: "Including non-public Kokkos header files is not allowed."'
+   54 | KOKKOS_IMPL_WARNING("Including non-public Kokkos header files is not allowed.")
+      |                                                                                  ^
+/tmp/w/tines_gpu/kokkos-install/include/Kokkos_Layout.hpp:54:82: note: '#pragma message: "Including non-public Kokkos header files is not allowed."'
+   54 | KOKKOS_IMPL_WARNING("Including non-public Kokkos header files is not allowed.")
+      |                                                                                  ^
+/tmp/w/tines_gpu/kokkos-install/include/Kokkos_MemoryPool.hpp:51:82: note: '#pragma message: "Including non-public Kokkos header files is not allowed."'
+   51 | KOKKOS_IMPL_WARNING("Including non-public Kokkos header files is not allowed.")
+      |                                                                                  ^
+[20/24] Building CXX object core/CMakeFiles/tines.dir/linear-algebra/Tines_SolveUTV_HostTPL.cpp.o
+/tmp/w/tines_gpu/kokkos-install/include/Kokkos_Layout.hpp:54:82: note: '#pragma message: "Including non-public Kokkos header files is not allowed."'
+   54 | KOKKOS_IMPL_WARNING("Including non-public Kokkos header files is not allowed.")
+      |                                                                                  ^
+/tmp/w/tines_gpu/kokkos-install/include/Kokkos_View.hpp:51:82: note: '#pragma message: "Including non-public Kokkos header files is not allowed."'
+   51 | KOKKOS_IMPL_WARNING("Including non-public Kokkos header files is not allowed.")
+      |                                                                                  ^
+/tmp/w/tines_gpu/kokkos-install/include/Kokkos_Layout.hpp:54:82: note: '#pragma message: "Including non-public Kokkos header files is not allowed."'
+   54 | KOKKOS_IMPL_WARNING("Including non-public Kokkos header files is not allowed.")
+      |                                                                                  ^
+/tmp/w/tines_gpu/kokkos-install/include/Kokkos_Layout.hpp:54:82: note: '#pragma message: "Including non-public Kokkos header files is not allowed."'
+   54 | KOKKOS_IMPL_WARNING("Including non-public Kokkos header files is not allowed.")
+      |                                                                                  ^
+/tmp/w/tines_gpu/kokkos-install/include/Kokkos_MemoryPool.hpp:51:82: note: '#pragma message: "Including non-public Kokkos header files is not allowed."'
+   51 | KOKKOS_IMPL_WARNING("Including non-public Kokkos header files is not allowed.")
+      |                                                                                  ^
+[21/24] Building CXX object core/CMakeFiles/tines.dir/linear-algebra/Tines_UTV_HostTPL.cpp.o
+/tmp/w/tines_gpu/kokkos-install/include/Kokkos_Layout.hpp:54:82: note: '#pragma message: "Including non-public Kokkos header files is not allowed."'
+   54 | KOKKOS_IMPL_WARNING("Including non-public Kokkos header files is not allowed.")
+      |                                                                                  ^
+/tmp/w/tines_gpu/kokkos-install/include/Kokkos_View.hpp:51:82: note: '#pragma message: "Including non-public Kokkos header files is not allowed."'
+   51 | KOKKOS_IMPL_WARNING("Including non-public Kokkos header files is not allowed.")
+      |                                                                                  ^
+/tmp/w/tines_gpu/kokkos-install/include/Kokkos_Layout.hpp:54:82: note: '#pragma message: "Including non-public Kokkos header files is not allowed."'
+   54 | KOKKOS_IMPL_WARNING("Including non-public Kokkos header files is not allowed.")
+      |                                                                                  ^
+/tmp/w/tines_gpu/kokkos-install/include/Kokkos_Layout.hpp:54:82: note: '#pragma message: "Including non-public Kokkos header files is not allowed."'
+   54 | KOKKOS_IMPL_WARNING("Including non-public Kokkos header files is not allowed.")
+      |                                                                                  ^
+/tmp/w/tines_gpu/kokkos-install/include/Kokkos_MemoryPool.hpp:51:82: note: '#pragma message: "Including non-public Kokkos header files is not allowed."'
+   51 | KOKKOS_IMPL_WARNING("Including non-public Kokkos header files is not allowed.")
+      |                                                                                  ^
+[22/24] Building CXX object core/CMakeFiles/tines.dir/linear-algebra/Tines_SortRightEigenPairs_Device.cpp.o
+/tmp/w/tines_gpu/kokkos-install/include/Kokkos_Layout.hpp:54:82: note: '#pragma message: "Including non-public Kokkos header files is not allowed."'
+   54 | KOKKOS_IMPL_WARNING("Including non-public Kokkos header files is not allowed.")
+      |                                                                                  ^
+/tmp/w/tines_gpu/kokkos-install/include/Kokkos_View.hpp:51:82: note: '#pragma message: "Including non-public Kokkos header files is not allowed."'
+   51 | KOKKOS_IMPL_WARNING("Including non-public Kokkos header files is not allowed.")
+      |                                                                                  ^
+/tmp/w/tines_gpu/kokkos-install/include/Kokkos_Layout.hpp:54:82: note: '#pragma message: "Including non-public Kokkos header files is not allowed."'
+   54 | KOKKOS_IMPL_WARNING("Including non-public Kokkos header files is not allowed.")
+      |                                                                                  ^
+/tmp/w/tines_gpu/kokkos-install/include/Kokkos_Layout.hpp:54:82: note: '#pragma message: "Including non-public Kokkos header files is not allowed."'
+   54 | KOKKOS_IMPL_WARNING("Including non-public Kokkos header files is not allowed.")
+      |                                                                                  ^
+/tmp/w/tines_gpu/kokkos-install/include/Kokkos_MemoryPool.hpp:51:82: note: '#pragma message: "Including non-public Kokkos header files is not allowed."'
+   51 | KOKKOS_IMPL_WARNING("Including non-public Kokkos header files is not allowed.")
+      |                                                                                  ^
+[23/24] Building CXX object core/CMakeFiles/tines.dir/linear-algebra/Tines_SolveEigenvaluesNonSymmetricProblem_Device.cpp.o
+/tmp/w/tines_gpu/kokkos-install/include/Kokkos_Layout.hpp:54:82: note: '#pragma message: "Including non-public Kokkos header files is not allowed."'
+   54 | KOKKOS_IMPL_WARNING("Including non-public Kokkos header files is not allowed.")
+      |                                                                                  ^
+/tmp/w/tines_gpu/kokkos-install/include/Kokkos_View.hpp:51:82: note: '#pragma message: "Including non-public Kokkos header files is not allowed."'
+   51 | KOKKOS_IMPL_WARNING("Including non-public Kokkos header files is not allowed.")
+      |                                                                                  ^
+/tmp/w/tines_gpu/kokkos-install/include/Kokkos_Layout.hpp:54:82: note: '#pragma message: "Including non-public Kokkos header files is not allowed."'
+   54 | KOKKOS_IMPL_WARNING("Including non-public Kokkos header files is not allowed.")
+      |                                                                                  ^
+/tmp/w/tines_gpu/kokkos-install/include/Kokkos_Layout.hpp:54:82: note: '#pragma message: "Including non-public Kokkos header files is not allowed."'
+   54 | KOKKOS_IMPL_WARNING("Including non-public Kokkos header files is not allowed.")
+      |                                                                                  ^
+/tmp/w/tines_gpu/kokkos-install/include/Kokkos_MemoryPool.hpp:51:82: note: '#pragma message: "Including non-public Kokkos header files is not allowed."'
+   51 | KOKKOS_IMPL_WARNING("Including non-public Kokkos header files is not allowed.")
+      |                                                                                  ^
+[24/24] Linking CXX static library core/libtines.a
+-- The CXX compiler identification is GNU 13.3.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /tmp/w/tines_gpu/kokkos-install/bin/nvcc_wrapper - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found CUDAToolkit: /usr/local/cuda/targets/x86_64-linux/include (found version "12.9.86") 
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE  
+-- Enabled Kokkos devices: OPENMP;CUDA;SERIAL
+CMake Warning at /tmp/w/tines_gpu/kokkos-install/lib/cmake/Kokkos/KokkosConfigCommon.cmake:35 (MESSAGE):
+  The installed Kokkos configuration does not support CXX extensions.
+  Forcing -DCMAKE_CXX_EXTENSIONS=Off
+Call Stack (most recent call first):
+  /tmp/w/tines_gpu/kokkos-install/lib/cmake/Kokkos/KokkosConfig.cmake:55 (INCLUDE)
+  CMakeLists.txt:7 (find_package)
+
+
+-- Configuring done (2.1s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/w/tines_gpu/bench-build
+[1/2] Building CXX object CMakeFiles/bench_tines_gpu.dir/bench_tines_gpu.cpp.o
+/tmp/w/tines_gpu/kokkos-install/include/Kokkos_Layout.hpp:54:82: note: '#pragma message: "Including non-public Kokkos header files is not allowed."'
+   54 | KOKKOS_IMPL_WARNING("Including non-public Kokkos header files is not allowed.")
+      |                                                                                  ^
+/tmp/w/tines_gpu/kokkos-install/include/Kokkos_View.hpp:51:82: note: '#pragma message: "Including non-public Kokkos header files is not allowed."'
+   51 | KOKKOS_IMPL_WARNING("Including non-public Kokkos header files is not allowed.")
+      |                                                                                  ^
+/tmp/w/tines_gpu/kokkos-install/include/Kokkos_Layout.hpp:54:82: note: '#pragma message: "Including non-public Kokkos header files is not allowed."'
+   54 | KOKKOS_IMPL_WARNING("Including non-public Kokkos header files is not allowed.")
+      |                                                                                  ^
+/tmp/w/tines_gpu/kokkos-install/include/Kokkos_Layout.hpp:54:82: note: '#pragma message: "Including non-public Kokkos header files is not allowed."'
+   54 | KOKKOS_IMPL_WARNING("Including non-public Kokkos header files is not allowed.")
+      |                                                                                  ^
+/tmp/w/tines_gpu/kokkos-install/include/Kokkos_MemoryPool.hpp:51:82: note: '#pragma message: "Including non-public Kokkos header files is not allowed."'
+   51 | KOKKOS_IMPL_WARNING("Including non-public Kokkos header files is not allowed.")
+      |                                                                                  ^
+[2/2] Linking CXX executable bench_tines_gpu
+built /tmp/w/tines_gpu/bench_tines_gpu

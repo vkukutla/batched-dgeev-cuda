@@ -1,0 +1,18 @@
+bench_cpu: eigenvalues only, gen=random seed=1 reps=5 (median) warmup=1, hardware threads=20
+  vendor: OpenBLAS (scipy-openblas32: OpenBLAS 0.3.34.237.0 DYNAMIC_ARCH NO_AFFINITY Haswell MAX_THREADS=24)
+  Eigen 3.4.0
+  OPENBLAS_NUM_THREADS=1
+  OMP_NUM_THREADS=(unset)
+
+N=80 batch=14400 (737.3 MB per copy)
+  impl            threads    ms/batch     min ms     max ms   us/matrix  failed    vs ref  max|dl|/|l|  identical
+  ref                   1    17311.02   17211.67   17506.26     1202.15       0     1.00x    0.000e+00 14400/14400
+  ref                  20     2265.68    1880.43    2423.15      157.34       0     1.00x    0.000e+00 14400/14400
+  ours                  1    13406.28   13280.05   13586.09      930.99       0     1.29x    2.758e-11     0/14400
+  ours                 20     1291.47    1282.38    1686.47       89.69       0     1.75x    2.758e-11     0/14400
+  openblas              1    16874.81   16851.23   17016.86     1171.86       0     1.03x    5.462e-11     0/14400
+  openblas             20     2433.64    1738.00    2457.42      169.00       0     0.93x    5.462e-11     0/14400
+  eigen                 1    17637.08   17534.25   17681.21     1224.80       0     0.98x    3.961e-11     0/14400
+  eigen                20     2697.38    2239.89    2834.91      187.32       0     0.84x    3.961e-11     0/14400
+  vs ref = reference dgeev_ time / this time at the same thread count; max|dl|/|l| and identical
+  against reference dgeev_ over matrices with info == 0 on both sides.

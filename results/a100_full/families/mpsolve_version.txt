@@ -1,0 +1,2 @@
+/work/batched-dgeev-cuda/build/cloud/MPSolve/src/mpsolve/mpsolve [-a alg] [-b] -c [-G goal] [-o digits] [-i digits] [-j n] [-t type] [-S set] 
+  [-D detect] [-O format] [-l] [-r] [filename | -p poly] [-d] [-v] [infile]

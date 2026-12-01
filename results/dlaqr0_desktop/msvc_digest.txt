@@ -1,0 +1,3 @@
+msvc_digest.cpp, multishift path, orders 76..458, 2026-12-01
+MinGW g++ 16.2.0 -O2 -ffp-contract=off : matrices 780, info!=0 0, input digest 42deebe344dcba65, output digest 27f2efda4d0c1d64
+MSVC 19.44 /O2 /fp:strict              : matrices 780, info!=0 0, input digest 42deebe344dcba65, output digest 27f2efda4d0c1d64

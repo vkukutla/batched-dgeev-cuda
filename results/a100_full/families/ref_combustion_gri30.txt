@@ -1,0 +1,5 @@
+families_ref /work/batched-dgeev-cuda/data/families/combustion_gri30.bin: n=54, 10000 matrices
+  port == reference chain (DGEBAL,DGEHD2,DLAHQR) bit for bit: 10000 / 10000
+  port == reference DGEEV bit for bit:                        10000 / 10000
+  info != 0: port 0, dgeev 0
+  |port - dgeev| / (u*abnrm/rconde) over 50 matrices: max 0, mean-of-max 0, eigenvalues with rconde=0: 0

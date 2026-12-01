@@ -1,0 +1,10 @@
+﻿gpu_vs_cpu_bit                     exit 0  4.5 s
+gpu_vs_cpu_fma                     exit 2  0.1 s
+global_path                        exit 0  0.2 s
+multigpu                           exit 0  50.4 s
+ea                                 exit 0  2.2 s
+ea_rigor_default                   exit 0  1.5 s
+ea_rigor_sweeps64                  exit 0  1.6 s
+ea_rigor_sweeps64_nobw             exit 0  1.5 s
+ea_rigor_sweeps64_nosym            exit 0  1.2 s
+c_api                              exit 0  0.3 s

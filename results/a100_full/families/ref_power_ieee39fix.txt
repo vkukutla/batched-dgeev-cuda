@@ -1,0 +1,5 @@
+families_ref /work/batched-dgeev-cuda/data/families/power_ieee39fix.bin: n=190, 1000 matrices
+  port == reference chain (DGEBAL,DGEHD2,DLAHQR) bit for bit: 1000 / 1000
+  port == reference DGEEV bit for bit:                        0 / 1000  (n > 75: DGEEV uses DLAQR0, expected to differ)
+  info != 0: port 0, dgeev 0
+  |port - dgeev| / (u*abnrm/rconde) over 50 matrices: max 2.97, mean-of-max 1.06, eigenvalues with rconde=0: 0

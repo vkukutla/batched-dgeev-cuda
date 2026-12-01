@@ -1,0 +1,17 @@
+gen,n,matrices,variant,us_per_matrix_median,us_min,us_max,variant_over_port,bitequal_port
+random_normal,64,635,port,1213.86,1207.87,1216.12,1.0000,-1
+random_normal,64,635,fpipe,1357.52,1350.92,1360.07,1.1183,635
+random_normal,64,635,fpipe_hrd,1360.62,1353.84,1363.38,1.1209,-1
+random_normal,64,635,fdgeev,1360.31,1353.37,1362.29,1.1206,635
+random_normal,80,354,port,2144.04,2138.38,2145.10,1.0000,-1
+random_normal,80,354,fpipe,2391.66,2383.86,2393.21,1.1155,354
+random_normal,80,354,fpipe_hrd,2394.18,2385.26,2395.85,1.1167,-1
+random_normal,80,354,fdgeev,3526.05,3519.95,3528.07,1.6446,0
+random_normal,128,94,port,8060.44,8029.24,8072.39,1.0000,-1
+random_normal,128,94,fpipe,8667.12,8635.31,8680.13,1.0753,94
+random_normal,128,94,fpipe_hrd,8660.78,8619.59,8674.19,1.0745,-1
+random_normal,128,94,fdgeev,10323.36,10290.30,10334.73,1.2807,0
+random_normal,200,29,port,26391.21,26293.89,26429.17,1.0000,-1
+random_normal,200,29,fpipe,27783.10,27718.31,27844.45,1.0527,29
+random_normal,200,29,fpipe_hrd,28342.70,28279.35,28421.17,1.0739,-1
+random_normal,200,29,fdgeev,45915.51,45844.26,46044.41,1.7398,0

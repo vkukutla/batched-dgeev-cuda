@@ -1,0 +1,60 @@
+﻿test_gpu_vs_cpu: backend CUDA kernel, mode BIT-IDENTICAL (wr, wi, info)
+GPU: NVIDIA GeForce RTX 4070 SUPER (sm_89), chunk 0 matrices per launch
+loaded 16980 matrices from build\win\cases400.bin
+MSVC CPU core vs MinGW-dumped results: 11095 matrices, 0 mismatches
+  n=  0:   1266 matrices,   1266 bit-identical,     0 with info!=0
+  n=  1:   1266 matrices,   1266 bit-identical,   114 with info!=0
+  n=  2:   1266 matrices,   1266 bit-identical,    74 with info!=0
+  n=  3:   1266 matrices,   1266 bit-identical,    16 with info!=0
+  n=  4:    844 matrices,    844 bit-identical,    12 with info!=0
+  n=  5:    844 matrices,    844 bit-identical,    12 with info!=0
+  n=  6:    844 matrices,    844 bit-identical,    12 with info!=0
+  n=  7:    844 matrices,    844 bit-identical,   103 with info!=0
+  n=  8:    844 matrices,    844 bit-identical,    87 with info!=0
+  n=  9:    844 matrices,    844 bit-identical,    91 with info!=0
+  n= 10:    844 matrices,    844 bit-identical,    91 with info!=0
+  n= 11:    844 matrices,    844 bit-identical,   103 with info!=0
+  n= 12:    844 matrices,    844 bit-identical,   103 with info!=0
+  n= 13:    844 matrices,    844 bit-identical,   103 with info!=0
+  n= 14:    844 matrices,    844 bit-identical,   103 with info!=0
+  n= 15:    844 matrices,    844 bit-identical,   103 with info!=0
+  n= 16:    844 matrices,    844 bit-identical,   103 with info!=0
+  n= 17:    422 matrices,    422 bit-identical,    48 with info!=0
+  n= 18:    422 matrices,    422 bit-identical,    48 with info!=0
+  n= 19:    422 matrices,    422 bit-identical,    48 with info!=0
+  n= 20:    422 matrices,    422 bit-identical,    48 with info!=0
+  n= 21:    422 matrices,    422 bit-identical,    48 with info!=0
+  n= 22:    422 matrices,    422 bit-identical,    48 with info!=0
+  n= 23:    422 matrices,    422 bit-identical,    48 with info!=0
+  n= 24:    422 matrices,    422 bit-identical,    48 with info!=0
+  n= 27:    422 matrices,    422 bit-identical,    48 with info!=0
+  n= 30:    422 matrices,    422 bit-identical,    48 with info!=0
+  n= 31:    422 matrices,    422 bit-identical,    48 with info!=0
+  n= 32:    422 matrices,    422 bit-identical,    48 with info!=0
+  n= 33:    422 matrices,    422 bit-identical,    48 with info!=0
+  n= 36:    422 matrices,    422 bit-identical,    48 with info!=0
+  n= 39:    422 matrices,    422 bit-identical,    48 with info!=0
+  n= 42:    422 matrices,    422 bit-identical,    48 with info!=0
+  n= 45:    422 matrices,    422 bit-identical,    48 with info!=0
+  n= 48:    422 matrices,    422 bit-identical,    48 with info!=0
+  n= 49:    422 matrices,    422 bit-identical,    48 with info!=0
+  n= 50:    422 matrices,    422 bit-identical,    48 with info!=0
+  n= 51:    422 matrices,    422 bit-identical,    55 with info!=0
+  n= 54:    422 matrices,    422 bit-identical,    55 with info!=0
+  n= 57:    422 matrices,    422 bit-identical,    55 with info!=0
+  n= 60:    422 matrices,    422 bit-identical,    55 with info!=0
+  n= 63:    422 matrices,    422 bit-identical,    55 with info!=0
+  n= 64:    422 matrices,    422 bit-identical,    55 with info!=0
+  n= 65:    422 matrices,    422 bit-identical,    78 with info!=0
+  n= 66:    422 matrices,    422 bit-identical,    78 with info!=0
+  n= 69:    422 matrices,    422 bit-identical,    78 with info!=0
+  n= 72:    422 matrices,    422 bit-identical,    78 with info!=0
+  n= 74:    422 matrices,    422 bit-identical,    78 with info!=0
+  n= 75:    422 matrices,    422 bit-identical,    78 with info!=0
+  n= 76:    422 matrices,    422 bit-identical,    20 with info!=0
+  n= 78:    422 matrices,    422 bit-identical,    20 with info!=0
+  n= 79:    422 matrices,    422 bit-identical,    20 with info!=0
+  n= 80:  14822 matrices,  14822 bit-identical,   544 with info!=0
+297 batches, 45628 matrices compared (45628 bit-identical to the CPU core, 3592 with info != 0), 297 launches
+GPU interface time 3.68 s
+test_gpu_vs_cpu[bit]: 191840 checks, 0 failures, 0 warnings -> PASS

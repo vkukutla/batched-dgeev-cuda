@@ -1,0 +1,41 @@
+date: 2026-10-17T01:51Z  host: MINGW64_NT-10.0-26300 x86_64
+reference compiler: g++.exe (Rev4, Built by MSYS2 project) 16.2.0
+clang:              clang version 22.1.8 (https://github.com/msys2/MINGW-packages d34feaaa1d0aff624c870910b6f2589aa40d20de)
+clang target:       Target: x86_64-w64-windows-gnu; C++ library: _GLIBCXX_RELEASE 16
+clang defaults:     -ffp-contract=on -target-cpu x86-64 
+inputs: 446 files (results/dense_validation/bit_identity/all_inputs_list.txt), reference: g++ -O2 -ffp-contract=off (TOTAL 328555bd37945c8b over 2542 matrices)
+common flags: -std=c++17 -D__USE_MINGW_ANSI_STDIO=1 -I include -I tests/common -I tests/validation -pthread tests/validation/dense_digest.cpp
+columns: variant | flags | dump vs g++ reference (cmp) | identical matrices | identical files | FMA instrs in binary | TOTAL digest
+gcc_ref_O2_contractoff             -O2 -ffp-contract=off (g++)              IDENTICAL                    mats 2542/2542  files 446/446  fma 0      328555bd37945c8b
+NEG_clang_O2_native_contractfast   -O2 -march=native -ffp-contract=fast     DIFFERENT(first_byte=713)    mats 483/2542   files 65/446   fma 478    9e9ee61b992b2803
+NEG_clang_O2_native_default        -O2 -march=native                        DIFFERENT(first_byte=713)    mats 481/2542   files 65/446   fma 600    1a73c30d738a6ae3
+NEG_clang_O3_fastmath              -O3 -ffast-math                          DIFFERENT(first_byte=713)    mats 354/2542   files 36/446   fma 0      7485d42ab09b94e6
+NEG_clang_O3_native_fastmath       -O3 -march=native -ffast-math            DIFFERENT(first_byte=713)    mats 335/2542   files 36/446   fma 547    a784a7dc1e64a3aa
+clang_O0_contractoff               -O0 -ffp-contract=off                    IDENTICAL                    mats 2542/2542  files 446/446  fma 0      328555bd37945c8b
+clang_O1_contractoff               -O1 -ffp-contract=off                    IDENTICAL                    mats 2542/2542  files 446/446  fma 0      328555bd37945c8b
+clang_O2_contractoff               -O2 -ffp-contract=off                    IDENTICAL                    mats 2542/2542  files 446/446  fma 0      328555bd37945c8b
+clang_O2_default_nomarch           -O2                                      IDENTICAL                    mats 2542/2542  files 446/446  fma 0      328555bd37945c8b
+clang_O3_contractoff               -O3 -ffp-contract=off                    IDENTICAL                    mats 2542/2542  files 446/446  fma 0      328555bd37945c8b
+clang_O3_native_contractoff        -O3 -march=native -ffp-contract=off      IDENTICAL                    mats 2542/2542  files 446/446  fma 0      328555bd37945c8b
+clang_Os_contractoff               -Os -ffp-contract=off                    IDENTICAL                    mats 2542/2542  files 446/446  fma 0      328555bd37945c8b
+
+per-file digests of clang_O2_contractoff vs committed digests in <repo>/results/dense_validation/bit_identity (files with equal digest / files, committed TOTAL):
+  digest_gpu_bit.txt                                         446/446   TOTAL 328555bd37945c8b
+  digest_gpu_fma.txt                                         65/446    TOTAL 4f564a2dda4dc903
+  gcc_digest_NEG_O2_native_contractfast.txt                  65/446    TOTAL ef517590b5b7c44d
+  gcc_digest_NEG_O3_native_fastmath.txt                      31/446    TOTAL 4158ceea0911371f
+  gcc_digest_O0_contractoff.txt                              446/446   TOTAL 328555bd37945c8b
+  gcc_digest_O1_contractoff.txt                              446/446   TOTAL 328555bd37945c8b
+  gcc_digest_O2_default_contract_nomarch.txt                 446/446   TOTAL 328555bd37945c8b
+  gcc_digest_O2_novec_contractoff.txt                        446/446   TOTAL 328555bd37945c8b
+  gcc_digest_O2_unroll_contractoff.txt                       446/446   TOTAL 328555bd37945c8b
+  gcc_digest_O3_contractoff.txt                              446/446   TOTAL 328555bd37945c8b
+  gcc_digest_O3_native_contractoff.txt                       446/446   TOTAL 328555bd37945c8b
+  gcc_digest_Os_contractoff.txt                              446/446   TOTAL 328555bd37945c8b
+  gcc_digest_ref_O2_contractoff.txt                          446/446   TOTAL 328555bd37945c8b
+  msvc_digest_NEG_msvc_O2_AVX2_fpprecise_contract.txt        65/446    TOTAL 07300bead846993d
+  msvc_digest_NEG_msvc_O2_fpfast.txt                         37/446    TOTAL a6142b22351c71dd
+  msvc_digest_msvc_O2_AVX2_fpstrict.txt                      446/446   TOTAL 328555bd37945c8b
+  msvc_digest_msvc_O2_fpprecise.txt                          446/446   TOTAL 328555bd37945c8b
+  msvc_digest_msvc_O2_fpstrict.txt                           446/446   TOTAL 328555bd37945c8b
+  msvc_digest_msvc_Od_fpstrict.txt                           446/446   TOTAL 328555bd37945c8b

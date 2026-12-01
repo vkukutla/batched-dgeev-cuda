@@ -1,0 +1,3 @@
+source,kind,n,set_size,solver,streams,issue,matrices,us_per_matrix,us_min,us_max,reps,info_nonzero,max_err_vs_port,gpu,cuda_runtime,cusolver,magma,build,notes
+random,random,80,1000,magma_dgeev,1,loop,672,7350.454,7350.454,7350.454,1,0,2.379e-14,NVIDIA GeForce RTX 4070 SUPER,12090,11.7.5,2.10.0,bit,MagmaNoVec; host pointers; one host thread; lwork=5280
+dpr1,dpr1,80,1000,magma_dgeev,1,loop,688,8721.278,8721.278,8721.278,1,0,2.866e-14,NVIDIA GeForce RTX 4070 SUPER,12090,11.7.5,2.10.0,bit,MagmaNoVec; host pointers; one host thread; lwork=5280

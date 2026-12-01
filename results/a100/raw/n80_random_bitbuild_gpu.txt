@@ -1,0 +1,21 @@
+bench_gpu_eigvals: n=80 batch=14400 gen=random reps=5 (warm-up + median of reps)
+GPU: NVIDIA A100-SXM4-40GB (sm_80, 108 SMs, 1410 MHz boost, FP32:FP64 = 2:1, 163 KB shared/block opt-in)
+CUDA runtime 12090, driver 13000; CPU threads available 12; kernel build: --fmad=false (bit-identical to CPU core)
+
+== CPU, this binary (MSVC /O2 /fp:strict), same matrices ==
+
+== GPU (NVIDIA A100-SXM4-40GB) ==
+GPU shared, kernel only (data resident)          median     26.9 us/matrix (min 26.9 max 27.0)  [SM 1410 MHz (1290-1410), mem 1215, 140 W, 41 C]
+GPU shared, end-to-end, pageable host memory     median     38.8 us/matrix (min 38.7 max 38.8)  [SM 1410 MHz (1410-1410), mem 1215, 129 W, 40 C]
+GPU shared, end-to-end, pinned host memory       median     31.8 us/matrix (min 31.8 max 31.8)  [SM 1410 MHz (1410-1410), mem 1215, 141 W, 41 C]
+   (shared) GPU info != 0: 0 (CPU 0); info mismatches vs CPU: 0; worst rel. eigenvalue difference vs CPU: 0.00e+00
+GPU global, kernel only (data resident)          median     42.1 us/matrix (min 42.0 max 42.2)  [SM 1410 MHz (1410-1410), mem 1215, 227 W, 46 C]
+GPU global, end-to-end, pageable host memory     median     53.9 us/matrix (min 53.8 max 54.0)  [SM 1410 MHz (1410-1410), mem 1215, 134 W, 46 C]
+GPU global, end-to-end, pinned host memory       median     46.8 us/matrix (min 46.8 max 46.9)  [SM 1410 MHz (1410-1410), mem 1215, 222 W, 47 C]
+   (global) GPU info != 0: 0 (CPU 0); info mismatches vs CPU: 0; worst rel. eigenvalue difference vs CPU: 0.00e+00
+GPU auto, kernel only (data resident)            median     26.9 us/matrix (min 26.9 max 26.9)  [SM 1410 MHz (1410-1410), mem 1215, 143 W, 44 C]
+GPU auto, end-to-end, pageable host memory       median     38.7 us/matrix (min 38.6 max 38.7)  [SM 1410 MHz (1410-1410), mem 1215, 145 W, 43 C]
+GPU auto, end-to-end, pinned host memory         median     31.8 us/matrix (min 31.8 max 31.8)  [SM 1410 MHz (1410-1410), mem 1215, 143 W, 43 C]
+   (auto) GPU info != 0: 0 (CPU 0); info mismatches vs CPU: 0; worst rel. eigenvalue difference vs CPU: 0.00e+00
+
+(FP32:FP64 throughput ratio 2:1 on this GPU; figures do not transfer across GPU classes.)

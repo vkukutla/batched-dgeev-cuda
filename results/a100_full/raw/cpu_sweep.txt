@@ -1,0 +1,109 @@
+bench_cpu: eigenvalues only, gen=dpr1_lin_s1_d1 seed=1 reps=5 (median) warmup=1, hardware threads=12
+  vendor: OpenBLAS (scipy-openblas32: OpenBLAS 0.3.34.237.0 DYNAMIC_ARCH NO_AFFINITY SkylakeX MAX_THREADS=64)
+  Eigen 3.4.0
+  OPENBLAS_NUM_THREADS=1
+  OMP_NUM_THREADS=(unset)
+
+N=16 batch=900000 (1843.2 MB per copy)
+  impl            threads    ms/batch     min ms     max ms   us/matrix  failed    vs ref  max|dl|/|l|  identical
+  ref                   1    43865.27   43782.32   44349.26       48.74       0     1.00x    0.000e+00 900000/900000
+  ref                  12     7425.76    7423.35    7482.47        8.25       0     1.00x    0.000e+00 900000/900000
+  ours                  1    33942.85   33883.95   33955.09       37.71       0     1.29x    0.000e+00 900000/900000
+  ours                 12     4348.03    4345.32    4349.43        4.83       0     1.71x    0.000e+00 900000/900000
+  openblas              1    52068.59   52002.70   52126.95       57.85       0     0.84x    2.901e-07   201/900000
+  openblas             12     9457.31    9454.53    9460.27       10.51       0     0.79x    2.901e-07   201/900000
+  eigen                 1    47681.36   47655.04   47716.12       52.98       0     0.92x    3.021e-06     0/900000
+  eigen                12     6869.15    6861.99    6920.31        7.63       0     1.08x    3.021e-06     0/900000
+  vs ref = reference dgeev_ time / this time at the same thread count; max|dl|/|l| and identical
+  against reference dgeev_ over matrices with info == 0 on both sides.
+
+N=32 batch=225000 (1843.2 MB per copy)
+  impl            threads    ms/batch     min ms     max ms   us/matrix  failed    vs ref  max|dl|/|l|  identical
+  ref                   1    54157.38   54104.17   54177.84      240.70       0     1.00x    0.000e+00 225000/225000
+  ref                  12     8363.27    8360.43    8424.13       37.17       0     1.00x    0.000e+00 225000/225000
+  ours                  1    43060.12   42997.41   43123.41      191.38       0     1.26x    0.000e+00 225000/225000
+  ours                 12     5812.50    5810.48    5813.32       25.83       0     1.44x    0.000e+00 225000/225000
+  openblas              1    66476.50   66395.28   66508.54      295.45       0     0.81x    8.180e-07     0/225000
+  openblas             12    10109.62   10106.03   10166.14       44.93       0     0.83x    8.180e-07     0/225000
+  eigen                 1    57627.04   57554.92   57649.55      256.12       0     0.94x    3.352e-07     0/225000
+  eigen                12     8217.69    8215.89    8280.60       36.52       0     1.02x    3.352e-07     0/225000
+  vs ref = reference dgeev_ time / this time at the same thread count; max|dl|/|l| and identical
+  against reference dgeev_ over matrices with info == 0 on both sides.
+
+N=48 batch=66667 (1228.8 MB per copy)
+  impl            threads    ms/batch     min ms     max ms   us/matrix  failed    vs ref  max|dl|/|l|  identical
+  ref                   1    41158.01   41081.46   41229.43      617.37       0     1.00x    0.000e+00 66667/66667
+  ref                  12     6423.52    6414.40    6423.80       96.35       0     1.00x    0.000e+00 66667/66667
+  ours                  1    34112.94   33951.81   34239.23      511.69       0     1.21x    0.000e+00 66667/66667
+  ours                 12     4691.99    4689.61    4694.57       70.38       0     1.37x    0.000e+00 66667/66667
+  openblas              1    49385.47   49252.39   49479.64      740.78       0     0.83x    2.610e-08     0/66667
+  openblas             12     7571.81    7571.53    7573.27      113.58       0     0.85x    2.610e-08     0/66667
+  eigen                 1    45852.83   45797.85   45883.69      687.79       0     0.90x    4.899e-08     0/66667
+  eigen                12     6750.39    6748.81    6755.65      101.26       0     0.95x    4.899e-08     0/66667
+  vs ref = reference dgeev_ time / this time at the same thread count; max|dl|/|l| and identical
+  against reference dgeev_ over matrices with info == 0 on both sides.
+
+N=64 batch=28125 (921.6 MB per copy)
+  impl            threads    ms/batch     min ms     max ms   us/matrix  failed    vs ref  max|dl|/|l|  identical
+  ref                   1    34767.34   34648.55   34890.13     1236.17       0     1.00x    0.000e+00 28125/28125
+  ref                  12     5317.16    5316.89    5317.86      189.05       0     1.00x    0.000e+00 28125/28125
+  ours                  1    30686.13   30339.27   30741.82     1091.06       0     1.13x    0.000e+00 28125/28125
+  ours                 12     4186.15    4178.56    4194.12      148.84       0     1.27x    0.000e+00 28125/28125
+  openblas              1    40179.97   40079.77   40252.23     1428.62       0     0.87x    2.370e-08     0/28125
+  openblas             12     6203.14    6198.82    6212.05      220.56       0     0.86x    2.370e-08     0/28125
+  eigen                 1    41239.74   41181.25   41325.95     1466.30       0     0.84x    2.861e-08     0/28125
+  eigen                12     6002.68    6001.58    6010.06      213.43       0     0.89x    2.861e-08     0/28125
+  vs ref = reference dgeev_ time / this time at the same thread count; max|dl|/|l| and identical
+  against reference dgeev_ over matrices with info == 0 on both sides.
+
+N=80 batch=14400 (737.3 MB per copy)
+  impl            threads    ms/batch     min ms     max ms   us/matrix  failed    vs ref  max|dl|/|l|  identical
+  ref                   1    50162.43   50147.72   50283.50     3483.50       0     1.00x    0.000e+00 14400/14400
+  ref                  12     7510.07    7509.69    7568.50      521.53       0     1.00x    0.000e+00 14400/14400
+  ours                  1    27918.40   27891.90   27983.96     1938.78       0     1.80x    3.805e-08     0/14400
+  ours                 12     3941.51    3936.35    3993.03      273.72       0     1.91x    3.805e-08     0/14400
+  openblas              1    59225.75   59114.54   59279.54     4112.90       0     0.85x    4.395e-08     0/14400
+  openblas             12     8962.01    8960.46    9024.60      622.36       0     0.84x    4.395e-08     0/14400
+  eigen                 1    36956.15   36886.72   37032.59     2566.40       0     1.36x    7.263e-08     0/14400
+  eigen                12     5399.59    5388.11    5468.31      374.97       0     1.39x    7.263e-08     0/14400
+  vs ref = reference dgeev_ time / this time at the same thread count; max|dl|/|l| and identical
+  against reference dgeev_ over matrices with info == 0 on both sides.
+
+N=128 batch=3516 (460.8 MB per copy)
+  impl            threads    ms/batch     min ms     max ms   us/matrix  failed    vs ref  max|dl|/|l|  identical
+  ref                   1    36174.28   36041.42   36186.67    10288.47       0     1.00x    0.000e+00  3516/3516 
+  ref                  12     5117.02    5103.12    5121.74     1455.35       0     1.00x    0.000e+00  3516/3516 
+  ours                  1    25097.13   24989.93   25159.64     7137.98       0     1.44x    1.020e-08     0/3516 
+  ours                 12     3540.09    3537.72    3543.34     1006.85       0     1.45x    1.020e-08     0/3516 
+  openblas              1    42017.80   41837.18   42040.98    11950.45       0     0.86x    6.429e-08     0/3516 
+  openblas             12     5973.14    5968.26    5980.75     1698.84       0     0.86x    6.429e-08     0/3516 
+  eigen                 1    42377.47   42374.39   42410.16    12052.75       0     0.85x    1.268e-07     0/3516 
+  eigen                12     5342.25    5340.82    5348.75     1519.41       0     0.96x    1.268e-07     0/3516 
+  vs ref = reference dgeev_ time / this time at the same thread count; max|dl|/|l| and identical
+  against reference dgeev_ over matrices with info == 0 on both sides.
+
+N=200 batch=922 (295.0 MB per copy)
+  impl            threads    ms/batch     min ms     max ms   us/matrix  failed    vs ref  max|dl|/|l|  identical
+  ref                   1    40218.87   40144.35   40339.54    43621.34       0     1.00x    0.000e+00   922/922  
+  ref                  12     5847.94    5844.04    5849.41     6342.67       0     1.00x    0.000e+00   922/922  
+  ours                  1    21484.41   21422.74   21544.07    23301.97       0     1.87x    1.634e-09     0/922  
+  ours                 12     3206.03    3200.05    3234.18     3477.26       0     1.82x    1.634e-09     0/922  
+  openblas              1    23446.88   23255.85   23479.10    25430.46       0     1.72x    1.181e-09     0/922  
+  openblas             12     3502.34    3498.34    3507.47     3798.63       0     1.67x    1.181e-09     0/922  
+  eigen                 1    27461.30   27434.12   27473.45    29784.49       0     1.46x    5.509e-10     0/922  
+  eigen                12     4246.46    4245.26    4249.90     4605.71       0     1.38x    5.509e-10     0/922  
+  vs ref = reference dgeev_ time / this time at the same thread count; max|dl|/|l| and identical
+  against reference dgeev_ over matrices with info == 0 on both sides.
+
+N=400 batch=115 (147.2 MB per copy)
+  impl            threads    ms/batch     min ms     max ms   us/matrix  failed    vs ref  max|dl|/|l|  identical
+  ref                   1    31105.46   31060.14   31114.59   270482.26       0     1.00x    0.000e+00   115/115  
+  ref                  12     4555.90    4550.91    4567.50    39616.50       0     1.00x    0.000e+00   115/115  
+  ours                  1    20782.09   20661.92   20793.49   180713.85       0     1.50x    1.145e-10     0/115  
+  ours                 12     3219.77    3215.76    3225.20    27998.03       0     1.41x    1.145e-10     0/115  
+  openblas              1    11707.24   11662.64   11745.12   101802.12       0     2.66x    9.023e-11     0/115  
+  openblas             12     1851.45    1846.89    1864.21    16099.58       0     2.46x    9.023e-11     0/115  
+  eigen                 1    29900.57   29888.67   29923.81   260004.97       0     1.04x    8.967e-11     0/115  
+  eigen                12     4655.67    4645.15    4661.08    40484.10       0     0.98x    8.967e-11     0/115  
+  vs ref = reference dgeev_ time / this time at the same thread count; max|dl|/|l| and identical
+  against reference dgeev_ over matrices with info == 0 on both sides.

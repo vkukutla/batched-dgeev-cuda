@@ -1,0 +1,5 @@
+family,n,matrices,threads,tines_not_converged,tines_maxdiff_vs_dgeev,us_tines_all,us_tines_1,us_port_all,us_port_1
+power_kundur,52,1000,20,8,2.92e-07,25.936,246.682,15.324,155.671
+power_ieee14,62,1000,20,0,4.86e-05,45.049,438.182,22.234,225.152
+power_ieee39fix,190,1000,20,5,0.00313,1036.812,9015.158,378.751,3648.990
+combustion_gri30,54,10000,20,0,0.000266,21.549,211.299,16.283,168.530

@@ -1,0 +1,11 @@
+﻿deg500: 500 zeros, 0.022 s wall, max inclusion radius 7.08e-05, max relative radius 4.54e-10
+integer: 4 zeros, 0.012 s wall, max inclusion radius 3.92e+13, max relative radius 3.87e-16
+rand120: 120 zeros, 0.020 s wall, max inclusion radius 8.16e-12, max relative radius 4.54e-12
+rand15: 15 zeros, 0.012 s wall, max inclusion radius 1.21e-14, max relative radius 4.38e-15
+simple: 4 zeros, 0.011 s wall, max inclusion radius 7.27e-15, max relative radius 1.21e-15
+test100: 100 zeros, 0.014 s wall, max inclusion radius 8.98e-10, max relative radius 5.22e-11
+test1000: 1000 zeros, 0.031 s wall, max inclusion radius 8.88e-07, max relative radius 1.04e-07
+wilk10: 10 zeros, 0.013 s wall, max inclusion radius 8.91e-15, max relative radius 9.43e-16
+wilk20: 20 zeros, 0.014 s wall, max inclusion radius 6.94e-12, max relative radius 5.34e-13
+wilk40: 40 zeros, 0.021 s wall, max inclusion radius 3.64e-06, max relative radius 1.35e-07
+wilk80: 80 zeros, 0.075 s wall, max inclusion radius 8.17e-09, max relative radius 1.49e-10

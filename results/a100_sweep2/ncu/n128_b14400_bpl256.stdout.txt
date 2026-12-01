@@ -1,0 +1,12 @@
+==WARNING== Note: Running with uncontrolled GPU caches. Profiling results may be inconsistent.
+==WARNING== Note: Running with unmodified GPU clocks. If not controlled otherwise, profiling results may be inconsistent.
+==PROF== Connected to process 1243 (/work/batched-dgeev-cuda/build/profile/prof_dense_bit)
+==PROF== Profiling "k_dgeev_eigvals": 0%
+==WARNING== Launching the workload is taking more time than expected. If this continues to hang, terminate the profile and re-try by profiling the range of all related launches using '--replay-mode range'. See https://docs.nvidia.com/nsight-compute/ProfilingGuide/index.html#replay for more details.
+....50%....100% - 50 passes
+==PROF== Profiling "k_dgeev_eigvals": 0%....50%....100% - 50 passes
+prof_dense b14400_bpl256: NVIDIA A100-SXM4-40GB, n=128 batch=14400 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 648 (108 SMs), blocks per launch 256, launches 57
+  median 2276.294 us/matrix (min 2276.294 max 2276.294) over 1 runs
+==PROF== Disconnected from process 1243
+==PROF== Report: /work/batched-dgeev-cuda/results/a100_sweep2/ncu/n128_b14400_bpl256.ncu-rep
+exit 0

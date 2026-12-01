@@ -1,0 +1,5 @@
+comparison of digests (file-by-file lines 'digest name', TOTAL line) -- shared Windows inputs, 2026-12-01T01:58:18Z
+digest_gcc_linux.txt vs digest_gpu_bit.txt: 446 equal lines, 0 differ; TOTAL: TOTAL 328555bd37945c8b over 2542 matrices | TOTAL 328555bd37945c8b over 2542 matrices
+digest_gpu_bit_a100.txt vs digest_gpu_bit.txt: 446 equal lines, 0 differ; TOTAL: TOTAL 328555bd37945c8b over 2542 matrices | TOTAL 328555bd37945c8b over 2542 matrices
+digest_gpu_bit_a100.txt vs digest_gcc_linux.txt: 446 equal lines, 0 differ; TOTAL: TOTAL 328555bd37945c8b over 2542 matrices | TOTAL 328555bd37945c8b over 2542 matrices
+digest_gpu_fma_a100.txt vs digest_gpu_fma.txt: 446 equal lines, 0 differ; TOTAL: TOTAL 4f564a2dda4dc903 over 2542 matrices | TOTAL 4f564a2dda4dc903 over 2542 matrices

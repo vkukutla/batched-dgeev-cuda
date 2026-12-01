@@ -1,0 +1,111 @@
+bench_ea_eval: NVIDIA GeForce RTX 4070 SUPER (sm_89); build fmad=true; timing batch 14400 (matrices replicated cyclically when the set is smaller); warm-up 1 + median of 3; budgets 16 and 64 sweeps
+[dpr1_lin_s1_d1_n80] source family, n=80, 2000 distinct matrices (timing batch 14400, replicated)
+  EA16: accepted 1915, status1 85, status2 0 | EA64: accepted 2000, status1 0, status2 0 | dense info!=0: 0
+  sweeps16 med/p95/max 14/16/16; bound16 med/max 2.37e-12/1.36e-09; routes (16 sweeps) EA 1915, st1 85, st2 0, smallD 0, invalid 0
+  EA vs dense (accepted): max rel diff 1.74e-09, 0 above 1e-8, max diff/tol 0.003, 0 outside tolerance
+  us/matrix (batch 14400): EA16 17.12, EA64 17.29, dense 62.46, driver16 19.94, driver64 17.35
+[dpr1_log4_s1_n80] source family, n=80, 2000 distinct matrices (timing batch 14400, replicated)
+  EA16: accepted 1966, status1 34, status2 0 | EA64: accepted 2000, status1 0, status2 0 | dense info!=0: 0
+  sweeps16 med/p95/max 12/15/16; bound16 med/max 3.06e-12/1.76e-09; routes (16 sweeps) EA 1966, st1 34, st2 0, smallD 0, invalid 0
+  EA vs dense (accepted): max rel diff 9.09e-09, 0 above 1e-8, max diff/tol 0.003, 0 outside tolerance
+  us/matrix (batch 14400): EA16 15.15, EA64 15.19, dense 52.39, driver16 16.40, driver64 15.24
+[dpr1_wide7_s0.1_n80] source family, n=80, 2000 distinct matrices (timing batch 14400, replicated)
+  EA16: accepted 1987, status1 13, status2 0 | EA64: accepted 2000, status1 0, status2 0 | dense info!=0: 0
+  sweeps16 med/p95/max 8/14/16; bound16 med/max 1.60e-12/6.68e-09; routes (16 sweeps) EA 1987, st1 13, st2 0, smallD 0, invalid 0
+  EA vs dense (accepted): max rel diff 1.13e-05, 258 above 1e-8, max diff/tol 0.018, 0 outside tolerance
+  us/matrix (batch 14400): EA16 11.31, EA64 11.29, dense 49.30, driver16 12.21, driver64 11.44
+[dpr1_lin_s0.1_real0.5_n80] source family, n=80, 2000 distinct matrices (timing batch 14400, replicated)
+  EA16: accepted 1836, status1 164, status2 0 | EA64: accepted 2000, status1 0, status2 0 | dense info!=0: 0
+  sweeps16 med/p95/max 14/16/16; bound16 med/max 6.71e-13/5.77e-10; routes (16 sweeps) EA 1836, st1 164, st2 0, smallD 0, invalid 0
+  EA vs dense (accepted): max rel diff 1.66e-11, 0 above 1e-8, max diff/tol 0.010, 0 outside tolerance
+  us/matrix (batch 14400): EA16 17.40, EA64 17.64, dense 64.12, driver16 23.93, driver64 17.81
+[dpr1_lin_s1_ht4_n80] source family, n=80, 2000 distinct matrices (timing batch 14400, replicated)
+  EA16: accepted 1983, status1 17, status2 0 | EA64: accepted 2000, status1 0, status2 0 | dense info!=0: 0
+  sweeps16 med/p95/max 12/15/16; bound16 med/max 1.69e-12/1.61e-09; routes (16 sweeps) EA 1983, st1 17, st2 0, smallD 0, invalid 0
+  EA vs dense (accepted): max rel diff 2.16e-08, 1 above 1e-8, max diff/tol 0.009, 0 outside tolerance
+  us/matrix (batch 14400): EA16 14.63, EA64 14.70, dense 65.38, driver16 15.94, driver64 14.78
+[dpr1_lin_s1_ht4_rf0.25_n80] source family, n=80, 2000 distinct matrices (timing batch 14400, replicated)
+  EA16: accepted 1990, status1 10, status2 0 | EA64: accepted 2000, status1 0, status2 0 | dense info!=0: 0
+  sweeps16 med/p95/max 12/14/16; bound16 med/max 1.57e-12/1.07e-09; routes (16 sweeps) EA 1990, st1 10, st2 0, smallD 0, invalid 0
+  EA vs dense (accepted): max rel diff 2.03e-08, 1 above 1e-8, max diff/tol 0.006, 0 outside tolerance
+  us/matrix (batch 14400): EA16 15.04, EA64 15.03, dense 69.45, driver16 16.18, driver64 15.12
+[dpr1_log4_s1_ht6_n80] source family, n=80, 2000 distinct matrices (timing batch 14400, replicated)
+  EA16: accepted 1978, status1 22, status2 0 | EA64: accepted 2000, status1 0, status2 0 | dense info!=0: 0
+  sweeps16 med/p95/max 12/15/16; bound16 med/max 1.63e-12/6.99e-10; routes (16 sweeps) EA 1978, st1 22, st2 0, smallD 0, invalid 0
+  EA vs dense (accepted): max rel diff 1.11e-06, 72 above 1e-8, max diff/tol 0.031, 0 outside tolerance
+  us/matrix (batch 14400): EA16 14.22, EA64 14.18, dense 55.82, driver16 15.25, driver64 14.28
+[dpr1_log4_s1_ht6_rf0.25_n80] source family, n=80, 2000 distinct matrices (timing batch 14400, replicated)
+  EA16: accepted 1999, status1 1, status2 0 | EA64: accepted 2000, status1 0, status2 0 | dense info!=0: 0
+  sweeps16 med/p95/max 10/13/16; bound16 med/max 1.45e-12/2.68e-09; routes (16 sweeps) EA 1999, st1 1, st2 0, smallD 0, invalid 0
+  EA vs dense (accepted): max rel diff 3.81e-07, 101 above 1e-8, max diff/tol 0.019, 0 outside tolerance
+  us/matrix (batch 14400): EA16 13.14, EA64 13.24, dense 54.89, driver16 13.68, driver64 13.27
+[dpr1_wide7_s1_ht8_n80] source family, n=80, 2000 distinct matrices (timing batch 14400, replicated)
+  EA16: accepted 1966, status1 34, status2 0 | EA64: accepted 2000, status1 0, status2 0 | dense info!=0: 0
+  sweeps16 med/p95/max 13/15/16; bound16 med/max 1.50e-12/1.30e-09; routes (16 sweeps) EA 1966, st1 34, st2 0, smallD 0, invalid 0
+  EA vs dense (accepted): max rel diff 9.82e-02, 1960 above 1e-8, max diff/tol 0.136, 0 outside tolerance
+  us/matrix (batch 14400): EA16 13.75, EA64 13.82, dense 51.49, driver16 15.06, driver64 13.95
+[dpr1_wide7_s1_ht8_rf0.25_n80] source family, n=80, 2000 distinct matrices (timing batch 14400, replicated)
+  EA16: accepted 1996, status1 4, status2 0 | EA64: accepted 2000, status1 0, status2 0 | dense info!=0: 0
+  sweeps16 med/p95/max 10/13/16; bound16 med/max 1.42e-12/5.40e-10; routes (16 sweeps) EA 1996, st1 4, st2 0, smallD 0, invalid 0
+  EA vs dense (accepted): max rel diff 1.00e-01, 1993 above 1e-8, max diff/tol 0.217, 0 outside tolerance
+  us/matrix (batch 14400): EA16 12.65, EA64 12.67, dense 49.72, driver16 13.40, driver64 12.82
+[dpr1_lin_s0.1_dsmall0.1_n80] source family, n=80, 2000 distinct matrices (timing batch 14400, replicated)
+  EA16: accepted 1908, status1 92, status2 0 | EA64: accepted 2000, status1 0, status2 0 | dense info!=0: 0
+  sweeps16 med/p95/max 13/16/16; bound16 med/max 2.44e-12/1.27e-09; routes (16 sweeps) EA 1908, st1 92, st2 0, smallD 0, invalid 0
+  EA vs dense (accepted): max rel diff 1.00e-09, 0 above 1e-8, max diff/tol 0.003, 0 outside tolerance
+  us/matrix (batch 14400): EA16 17.11, EA64 17.28, dense 62.76, driver16 20.10, driver64 17.34
+[dpr1_lin_s0.1_dsmall0.01_n80] source family, n=80, 2000 distinct matrices (timing batch 14400, replicated)
+  EA16: accepted 1905, status1 95, status2 0 | EA64: accepted 2000, status1 0, status2 0 | dense info!=0: 0
+  sweeps16 med/p95/max 14/16/16; bound16 med/max 3.19e-12/5.38e-09; routes (16 sweeps) EA 1905, st1 95, st2 0, smallD 0, invalid 0
+  EA vs dense (accepted): max rel diff 1.33e-07, 2 above 1e-8, max diff/tol 0.005, 0 outside tolerance
+  us/matrix (batch 14400): EA16 17.14, EA64 17.32, dense 63.81, driver16 20.39, driver64 17.41
+[dpr1_lin_s0.1_dsmall0.001_n80] source family, n=80, 2000 distinct matrices (timing batch 14400, replicated)
+  EA16: accepted 1890, status1 110, status2 0 | EA64: accepted 2000, status1 0, status2 0 | dense info!=0: 0
+  sweeps16 med/p95/max 14/16/16; bound16 med/max 3.30e-12/1.51e-09; routes (16 sweeps) EA 1890, st1 110, st2 0, smallD 0, invalid 0
+  EA vs dense (accepted): max rel diff 1.76e-07, 30 above 1e-8, max diff/tol 0.019, 0 outside tolerance
+  us/matrix (batch 14400): EA16 17.15, EA64 17.37, dense 64.65, driver16 20.98, driver64 17.48
+[dpr1_lin_s0.1_dsmall0.0001_n80] source family, n=80, 2000 distinct matrices (timing batch 14400, replicated)
+  EA16: accepted 1898, status1 102, status2 0 | EA64: accepted 2000, status1 0, status2 0 | dense info!=0: 0
+  sweeps16 med/p95/max 14/16/16; bound16 med/max 3.17e-12/1.47e-08; routes (16 sweeps) EA 1898, st1 102, st2 0, smallD 0, invalid 0
+  EA vs dense (accepted): max rel diff 4.02e-06, 607 above 1e-8, max diff/tol 0.031, 0 outside tolerance
+  us/matrix (batch 14400): EA16 17.20, EA64 17.37, dense 65.51, driver16 20.80, driver64 17.48
+[dpr1_log4_s0.1_dsmall0.1_n80] source family, n=80, 2000 distinct matrices (timing batch 14400, replicated)
+  EA16: accepted 1966, status1 34, status2 0 | EA64: accepted 2000, status1 0, status2 0 | dense info!=0: 0
+  sweeps16 med/p95/max 12/15/16; bound16 med/max 3.04e-12/3.84e-09; routes (16 sweeps) EA 1966, st1 34, st2 0, smallD 0, invalid 0
+  EA vs dense (accepted): max rel diff 2.89e-08, 3 above 1e-8, max diff/tol 0.003, 0 outside tolerance
+  us/matrix (batch 14400): EA16 15.02, EA64 15.10, dense 52.47, driver16 16.31, driver64 15.19
+[dpr1_log4_s0.1_dsmall0.01_n80] source family, n=80, 2000 distinct matrices (timing batch 14400, replicated)
+  EA16: accepted 1971, status1 29, status2 0 | EA64: accepted 2000, status1 0, status2 0 | dense info!=0: 0
+  sweeps16 med/p95/max 12/15/16; bound16 med/max 3.26e-12/9.19e-09; routes (16 sweeps) EA 1971, st1 29, st2 0, smallD 0, invalid 0
+  EA vs dense (accepted): max rel diff 7.19e-07, 24 above 1e-8, max diff/tol 0.009, 0 outside tolerance
+  us/matrix (batch 14400): EA16 15.44, EA64 15.51, dense 53.04, driver16 16.60, driver64 15.60
+[dpr1_log4_s0.1_dsmall0.001_n80] source family, n=80, 2000 distinct matrices (timing batch 14400, replicated)
+  EA16: accepted 1974, status1 26, status2 0 | EA64: accepted 2000, status1 0, status2 0 | dense info!=0: 0
+  sweeps16 med/p95/max 12/15/16; bound16 med/max 3.56e-12/1.30e-09; routes (16 sweeps) EA 1974, st1 26, st2 0, smallD 0, invalid 0
+  EA vs dense (accepted): max rel diff 1.14e-06, 407 above 1e-8, max diff/tol 0.023, 0 outside tolerance
+  us/matrix (batch 14400): EA16 15.50, EA64 15.55, dense 54.50, driver16 16.73, driver64 15.66
+[dpr1_log4_s0.1_dsmall0.0001_n80] source family, n=80, 2000 distinct matrices (timing batch 14400, replicated)
+  EA16: accepted 1961, status1 39, status2 0 | EA64: accepted 2000, status1 0, status2 0 | dense info!=0: 0
+  sweeps16 med/p95/max 13/15/16; bound16 med/max 3.45e-12/6.59e-10; routes (16 sweeps) EA 1961, st1 39, st2 0, smallD 0, invalid 0
+  EA vs dense (accepted): max rel diff 2.16e-05, 1794 above 1e-8, max diff/tol 0.089, 0 outside tolerance
+  us/matrix (batch 14400): EA16 15.54, EA64 15.59, dense 55.05, driver16 17.04, driver64 15.62
+[dpr1_lin_unstable0.5_n80] source family, n=80, 2000 distinct matrices (timing batch 14400, replicated)
+  EA16: accepted 1811, status1 189, status2 0 | EA64: accepted 2000, status1 0, status2 0 | dense info!=0: 0
+  sweeps16 med/p95/max 14/16/16; bound16 med/max 2.15e-11/1.57e-07; routes (16 sweeps) EA 1811, st1 189, st2 0, smallD 0, invalid 0
+  EA vs dense (accepted): max rel diff 2.18e-08, 1 above 1e-8, max diff/tol 0.002, 0 outside tolerance
+  us/matrix (batch 14400): EA16 17.88, EA64 18.21, dense 70.09, driver16 26.04, driver64 18.31
+[dpr1_log4_unstable0.5_n80] source family, n=80, 2000 distinct matrices (timing batch 14400, replicated)
+  EA16: accepted 1994, status1 6, status2 0 | EA64: accepted 2000, status1 0, status2 0 | dense info!=0: 0
+  sweeps16 med/p95/max 11/13/16; bound16 med/max 1.22e-12/1.64e-10; routes (16 sweeps) EA 1994, st1 6, st2 0, smallD 0, invalid 0
+  EA vs dense (accepted): max rel diff 1.11e-10, 0 above 1e-8, max diff/tol 0.008, 0 outside tolerance
+  us/matrix (batch 14400): EA16 13.58, EA64 13.56, dense 52.51, driver16 14.21, driver64 13.66
+[dpr1_log4_unstable1_n80] source family, n=80, 2000 distinct matrices (timing batch 14400, replicated)
+  EA16: accepted 1998, status1 2, status2 0 | EA64: accepted 2000, status1 0, status2 0 | dense info!=0: 0
+  sweeps16 med/p95/max 11/13/16; bound16 med/max 1.48e-12/1.45e-10; routes (16 sweeps) EA 1998, st1 2, st2 0, smallD 0, invalid 0
+  EA vs dense (accepted): max rel diff 1.04e-09, 0 above 1e-8, max diff/tol 0.005, 0 outside tolerance
+  us/matrix (batch 14400): EA16 13.90, EA64 13.93, dense 52.38, driver16 14.46, driver64 13.94
+[dpr1_wide7_unstable0.5_n80] source family, n=80, 2000 distinct matrices (timing batch 14400, replicated)
+  EA16: accepted 2000, status1 0, status2 0 | EA64: accepted 2000, status1 0, status2 0 | dense info!=0: 0
+  sweeps16 med/p95/max 4/11/16; bound16 med/max 6.43e-13/2.35e-11; routes (16 sweeps) EA 2000, st1 0, st2 0, smallD 0, invalid 0
+  EA vs dense (accepted): max rel diff 1.29e-07, 270 above 1e-8, max diff/tol 0.025, 0 outside tolerance
+  us/matrix (batch 14400): EA16 8.82, EA64 8.83, dense 49.24, driver16 8.87, driver64 8.88

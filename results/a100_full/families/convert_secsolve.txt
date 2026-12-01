@@ -1,0 +1,22 @@
+deg500: n=500 real; no reference (n > max-ref-n)
+integer: skipped (poles collide when rounded to double; needs multiprecision)
+rand120: n=120 complex; ref ok, final rel step 5.78e-74, max|dense - ref|/|ref| 1.28e-14
+rand15: n=15 complex; ref ok, final rel step 2.42e-122, max|dense - ref|/|ref| 3.72e-15
+simple: n=4 real; ref ok, final rel step 3.78e-160, max|dense - ref|/|ref| 1.16e-15
+test100: n=100 real; ref ok, final rel step 4.21e-77, max|dense - ref|/|ref| 1.25e-13
+test1000: n=1000 real; no reference (n > max-ref-n)
+wilk10: n=10 real; ref ok, final rel step 1.83e-97, max|dense - ref|/|ref| 5.30e-01
+wilk20: n=20 real; ref ok, final rel step 6.95e-135, max|dense - ref|/|ref| 2.00e+00
+wilk40: n=40 real; ref ok, final rel step 2.52e-72, max|dense - ref|/|ref| 1.00e+00
+wilk80: n=80; mpmath reference did NOT converge (rel step 0.0312); use mpsolve_ref.py instead
+deg500: 500 zeros, 0.022 s wall, max inclusion radius 7.08e-05, max relative radius 4.54e-10
+integer: 4 zeros, 0.006 s wall, max inclusion radius 3.92e+13, max relative radius 3.87e-16
+rand120: 120 zeros, 0.023 s wall, max inclusion radius 1.32e-12, max relative radius 2.39e-12
+rand15: 15 zeros, 0.005 s wall, max inclusion radius 3.37e-14, max relative radius 4.02e-14
+simple: 4 zeros, 0.004 s wall, max inclusion radius 7.27e-15, max relative radius 1.21e-15
+test100: 100 zeros, 0.007 s wall, max inclusion radius 8.98e-10, max relative radius 5.21e-11
+test1000: 1000 zeros, 0.047 s wall, max inclusion radius 8.88e-07, max relative radius 1.04e-07
+wilk10: 10 zeros, 0.006 s wall, max inclusion radius 1.03e-14, max relative radius 1.06e-15
+wilk20: 20 zeros, 0.009 s wall, max inclusion radius 8.47e-14, max relative radius 5.65e-15
+wilk40: 40 zeros, 0.023 s wall, max inclusion radius 1.83e-08, max relative radius 6.09e-10
+wilk80: 80 zeros, 0.156 s wall, max inclusion radius 7.69e-09, max relative radius 1.26e-10

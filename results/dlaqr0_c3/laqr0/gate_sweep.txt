@@ -1,0 +1,84 @@
+order sweep, multishift mode (port DLAQR0 path vs reference DGEEV, bit for bit)
+compiler: 13.3.0
+families (26): random_normal graded_mild sparse_random dpr1_lin_s0.001_d0.5 dpr1_lin_s0.1_d0.5 dpr1_lin_s1_d0.5 dpr1_lin_s0.001_d1 dpr1_lin_s0.1_d1 dpr1_lin_s1_d1 dpr1_lin_s0.001_d2 dpr1_lin_s0.1_d2 dpr1_lin_s1_d2 dpr1_lin_s1e-6 dpr1_lin_s0 dpr1_lin_s0.1_real0.5 dpr1_log4_s0.001 dpr1_log4_s0.1 dpr1_log4_s1 dpr1_log4norm_s0.001 dpr1_log4norm_s0.1 dpr1_log4norm_s1 dpr1_log4_s1e-6 dpr1_wide7_s0.1 dpr1_wide7_s1e-6 dpr1_lin_x1e+150 dpr1_lin_x1e-170
+orders 2..75 with 2 replicates, 76..129 step 1 with 5 replicates; seed = 20261012 * 1000003 + k; 54 bin files
+
+  range / source                       matrices  ==DGEEV  unp.hrd  unp.mqr  unp.qr4 info>0  dg!=0   !=lahqr 3N!=query
+  n<=75 dpr1_lin_s0                         148      148        0        0        0      0      0         0         0
+  n<=75 dpr1_lin_s0.001_d0.5                148      148        0        0        0      0      0         0         0
+  n<=75 dpr1_lin_s0.001_d1                  148      148        0        0        0      0      0         0         0
+  n<=75 dpr1_lin_s0.001_d2                  148      148        0        0        0      0      0         0         0
+  n<=75 dpr1_lin_s0.1_d0.5                  148      148        0        0        0      0      0         0         0
+  n<=75 dpr1_lin_s0.1_d1                    148      148        0        0        0      0      0         0         0
+  n<=75 dpr1_lin_s0.1_d2                    148      148        0        0        0      0      0         0         0
+  n<=75 dpr1_lin_s0.1_real0.5               148      148        0        0        0      0      0         0         0
+  n<=75 dpr1_lin_s1_d0.5                    148      148        0        0        0      0      0         0         0
+  n<=75 dpr1_lin_s1_d1                      148      148        0        0        0      0      0         0         0
+  n<=75 dpr1_lin_s1_d2                      148      148        0        0        0      0      0         0         0
+  n<=75 dpr1_lin_s1e-6                      148      148        0        0        0      0      0         0         0
+  n<=75 dpr1_lin_x1e+150                    148      148        0        0        0      0      0         0         0
+  n<=75 dpr1_lin_x1e-170                    148      148        0        0        0      0      0         0         0
+  n<=75 dpr1_log4_s0.001                    148      148        0        0        0      0      0         0         0
+  n<=75 dpr1_log4_s0.1                      148      148        0        0        0      0      0         0         0
+  n<=75 dpr1_log4_s1                        148      148        0        0        0      0      0         0         0
+  n<=75 dpr1_log4_s1e-6                     148      148        0        0        0      0      0         0         0
+  n<=75 dpr1_log4norm_s0.001                148      148        0        0        0      0      0         0         0
+  n<=75 dpr1_log4norm_s0.1                  148      148        0        0        0      0      0         0         0
+  n<=75 dpr1_log4norm_s1                    148      148        0        0        0      0      0         0         0
+  n<=75 dpr1_wide7_s0.1                     148      148        0        0        0      0      0         0         0
+  n<=75 dpr1_wide7_s1e-6                    148      148        0        0        0      0      0         0         0
+  n<=75 graded_mild                         148      148        0        0        0      0      0         0         0
+  n<=75 random_normal                       148      148        0        0        0      0      0         0         0
+  n<=75 sparse_random                       148      148        0        0        0      0      0         0         0
+  n>75  ddrvev type 01                      162      162        0        0        0      0      0         0         0
+  n>75  ddrvev type 02                      162      162        0        0        0      0      0         0         0
+  n>75  ddrvev type 03                      162      162        0        0        0      0      0         0         0
+  n>75  ddrvev type 04                      162      162        0        0        0      0      0         0         0
+  n>75  ddrvev type 05                      162      162        0        0        0      0      0         0         0
+  n>75  ddrvev type 06                      162      162        0        0        0      0      0         0         0
+  n>75  ddrvev type 07                      162      162        0        0        0      0      0         0         0
+  n>75  ddrvev type 08                      162      162        0        0        0      0      0         0         0
+  n>75  ddrvev type 09                      162      162        0        0        0      0      0       162         0
+  n>75  ddrvev type 10                      162      162        0        0        0      0      0       162         0
+  n>75  ddrvev type 11                      162      162        0        0        0      0      0       162         0
+  n>75  ddrvev type 12                      162      162        0        0        0      0      0       162         0
+  n>75  ddrvev type 13                      162      162        0        0        0      0      0       162         0
+  n>75  ddrvev type 14                      162      162        0        0        0      0      0       162         0
+  n>75  ddrvev type 15                      162      162        0        0        0      0      0       162         0
+  n>75  ddrvev type 16                      162      162        0        0        0      0      0       162         0
+  n>75  ddrvev type 17                      162      162        0        0        0      0      0       162         0
+  n>75  ddrvev type 18                      162      162        0        0        0      0      0       162         0
+  n>75  ddrvev type 19                      162      162        0        0        0      0      0       162         0
+  n>75  ddrvev type 20                      162      162        0        0        0      0      0       162         0
+  n>75  ddrvev type 21                      162      162        0        0        0      0      0       162         0
+  n>75  dpr1_lin_s0                         270      270        0        0        0      0      0         0         0
+  n>75  dpr1_lin_s0.001_d0.5                270      270        0        0        0      0      0       270         0
+  n>75  dpr1_lin_s0.001_d1                  270      270        0        0        0      0      0       270         0
+  n>75  dpr1_lin_s0.001_d2                  270      270        0        0        0      0      0       270         0
+  n>75  dpr1_lin_s0.1_d0.5                  270      270        0        0        0      0      0       270         3
+  n>75  dpr1_lin_s0.1_d1                    270      270        0        0        0      0      0       270         0
+  n>75  dpr1_lin_s0.1_d2                    270      270        0        0        0      0      0       270         1
+  n>75  dpr1_lin_s0.1_real0.5               270      270        0        0        0      0      0       270         0
+  n>75  dpr1_lin_s1_d0.5                    270      270        0        0        0      0      0       270         2
+  n>75  dpr1_lin_s1_d1                      270      270        0        0        0      0      0       270         2
+  n>75  dpr1_lin_s1_d2                      270      270        0        0        0      0      0       270         4
+  n>75  dpr1_lin_s1e-6                      270      270        0        0        0      0      0       270         0
+  n>75  dpr1_lin_x1e+150                    270      270        0        0        0      0      0       270         5
+  n>75  dpr1_lin_x1e-170                    270      270        0        0        0      0      0       270         1
+  n>75  dpr1_log4_s0.001                    270      270        0        0        0      0      0       270         0
+  n>75  dpr1_log4_s0.1                      270      270        0        0        0      0      0       270         0
+  n>75  dpr1_log4_s1                        270      270        0        0        0      0      0       270         0
+  n>75  dpr1_log4_s1e-6                     270      270        0        0        0      0      0       270         0
+  n>75  dpr1_log4norm_s0.001                270      270        0        0        0      0      0       270         0
+  n>75  dpr1_log4norm_s0.1                  270      270        0        0        0      0      0       270         0
+  n>75  dpr1_log4norm_s1                    270      270        0        0        0      0      0       270         0
+  n>75  dpr1_wide7_s0.1                     270      270        0        0        0      0      0       270         0
+  n>75  dpr1_wide7_s1e-6                    270      270        0        0        0      0      0       270         0
+  n>75  graded_mild                         270      270        0        0        0      0      0       270         0
+  n>75  random_normal                       270      270        0        0        0      0      0       270         0
+  n>75  sparse_random                       270      270        0        0        0      0      0       270         0
+  ALL n<=75                                3848     3848        0        0        0      0      0         0         0
+  ALL n>75                                10422    10422        0        0        0      0      0      8856        18
+
+SUMMARY: 14270 matrices; port == reference DGEEV: 14270; unported branch reached: 0; LWORK=3N compared (last column); 114 s
+PASS

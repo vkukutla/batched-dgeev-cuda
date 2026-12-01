@@ -1,0 +1,19 @@
+216 checks, 0 FAILURES
+PASS
+forced: 1676 matrices (global == shared == CPU core)
+test_global_path: 3352 checks, 0 failures -> PASS
+large: 60 matrices (auto == CPU core)
+test_global_path: 60 checks, 0 failures -> PASS
+916 checks, 899 runs, 1042 info>0 and 3833 info=-4 matrices seen, 0 FAILURES
+PASS
+negative control (D -> -D): 188 accepted, 188 violate the tolerance
+test_ea: 2299 checks, 0 failures -> PASS
+  pipelined depth=3 cnt=14400:   622.7 ms   43.2 us/matrix  chunk 1296 x 12  stage 155 ms wait 224 ms setup 105 ms
+7061 checks, 3576 runs, 2538 info>0 and 9828 info=-4 matrices seen, 0 FAILURES
+PASS
+hard7: done (info>0 seen so far: 3912)
+3115 checks, 1197 runs, 3912 info>0 and 29480 info=-4 matrices seen, 0 FAILURES
+PASS
+DPR1 driver: 200 of 200 matrices solved by EA, worst relative residual 4.31e-16
+test_c_api: PASS
+digests IDENTICAL (36 lines)

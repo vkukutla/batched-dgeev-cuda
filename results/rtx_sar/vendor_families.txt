@@ -1,0 +1,74 @@
+bench_vendor_gpu: NVIDIA GeForce RTX 4070 SUPER (sm_89, 56 SMs), CUDA runtime 13040, driver 13040, cuSOLVER 12.3.2, MAGMA none; kernel build bit; dgeev_eigvals_max_n (shared path) = 111; host threads 20
+all solvers eigenvalues only: Xgeev jobvl=jobvr=CUSOLVER_EIG_MODE_NOVECTOR; XsyevBatched jobz=NOVECTOR (symmetric part, upper bound only); magma_dgeev(MagmaNoVec, MagmaNoVec)
+
+== power_kundur (fam), n = 52, 1000 matrices in the set ==
+  ours_kernel  S=1  batched  14400 matrices       54.15 us/matrix (min 34.66 max 58.35, 5 reps)  info!=0: 0  max err vs port 0.00e+00  set repeated cyclically; data resident
+  ours_e2e     S=1  batched  14400 matrices       58.36 us/matrix (min 48.11 max 62.92, 5 reps)  info!=0: 0  max err vs port 0.00e+00  set repeated cyclically; host API pageable
+  xgeev: single call 103027.4 us; timing 96 matrices per pass (budget 10 s)
+  xgeev        S=1  threads     96 matrices    20463.78 us/matrix (min 20463.78 max 20463.78, 1 rep)  info!=0: 0  max err vs port 2.59e-13  NOVECTOR; one handle+workspace+stream per lane; round robin; one host thread per lane
+  xgeev        S=4  threads     96 matrices    21337.71 us/matrix (min 21337.71 max 21337.71, 1 rep)  info!=0: 0  max err vs port 2.59e-13  NOVECTOR; one handle+workspace+stream per lane; round robin; one host thread per lane
+  xgeev        S=8  threads     96 matrices    27294.78 us/matrix (min 27294.78 max 27294.78, 1 rep)  info!=0: 0  max err vs port 2.59e-13  NOVECTOR; one handle+workspace+stream per lane; round robin; one host thread per lane
+  xgeev        S=16 threads     96 matrices    32184.12 us/matrix (min 32184.12 max 32184.12, 1 rep)  info!=0: 0  max err vs port 2.59e-13  NOVECTOR; one handle+workspace+stream per lane; round robin; one host thread per lane
+
+== power_ieee14 (fam), n = 62, 1000 matrices in the set ==
+  ours_kernel  S=1  batched  14400 matrices       58.87 us/matrix (min 38.70 max 64.45, 5 reps)  info!=0: 0  max err vs port 0.00e+00  set repeated cyclically; data resident
+  ours_e2e     S=1  batched  14400 matrices       73.71 us/matrix (min 59.08 max 112.76, 5 reps)  info!=0: 0  max err vs port 0.00e+00  set repeated cyclically; host API pageable
+  xgeev: single call 19792.3 us; timing 496 matrices per pass (budget 10 s)
+  xgeev        S=1  threads    496 matrices    11616.21 us/matrix (min 11616.21 max 11616.21, 1 rep)  info!=0: 0  max err vs port 2.93e-13  NOVECTOR; one handle+workspace+stream per lane; round robin; one host thread per lane
+  xgeev        S=4  threads    496 matrices    16977.03 us/matrix (min 16977.03 max 16977.03, 1 rep)  info!=0: 0  max err vs port 2.93e-13  NOVECTOR; one handle+workspace+stream per lane; round robin; one host thread per lane
+  xgeev        S=8  threads    496 matrices    10212.42 us/matrix (min 10212.42 max 10212.42, 1 rep)  info!=0: 0  max err vs port 2.93e-13  NOVECTOR; one handle+workspace+stream per lane; round robin; one host thread per lane
+  xgeev        S=16 threads    496 matrices    11880.16 us/matrix (min 11880.16 max 11880.16, 1 rep)  info!=0: 0  max err vs port 2.93e-13  NOVECTOR; one handle+workspace+stream per lane; round robin; one host thread per lane
+
+== power_ieee39fix (fam), n = 190, 1000 matrices in the set ==
+  ours_kernel  S=1  batched  14400 matrices      516.16 us/matrix (min 509.25 max 527.45, 5 reps)  info!=0: 0  max err vs port 0.00e+00  set repeated cyclically; data resident
+  ours_e2e     S=1  batched  14400 matrices      656.45 us/matrix (min 630.90 max 688.06, 5 reps)  info!=0: 0  max err vs port 0.00e+00  set repeated cyclically; host API pageable
+  xgeev: single call 111574.1 us; timing 80 matrices per pass (budget 10 s)
+  xgeev        S=1  threads     80 matrices   152834.13 us/matrix (min 152834.13 max 152834.13, 1 rep)  info!=0: 0  max err vs port 3.82e-05  NOVECTOR; one handle+workspace+stream per lane; round robin; one host thread per lane
+  xgeev        S=4  threads     80 matrices    56812.57 us/matrix (min 56812.57 max 56812.57, 1 rep)  info!=0: 0  max err vs port 3.82e-05  NOVECTOR; one handle+workspace+stream per lane; round robin; one host thread per lane
+  xgeev        S=8  threads     80 matrices    42246.94 us/matrix (min 42246.94 max 42246.94, 1 rep)  info!=0: 0  max err vs port 3.82e-05  NOVECTOR; one handle+workspace+stream per lane; round robin; one host thread per lane
+  xgeev        S=16 threads     80 matrices    50886.37 us/matrix (min 50886.37 max 50886.37, 1 rep)  info!=0: 0  max err vs port 3.82e-05  NOVECTOR; one handle+workspace+stream per lane; round robin; one host thread per lane
+
+== combustion_gri30 (fam), n = 54, 10000 matrices in the set ==
+  ours_kernel  S=1  batched  14400 matrices       35.08 us/matrix (min 31.46 max 45.22, 5 reps)  info!=0: 0  max err vs port 0.00e+00  set repeated cyclically; data resident
+  ours_e2e     S=1  batched  14400 matrices       70.17 us/matrix (min 55.63 max 85.86, 5 reps)  info!=0: 0  max err vs port 0.00e+00  set repeated cyclically; host API pageable
+  xgeev: single call 23864.8 us; timing 416 matrices per pass (budget 10 s)
+  xgeev        S=1  threads    416 matrices    18503.69 us/matrix (min 18503.69 max 18503.69, 1 rep)  info!=0: 0  max err vs port 2.37e-14  NOVECTOR; one handle+workspace+stream per lane; round robin; one host thread per lane
+  xgeev        S=4  threads    416 matrices     8928.69 us/matrix (min 8928.69 max 8928.69, 1 rep)  info!=0: 0  max err vs port 2.37e-14  NOVECTOR; one handle+workspace+stream per lane; round robin; one host thread per lane
+  xgeev        S=8  threads    416 matrices    13372.73 us/matrix (min 13372.73 max 13372.73, 1 rep)  info!=0: 0  max err vs port 2.37e-14  NOVECTOR; one handle+workspace+stream per lane; round robin; one host thread per lane
+  xgeev        S=16 threads    416 matrices    11338.53 us/matrix (min 11338.53 max 11338.53, 1 rep)  info!=0: 0  max err vs port 2.37e-14  NOVECTOR; one handle+workspace+stream per lane; round robin; one host thread per lane
+
+== vf_ieee370 (vfm), n = 50, 475 matrices in the set ==
+  ours_kernel  S=1  batched  14400 matrices       37.29 us/matrix (min 32.94 max 49.40, 5 reps)  info!=0: 0  max err vs port 0.00e+00  set repeated cyclically; data resident
+  ours_e2e     S=1  batched  14400 matrices       76.03 us/matrix (min 48.01 max 101.38, 5 reps)  info!=0: 0  max err vs port 0.00e+00  set repeated cyclically; host API pageable
+  xgeev: single call 13364.3 us; timing 464 matrices per pass (budget 10 s)
+  xgeev        S=1  threads    464 matrices    24329.99 us/matrix (min 24329.99 max 24329.99, 1 rep)  info!=0: 0  max err vs port 8.13e-04  NOVECTOR; one handle+workspace+stream per lane; round robin; one host thread per lane
+  xgeev        S=4  threads    464 matrices    11290.89 us/matrix (min 11290.89 max 11290.89, 1 rep)  info!=0: 0  max err vs port 8.13e-04  NOVECTOR; one handle+workspace+stream per lane; round robin; one host thread per lane
+  xgeev        S=8  threads    464 matrices     8577.78 us/matrix (min 8577.78 max 8577.78, 1 rep)  info!=0: 0  max err vs port 8.13e-04  NOVECTOR; one handle+workspace+stream per lane; round robin; one host thread per lane
+  xgeev        S=16 threads    464 matrices     8569.20 us/matrix (min 8569.20 max 8569.20, 1 rep)  info!=0: 0  max err vs port 8.13e-04  NOVECTOR; one handle+workspace+stream per lane; round robin; one host thread per lane
+
+== vf_vfit3 (vfm), n = 50, 105 matrices in the set ==
+  ours_kernel  S=1  batched  14400 matrices       47.11 us/matrix (min 39.56 max 57.52, 5 reps)  info!=0: 0  max err vs port 0.00e+00  set repeated cyclically; data resident
+  ours_e2e     S=1  batched  14400 matrices       76.88 us/matrix (min 70.19 max 84.13, 5 reps)  info!=0: 0  max err vs port 0.00e+00  set repeated cyclically; host API pageable
+  xgeev: single call 8756.5 us; timing 96 matrices per pass (budget 10 s)
+  xgeev        S=1  threads     96 matrices    18154.67 us/matrix (min 18154.67 max 18154.67, 1 rep)  info!=0: 0  max err vs port 4.09e-10  NOVECTOR; one handle+workspace+stream per lane; round robin; one host thread per lane
+  xgeev        S=4  threads     96 matrices     8880.50 us/matrix (min 8880.50 max 8880.50, 1 rep)  info!=0: 0  max err vs port 4.09e-10  NOVECTOR; one handle+workspace+stream per lane; round robin; one host thread per lane
+  xgeev        S=8  threads     96 matrices     9940.54 us/matrix (min 9940.54 max 9940.54, 1 rep)  info!=0: 0  max err vs port 4.09e-10  NOVECTOR; one handle+workspace+stream per lane; round robin; one host thread per lane
+  xgeev        S=16 threads     96 matrices     9720.06 us/matrix (min 9720.06 max 9720.06, 1 rep)  info!=0: 0  max err vs port 4.09e-10  NOVECTOR; one handle+workspace+stream per lane; round robin; one host thread per lane
+
+== vf_skrf (vfm), n = 50, 125 matrices in the set ==
+  ours_kernel  S=1  batched  14400 matrices       51.78 us/matrix (min 50.30 max 57.01, 5 reps)  info!=0: 0  max err vs port 0.00e+00  set repeated cyclically; data resident
+  ours_e2e     S=1  batched  14400 matrices       81.52 us/matrix (min 72.49 max 102.55, 5 reps)  info!=0: 0  max err vs port 0.00e+00  set repeated cyclically; host API pageable
+  xgeev: single call 9031.0 us; timing 112 matrices per pass (budget 10 s)
+  xgeev        S=1  threads    112 matrices    19058.14 us/matrix (min 19058.14 max 19058.14, 1 rep)  info!=0: 0  max err vs port 4.78e-04  NOVECTOR; one handle+workspace+stream per lane; round robin; one host thread per lane
+  xgeev        S=4  threads    112 matrices    11410.83 us/matrix (min 11410.83 max 11410.83, 1 rep)  info!=0: 0  max err vs port 4.78e-04  NOVECTOR; one handle+workspace+stream per lane; round robin; one host thread per lane
+  xgeev        S=8  threads    112 matrices     8144.12 us/matrix (min 8144.12 max 8144.12, 1 rep)  info!=0: 0  max err vs port 4.78e-04  NOVECTOR; one handle+workspace+stream per lane; round robin; one host thread per lane
+  xgeev        S=16 threads    112 matrices    11747.66 us/matrix (min 11747.66 max 11747.66, 1 rep)  info!=0: 0  max err vs port 4.78e-04  NOVECTOR; one handle+workspace+stream per lane; round robin; one host thread per lane
+
+== vf_synth (vfm), n = 50, 4100 matrices in the set ==
+  ours_kernel  S=1  batched  14400 matrices       45.95 us/matrix (min 40.59 max 48.44, 5 reps)  info!=0: 0  max err vs port 0.00e+00  set repeated cyclically; data resident
+  ours_e2e     S=1  batched  14400 matrices       74.91 us/matrix (min 67.87 max 100.25, 5 reps)  info!=0: 0  max err vs port 0.00e+00  set repeated cyclically; host API pageable
+  xgeev: single call 18488.8 us; timing 528 matrices per pass (budget 10 s)
+  xgeev        S=1  threads    528 matrices    10569.53 us/matrix (min 10569.53 max 10569.53, 1 rep)  info!=0: 0  max err vs port 8.54e-15  NOVECTOR; one handle+workspace+stream per lane; round robin; one host thread per lane
+  xgeev        S=4  threads    528 matrices     6960.57 us/matrix (min 6960.57 max 6960.57, 1 rep)  info!=0: 0  max err vs port 8.54e-15  NOVECTOR; one handle+workspace+stream per lane; round robin; one host thread per lane
+  xgeev        S=8  threads    528 matrices     7134.45 us/matrix (min 7134.45 max 7134.45, 1 rep)  info!=0: 0  max err vs port 8.54e-15  NOVECTOR; one handle+workspace+stream per lane; round robin; one host thread per lane
+  xgeev        S=16 threads    528 matrices     8254.06 us/matrix (min 8254.06 max 8254.06, 1 rep)  info!=0: 0  max err vs port 8.54e-15  NOVECTOR; one handle+workspace+stream per lane; round robin; one host thread per lane

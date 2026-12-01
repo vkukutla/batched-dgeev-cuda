@@ -1,0 +1,59 @@
+make: Entering directory '/work/batched-dgeev-cuda/tests'
+PASS build/test_batched_cpu: test_batched_cpu: 617 checks, 0 failures
+PASS build/test_blas: test_blas: 247015 checks, 0 failures
+PASS build/test_blas3: test_blas3: 1371683 checks, 0 failures
+PASS build/test_dgebal: test_dgebal: 338856 checks, 0 failures
+PASS build/test_dgeev_eigvals: test_dgeev_eigvals: 47497 checks, 0 failures
+PASS build/test_dgehrd: test_dgehrd: 85108 checks, 0 failures
+PASS build/test_dlahqr: test_dlahqr: 2449335 checks, 0 failures
+PASS build/test_dlaqr0: test_dlaqr0: 17605 checks, 0 failures
+PASS build/test_dlaqr1: test_dlaqr1: 2838912 checks, 0 failures
+PASS build/test_dlaqr3: test_dlaqr3: 2876451 checks, 0 failures
+PASS build/test_dlaqr5: test_dlaqr5: 5319412 checks, 0 failures
+PASS build/test_dlarfg: test_dlarfg: 227592 checks, 0 failures
+PASS build/test_dlarft: test_dlarft: 3289841 checks, 0 failures
+PASS build/test_dlarfx: test_dlarfx: 414752 checks, 0 failures
+PASS build/test_dlartg: test_dlartg: 1206562 checks, 0 failures
+FAIL build/test_dlasy2
+FAIL unit/test_dlasy2.cpp:56: fd < 0 && sd < 0 && info1 == info2  [n1=2 n2=2 ltl=1 ltr=1 isgn=1: x diff -1, scale 0x0p+0/nan xnorm nan/nan info 0/0 tl=(-0x1.37fa14bf473f2p-1 0x1.67f06e84b40a5p+0 -0x1.10ddae4bd45edp+1 0x1.6a554b89f7cacp-1) tr=(-0x1.3f469f1190fffp-4 0x1.0b357824153fap+1 0x1.f0020ee280f8dp-1 -0x1.344d821ccb306p+0)]
+FAIL unit/test_dlasy2.cpp:56: fd < 0 && sd < 0 && info1 == info2  [n1=2 n2=2 ltl=1 ltr=0 isgn=-1: x diff -1, scale 0x0p+0/nan xnorm nan/nan info 0/0 tl=(-0x1.bca2e65989205p-2 -0x1.6b24076e54a4ep-2 -0x1.40d4bc064e387p-1 0x1.f94654dec6cbbp-2) tr=(-0x1.684b2502a8c2cp-1 0x1.401cfab212a4cp+0 -0x1.412146eb45509p-1 0x1.35e7432750edap+0)]
+FAIL unit/test_dlasy2.cpp:56: fd < 0 && sd < 0 && info1 == info2  [n1=2 n2=2 ltl=1 ltr=1 isgn=-1: x diff -1, scale 0x0p+0/nan xnorm nan/nan info 0/0 tl=(0x1.a3a322e4a812cp+0 0x1.e6ee10460c8e6p-7 -0x1.0184f9bfbc656p+0 -0x1.398896e4c52a6p+1) tr=(0x1.a180c573f893ap+0 -0x1.e3a8e3c4d83fp-2 -0x1.591b12b91c49p-4 0x1.5b320f79149bdp-4)]
+FAIL unit/test_dlasy2.cpp:56: fd < 0 && sd < 0 && info1 == info2  [n1=2 n2=2 ltl=1 ltr=1 isgn=1: x diff -1, scale 0x0p+0/nan xnorm nan/nan info 0/0 tl=(-0x1.dcace4092a448p-1 -0x1.118708880f38bp+0 0x1.7f10cf90cc29fp-2 0x1.dd29c03fc4513p-1) tr=(0x1.a99d326415da9p+0 0x1.07be588babdb1p+1 0x1.c9bdb95b403afp-3 -0x1.953347d9853d3p-2)]
+FAIL unit/test_dlasy2.cpp:56: fd < 0 && sd < 0 && info1 == info2  [n1=2 n2=2 ltl=1 ltr=1 isgn=-1: x diff -1, scale 0x0p+0/nan xnorm nan/nan info 0/0 tl=(0x1.39899c773f54ap-3 0x1.96f0fae50370bp-2 0x1.b1187bdfd6f2bp-2 0x1.100ce2bbb0741p-3) tr=(-0x1.70cd202b968edp-1 -0x1.59ca3d35ed6cp-1 -0x1.e51d9de100c78p-1 0x1.0d06242634c29p+0)]
+FAIL unit/test_dlasy2.cpp:56: fd < 0 && sd < 0 && info1 == info2  [n1=2 n2=2 ltl=0 ltr=0 isgn=1: x diff -1, scale 0x0p+0/nan xnorm nan/nan info 0/0 tl=(0x1.d7ba4eb896bp-2 0x1.6967cbd262c81p+0 0x1.8fe42ad4ec931p+0 0x1.57f660507ef85p+0) tr=(0x1.1bf140c91a5b8p-2 -0x1.761fb1410c99ep-1 -0x1.bc4ce07315f19p+0 -0x1.6b0d8c0da3646p-4)]
+FAIL unit/test_dlasy2.cpp:56: fd < 0 && sd < 0 && info1 == info2  [n1=2 n2=2 ltl=0 ltr=1 isgn=-1: x diff -1, scale 0x0p+0/nan xnorm nan/nan info 0/0 tl=(0x1.731f7fa44109bp-4 -0x1.6e2a001d4dd08p-1 -0x1.56ceb5077f8dp-2 -0x1.f35d6dd46dbb5p-1) tr=(0x1.ab2e30abc2fd3p-2 0x1.bde1d6809bf7bp-3 -0x1.2c4aaf87936f2p+0 -0x1.43f4484d0590ap-1)]
+FAIL unit/test_dlasy2.cpp:56: fd < 0 && sd < 0 && info1 == info2  [n1=2 n2=2 ltl=1 ltr=1 isgn=1: x diff -1, scale 0x0p+0/nan xnorm nan/nan info 0/0 tl=(0x1.40d0d6e6de49fp-1 -0x1.a1bace4b20787p+0 -0x1.54a8ca16d16ccp-2 -0x1.15738d8a9fdb7p-2) tr=(0x1.45e9bed99534cp+0 -0x1.9f3785f11d583p-1 0x1.9fa38d59eccd2p-3 -0x1.474eb89657f86p+0)]
+FAIL unit/test_dlasy2.cpp:56: fd < 0 && sd < 0 && info1 == info2  [n1=2 n2=2 ltl=1 ltr=1 isgn=-1: x diff -1, scale 0x0p+0/nan xnorm nan/nan info 0/0 tl=(0x1.a58437496a79bp+0 -0x1.5fffa1b96b506p-1 -0x1.37a62d48ed47cp+0 -0x1.a899a2a6db72ep-2) tr=(-0x1.84e80c4fd4fd6p-2 0x1.686e592876587p-4 -0x1.ca67eed3a463fp-2 0x1.c43642e770227p-13)]
+FAIL unit/test_dlasy2.cpp:56: fd < 0 && sd < 0 && info1 == info2  [n1=2 n2=2 ltl=1 ltr=1 isgn=-1: x diff -1, scale 0x0p+0/nan xnorm nan/nan info 0/0 tl=(-0x1.a055fc8906d3bp-3 -0x1.0020f81dbe1bap-2 -0x1.f1b5a06d8d3dep-2 -0x1.459b1192f8f47p-2) tr=(-0x1.0d6b2dce32971p-1 0x1.1b4f4f5f12bd9p-1 0x1.0453ac5350a98p+1 -0x1.72d00d180035dp+0)]
+FAIL unit/test_dlasy2.cpp:56: fd < 0 && sd < 0 && info1 == info2  [n1=1 n2=2 ltl=0 ltr=0 isgn=-1: x diff -1, scale nan/0x0p+0 xnorm nan/nan info 0/0 tl=(0x1.3b5a07731b7cfp-2 -0x1.4c6d6ac014c36p+0 0x1.7b9305253a678p-1 0x1.b286a27705cf2p-1) tr=(0x1.5b0fa4db0b57fp+0 0x1.b37d879a3b9c6p-1 0x1.960af36abfabap+0 -0x1.5c5584b1da3bap+0)]
+FAIL unit/test_dlasy2.cpp:56: fd < 0 && sd < 0 && info1 == info2  [n1=2 n2=2 ltl=1 ltr=1 isgn=1: x diff -1, scale 0x0p+0/nan xnorm nan/nan info 0/0 tl=(0x1.3b5a07731b7cfp-2 -0x1.4c6d6ac014c36p+0 0x1.7b9305253a678p-1 0x1.b286a27705cf2p-1) tr=(0x1.5b0fa4db0b57fp+0 0x1.b37d879a3b9c6p-1 0x1.960af36abfabap+0 -0x1.5c5584b1da3bap+0)]
+FAIL unit/test_dlasy2.cpp:56: fd < 0 && sd < 0 && info1 == info2  [n1=2 n2=2 ltl=0 ltr=1 isgn=-1: x diff -1, scale 0x0p+0/nan xnorm nan/nan info 0/0 tl=(-0x1.13dac9a34e9e6p-2 0x1.f2102ff466e45p-1 -0x1.28f143b24841fp+0 -0x1.7bc727fea912ap-1) tr=(0x1.88a71197b7566p+0 -0x1.f5f8c534013dp-1 -0x1.6a7fdd7257e9bp-3 -0x1.33802bed49a33p+0)]
+FAIL unit/test_dlasy2.cpp:56: fd < 0 && sd < 0 && info1 == info2  [n1=2 n2=2 ltl=1 ltr=0 isgn=-1: x diff -1, scale 0x0p+0/nan xnorm nan/nan info 0/0 tl=(-0x1.11f52677f437p+0 0x1.5d02711610071p-2 -0x1.f5dd8abd5f2d2p-3 0x1.4ffb6fd2c0ed1p-2) tr=(-0x1.c5db990545676p-4 -0x1.1a2b8651d500ep-2 0x1.2472de9285e5ep+0 0x1.46e30bed5d8dbp-1)]
+FAIL unit/test_dlasy2.cpp:56: fd < 0 && sd < 0 && info1 == info2  [n1=2 n2=2 ltl=1 ltr=1 isgn=1: x diff -1, scale 0x0p+0/nan xnorm nan/nan info 0/0 tl=(-0x1.7839aea186edap+0 0x1.6fa1f14009941p-2 0x1.31a662f84cbd4p+0 -0x1.0cfb5772ea159p-1) tr=(0x1.634524260895ap+1 0x1.275d3020f8757p-1 -0x1.bb4a442584c56p-2 0x1.16c053534f4a8p-1)]
+... further failures not printed
+dlasy2: 2608850 calls, info=1 450393, scale!=1 206005
+  1x1: 307650 calls, info=1 69332, scale!=1 56475
+  1x2: 347650 calls, info=1 128969, scale!=1 48856
+  2x1: 347650 calls, info=1 128524, scale!=1 48440
+  2x2: 307650 calls, info=1 123568, scale!=1 52234
+  1x2 pivot 1: info=0 132636, info=1 54115
+  1x2 pivot 2: info=0 27858, info=1 24480
+  1x2 pivot 3: info=0 24130, info=1 23862
+  1x2 pivot 4: info=0 34057, info=1 26512
+  2x1 pivot 1: info=0 133614, info=1 50896
+  2x1 pivot 2: info=0 27574, info=1 26168
+  2x1 pivot 3: info=0 23782, info=1 25659
+  2x1 pivot 4: info=0 34156, info=1 25801
+test_dlasy2: 5217716 checks, 13654 failures
+PASS build/test_dormqr: test_dormqr: 1200708 checks, 0 failures
+PASS build/test_dtrexc: test_dtrexc: 2581638 checks, 0 failures
+PASS build/test_fpenv: test_fpenv: 49 checks, 0 failures
+PASS build/test_hard7_rescue: test_hard7_rescue: 1235 checks, 0 failures
+PASS build/test_harness_selfcheck: test_harness_selfcheck: 148977 checks, 0 failures
+PASS build/test_householder: test_householder: 229373 checks, 0 failures
+PASS build/test_iparmq: test_iparmq: 2061300 checks, 0 failures
+PASS build/test_lacpy: test_lacpy: 453700 checks, 0 failures
+PASS build/test_scaling: test_scaling: 210630 checks, 0 failures
+*** SOME TESTS FAILED
+make: *** [Makefile:57: test] Error 1
+make: Leaving directory '/work/batched-dgeev-cuda/tests'

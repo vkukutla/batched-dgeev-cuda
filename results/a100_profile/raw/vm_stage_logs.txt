@@ -1,0 +1,834 @@
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.9.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+[09:30:36] n=128 anomaly 2: whole waves
+prof_dense w_b14400_bpl540: NVIDIA A100-SXM4-40GB, n=128 batch=14400 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 648 (108 SMs), blocks per launch 540, launches 27
+  median 165.767 us/matrix (min 165.740 max 166.088) over 5 runs
+prof_dense w_b1296_bpl540: NVIDIA A100-SXM4-40GB, n=128 batch=1296 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 648 (108 SMs), blocks per launch 540, launches 3
+  median 170.742 us/matrix (min 170.718 max 170.880) over 5 runs
+prof_dense w_b14400_bpl648: NVIDIA A100-SXM4-40GB, n=128 batch=14400 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 648 (108 SMs), blocks per launch 648, launches 23
+  median 165.755 us/matrix (min 165.716 max 165.899) over 5 runs
+prof_dense w_b1296_bpl648: NVIDIA A100-SXM4-40GB, n=128 batch=1296 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 648 (108 SMs), blocks per launch 648, launches 2
+  median 165.687 us/matrix (min 165.596 max 165.893) over 5 runs
+prof_dense w_b14400_bpl1296: NVIDIA A100-SXM4-40GB, n=128 batch=14400 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 648 (108 SMs), blocks per launch 1296, launches 12
+  median 162.765 us/matrix (min 162.698 max 163.000) over 5 runs
+prof_dense w_b1296_bpl1296: NVIDIA A100-SXM4-40GB, n=128 batch=1296 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 648 (108 SMs), blocks per launch 1296, launches 1
+  median 162.203 us/matrix (min 161.781 max 162.933) over 5 runs
+prof_dense w_b14400_bpl1944: NVIDIA A100-SXM4-40GB, n=128 batch=14400 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 648 (108 SMs), blocks per launch 1944, launches 8
+  median 161.702 us/matrix (min 161.672 max 161.794) over 5 runs
+prof_dense w_b1296_bpl1944: NVIDIA A100-SXM4-40GB, n=128 batch=1296 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 648 (108 SMs), blocks per launch 1944, launches 1
+  median 162.110 us/matrix (min 161.938 max 162.470) over 5 runs
+prof_dense w_b14400_bpl3240: NVIDIA A100-SXM4-40GB, n=128 batch=14400 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 648 (108 SMs), blocks per launch 3240, launches 5
+  median 158.215 us/matrix (min 158.034 max 158.306) over 5 runs
+prof_dense w_b1296_bpl3240: NVIDIA A100-SXM4-40GB, n=128 batch=1296 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 648 (108 SMs), blocks per launch 3240, launches 1
+  median 161.982 us/matrix (min 161.632 max 162.265) over 5 runs
+prof_dense fine_b500: NVIDIA A100-SXM4-40GB, n=128 batch=500 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 648 (108 SMs), blocks per launch 665, launches 1
+  median 171.229 us/matrix (min 171.008 max 171.402) over 7 runs
+prof_dense fine_b648: NVIDIA A100-SXM4-40GB, n=128 batch=648 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 648 (108 SMs), blocks per launch 665, launches 1
+  median 166.721 us/matrix (min 166.036 max 166.973) over 7 runs
+prof_dense fine_b649: NVIDIA A100-SXM4-40GB, n=128 batch=649 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 648 (108 SMs), blocks per launch 665, launches 1
+  median 199.763 us/matrix (min 199.477 max 200.218) over 7 runs
+prof_dense fine_b665: NVIDIA A100-SXM4-40GB, n=128 batch=665 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 648 (108 SMs), blocks per launch 665, launches 1
+  median 225.947 us/matrix (min 225.468 max 226.194) over 7 runs
+prof_dense fine_b666: NVIDIA A100-SXM4-40GB, n=128 batch=666 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 648 (108 SMs), blocks per launch 665, launches 2
+  median 274.319 us/matrix (min 273.806 max 274.791) over 7 runs
+prof_dense fine_b1000: NVIDIA A100-SXM4-40GB, n=128 batch=1000 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 648 (108 SMs), blocks per launch 665, launches 2
+  median 209.706 us/matrix (min 204.619 max 209.999) over 7 runs
+prof_dense fine_b1296: NVIDIA A100-SXM4-40GB, n=128 batch=1296 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 648 (108 SMs), blocks per launch 665, launches 2
+  median 197.320 us/matrix (min 196.871 max 197.382) over 7 runs
+prof_dense fine_b1297: NVIDIA A100-SXM4-40GB, n=128 batch=1297 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 648 (108 SMs), blocks per launch 665, launches 2
+  median 197.233 us/matrix (min 196.765 max 197.401) over 7 runs
+prof_dense rep1_b1000: NVIDIA A100-SXM4-40GB, n=128 batch=1000 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 648 (108 SMs), blocks per launch 665, launches 2
+  median 209.988 us/matrix (min 209.586 max 210.190) over 5 runs
+prof_dense rep1_b14400: NVIDIA A100-SXM4-40GB, n=128 batch=14400 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 648 (108 SMs), blocks per launch 665, launches 22
+  median 219.727 us/matrix (min 219.344 max 220.228) over 5 runs
+prof_dense rep2_b1000: NVIDIA A100-SXM4-40GB, n=128 batch=1000 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 648 (108 SMs), blocks per launch 665, launches 2
+  median 209.739 us/matrix (min 209.523 max 210.012) over 5 runs
+prof_dense rep2_b14400: NVIDIA A100-SXM4-40GB, n=128 batch=14400 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 648 (108 SMs), blocks per launch 665, launches 22
+  median 219.794 us/matrix (min 219.275 max 221.260) over 5 runs
+prof_dense rep3_b1000: NVIDIA A100-SXM4-40GB, n=128 batch=1000 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 648 (108 SMs), blocks per launch 665, launches 2
+  median 209.824 us/matrix (min 209.596 max 209.999) over 5 runs
+prof_dense rep3_b14400: NVIDIA A100-SXM4-40GB, n=128 batch=14400 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 648 (108 SMs), blocks per launch 665, launches 22
+  median 219.566 us/matrix (min 219.283 max 220.498) over 5 runs
+[09:34:01] ncu n128_b14400_bpl648
+==PROF== Disconnected from process 760
+==PROF== Report: /work/batched-dgeev-cuda/results/a100_profile/ncu/n128_b14400_bpl648.ncu-rep
+exit 0
+[09:34:49] ncu n128_b1296_bpl648
+==PROF== Disconnected from process 949
+==PROF== Report: /work/batched-dgeev-cuda/results/a100_profile/ncu/n128_b1296_bpl648.ncu-rep
+exit 0
+[09:35:33] launch plan: blocks per launch against resident blocks, n = 111 128 200 400
+prof_dense plan_n111_auto: NVIDIA A100-SXM4-40GB, n=111 batch=14400 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 648 (108 SMs), blocks per launch 941, launches 16
+  median 117.036 us/matrix (min 116.947 max 117.130) over 3 runs
+prof_dense plan_n111_bpl54: NVIDIA A100-SXM4-40GB, n=111 batch=14400 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 648 (108 SMs), blocks per launch 54, launches 267
+  median 476.331 us/matrix (min 476.304 max 476.402) over 3 runs
+prof_dense plan_n111_bpl108: NVIDIA A100-SXM4-40GB, n=111 batch=14400 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 648 (108 SMs), blocks per launch 108, launches 134
+  median 241.288 us/matrix (min 241.267 max 241.373) over 3 runs
+prof_dense plan_n111_bpl216: NVIDIA A100-SXM4-40GB, n=111 batch=14400 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 648 (108 SMs), blocks per launch 216, launches 67
+  median 134.489 us/matrix (min 134.471 max 134.492) over 3 runs
+prof_dense plan_n111_bpl324: NVIDIA A100-SXM4-40GB, n=111 batch=14400 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 648 (108 SMs), blocks per launch 324, launches 45
+  median 106.019 us/matrix (min 106.007 max 106.141) over 3 runs
+prof_dense plan_n111_bpl432: NVIDIA A100-SXM4-40GB, n=111 batch=14400 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 648 (108 SMs), blocks per launch 432, launches 34
+  median 104.614 us/matrix (min 104.592 max 104.696) over 3 runs
+prof_dense plan_n111_bpl540: NVIDIA A100-SXM4-40GB, n=111 batch=14400 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 648 (108 SMs), blocks per launch 540, launches 27
+  median 105.028 us/matrix (min 105.011 max 105.030) over 3 runs
+prof_dense plan_n111_bpl648: NVIDIA A100-SXM4-40GB, n=111 batch=14400 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 648 (108 SMs), blocks per launch 648, launches 23
+  median 106.271 us/matrix (min 106.227 max 106.676) over 3 runs
+prof_dense plan_n111_bpl864: NVIDIA A100-SXM4-40GB, n=111 batch=14400 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 648 (108 SMs), blocks per launch 864, launches 17
+  median 122.543 us/matrix (min 122.173 max 122.659) over 3 runs
+prof_dense plan_n111_bpl1080: NVIDIA A100-SXM4-40GB, n=111 batch=14400 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 648 (108 SMs), blocks per launch 1080, launches 14
+  median 108.544 us/matrix (min 108.466 max 108.757) over 3 runs
+prof_dense plan_n111_bpl2160: NVIDIA A100-SXM4-40GB, n=111 batch=14400 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 648 (108 SMs), blocks per launch 2160, launches 7
+  median 107.270 us/matrix (min 107.248 max 107.314) over 3 runs
+prof_dense plan_n111_bpl4320: NVIDIA A100-SXM4-40GB, n=111 batch=14400 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 648 (108 SMs), blocks per launch 4320, launches 4
+  median 97.884 us/matrix (min 97.879 max 97.990) over 3 runs
+prof_dense plan_n128_auto: NVIDIA A100-SXM4-40GB, n=128 batch=14400 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 648 (108 SMs), blocks per launch 665, launches 22
+  median 220.552 us/matrix (min 219.149 max 220.701) over 3 runs
+prof_dense plan_n128_bpl54: NVIDIA A100-SXM4-40GB, n=128 batch=14400 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 648 (108 SMs), blocks per launch 54, launches 267
+  median 647.375 us/matrix (min 647.371 max 647.422) over 3 runs
+prof_dense plan_n128_bpl108: NVIDIA A100-SXM4-40GB, n=128 batch=14400 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 648 (108 SMs), blocks per launch 108, launches 134
+  median 327.740 us/matrix (min 327.725 max 327.760) over 3 runs
+prof_dense plan_n128_bpl216: NVIDIA A100-SXM4-40GB, n=128 batch=14400 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 648 (108 SMs), blocks per launch 216, launches 67
+  median 187.143 us/matrix (min 187.039 max 187.484) over 3 runs
+prof_dense plan_n128_bpl324: NVIDIA A100-SXM4-40GB, n=128 batch=14400 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 648 (108 SMs), blocks per launch 324, launches 45
+  median 169.802 us/matrix (min 169.517 max 169.810) over 3 runs
+prof_dense plan_n128_bpl432: NVIDIA A100-SXM4-40GB, n=128 batch=14400 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 648 (108 SMs), blocks per launch 432, launches 34
+  median 167.107 us/matrix (min 167.085 max 167.120) over 3 runs
+prof_dense plan_n128_bpl540: NVIDIA A100-SXM4-40GB, n=128 batch=14400 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 648 (108 SMs), blocks per launch 540, launches 27
+  median 166.013 us/matrix (min 165.740 max 166.065) over 3 runs
+prof_dense plan_n128_bpl648: NVIDIA A100-SXM4-40GB, n=128 batch=14400 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 648 (108 SMs), blocks per launch 648, launches 23
+  median 165.888 us/matrix (min 165.775 max 165.903) over 3 runs
+prof_dense plan_n128_bpl864: NVIDIA A100-SXM4-40GB, n=128 batch=14400 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 648 (108 SMs), blocks per launch 864, launches 17
+  median 188.097 us/matrix (min 187.696 max 188.149) over 3 runs
+prof_dense plan_n128_bpl1080: NVIDIA A100-SXM4-40GB, n=128 batch=14400 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 648 (108 SMs), blocks per launch 1080, launches 14
+  median 171.375 us/matrix (min 171.343 max 171.939) over 3 runs
+prof_dense plan_n128_bpl2160: NVIDIA A100-SXM4-40GB, n=128 batch=14400 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 648 (108 SMs), blocks per launch 2160, launches 7
+  median 167.263 us/matrix (min 167.030 max 167.316) over 3 runs
+prof_dense plan_n128_bpl4320: NVIDIA A100-SXM4-40GB, n=128 batch=14400 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 648 (108 SMs), blocks per launch 4002, launches 4
+  median 155.745 us/matrix (min 155.443 max 155.818) over 3 runs
+prof_dense plan_n200_auto: NVIDIA A100-SXM4-40GB, n=200 batch=14400 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 540 (108 SMs), blocks per launch 193, launches 75
+  median 774.134 us/matrix (min 774.066 max 774.293) over 3 runs
+prof_dense plan_n200_bpl54: NVIDIA A100-SXM4-40GB, n=200 batch=14400 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 540 (108 SMs), blocks per launch 54, launches 267
+  median 1682.621 us/matrix (min 1682.148 max 1682.633) over 3 runs
+prof_dense plan_n200_bpl108: NVIDIA A100-SXM4-40GB, n=200 batch=14400 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 540 (108 SMs), blocks per launch 108, launches 134
+  median 917.338 us/matrix (min 909.337 max 917.409) over 3 runs
+prof_dense plan_n200_bpl216: NVIDIA A100-SXM4-40GB, n=200 batch=14400 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 540 (108 SMs), blocks per launch 216, launches 67
+  median 745.909 us/matrix (min 745.577 max 746.032) over 3 runs
+prof_dense plan_n200_bpl324: NVIDIA A100-SXM4-40GB, n=200 batch=14400 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 540 (108 SMs), blocks per launch 324, launches 45
+  median 705.442 us/matrix (min 705.255 max 705.482) over 3 runs
+prof_dense plan_n200_bpl432: NVIDIA A100-SXM4-40GB, n=200 batch=14400 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 540 (108 SMs), blocks per launch 432, launches 34
+  median 673.227 us/matrix (min 672.756 max 673.282) over 3 runs
+prof_dense plan_n200_bpl540: NVIDIA A100-SXM4-40GB, n=200 batch=14400 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 540 (108 SMs), blocks per launch 540, launches 27
+  median 648.269 us/matrix (min 648.266 max 648.491) over 3 runs
+prof_dense plan_n200_bpl648: NVIDIA A100-SXM4-40GB, n=200 batch=14400 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 540 (108 SMs), blocks per launch 648, launches 23
+  median 772.608 us/matrix (min 772.207 max 774.608) over 3 runs
+prof_dense plan_n200_bpl864: NVIDIA A100-SXM4-40GB, n=200 batch=14400 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 540 (108 SMs), blocks per launch 864, launches 17
+  median 718.603 us/matrix (min 717.848 max 718.711) over 3 runs
+prof_dense plan_n200_bpl1080: NVIDIA A100-SXM4-40GB, n=200 batch=14400 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 540 (108 SMs), blocks per launch 1080, launches 14
+  median 642.756 us/matrix (min 642.660 max 643.074) over 3 runs
+prof_dense plan_n200_bpl2160: NVIDIA A100-SXM4-40GB, n=200 batch=14400 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 540 (108 SMs), blocks per launch 1652, launches 9
+  median 676.308 us/matrix (min 675.620 max 676.806) over 3 runs
+prof_dense plan_n200_bpl4320: NVIDIA A100-SXM4-40GB, n=200 batch=14400 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 540 (108 SMs), blocks per launch 1652, launches 9
+  median 676.122 us/matrix (min 675.620 max 677.194) over 3 runs
+prof_dense plan_n400_auto: NVIDIA A100-SXM4-40GB, n=400 batch=1000 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 324 (108 SMs), blocks per launch 108, launches 10
+  median 7839.665 us/matrix (min 7834.846 max 7842.427) over 3 runs
+prof_dense plan_n400_bpl54: NVIDIA A100-SXM4-40GB, n=400 batch=1000 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 324 (108 SMs), blocks per launch 54, launches 19
+  median 11133.884 us/matrix (min 11084.387 max 11134.055) over 3 runs
+prof_dense plan_n400_bpl108: NVIDIA A100-SXM4-40GB, n=400 batch=1000 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 324 (108 SMs), blocks per launch 108, launches 10
+  median 7840.723 us/matrix (min 7836.250 max 7841.079) over 3 runs
+prof_dense plan_n400_bpl216: NVIDIA A100-SXM4-40GB, n=400 batch=1000 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 324 (108 SMs), blocks per launch 216, launches 5
+  median 6293.569 us/matrix (min 6292.889 max 6300.333) over 3 runs
+prof_dense plan_n400_bpl324: NVIDIA A100-SXM4-40GB, n=400 batch=1000 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 324 (108 SMs), blocks per launch 324, launches 4
+  median 5710.804 us/matrix (min 5709.733 max 5714.207) over 3 runs
+prof_dense plan_n400_bpl432: NVIDIA A100-SXM4-40GB, n=400 batch=1000 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 324 (108 SMs), blocks per launch 416, launches 3
+  median 6686.185 us/matrix (min 6683.412 max 6693.326) over 3 runs
+prof_dense plan_n400_bpl540: NVIDIA A100-SXM4-40GB, n=400 batch=1000 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 324 (108 SMs), blocks per launch 416, launches 3
+  median 6691.914 us/matrix (min 6684.659 max 6695.981) over 3 runs
+prof_dense plan_n400_bpl648: NVIDIA A100-SXM4-40GB, n=400 batch=1000 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 324 (108 SMs), blocks per launch 416, launches 3
+  median 6694.918 us/matrix (min 6680.597 max 6705.786) over 3 runs
+prof_dense plan_n400_bpl864: NVIDIA A100-SXM4-40GB, n=400 batch=1000 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 324 (108 SMs), blocks per launch 416, launches 3
+  median 6697.328 us/matrix (min 6675.275 max 6700.396) over 3 runs
+prof_dense plan_n400_bpl1080: NVIDIA A100-SXM4-40GB, n=400 batch=1000 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 324 (108 SMs), blocks per launch 416, launches 3
+  median 6693.502 us/matrix (min 6686.437 max 6704.423) over 3 runs
+prof_dense plan_n400_bpl2160: NVIDIA A100-SXM4-40GB, n=400 batch=1000 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 324 (108 SMs), blocks per launch 416, launches 3
+  median 6685.010 us/matrix (min 6678.599 max 6702.701) over 3 runs
+prof_dense plan_n400_bpl4320: NVIDIA A100-SXM4-40GB, n=400 batch=1000 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 324 (108 SMs), blocks per launch 416, launches 3
+  median 6690.296 us/matrix (min 6690.146 max 6696.029) over 3 runs
+[09:57:34] ncu n200_bpl540_bit
+==PROF== Disconnected from process 1337
+==PROF== Report: /work/batched-dgeev-cuda/results/a100_profile/ncu/n200_bpl540_bit.ncu-rep
+exit 0
+[09:58:37] done anomaly2 plan
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.9.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+[09:18:15] n=128 anomaly: batch size sweep (auto policy = global, 96 threads)
+prof_dense auto_b100: NVIDIA A100-SXM4-40GB, n=128 batch=100 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 108 (108 SMs), blocks per launch 411, launches 1
+  median 239.209 us/matrix (min 208.338 max 241.744) over 5 runs
+prof_dense auto_b216: NVIDIA A100-SXM4-40GB, n=128 batch=216 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 648 (108 SMs), blocks per launch 665, launches 1
+  median 190.616 us/matrix (min 189.975 max 190.820) over 5 runs
+prof_dense auto_b330: NVIDIA A100-SXM4-40GB, n=128 batch=330 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 648 (108 SMs), blocks per launch 665, launches 1
+  median 184.720 us/matrix (min 181.129 max 185.207) over 5 runs
+prof_dense auto_b500: NVIDIA A100-SXM4-40GB, n=128 batch=500 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 648 (108 SMs), blocks per launch 665, launches 1
+  median 171.421 us/matrix (min 171.361 max 171.662) over 5 runs
+prof_dense auto_b661: NVIDIA A100-SXM4-40GB, n=128 batch=661 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 648 (108 SMs), blocks per launch 665, launches 1
+  median 227.218 us/matrix (min 219.830 max 227.698) over 5 runs
+prof_dense auto_b800: NVIDIA A100-SXM4-40GB, n=128 batch=800 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 648 (108 SMs), blocks per launch 665, launches 2
+  median 236.437 us/matrix (min 236.270 max 236.520) over 5 runs
+prof_dense auto_b1000: NVIDIA A100-SXM4-40GB, n=128 batch=1000 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 648 (108 SMs), blocks per launch 665, launches 2
+  median 209.949 us/matrix (min 209.457 max 210.229) over 5 runs
+prof_dense auto_b1322: NVIDIA A100-SXM4-40GB, n=128 batch=1322 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 648 (108 SMs), blocks per launch 665, launches 2
+  median 220.030 us/matrix (min 216.863 max 223.281) over 5 runs
+prof_dense auto_b2000: NVIDIA A100-SXM4-40GB, n=128 batch=2000 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 648 (108 SMs), blocks per launch 665, launches 4
+  median 237.629 us/matrix (min 236.784 max 238.330) over 5 runs
+prof_dense auto_b4000: NVIDIA A100-SXM4-40GB, n=128 batch=4000 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 648 (108 SMs), blocks per launch 665, launches 7
+  median 228.593 us/matrix (min 227.245 max 230.566) over 5 runs
+prof_dense auto_b8000: NVIDIA A100-SXM4-40GB, n=128 batch=8000 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 648 (108 SMs), blocks per launch 665, launches 13
+  median 225.473 us/matrix (min 224.088 max 226.278) over 5 runs
+prof_dense auto_b14400: NVIDIA A100-SXM4-40GB, n=128 batch=14400 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 648 (108 SMs), blocks per launch 665, launches 22
+  median 219.196 us/matrix (min 218.678 max 220.956) over 5 runs
+[09:19:18] n=128 anomaly: blocks per launch at batch 14400 and 1000
+prof_dense bpl54: NVIDIA A100-SXM4-40GB, n=128 batch=14400 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 648 (108 SMs), blocks per launch 54, launches 267
+  median 647.395 us/matrix (min 647.341 max 647.457) over 3 runs
+prof_dense b1000_bpl54: NVIDIA A100-SXM4-40GB, n=128 batch=1000 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 648 (108 SMs), blocks per launch 54, launches 19
+  median 665.442 us/matrix (min 665.149 max 665.561) over 5 runs
+prof_dense bpl108: NVIDIA A100-SXM4-40GB, n=128 batch=14400 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 648 (108 SMs), blocks per launch 108, launches 134
+  median 327.749 us/matrix (min 327.742 max 327.842) over 3 runs
+prof_dense b1000_bpl108: NVIDIA A100-SXM4-40GB, n=128 batch=1000 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 648 (108 SMs), blocks per launch 108, launches 10
+  median 352.211 us/matrix (min 352.061 max 352.396) over 5 runs
+prof_dense bpl216: NVIDIA A100-SXM4-40GB, n=128 batch=14400 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 648 (108 SMs), blocks per launch 216, launches 67
+  median 187.105 us/matrix (min 187.076 max 187.408) over 3 runs
+prof_dense b1000_bpl216: NVIDIA A100-SXM4-40GB, n=128 batch=1000 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 648 (108 SMs), blocks per launch 216, launches 5
+  median 201.223 us/matrix (min 200.475 max 201.763) over 5 runs
+prof_dense bpl256: NVIDIA A100-SXM4-40GB, n=128 batch=14400 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 648 (108 SMs), blocks per launch 256, launches 57
+  median 184.958 us/matrix (min 184.503 max 185.012) over 3 runs
+prof_dense b1000_bpl256: NVIDIA A100-SXM4-40GB, n=128 batch=1000 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 648 (108 SMs), blocks per launch 256, launches 4
+  median 186.562 us/matrix (min 186.236 max 187.426) over 5 runs
+prof_dense bpl330: NVIDIA A100-SXM4-40GB, n=128 batch=14400 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 648 (108 SMs), blocks per launch 330, launches 44
+  median 177.642 us/matrix (min 177.195 max 177.657) over 3 runs
+prof_dense b1000_bpl330: NVIDIA A100-SXM4-40GB, n=128 batch=1000 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 648 (108 SMs), blocks per launch 330, launches 4
+  median 209.699 us/matrix (min 209.629 max 211.601) over 5 runs
+prof_dense bpl432: NVIDIA A100-SXM4-40GB, n=128 batch=14400 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 648 (108 SMs), blocks per launch 432, launches 34
+  median 167.145 us/matrix (min 167.122 max 167.186) over 3 runs
+prof_dense b1000_bpl432: NVIDIA A100-SXM4-40GB, n=128 batch=1000 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 648 (108 SMs), blocks per launch 432, launches 3
+  median 183.598 us/matrix (min 183.256 max 183.731) over 5 runs
+prof_dense bpl661: NVIDIA A100-SXM4-40GB, n=128 batch=14400 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 648 (108 SMs), blocks per launch 661, launches 22
+  median 217.501 us/matrix (min 215.967 max 217.518) over 3 runs
+prof_dense b1000_bpl661: NVIDIA A100-SXM4-40GB, n=128 batch=1000 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 648 (108 SMs), blocks per launch 661, launches 2
+  median 210.200 us/matrix (min 205.090 max 210.880) over 5 runs
+prof_dense bpl1000: NVIDIA A100-SXM4-40GB, n=128 batch=14400 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 648 (108 SMs), blocks per launch 1000, launches 15
+  median 176.502 us/matrix (min 176.414 max 176.542) over 3 runs
+prof_dense b1000_bpl1000: NVIDIA A100-SXM4-40GB, n=128 batch=1000 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 648 (108 SMs), blocks per launch 1000, launches 1
+  median 176.861 us/matrix (min 176.318 max 177.342) over 5 runs
+prof_dense bpl1500: NVIDIA A100-SXM4-40GB, n=128 batch=14400 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 648 (108 SMs), blocks per launch 1500, launches 10
+  median 174.324 us/matrix (min 174.285 max 174.464) over 3 runs
+prof_dense b1000_bpl1500: NVIDIA A100-SXM4-40GB, n=128 batch=1000 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 648 (108 SMs), blocks per launch 1500, launches 1
+  median 177.604 us/matrix (min 176.481 max 178.122) over 5 runs
+prof_dense bpl2400: NVIDIA A100-SXM4-40GB, n=128 batch=14400 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 648 (108 SMs), blocks per launch 2400, launches 6
+  median 159.323 us/matrix (min 159.180 max 159.326) over 3 runs
+prof_dense b1000_bpl2400: NVIDIA A100-SXM4-40GB, n=128 batch=1000 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 648 (108 SMs), blocks per launch 2400, launches 1
+  median 177.514 us/matrix (min 176.190 max 177.657) over 5 runs
+[09:22:28] n=128: shared path for comparison
+prof_dense shared_b1000: NVIDIA A100-SXM4-40GB, n=128 batch=1000 gen=dpr1_lin_s1_d1 storage=shared threads=0; resident blocks 108 (108 SMs), blocks per launch 411, launches 3
+  median 192.523 us/matrix (min 192.519 max 192.546) over 3 runs
+prof_dense shared_b14400: NVIDIA A100-SXM4-40GB, n=128 batch=14400 gen=dpr1_lin_s1_d1 storage=shared threads=0; resident blocks 108 (108 SMs), blocks per launch 411, launches 36
+  median 188.675 us/matrix (min 188.675 max 188.693) over 3 runs
+[09:22:43] n=128 anomaly: ncu on the launches of batch 1000 and 14400
+[09:22:43] ncu n128_b1000_launches
+==PROF== Disconnected from process 205
+==PROF== Report: /work/batched-dgeev-cuda/results/a100_profile/ncu/n128_b1000_launches.ncu-rep
+exit 0
+[09:23:30] ncu n128_b14400_launches
+==PROF== Disconnected from process 394
+==PROF== Report: /work/batched-dgeev-cuda/results/a100_profile/ncu/n128_b14400_launches.ncu-rep
+exit 0
+[09:25:00] ncu n128_b14400_bpl256
+==PROF== Disconnected from process 639
+==PROF== Report: /work/batched-dgeev-cuda/results/a100_profile/ncu/n128_b14400_bpl256.ncu-rep
+exit 0
+[09:25:39] phase profile
+phase_profile n80_b14400_auto: NVIDIA A100-SXM4-40GB, n=80 batch=14400 gen=dpr1_lin_s1_d1 storage=auto threads=0, resident blocks/SM 3, blocks/launch 5062
+  instrumented kernel time 28.550 us/matrix (median of 3); nominal SM clock 1410 MHz
+  phase                       cycles/matrix  of total
+  total (block residency)          12573200    100.0%
+  load+anrm                           24890      0.2%
+  dgebal (perm + scaling)           1869449     14.9%
+    of which permutation             176643      1.4%
+  dgehd2 (Hessenberg)               1035807      8.2%
+  dlahqr (QR iteration)             9642860     76.7%
+    find_split                        74455      0.6%
+    shifts + find_start              337154      2.7%
+    reflector                       5580348     44.4%
+    apply_left                      1175511      9.3%
+    apply_right                     1490411     11.9%
+  QR iterations per matrix 155.4, bulge-chase steps per matrix 4886.6
+  check: residency / (SMs x blocks per SM) = 27.522 us/matrix implied by the cycle sum (a full GPU; compare the kernel time above)
+prof_dense n80_b14400_auto: NVIDIA A100-SXM4-40GB, n=80 batch=14400 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 324 (108 SMs), blocks per launch 5062, launches 3
+  median 25.496 us/matrix (min 25.492 max 25.499) over 5 runs
+phase_profile n80_b14400_global: NVIDIA A100-SXM4-40GB, n=80 batch=14400 gen=dpr1_lin_s1_d1 storage=global threads=0, resident blocks/SM 20, blocks/launch 2018
+  instrumented kernel time 52.325 us/matrix (median of 3); nominal SM clock 1410 MHz
+  phase                       cycles/matrix  of total
+  total (block residency)         135643598    100.0%
+  load+anrm                          386812      0.3%
+  dgebal (perm + scaling)          17568245     13.0%
+    of which permutation            1184046      0.9%
+  dgehd2 (Hessenberg)              48311005     35.6%
+  dlahqr (QR iteration)            69377324     51.1%
+    find_split                       696711      0.5%
+    shifts + find_start             2075195      1.5%
+    reflector                      24453089     18.0%
+    apply_left                     13388085      9.9%
+    apply_right                    26716907     19.7%
+  QR iterations per matrix 155.4, bulge-chase steps per matrix 4886.6
+  check: residency / (SMs x blocks per SM) = 44.538 us/matrix implied by the cycle sum (a full GPU; compare the kernel time above)
+prof_dense n80_b14400_global: NVIDIA A100-SXM4-40GB, n=80 batch=14400 gen=dpr1_lin_s1_d1 storage=global threads=0; resident blocks 2160 (108 SMs), blocks per launch 2018, launches 8
+  median 43.220 us/matrix (min 43.190 max 43.365) over 5 runs
+phase_profile n80_b108_auto: NVIDIA A100-SXM4-40GB, n=80 batch=108 gen=dpr1_lin_s1_d1 storage=auto threads=0, resident blocks/SM 3, blocks/launch 5062
+  instrumented kernel time 87.623 us/matrix (median of 3); nominal SM clock 1410 MHz
+  phase                       cycles/matrix  of total
+  total (block residency)          12280878    100.0%
+  load+anrm                           15899      0.1%
+  dgebal (perm + scaling)           1819793     14.8%
+    of which permutation             174385      1.4%
+  dgehd2 (Hessenberg)                971731      7.9%
+  dlahqr (QR iteration)             9473267     77.1%
+    find_split                        70988      0.6%
+    shifts + find_start              324113      2.6%
+    reflector                       5471962     44.6%
+    apply_left                      1154196      9.4%
+    apply_right                     1473545     12.0%
+  QR iterations per matrix 154.9, bulge-chase steps per matrix 4861.7
+  check: residency / (SMs x blocks per SM) = 26.882 us/matrix implied by the cycle sum (a full GPU; compare the kernel time above)
+prof_dense n80_b108_auto: NVIDIA A100-SXM4-40GB, n=80 batch=108 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 324 (108 SMs), blocks per launch 5062, launches 1
+  median 77.917 us/matrix (min 77.893 max 77.943) over 5 runs
+phase_profile n200_b14400_auto: NVIDIA A100-SXM4-40GB, n=200 batch=14400 gen=dpr1_lin_s1_d1 storage=auto threads=0, resident blocks/SM 5, blocks/launch 193
+  instrumented kernel time 800.502 us/matrix (median of 3); nominal SM clock 1410 MHz
+  phase                       cycles/matrix  of total
+  total (block residency)         203436059    100.0%
+  load+anrm                          391731      0.2%
+  dgebal (perm + scaling)          24215574     11.9%
+    of which permutation            4099317      2.0%
+  dgehd2 (Hessenberg)              78639943     38.7%
+  dlahqr (QR iteration)           100188615     49.2%
+    find_split                       431142      0.2%
+    shifts + find_start             1377625      0.7%
+    reflector                      35179488     17.3%
+    apply_left                     26829388     13.2%
+    apply_right                    30476389     15.0%
+  QR iterations per matrix 377.1, bulge-chase steps per matrix 28801.2
+  check: residency / (SMs x blocks per SM) = 267.187 us/matrix implied by the cycle sum (a full GPU; compare the kernel time above)
+prof_dense n200_b14400_auto: NVIDIA A100-SXM4-40GB, n=200 batch=14400 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 540 (108 SMs), blocks per launch 193, launches 75
+  median 774.284 us/matrix (min 774.090 max 774.381) over 5 runs
+phase_profile n200_b108_auto: NVIDIA A100-SXM4-40GB, n=200 batch=108 gen=dpr1_lin_s1_d1 storage=auto threads=0, resident blocks/SM 5, blocks/launch 193
+  instrumented kernel time 965.360 us/matrix (median of 3); nominal SM clock 1410 MHz
+  phase                       cycles/matrix  of total
+  total (block residency)         137592950    100.0%
+  load+anrm                          354959      0.3%
+  dgebal (perm + scaling)          20685309     15.0%
+    of which permutation            3303465      2.4%
+  dgehd2 (Hessenberg)              36247565     26.3%
+  dlahqr (QR iteration)            80304914     58.4%
+    find_split                       337668      0.2%
+    shifts + find_start             1119936      0.8%
+    reflector                      32964153     24.0%
+    apply_left                     18542142     13.5%
+    apply_right                    21536761     15.7%
+  QR iterations per matrix 376.6, bulge-chase steps per matrix 28712.3
+  check: residency / (SMs x blocks per SM) = 180.710 us/matrix implied by the cycle sum (a full GPU; compare the kernel time above)
+prof_dense n200_b108_auto: NVIDIA A100-SXM4-40GB, n=200 batch=108 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 540 (108 SMs), blocks per launch 193, launches 1
+  median 932.013 us/matrix (min 929.319 max 932.031) over 5 runs
+phase_profile n128_b14400_auto: NVIDIA A100-SXM4-40GB, n=128 batch=14400 gen=dpr1_lin_s1_d1 storage=auto threads=0, resident blocks/SM 6, blocks/launch 665
+  instrumented kernel time 227.674 us/matrix (median of 3); nominal SM clock 1410 MHz
+  phase                       cycles/matrix  of total
+  total (block residency)         149361748    100.0%
+  load+anrm                          321001      0.2%
+  dgebal (perm + scaling)          15971954     10.7%
+    of which permutation            2327017      1.6%
+  dgehd2 (Hessenberg)              66421308     44.5%
+  dlahqr (QR iteration)            66647288     44.6%
+    find_split                       434957      0.3%
+    shifts + find_start             1371508      0.9%
+    reflector                      21979727     14.7%
+    apply_left                     16543349     11.1%
+    apply_right                    22948195     15.4%
+  QR iterations per matrix 244.9, bulge-chase steps per matrix 12115.1
+  check: residency / (SMs x blocks per SM) = 163.473 us/matrix implied by the cycle sum (a full GPU; compare the kernel time above)
+prof_dense n128_b14400_auto: NVIDIA A100-SXM4-40GB, n=128 batch=14400 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 648 (108 SMs), blocks per launch 665, launches 22
+  median 219.916 us/matrix (min 219.053 max 220.076) over 5 runs
+phase_profile n40_b14400_auto: NVIDIA A100-SXM4-40GB, n=40 batch=14400 gen=dpr1_lin_s1_d1 storage=auto threads=0, resident blocks/SM 11, blocks/launch 148500
+  instrumented kernel time 5.032 us/matrix (median of 3); nominal SM clock 1410 MHz
+  phase                       cycles/matrix  of total
+  total (block residency)           8155394    100.0%
+  load+anrm                           79690      1.0%
+  dgebal (perm + scaling)            755052      9.3%
+    of which permutation              85307      1.0%
+  dgehd2 (Hessenberg)                786561      9.6%
+  dlahqr (QR iteration)             6533814     80.1%
+    find_split                        81691      1.0%
+    shifts + find_start              321298      3.9%
+    reflector                       4004977     49.1%
+    apply_left                       736360      9.0%
+    apply_right                      908678     11.1%
+  QR iterations per matrix 79.0, bulge-chase steps per matrix 1288.2
+  check: residency / (SMs x blocks per SM) = 4.869 us/matrix implied by the cycle sum (a full GPU; compare the kernel time above)
+prof_dense n40_b14400_auto: NVIDIA A100-SXM4-40GB, n=40 batch=14400 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 1188 (108 SMs), blocks per launch 148500, launches 1
+  median 2.590 us/matrix (min 2.586 max 2.592) over 5 runs
+[09:28:59] done anomaly phase
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.9.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+[09:59:18] exact flop counts (valgrind/callgrind)
+dpr1_lin_s1_d1,16,18583,12710,32160,2116,614,0,66183,16.158
+dpr1_lin_s1_d1,32,119740,77089,200844,7957,2098,0,407728,12.443
+dpr1_lin_s1_d1,48,365506,220142,597613,16768,4318,0,1204348,10.890
+dpr1_lin_s1_d1,64,808797,474974,1302163,28310,7016,0,2621260,9.999
+dpr1_lin_s1_d1,80,1521562,884010,2430305,43673,10540,0,4890090,9.551
+dpr1_lin_s1_d1,100,2961692,1728478,4739739,67084,16123,0,9513116,9.513
+dpr1_lin_s1_d1,111,3979876,2321858,6349228,84434,19920,0,12755314,9.327
+dpr1_lin_s1_d1,128,5986193,3435934,9486516,110048,25760,0,19044450,9.081
+dpr1_lin_s1_d1,200,22180408,12549971,34889948,261386,60150,0,69941862,8.743
+dpr1_lin_s1_d1,400,172066706,95038815,267831584,1008296,228581,0,536173982,8.378
+random_normal,80,1703792,1169500,2870506,57153,13259,0,5814210,11.356
+[10:00:04] MKL: order sweep, 1 thread and all threads
+bench_cpu: eigenvalues only, gen=dpr1_lin_s1_d1 seed=1 reps=5 (median) warmup=1, hardware threads=12
+  vendor: Intel oneMKL 2026.0.1 (20260612), MKL_CBWR=(unset), MKL_NUM_THREADS=1, threading layer SEQUENTIAL
+  Eigen 3.4.0
+  OPENBLAS_NUM_THREADS=1
+  OMP_NUM_THREADS=(unset)
+
+N=16 batch=900000 (1843.2 MB per copy)
+  impl            threads    ms/batch     min ms     max ms   us/matrix  failed    vs ref  max|dl|/|l|  identical
+  ours                  1    34112.81   34034.18   34173.70       37.90       0       n/a    0.000e+00 900000/900000
+  ours                 12     4395.40    4394.10    4403.94        4.88       0       n/a    0.000e+00 900000/900000
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.9.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+[10:08:32] MKL: order sweep, 1 thread and all threads
+bench_cpu: eigenvalues only, gen=dpr1_lin_s1_d1 seed=1 reps=3 (median) warmup=1, hardware threads=12
+  vendor: Intel oneMKL 2026.0.1 (20260612), MKL_CBWR=(unset), MKL_NUM_THREADS=1, threading layer SEQUENTIAL
+  Eigen 3.4.0
+  OPENBLAS_NUM_THREADS=1
+  OMP_NUM_THREADS=(unset)
+
+N=16 batch=100000 (204.8 MB per copy)
+  impl            threads    ms/batch     min ms     max ms   us/matrix  failed    vs ref  max|dl|/|l|  identical
+  ours                  1     3782.12    3770.61    3802.55       37.82       0       n/a    0.000e+00 100000/100000
+  ours                 12      487.24     486.75     489.23        4.87       0       n/a    0.000e+00 100000/100000
+  mkl                   1     3898.40    3898.13    3899.89       38.98       0       n/a    2.348e-07     0/100000
+  mkl                  12      445.97     445.78     446.12        4.46       0       n/a    2.348e-07     0/100000
+  mkl_lahqr             1     6226.49    6226.15    6226.55       62.26       0       n/a    5.043e-07     0/100000
+  mkl_lahqr            12      858.35     856.60     859.39        8.58       0       n/a    5.043e-07     0/100000
+  vs ref = reference dgeev_ time / this time at the same thread count; max|dl|/|l| and identical
+  against ours over matrices with info == 0 on both sides.
+
+N=32 batch=100000 (819.2 MB per copy)
+  impl            threads    ms/batch     min ms     max ms   us/matrix  failed    vs ref  max|dl|/|l|  identical
+  ours                  1    19420.38   19414.56   19443.13      194.20       0       n/a    0.000e+00 100000/100000
+  ours                 12     2590.14    2589.43    2590.53       25.90       0       n/a    0.000e+00 100000/100000
+  mkl                   1    16263.50   16231.34   16272.80      162.63       0       n/a    1.804e-06     0/100000
+  mkl                  12     2049.32    2049.28    2051.09       20.49       0       n/a    1.804e-06     0/100000
+  mkl_lahqr             1    23423.01   23404.96   23464.11      234.23       0       n/a    5.256e-07     0/100000
+  mkl_lahqr            12     3241.51    3240.36    3244.58       32.42       0       n/a    5.256e-07     0/100000
+  vs ref = reference dgeev_ time / this time at the same thread count; max|dl|/|l| and identical
+  against ours over matrices with info == 0 on both sides.
+
+N=48 batch=66667 (1228.8 MB per copy)
+  impl            threads    ms/batch     min ms     max ms   us/matrix  failed    vs ref  max|dl|/|l|  identical
+  ours                  1    34170.71   34130.11   34217.53      512.56       0       n/a    0.000e+00 66667/66667
+  ours                 12     4694.63    4692.39    4698.50       70.42       0       n/a    0.000e+00 66667/66667
+  mkl                   1    25909.73   25848.98   25977.36      388.64       0       n/a    4.646e-08     0/66667
+  mkl                  12     3392.59    3391.52    3395.40       50.89       0       n/a    4.646e-08     0/66667
+  mkl_lahqr             1    35837.03   35808.87   35871.76      537.55       0       n/a    9.578e-08     0/66667
+  mkl_lahqr            12     5022.94    5019.69    5026.41       75.34       0       n/a    9.578e-08     0/66667
+  vs ref = reference dgeev_ time / this time at the same thread count; max|dl|/|l| and identical
+  against ours over matrices with info == 0 on both sides.
+
+N=64 batch=28125 (921.6 MB per copy)
+  impl            threads    ms/batch     min ms     max ms   us/matrix  failed    vs ref  max|dl|/|l|  identical
+  ours                  1    30864.71   30846.98   30876.89     1097.41       0       n/a    0.000e+00 28125/28125
+  ours                 12     4193.76    4192.89    4198.05      149.11       0       n/a    0.000e+00 28125/28125
+  mkl                   1    21188.09   21181.06   21217.89      753.35       0       n/a    3.604e-08     0/28125
+  mkl                  12     2871.48    2871.09    2872.99      102.10       0       n/a    3.604e-08     0/28125
+  mkl_lahqr             1    29011.86   29011.56   29024.58     1031.53       0       n/a    1.256e-08     0/28125
+  mkl_lahqr            12     4133.47    4133.08    4135.86      146.97       0       n/a    1.256e-08     0/28125
+  vs ref = reference dgeev_ time / this time at the same thread count; max|dl|/|l| and identical
+  against ours over matrices with info == 0 on both sides.
+
+N=80 batch=14400 (737.3 MB per copy)
+  impl            threads    ms/batch     min ms     max ms   us/matrix  failed    vs ref  max|dl|/|l|  identical
+  ours                  1    27790.57   27691.48   27795.38     1929.90       0       n/a    0.000e+00 14400/14400
+  ours                 12     3946.79    3944.22    3947.32      274.08       0       n/a    0.000e+00 14400/14400
+  mkl                   1    18336.08   18317.08   18398.42     1273.34       0       n/a    3.892e-08     0/14400
+  mkl                  12     2425.64    2422.57    2425.70      168.45       0       n/a    3.892e-08     0/14400
+  mkl_lahqr             1    24353.70   24350.34   24360.96     1691.23       0       n/a    1.357e-07     0/14400
+  mkl_lahqr            12     3495.62    3493.59    3496.05      242.75       0       n/a    1.357e-07     0/14400
+  vs ref = reference dgeev_ time / this time at the same thread count; max|dl|/|l| and identical
+  against ours over matrices with info == 0 on both sides.
+
+N=128 batch=3516 (460.8 MB per copy)
+  impl            threads    ms/batch     min ms     max ms   us/matrix  failed    vs ref  max|dl|/|l|  identical
+  ours                  1    24844.56   24781.76   24872.69     7066.14       0       n/a    0.000e+00  3516/3516 
+  ours                 12     3541.52    3534.57    3541.73     1007.26       0       n/a    0.000e+00  3516/3516 
+  mkl                   1    26116.87   26114.41   26132.48     7428.01       0       n/a    1.263e-07     0/3516 
+  mkl                  12     3559.68    3557.58    3560.47     1012.42       0       n/a    1.263e-07     0/3516 
+  mkl_lahqr             1    19515.20   19481.58   19516.87     5550.40       0       n/a    1.808e-07     0/3516 
+  mkl_lahqr            12     2727.51    2727.47    2729.50      775.74       0       n/a    1.808e-07     0/3516 
+  vs ref = reference dgeev_ time / this time at the same thread count; max|dl|/|l| and identical
+  against ours over matrices with info == 0 on both sides.
+
+N=200 batch=922 (295.0 MB per copy)
+  impl            threads    ms/batch     min ms     max ms   us/matrix  failed    vs ref  max|dl|/|l|  identical
+  ours                  1    21379.96   21368.08   21462.12    23188.68       0       n/a    0.000e+00   922/922  
+  ours                 12     3201.69    3198.93    3202.20     3472.55       0       n/a    0.000e+00   922/922  
+  mkl                   1    16722.00   16715.25   16726.40    18136.66       0       n/a    2.735e-09     0/922  
+  mkl                  12     2358.18    2357.75    2360.35     2557.68       0       n/a    2.735e-09     0/922  
+  mkl_lahqr             1    14009.48   13993.03   14012.91    15194.66       0       n/a    1.570e-09     0/922  
+  mkl_lahqr            12     2137.26    2136.06    2139.85     2318.07       0       n/a    1.570e-09     0/922  
+  vs ref = reference dgeev_ time / this time at the same thread count; max|dl|/|l| and identical
+  against ours over matrices with info == 0 on both sides.
+
+N=400 batch=115 (147.2 MB per copy)
+  impl            threads    ms/batch     min ms     max ms   us/matrix  failed    vs ref  max|dl|/|l|  identical
+  ours                  1    20838.94   20791.88   20843.44   181208.20       0       n/a    0.000e+00   115/115  
+  ours                 12     3223.36    3219.58    3224.31    28029.20       0       n/a    0.000e+00   115/115  
+  mkl                   1     9019.64    9010.03    9030.71    78431.64       0       n/a    1.552e-10     0/115  
+  mkl                  12     1348.93    1342.76    1353.69    11729.85       0       n/a    1.552e-10     0/115  
+  mkl_lahqr             1    12653.80   12648.93   12663.65   110033.02       0       n/a    1.006e-10     0/115  
+  mkl_lahqr            12     2043.38    2037.62    2046.48    17768.49       0       n/a    1.006e-10     0/115  
+  vs ref = reference dgeev_ time / this time at the same thread count; max|dl|/|l| and identical
+  against ours over matrices with info == 0 on both sides.
+[10:46:21] MKL: n = 80 random matrices
+bench_cpu: eigenvalues only, gen=random seed=1 reps=3 (median) warmup=1, hardware threads=12
+  vendor: Intel oneMKL 2026.0.1 (20260612), MKL_CBWR=(unset), MKL_NUM_THREADS=1, threading layer SEQUENTIAL
+  Eigen 3.4.0
+  OPENBLAS_NUM_THREADS=1
+  OMP_NUM_THREADS=(unset)
+
+N=80 batch=14400 (737.3 MB per copy)
+  impl            threads    ms/batch     min ms     max ms   us/matrix  failed    vs ref  max|dl|/|l|  identical
+  ours                  1    30889.93   30872.88   31076.00     2145.13       0       n/a    0.000e+00 14400/14400
+  ours                 12     4360.06    4359.62    4360.47      302.78       0       n/a    0.000e+00 14400/14400
+  mkl                   1    20426.51   20375.36   20494.24     1418.51       0       n/a    5.190e-11     0/14400
+  mkl                  12     2781.99    2776.61    2782.35      193.19       0       n/a    5.190e-11     0/14400
+  mkl_lahqr             1    28852.54   28832.97   28865.59     2003.65       0       n/a    7.296e-11     0/14400
+  mkl_lahqr            12     4184.19    4183.94    4184.64      290.57       0       n/a    7.296e-11     0/14400
+  mkl_lapacke           1    20370.58   20362.12   20375.67     1414.62       0       n/a    5.190e-11     0/14400
+  mkl_lapacke          12     2752.44    2751.74    2766.90      191.14       0       n/a    5.190e-11     0/14400
+  vs ref = reference dgeev_ time / this time at the same thread count; max|dl|/|l| and identical
+  against ours over matrices with info == 0 on both sides.
+[10:54:13] MKL: thread scaling at n = 80
+bench_cpu: eigenvalues only, gen=dpr1_lin_s1_d1 seed=1 reps=3 (median) warmup=1, hardware threads=12
+  vendor: Intel oneMKL 2026.0.1 (20260612), MKL_CBWR=(unset), MKL_NUM_THREADS=1, threading layer SEQUENTIAL
+  Eigen 3.4.0
+  OPENBLAS_NUM_THREADS=1
+  OMP_NUM_THREADS=(unset)
+
+N=80 batch=14400 (737.3 MB per copy)
+  impl            threads    ms/batch     min ms     max ms   us/matrix  failed    vs ref  max|dl|/|l|  identical
+  ours                  1    28121.77   28104.13   28124.79     1952.90       0       n/a    0.000e+00 14400/14400
+  ours                  2    14071.91   14025.86   14113.05      977.22       0       n/a    0.000e+00 14400/14400
+  ours                  3     9402.93    9396.10    9407.81      652.98       0       n/a    0.000e+00 14400/14400
+  ours                  4     7041.52    7015.86    7044.43      488.99       0       n/a    0.000e+00 14400/14400
+  ours                  6     4700.98    4697.50    4702.25      326.46       0       n/a    0.000e+00 14400/14400
+  ours                  8     4424.43    4421.62    4430.46      307.25       0       n/a    0.000e+00 14400/14400
+  ours                 10     4171.76    4167.28    4178.17      289.71       0       n/a    0.000e+00 14400/14400
+  ours                 12     3945.45    3943.41    3946.89      273.99       0       n/a    0.000e+00 14400/14400
+  mkl                   1    18336.06   18307.28   18354.11     1273.34       0       n/a    3.892e-08     0/14400
+  mkl                   2     9230.28    9223.03    9234.08      640.99       0       n/a    3.892e-08     0/14400
+  mkl                   3     6165.04    6164.38    6191.30      428.13       0       n/a    3.892e-08     0/14400
+  mkl                   4     4636.40    4634.67    4636.59      321.97       0       n/a    3.892e-08     0/14400
+  mkl                   6     3100.69    3093.66    3101.40      215.33       0       n/a    3.892e-08     0/14400
+  mkl                   8     2844.16    2836.09    2845.85      197.51       0       n/a    3.892e-08     0/14400
+  mkl                  10     2620.93    2620.54    2621.93      182.01       0       n/a    3.892e-08     0/14400
+  mkl                  12     2434.77    2430.59    2434.77      169.08       0       n/a    3.892e-08     0/14400
+  vs ref = reference dgeev_ time / this time at the same thread count; max|dl|/|l| and identical
+  against ours over matrices with info == 0 on both sides.
+[11:02:45] MKL: conditional numerical reproducibility
+bench_mkl_cbwr: n=80 batch=2000 gen=dpr1_log4_jitter; Intel oneMKL 2026.0.1 (20260612), MKL_CBWR=COMPATIBLE, MKL_NUM_THREADS=1, threading layer SEQUENTIAL
+  MKL_CBWR env=COMPATIBLE; branch in effect: COMPATIBLE (code 3); MKL failures 0
+  MKL digest e7ca2ae36d773240   port digest 8f1abf799f6c3fb7   matrices with MKL bits == port bits: 0 of 2000   MKL 1491.68 us/matrix (1 thread)
+bench_mkl_cbwr: n=80 batch=2000 gen=dpr1_log4_jitter; Intel oneMKL 2026.0.1 (20260612), MKL_CBWR=SSE4_2, MKL_NUM_THREADS=1, threading layer SEQUENTIAL
+  MKL_CBWR env=SSE4_2; branch in effect: SSE4_2 (code 8); MKL failures 0
+  MKL digest f5d964df730ed8cf   port digest 8f1abf799f6c3fb7   matrices with MKL bits == port bits: 0 of 2000   MKL 1406.98 us/matrix (1 thread)
+bench_mkl_cbwr: n=80 batch=2000 gen=dpr1_log4_jitter; Intel oneMKL 2026.0.1 (20260612), MKL_CBWR=AVX2, MKL_NUM_THREADS=1, threading layer SEQUENTIAL
+  MKL_CBWR env=AVX2; branch in effect: AVX2 (code 10); MKL failures 0
+  MKL digest abbdd89c61293c89   port digest 8f1abf799f6c3fb7   matrices with MKL bits == port bits: 0 of 2000   MKL 935.82 us/matrix (1 thread)
+bench_mkl_cbwr: n=80 batch=2000 gen=dpr1_log4_jitter; Intel oneMKL 2026.0.1 (20260612), MKL_CBWR=AVX512, MKL_NUM_THREADS=1, threading layer SEQUENTIAL
+  MKL_CBWR env=AVX512; branch in effect: AVX512 (code 12); MKL failures 0
+  MKL digest 8688648af58e10fb   port digest 8f1abf799f6c3fb7   matrices with MKL bits == port bits: 0 of 2000   MKL 1094.46 us/matrix (1 thread)
+bench_mkl_cbwr: n=80 batch=2000 gen=dpr1_log4_jitter; Intel oneMKL 2026.0.1 (20260612), MKL_CBWR=AUTO, MKL_NUM_THREADS=1, threading layer SEQUENTIAL
+  MKL_CBWR env=AUTO; branch in effect: AUTO (code 2); MKL failures 0
+  MKL digest 8688648af58e10fb   port digest 8f1abf799f6c3fb7   matrices with MKL bits == port bits: 0 of 2000   MKL 1086.65 us/matrix (1 thread)
+bench_mkl_cbwr: n=80 batch=2000 gen=dpr1_log4_jitter; Intel oneMKL 2026.0.1 (20260612), MKL_CBWR=AVX2,STRICT, MKL_NUM_THREADS=1, threading layer SEQUENTIAL
+  MKL_CBWR env=AVX2,STRICT; branch in effect: AVX2 (code 10); MKL failures 0
+  MKL digest abbdd89c61293c89   port digest 8f1abf799f6c3fb7   matrices with MKL bits == port bits: 0 of 2000   MKL 932.07 us/matrix (1 thread)
+bench_mkl_cbwr: n=80 batch=2000 gen=dpr1_log4_jitter; Intel oneMKL 2026.0.1 (20260612), MKL_CBWR=AVX512,STRICT, MKL_NUM_THREADS=1, threading layer SEQUENTIAL
+  MKL_CBWR env=AVX512,STRICT; branch in effect: AVX512 (code 12); MKL failures 0
+  MKL digest 8688648af58e10fb   port digest 8f1abf799f6c3fb7   matrices with MKL bits == port bits: 0 of 2000   MKL 1086.57 us/matrix (1 thread)
+cmp /tmp/mkl_n80_COMPATIBLE.bin vs /tmp/mkl_n80_SSE4_2.bin: n=80 batch=2000, matrices with different eigenvalue bits: 2000 (100.0%), of which with a different eigenvalue order: 25; max |dlambda| / spectral radius (matched) 1.353e-14
+cmp /tmp/mkl_n80_COMPATIBLE.bin vs /tmp/mkl_n80_AVX2.bin: n=80 batch=2000, matrices with different eigenvalue bits: 2000 (100.0%), of which with a different eigenvalue order: 23; max |dlambda| / spectral radius (matched) 1.615e-14
+cmp /tmp/mkl_n80_COMPATIBLE.bin vs /tmp/mkl_n80_AVX512.bin: n=80 batch=2000, matrices with different eigenvalue bits: 2000 (100.0%), of which with a different eigenvalue order: 30; max |dlambda| / spectral radius (matched) 2.156e-14
+cmp /tmp/mkl_n80_COMPATIBLE.bin vs /tmp/mkl_n80_AUTO.bin: n=80 batch=2000, matrices with different eigenvalue bits: 2000 (100.0%), of which with a different eigenvalue order: 30; max |dlambda| / spectral radius (matched) 2.156e-14
+cmp /tmp/mkl_n80_AVX2.bin vs /tmp/mkl_n80_AVX512.bin: n=80 batch=2000, matrices with different eigenvalue bits: 2000 (100.0%), of which with a different eigenvalue order: 27; max |dlambda| / spectral radius (matched) 8.305e-15
+cmp /tmp/mkl_n80_AVX2_STRICT.bin vs /tmp/mkl_n80_AVX2.bin: n=80 batch=2000, matrices with different eigenvalue bits: 0 (0.0%), of which with a different eigenvalue order: 0; max |dlambda| / spectral radius (matched) 0.000e+00
+bench_mkl_cbwr: n=200 batch=300 gen=dpr1_log4_jitter; Intel oneMKL 2026.0.1 (20260612), MKL_CBWR=COMPATIBLE, MKL_NUM_THREADS=1, threading layer SEQUENTIAL
+  MKL_CBWR env=COMPATIBLE; branch in effect: COMPATIBLE (code 3); MKL failures 0
+  MKL digest c1d9ebb2580d17b2   port digest 3fde761b64a2d60b   matrices with MKL bits == port bits: 0 of 300   MKL 12213.52 us/matrix (1 thread)
+bench_mkl_cbwr: n=200 batch=300 gen=dpr1_log4_jitter; Intel oneMKL 2026.0.1 (20260612), MKL_CBWR=SSE4_2, MKL_NUM_THREADS=1, threading layer SEQUENTIAL
+  MKL_CBWR env=SSE4_2; branch in effect: SSE4_2 (code 8); MKL failures 0
+  MKL digest 8fdb6948634a6ebc   port digest 3fde761b64a2d60b   matrices with MKL bits == port bits: 0 of 300   MKL 11177.21 us/matrix (1 thread)
+bench_mkl_cbwr: n=200 batch=300 gen=dpr1_log4_jitter; Intel oneMKL 2026.0.1 (20260612), MKL_CBWR=AVX2, MKL_NUM_THREADS=1, threading layer SEQUENTIAL
+  MKL_CBWR env=AVX2; branch in effect: AVX2 (code 10); MKL failures 0
+  MKL digest ffdfa31040757fbb   port digest 3fde761b64a2d60b   matrices with MKL bits == port bits: 0 of 300   MKL 7837.38 us/matrix (1 thread)
+bench_mkl_cbwr: n=200 batch=300 gen=dpr1_log4_jitter; Intel oneMKL 2026.0.1 (20260612), MKL_CBWR=AVX512, MKL_NUM_THREADS=1, threading layer SEQUENTIAL
+  MKL_CBWR env=AVX512; branch in effect: AVX512 (code 12); MKL failures 0
+  MKL digest e606793a0a420b9d   port digest 3fde761b64a2d60b   matrices with MKL bits == port bits: 0 of 300   MKL 8608.79 us/matrix (1 thread)
+bench_mkl_cbwr: n=200 batch=300 gen=dpr1_log4_jitter; Intel oneMKL 2026.0.1 (20260612), MKL_CBWR=AUTO, MKL_NUM_THREADS=1, threading layer SEQUENTIAL
+  MKL_CBWR env=AUTO; branch in effect: AUTO (code 2); MKL failures 0
+  MKL digest e606793a0a420b9d   port digest 3fde761b64a2d60b   matrices with MKL bits == port bits: 0 of 300   MKL 8590.27 us/matrix (1 thread)
+bench_mkl_cbwr: n=200 batch=300 gen=dpr1_log4_jitter; Intel oneMKL 2026.0.1 (20260612), MKL_CBWR=AVX2,STRICT, MKL_NUM_THREADS=1, threading layer SEQUENTIAL
+  MKL_CBWR env=AVX2,STRICT; branch in effect: AVX2 (code 10); MKL failures 0
+  MKL digest 07776213644a1569   port digest 3fde761b64a2d60b   matrices with MKL bits == port bits: 0 of 300   MKL 7871.18 us/matrix (1 thread)
+bench_mkl_cbwr: n=200 batch=300 gen=dpr1_log4_jitter; Intel oneMKL 2026.0.1 (20260612), MKL_CBWR=AVX512,STRICT, MKL_NUM_THREADS=1, threading layer SEQUENTIAL
+  MKL_CBWR env=AVX512,STRICT; branch in effect: AVX512 (code 12); MKL failures 0
+  MKL digest a94af437073a5a33   port digest 3fde761b64a2d60b   matrices with MKL bits == port bits: 0 of 300   MKL 8709.05 us/matrix (1 thread)
+cmp /tmp/mkl_n200_COMPATIBLE.bin vs /tmp/mkl_n200_SSE4_2.bin: n=200 batch=300, matrices with different eigenvalue bits: 300 (100.0%), of which with a different eigenvalue order: 152; max |dlambda| / spectral radius (matched) 8.615e-15
+cmp /tmp/mkl_n200_COMPATIBLE.bin vs /tmp/mkl_n200_AVX2.bin: n=200 batch=300, matrices with different eigenvalue bits: 300 (100.0%), of which with a different eigenvalue order: 158; max |dlambda| / spectral radius (matched) 1.122e-14
+cmp /tmp/mkl_n200_COMPATIBLE.bin vs /tmp/mkl_n200_AVX512.bin: n=200 batch=300, matrices with different eigenvalue bits: 300 (100.0%), of which with a different eigenvalue order: 159; max |dlambda| / spectral radius (matched) 8.130e-15
+cmp /tmp/mkl_n200_COMPATIBLE.bin vs /tmp/mkl_n200_AUTO.bin: n=200 batch=300, matrices with different eigenvalue bits: 300 (100.0%), of which with a different eigenvalue order: 159; max |dlambda| / spectral radius (matched) 8.130e-15
+cmp /tmp/mkl_n200_AVX2.bin vs /tmp/mkl_n200_AVX512.bin: n=200 batch=300, matrices with different eigenvalue bits: 300 (100.0%), of which with a different eigenvalue order: 158; max |dlambda| / spectral radius (matched) 1.056e-14
+cmp /tmp/mkl_n200_AVX2_STRICT.bin vs /tmp/mkl_n200_AVX2.bin: n=200 batch=300, matrices with different eigenvalue bits: 300 (100.0%), of which with a different eigenvalue order: 164; max |dlambda| / spectral radius (matched) 1.570e-14
+bench_mkl_cbwr: n=200 batch=300 gen=dpr1_log4_jitter; Intel oneMKL 2026.0.1 (20260612), MKL_CBWR=(unset), MKL_NUM_THREADS=1, threading layer GNU
+  MKL_CBWR env=(unset); branch in effect: other (code 1); MKL failures 0
+  MKL digest e606793a0a420b9d   port digest 3fde761b64a2d60b   matrices with MKL bits == port bits: 0 of 300   MKL 8770.37 us/matrix (1 thread)
+bench_mkl_cbwr: n=200 batch=300 gen=dpr1_log4_jitter; Intel oneMKL 2026.0.1 (20260612), MKL_CBWR=(unset), MKL_NUM_THREADS=6, threading layer GNU
+  MKL_CBWR env=(unset); branch in effect: other (code 1); MKL failures 0
+  MKL digest e606793a0a420b9d   port digest 3fde761b64a2d60b   matrices with MKL bits == port bits: 0 of 300   MKL 9094.39 us/matrix (1 thread)
+bench_mkl_cbwr: n=200 batch=300 gen=dpr1_log4_jitter; Intel oneMKL 2026.0.1 (20260612), MKL_CBWR=(unset), MKL_NUM_THREADS=12, threading layer GNU
+  MKL_CBWR env=(unset); branch in effect: other (code 1); MKL failures 0
+  MKL digest e606793a0a420b9d   port digest 3fde761b64a2d60b   matrices with MKL bits == port bits: 0 of 300   MKL 9115.62 us/matrix (1 thread)
+cmp /tmp/mkl_thr1.bin vs /tmp/mkl_thr6.bin: n=200 batch=300, matrices with different eigenvalue bits: 0 (0.0%), of which with a different eigenvalue order: 0; max |dlambda| / spectral radius (matched) 0.000e+00
+cmp /tmp/mkl_thr1.bin vs /tmp/mkl_thr12.bin: n=200 batch=300, matrices with different eigenvalue bits: 0 (0.0%), of which with a different eigenvalue order: 0; max |dlambda| / spectral radius (matched) 0.000e+00
+[11:04:58] energy: GPU (NVML)
+energy_bench dense80_auto_r1: NVIDIA A100-SXM4-40GB (driver 580.178.04, power limit 400 W), mode=dense n=80 batch=14400 storage=auto s=1 build fmad=false
+  idle: 51.2 W from the energy counter over 10.0 s (mean sampled power 51.7 W)
+  run : 792000 matrices in 20.19 s = 25.50 us/matrix; energy 2646.1 J; mean power 131.0 W from the counter, 131.1 W sampled (max 134.4 W); SM clock mean 1410 MHz; max temperature 42 C
+  energy per matrix: 3341.08 uJ total, 2035.24 uJ net of idle power
+energy_bench dense80_global_r1: NVIDIA A100-SXM4-40GB (driver 580.178.04, power limit 400 W), mode=dense n=80 batch=14400 storage=global s=1 build fmad=false
+  idle: 51.9 W from the energy counter over 10.0 s (mean sampled power 52.3 W)
+  run : 475200 matrices in 20.55 s = 43.24 us/matrix; energy 4614.7 J; mean power 224.6 W from the counter, 225.4 W sampled (max 260.4 W); SM clock mean 1410 MHz; max temperature 50 C
+  energy per matrix: 9711.08 uJ total, 7465.72 uJ net of idle power
+energy_bench dense80_fma_r1: NVIDIA A100-SXM4-40GB (driver 580.178.04, power limit 400 W), mode=dense n=80 batch=14400 storage=auto s=1 build fmad=true
+  idle: 53.4 W from the energy counter over 10.0 s (mean sampled power 53.2 W)
+  run : 820800 matrices in 20.11 s = 24.50 us/matrix; energy 2623.4 J; mean power 130.4 W from the counter, 130.6 W sampled (max 133.2 W); SM clock mean 1410 MHz; max temperature 43 C
+  energy per matrix: 3196.13 uJ total, 1888.55 uJ net of idle power
+energy_bench ea80_s1e-3_r1: NVIDIA A100-SXM4-40GB (driver 580.178.04, power limit 400 W), mode=ea n=80 batch=14400 storage=auto s=0.001 build fmad=true
+  idle: 52.8 W from the energy counter over 10.0 s (mean sampled power 52.8 W)
+  run : 46008000 matrices in 20.00 s = 0.43 us/matrix; energy 4979.1 J; mean power 248.9 W from the counter, 248.8 W sampled (max 255.1 W); SM clock mean 1410 MHz; max temperature 56 C
+  energy per matrix: 108.22 uJ total, 85.25 uJ net of idle power
+energy_bench eadense80_s1e-3_r1: NVIDIA A100-SXM4-40GB (driver 580.178.04, power limit 400 W), mode=ea_dense n=80 batch=14400 storage=auto s=0.001 build fmad=true
+  idle: 53.2 W from the energy counter over 10.0 s (mean sampled power 53.4 W)
+  run : 44913600 matrices in 20.01 s = 0.45 us/matrix; energy 4909.5 J; mean power 245.4 W from the counter, 245.3 W sampled (max 249.4 W); SM clock mean 1410 MHz; max temperature 56 C
+  energy per matrix: 109.31 uJ total, 85.62 uJ net of idle power
+energy_bench ea80_s1_r1: NVIDIA A100-SXM4-40GB (driver 580.178.04, power limit 400 W), mode=ea n=80 batch=14400 storage=auto s=1 build fmad=true
+  idle: 53.9 W from the energy counter over 10.0 s (mean sampled power 53.8 W)
+  run : 17827200 matrices in 20.02 s = 1.12 us/matrix; energy 4537.8 J; mean power 226.7 W from the counter, 226.8 W sampled (max 229.6 W); SM clock mean 1410 MHz; max temperature 53 C
+  energy per matrix: 254.55 uJ total, 194.01 uJ net of idle power
+energy_bench eadense80_s1_r1: NVIDIA A100-SXM4-40GB (driver 580.178.04, power limit 400 W), mode=ea_dense n=80 batch=14400 storage=auto s=1 build fmad=true
+  idle: 53.6 W from the energy counter over 10.0 s (mean sampled power 53.4 W)
+  run : 7444800 matrices in 20.01 s = 2.69 us/matrix; energy 3236.9 J; mean power 161.8 W from the counter, 161.5 W sampled (max 195.3 W); SM clock mean 1410 MHz; max temperature 47 C
+  energy per matrix: 434.78 uJ total, 290.76 uJ net of idle power
+energy_bench dense80_auto_r2: NVIDIA A100-SXM4-40GB (driver 580.178.04, power limit 400 W), mode=dense n=80 batch=14400 storage=auto s=1 build fmad=false
+  idle: 53.1 W from the energy counter over 10.0 s (mean sampled power 53.1 W)
+  run : 792000 matrices in 20.19 s = 25.50 us/matrix; energy 2674.6 J; mean power 132.5 W from the counter, 132.3 W sampled (max 135.3 W); SM clock mean 1410 MHz; max temperature 43 C
+  energy per matrix: 3377.04 uJ total, 2022.09 uJ net of idle power
+energy_bench dense80_global_r2: NVIDIA A100-SXM4-40GB (driver 580.178.04, power limit 400 W), mode=dense n=80 batch=14400 storage=global s=1 build fmad=false
+  idle: 52.4 W from the energy counter over 10.0 s (mean sampled power 52.7 W)
+  run : 475200 matrices in 20.55 s = 43.25 us/matrix; energy 4633.1 J; mean power 225.4 W from the counter, 226.4 W sampled (max 261.3 W); SM clock mean 1410 MHz; max temperature 51 C
+  energy per matrix: 9749.72 uJ total, 7484.62 uJ net of idle power
+energy_bench dense80_fma_r2: NVIDIA A100-SXM4-40GB (driver 580.178.04, power limit 400 W), mode=dense n=80 batch=14400 storage=auto s=1 build fmad=true
+  idle: 53.5 W from the energy counter over 10.0 s (mean sampled power 53.5 W)
+  run : 820800 matrices in 20.11 s = 24.50 us/matrix; energy 2624.0 J; mean power 130.5 W from the counter, 130.5 W sampled (max 133.2 W); SM clock mean 1410 MHz; max temperature 43 C
+  energy per matrix: 3196.93 uJ total, 1886.51 uJ net of idle power
+energy_bench ea80_s1e-3_r2: NVIDIA A100-SXM4-40GB (driver 580.178.04, power limit 400 W), mode=ea n=80 batch=14400 storage=auto s=0.001 build fmad=true
+  idle: 52.9 W from the energy counter over 10.0 s (mean sampled power 52.7 W)
+  run : 46022400 matrices in 20.01 s = 0.43 us/matrix; energy 4979.9 J; mean power 248.9 W from the counter, 248.9 W sampled (max 254.9 W); SM clock mean 1410 MHz; max temperature 55 C
+  energy per matrix: 108.21 uJ total, 85.23 uJ net of idle power
+energy_bench eadense80_s1e-3_r2: NVIDIA A100-SXM4-40GB (driver 580.178.04, power limit 400 W), mode=ea_dense n=80 batch=14400 storage=auto s=0.001 build fmad=true
+  idle: 53.1 W from the energy counter over 10.0 s (mean sampled power 53.6 W)
+  run : 44956800 matrices in 20.00 s = 0.44 us/matrix; energy 4909.3 J; mean power 245.4 W from the counter, 245.4 W sampled (max 249.9 W); SM clock mean 1410 MHz; max temperature 56 C
+  energy per matrix: 109.20 uJ total, 85.57 uJ net of idle power
+energy_bench ea80_s1_r2: NVIDIA A100-SXM4-40GB (driver 580.178.04, power limit 400 W), mode=ea n=80 batch=14400 storage=auto s=1 build fmad=true
+  idle: 53.8 W from the energy counter over 10.0 s (mean sampled power 53.7 W)
+  run : 17812800 matrices in 20.01 s = 1.12 us/matrix; energy 4536.7 J; mean power 226.8 W from the counter, 226.7 W sampled (max 229.6 W); SM clock mean 1410 MHz; max temperature 54 C
+  energy per matrix: 254.69 uJ total, 194.25 uJ net of idle power
+energy_bench eadense80_s1_r2: NVIDIA A100-SXM4-40GB (driver 580.178.04, power limit 400 W), mode=ea_dense n=80 batch=14400 storage=auto s=1 build fmad=true
+  idle: 53.2 W from the energy counter over 10.0 s (mean sampled power 53.7 W)
+  run : 7444800 matrices in 20.03 s = 2.69 us/matrix; energy 3234.9 J; mean power 161.5 W from the counter, 162.0 W sampled (max 195.3 W); SM clock mean 1410 MHz; max temperature 47 C
+  energy per matrix: 434.52 uJ total, 291.33 uJ net of idle power
+energy_bench dense200_auto: NVIDIA A100-SXM4-40GB (driver 580.178.04, power limit 400 W), mode=dense n=200 batch=2000 storage=auto s=1 build fmad=false
+  idle: 53.2 W from the energy counter over 10.0 s (mean sampled power 53.1 W)
+  run : 26000 matrices in 20.57 s = 791.26 us/matrix; energy 3245.1 J; mean power 157.7 W from the counter, 157.3 W sampled (max 184.2 W); SM clock mean 1410 MHz; max temperature 45 C
+  energy per matrix: 124810.15 uJ total, 82696.19 uJ net of idle power
+energy_bench dense16_auto: NVIDIA A100-SXM4-40GB (driver 580.178.04, power limit 400 W), mode=dense n=16 batch=100000 storage=auto s=1 build fmad=false
+  idle: 53.0 W from the energy counter over 10.0 s (mean sampled power 52.8 W)
+  run : 59500000 matrices in 20.03 s = 0.34 us/matrix; energy 4369.0 J; mean power 218.1 W from the counter, 218.4 W sampled (max 220.9 W); SM clock mean 1410 MHz; max temperature 51 C
+  energy per matrix: 73.43 uJ total, 55.60 uJ net of idle power
+[11:14:42] done mkl energy
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.9.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+[09:11:11] exact flop counts (valgrind/callgrind)
+NVIDIA (R) Nsight Compute Command Line Profiler
+Copyright (c) 2018-2025 NVIDIA Corporation
+Version 2025.2.1.0 (build 35987062) (public-release)
+    Metric Name            Metric Unit Metric Value
+    ---------------------- ----------- ------------
+    gpu__time_duration.sum          us       743.68
+    ---------------------- ----------- ------------
+
+[09:11:25] ncu n80_auto_bit
+==PROF== Disconnected from process 136
+==PROF== Report: /work/batched-dgeev-cuda/results/a100_profile/ncu/n80_auto_bit.ncu-rep
+exit 0
+[09:12:12] ncu n80_shared_bit
+==PROF== Disconnected from process 269
+==PROF== Report: /work/batched-dgeev-cuda/results/a100_profile/ncu/n80_shared_bit.ncu-rep
+exit 0
+[09:12:58] ncu n80_global_bit
+==PROF== Disconnected from process 402
+==PROF== Report: /work/batched-dgeev-cuda/results/a100_profile/ncu/n80_global_bit.ncu-rep
+exit 0
+[09:13:21] ncu n80_auto_fma
+==PROF== Disconnected from process 535
+==PROF== Report: /work/batched-dgeev-cuda/results/a100_profile/ncu/n80_auto_fma.ncu-rep
+exit 0
+[09:14:05] ncu n200_auto_bit
+==PROF== Disconnected from process 668
+==PROF== Report: /work/batched-dgeev-cuda/results/a100_profile/ncu/n200_auto_bit.ncu-rep
+exit 0
+[09:14:55] ncu n128_auto_bit
+==PROF== Disconnected from process 801
+==PROF== Report: /work/batched-dgeev-cuda/results/a100_profile/ncu/n128_auto_bit.ncu-rep
+exit 0
+[09:15:32] ncu n400_auto_bit
+==PROF== Disconnected from process 934
+==PROF== Report: /work/batched-dgeev-cuda/results/a100_profile/ncu/n400_auto_bit.ncu-rep
+exit 0
+[09:17:35] ncu n80_auto_lat_bit
+==PROF== Disconnected from process 1067
+==PROF== Report: /work/batched-dgeev-cuda/results/a100_profile/ncu/n80_auto_lat_bit.ncu-rep
+exit 0
+[09:17:46] done flops ncu
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.9.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+[09:08:33] build GPU profiling programs
+nvcc -arch=sm_80 -std=c++17 -O2 -lineinfo -I/work/batched-dgeev-cuda/include -I/work/batched-dgeev-cuda/tests/common -I/work/batched-dgeev-cuda/cuda -I/work/batched-dgeev-cuda/bench -Xcompiler -O2,-ffp-contract=off,-pthread --fmad=false -DDGEEV_GPU_PROFILE -o /work/batched-dgeev-cuda/build/profile/phase_profile_bit /work/batched-dgeev-cuda/bench/profile/phase_profile.cu /work/batched-dgeev-cuda/build/profile/dgeev_eigvals_batched_prof.cu
+nvcc -arch=sm_80 -std=c++17 -O2 -lineinfo -I/work/batched-dgeev-cuda/include -I/work/batched-dgeev-cuda/tests/common -I/work/batched-dgeev-cuda/cuda -I/work/batched-dgeev-cuda/bench -Xcompiler -O2,-ffp-contract=off,-pthread -DDGEEV_GPU_PROFILE -o /work/batched-dgeev-cuda/build/profile/phase_profile_fma /work/batched-dgeev-cuda/bench/profile/phase_profile.cu /work/batched-dgeev-cuda/build/profile/dgeev_eigvals_batched_prof.cu
+nvcc -arch=sm_80 -std=c++17 -O2 -lineinfo -I/work/batched-dgeev-cuda/include -I/work/batched-dgeev-cuda/tests/common -I/work/batched-dgeev-cuda/cuda -I/work/batched-dgeev-cuda/bench -Xcompiler -O2,-ffp-contract=off,-pthread --fmad=false -DBENCH_BITBUILD -o /work/batched-dgeev-cuda/build/profile/energy_bench_bit /work/batched-dgeev-cuda/bench/profile/energy_bench.cu /work/batched-dgeev-cuda/cuda/dpr1_eigvals_ea.cu /work/batched-dgeev-cuda/cuda/dpr1_eigvals_driver.cu /work/batched-dgeev-cuda/cuda/dgeev_eigvals_batched.cu -L/usr/local/cuda/lib64/stubs -lnvidia-ml
+nvcc -arch=sm_80 -std=c++17 -O2 -lineinfo -I/work/batched-dgeev-cuda/include -I/work/batched-dgeev-cuda/tests/common -I/work/batched-dgeev-cuda/cuda -I/work/batched-dgeev-cuda/bench -Xcompiler -O2,-ffp-contract=off,-pthread -o /work/batched-dgeev-cuda/build/profile/energy_bench_fma /work/batched-dgeev-cuda/bench/profile/energy_bench.cu /work/batched-dgeev-cuda/cuda/dpr1_eigvals_ea.cu /work/batched-dgeev-cuda/cuda/dpr1_eigvals_driver.cu /work/batched-dgeev-cuda/cuda/dgeev_eigvals_batched.cu -L/usr/local/cuda/lib64/stubs -lnvidia-ml
+built in /work/batched-dgeev-cuda/build/profile
+[09:09:05] apt: valgrind; pip: oneMKL
+intel-openmp       2026.1.2
+mkl                2026.1.0
+mkl-include        2026.1.0
+onemkl-license     2026.1.0
+tbb                2023.1.0
+[09:09:32] build CPU programs (bench_cpu, bench_cpu_mkl, bench_mkl_cbwr)
+g++ -std=c++17 -O2 -ffp-contract=off -Wall -Wextra -pthread -DBENCH_HAVE_VENDOR -DBENCH_HAVE_EIGEN -DVENDOR_SCIPY_OPENBLAS -I../include -I../tests/common -I. -isystem /opt/eigen-3.4.0 -o build/bench_cpu bench_cpu.cpp vendor_openblas.cpp /opt/lapack-ref/lib/liblapack.a /opt/lapack-ref/lib/libblas.a -lgfortran -L/opt/venv/lib/python3.12/site-packages/scipy_openblas32/lib -lscipy_openblas -Wl,-rpath,/opt/venv/lib/python3.12/site-packages/scipy_openblas32/lib
+g++ -std=c++17 -O2 -ffp-contract=off -Wall -Wextra -pthread -I../include -I../tests/common -I. -isystem /opt/eigen-3.4.0 -static -o build/cpu_ref_bench cpu_ref_bench.cpp
+make: Leaving directory '/work/batched-dgeev-cuda/bench'
+g++ -std=c++17 -O2 -ffp-contract=off -Wall -Wextra -pthread -DBENCH_NO_REFERENCE -DBENCH_HAVE_VENDOR -DVENDOR_MKL -DBENCH_HAVE_MKL_LAPACKE -DBENCH_VENDOR_LABEL=mkl -DBENCH_HAVE_EIGEN -isystem /opt/eigen-3.4.0 -I/opt/venv/lib/../include -I../include -I../tests/common -I. -isystem /opt/eigen-3.4.0 -o build/bench_cpu_mkl bench_cpu.cpp vendor_openblas.cpp /opt/venv/lib/libmkl_rt.so.3 -Wl,-rpath,/opt/venv/lib
+g++ -std=c++17 -O2 -ffp-contract=off -Wall -Wextra -pthread -DBENCH_HAVE_VENDOR -DVENDOR_MKL -I/opt/venv/lib/../include -I../include -I../tests/common -I. -isystem /opt/eigen-3.4.0 -o build/bench_mkl_cbwr bench_mkl_cbwr.cpp vendor_openblas.cpp /opt/venv/lib/libmkl_rt.so.3 -Wl,-rpath,/opt/venv/lib
+make: Leaving directory '/work/batched-dgeev-cuda/bench'
+/work/batched-dgeev-cuda/build/profile:
+total 14424
+-rw-r--r-- 1 root root   49842 Oct 12 09:08 dgeev_eigvals_batched_prof.cu
+-rwxr-xr-x 1 root root 2691776 Oct 12 09:09 energy_bench_bit
+-rwxr-xr-x 1 root root 2642624 Oct 12 09:09 energy_bench_fma
+-rwxr-xr-x 1 root root 2376280 Oct 12 09:08 phase_profile_bit
+-rwxr-xr-x 1 root root 2331224 Oct 12 09:08 phase_profile_fma
+-rwxr-xr-x 1 root root 2347208 Oct 12 09:08 prof_dense_bit
+-rwxr-xr-x 1 root root 2306248 Oct 12 09:08 prof_dense_fma
+
+bench/build:
+total 3520
+-rwxr-xr-x 1 root root  544512 Oct 12 09:09 bench_cpu
+-rwxr-xr-x 1 root root  378184 Oct 12 09:10 bench_cpu_mkl
+-rwxr-xr-x 1 root root  194096 Oct 12 09:10 bench_mkl_cbwr
+-rwxr-xr-x 1 root root 2481352 Oct 12 09:09 cpu_ref_bench
+[09:10:14] done setup

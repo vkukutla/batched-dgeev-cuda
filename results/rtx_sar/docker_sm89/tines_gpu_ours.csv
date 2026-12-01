@@ -1,0 +1,9 @@
+source,kind,n,set_size,solver,streams,issue,matrices,us_per_matrix,us_min,us_max,reps,info_nonzero,max_err_vs_port,gpu,cuda_runtime,cusolver,magma,build,notes
+power_kundur,fam,52,1000,ours_kernel,1,batched,1000,25.754,25.456,26.311,5,0,0.000e+00,NVIDIA GeForce RTX 4070 SUPER,12090,11.7.5,none,bit,set repeated cyclically; data resident
+power_kundur,fam,52,1000,ours_e2e,1,batched,1000,30.733,29.685,35.398,5,0,0.000e+00,NVIDIA GeForce RTX 4070 SUPER,12090,11.7.5,none,bit,set repeated cyclically; host API pageable
+power_ieee14,fam,62,1000,ours_kernel,1,batched,1000,29.017,28.887,33.118,5,0,0.000e+00,NVIDIA GeForce RTX 4070 SUPER,12090,11.7.5,none,bit,set repeated cyclically; data resident
+power_ieee14,fam,62,1000,ours_e2e,1,batched,1000,38.018,34.004,39.972,5,0,0.000e+00,NVIDIA GeForce RTX 4070 SUPER,12090,11.7.5,none,bit,set repeated cyclically; host API pageable
+power_ieee39fix,fam,190,1000,ours_kernel,1,batched,1000,461.561,457.788,463.453,5,0,0.000e+00,NVIDIA GeForce RTX 4070 SUPER,12090,11.7.5,none,bit,set repeated cyclically; data resident
+power_ieee39fix,fam,190,1000,ours_e2e,1,batched,1000,511.990,508.354,516.156,5,0,0.000e+00,NVIDIA GeForce RTX 4070 SUPER,12090,11.7.5,none,bit,set repeated cyclically; host API pageable
+combustion_gri30,fam,54,10000,ours_kernel,1,batched,10000,20.157,20.099,20.387,5,0,0.000e+00,NVIDIA GeForce RTX 4070 SUPER,12090,11.7.5,none,bit,set repeated cyclically; data resident
+combustion_gri30,fam,54,10000,ours_e2e,1,batched,10000,24.812,24.757,25.262,5,0,0.000e+00,NVIDIA GeForce RTX 4070 SUPER,12090,11.7.5,none,bit,set repeated cyclically; host API pageable

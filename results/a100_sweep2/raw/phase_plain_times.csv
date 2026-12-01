@@ -1,0 +1,8 @@
+tag,n,batch,storage,threads,resident_blocks,blocks_per_launch,launches,us_per_matrix
+n80_b14400_auto,80,14400,auto,0,324,4860,3,25.4003
+n80_b14400_global,80,14400,global,0,2160,2160,7,42.9600
+n80_b108_auto,80,108,auto,0,324,4860,1,77.9177
+n200_b14400_auto,200,14400,auto,0,540,540,27,651.1004
+n200_b108_auto,200,108,auto,0,540,540,1,929.5470
+n128_b14400_auto,128,14400,auto,0,648,648,23,166.5581
+n40_b14400_auto,40,14400,auto,0,1188,148500,1,2.5980

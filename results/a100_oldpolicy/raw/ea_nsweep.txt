@@ -1,0 +1,18 @@
+bench_ea: NVIDIA A100-SXM4-40GB (sm_80, 108 SMs, FP32:FP64 = 2:1); build fmad=true; batch 14400; warm-up 1 + median of 5; max_sweeps 16, tol 1e-14
+   n config                           ea_cert  ea_nocrt     dense  combined |    st1    st2  st1nc | swmed swp95 swmax |  bnd_med  bnd_max |    maxrel  >1e-8 viol
+                                       us/mat    us/mat    us/mat    us/mat |
+  16 lin s=0.001 rf=0                    0.02      0.01      0.26      0.03 |      0      0      0 |     2     2     2 |  1.6e-15  2.4e-15 |  2.60e-14      0    0
+  16 lin s=1 rf=0                        0.07      0.06      0.31      0.11 |    186      0    186 |    12    15    16 |  6.8e-13  1.6e-09 |  6.21e-10      0    0
+  32 lin s=0.001 rf=0                    0.04      0.03      0.99      0.05 |      0      0      0 |     2     2     3 |  3.8e-15  5.9e-15 |  6.71e-14      0    0
+  32 lin s=1 rf=0                        0.14      0.12      1.22      0.25 |    200      0    200 |    12    15    16 |  3.0e-12  6.4e-09 |  7.88e-10      0    0
+  64 lin s=0.001 rf=0                    0.18      0.11     16.23      0.18 |      0      0      0 |     3     3     3 |  9.8e-15  1.7e-14 |  6.57e-14      0    0
+  64 lin s=1 rf=0                        0.52      0.46     19.22      1.24 |    524      0    524 |    13    16    16 |  1.6e-11  1.1e-08 |  1.25e-09      0    0
+ 128 lin s=0.001 rf=0                    0.71      0.60    173.68      0.92 |      0      0      0 |     3     3     3 |  3.5e-14  7.8e-14 |  1.02e-13      0    0
+ 128 lin s=1 rf=0                        2.17      2.19    201.05     33.12 |   2158      0   2158 |    15    16    16 |  8.5e-11  3.2e-08 |  1.77e-09      0    0
+ 256 lin s=0.001 rf=0                    3.04      2.07   1470.30     11.40 |      2      0      2 |     3     4    16 |  2.0e-13  1.3e-12 |  1.21e-13      0    0
+ 256 lin s=1 rf=0                        8.69      8.42   1748.39   1274.33 |  10398      0  10398 |    16    16    16 |  4.9e-10  7.4e-08 |  7.26e-10      0    0
+us/mat: microseconds per matrix, kernel only (device-resident data). st1/st2: EA flags with the
+certificate (not converged / certificate failed); st1nc: flags without it. maxrel: max |EA - dgeev| /
+|dgeev| over accepted matrices; >1e-8: accepted matrices above 1e-8; viol: accepted matrices outside
+bound*|x| + 10 n u ||H||_F kappa, i.e. the EA error bound plus dgeev's first-order error bound
+(matrices counted in >1e-8 with viol = 0 differ by no more than dgeev's own error allows).

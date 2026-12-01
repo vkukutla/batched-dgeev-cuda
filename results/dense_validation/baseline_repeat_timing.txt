@@ -1,0 +1,16 @@
+Sun Oct 11 02:07:51 EDT 2026
+bench_dense_baseline: gen=dpr1_lin_s1_d1 reps=7 (median), one thread, interleaved
+    n matrices |       port      fpipe  fpipe_hrd     fdgeev | fpipe/port  hrd/port fdgeev/port | bit-equal port==fpipe, port==fdgeev
+   64     1616 |      526.6      462.7      461.9      460.2 |     0.879     0.877     0.874 | 1616/1616, 1616/1616
+   80      960 |      930.5      814.2      811.9     1368.2 |     0.875     0.872     1.470 | 960/960, 0/960
+  128      247 |     2942.6     2648.0     2638.6     3445.9 |     0.900     0.897     1.171 | 247/247, 0/247
+  200       84 |     9189.5     7992.6     8220.5    12280.5 |     0.870     0.895     1.336 | 84/84, 0/84
+columns are microseconds per matrix (median over reps); fpipe/port > 1 means the port is faster.
+bench_dense_baseline: gen=random_normal reps=7 (median), one thread, interleaved
+    n matrices |       port      fpipe  fpipe_hrd     fdgeev | fpipe/port  hrd/port fdgeev/port | bit-equal port==fpipe, port==fdgeev
+   64     1427 |      593.9      523.3      522.1      519.6 |     0.881     0.879     0.875 | 1427/1427, 1427/1427
+   80      868 |      981.1      853.0      852.3     1294.1 |     0.869     0.869     1.319 | 868/868, 0/868
+  128      247 |     3493.3     3219.6     3214.2     3545.1 |     0.922     0.920     1.015 | 247/247, 0/247
+  200       75 |    10440.3     9106.6     9310.9    13034.5 |     0.872     0.892     1.248 | 75/75, 0/75
+columns are microseconds per matrix (median over reps); fpipe/port > 1 means the port is faster.
+Sun Oct 11 02:11:19 EDT 2026

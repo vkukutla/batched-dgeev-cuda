@@ -1,0 +1,39 @@
+== orders 76..100
+SUMMARY: 525 matrices; port == reference DGEEV: 525; unported branch reached: 0; LWORK=3N not run; 2 s
+PASS
+== orders 101..125
+SUMMARY: 525 matrices; port == reference DGEEV: 525; unported branch reached: 0; LWORK=3N not run; 3 s
+PASS
+== orders 126..150
+SUMMARY: 525 matrices; port == reference DGEEV: 525; unported branch reached: 0; LWORK=3N not run; 5 s
+PASS
+== orders 151..175
+SUMMARY: 525 matrices; port == reference DGEEV: 525; unported branch reached: 0; LWORK=3N not run; 11 s
+PASS
+== orders 176..200
+SUMMARY: 525 matrices; port == reference DGEEV: 525; unported branch reached: 0; LWORK=3N not run; 15 s
+PASS
+== orders 201..225
+SUMMARY: 525 matrices; port == reference DGEEV: 525; unported branch reached: 0; LWORK=3N not run; 18 s
+PASS
+== orders 226..250
+SUMMARY: 525 matrices; port == reference DGEEV: 525; unported branch reached: 0; LWORK=3N not run; 30 s
+PASS
+== orders 251..275
+SUMMARY: 525 matrices; port == reference DGEEV: 525; unported branch reached: 0; LWORK=3N not run; 41 s
+PASS
+== orders 276..300
+SUMMARY: 525 matrices; port == reference DGEEV: 525; unported branch reached: 0; LWORK=3N not run; 50 s
+PASS
+== orders 301..325
+SUMMARY: 525 matrices; port == reference DGEEV: 525; unported branch reached: 0; LWORK=3N not run; 64 s
+PASS
+== orders 326..350
+SUMMARY: 525 matrices; port == reference DGEEV: 525; unported branch reached: 0; LWORK=3N not run; 81 s
+PASS
+== orders 351..375
+SUMMARY: 525 matrices; port == reference DGEEV: 525; unported branch reached: 0; LWORK=3N not run; 96 s
+PASS
+== orders 376..400
+SUMMARY: 525 matrices; port == reference DGEEV: 525; unported branch reached: 0; LWORK=3N not run; 119 s
+PASS

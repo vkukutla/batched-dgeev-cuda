@@ -1,0 +1,17 @@
+{
+ "case": "ieee39/ieee39_full.xlsx",
+ "andes": "2.0.0",
+ "n": 190,
+ "batch": 1000,
+ "seed": 20261011,
+ "fix_ieeest": true,
+ "scale": [
+  0.8,
+  1.2
+ ],
+ "pf_failed": 0,
+ "gen_seconds": 457.0400319099426,
+ "max_re_lambda_min": -4.239267885719277e-13,
+ "max_re_lambda_max": 4.466211704267221e-13,
+ "nnz_frac": 0.11939058171745152
+}

@@ -1,0 +1,40 @@
+prof_dense waves_n111_k1: NVIDIA A100-SXM4-40GB, n=111 batch=14400 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 648 (108 SMs), blocks per launch 108, launches 134
+  median 241.716 us/matrix (min 241.691 max 241.866) over 3 runs
+prof_dense waves_n111_k2: NVIDIA A100-SXM4-40GB, n=111 batch=14400 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 648 (108 SMs), blocks per launch 216, launches 67
+  median 134.915 us/matrix (min 134.821 max 134.932) over 3 runs
+prof_dense waves_n111_k3: NVIDIA A100-SXM4-40GB, n=111 batch=14400 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 648 (108 SMs), blocks per launch 324, launches 45
+  median 106.515 us/matrix (min 106.491 max 106.558) over 3 runs
+prof_dense waves_n111_k4: NVIDIA A100-SXM4-40GB, n=111 batch=14400 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 648 (108 SMs), blocks per launch 432, launches 34
+  median 104.895 us/matrix (min 104.723 max 104.960) over 3 runs
+prof_dense waves_n111_k6: NVIDIA A100-SXM4-40GB, n=111 batch=14400 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 648 (108 SMs), blocks per launch 648, launches 23
+  median 106.578 us/matrix (min 106.496 max 106.729) over 3 runs
+prof_dense waves_n128_k1: NVIDIA A100-SXM4-40GB, n=128 batch=14400 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 648 (108 SMs), blocks per launch 108, launches 134
+  median 328.161 us/matrix (min 328.133 max 328.295) over 3 runs
+prof_dense waves_n128_k2: NVIDIA A100-SXM4-40GB, n=128 batch=14400 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 648 (108 SMs), blocks per launch 216, launches 67
+  median 186.931 us/matrix (min 186.925 max 187.655) over 3 runs
+prof_dense waves_n128_k3: NVIDIA A100-SXM4-40GB, n=128 batch=14400 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 648 (108 SMs), blocks per launch 324, launches 45
+  median 169.495 us/matrix (min 169.425 max 169.552) over 3 runs
+prof_dense waves_n128_k4: NVIDIA A100-SXM4-40GB, n=128 batch=14400 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 648 (108 SMs), blocks per launch 432, launches 34
+  median 167.416 us/matrix (min 167.089 max 167.435) over 3 runs
+prof_dense waves_n128_k6: NVIDIA A100-SXM4-40GB, n=128 batch=14400 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 648 (108 SMs), blocks per launch 648, launches 23
+  median 166.014 us/matrix (min 165.943 max 166.042) over 3 runs
+prof_dense waves_n200_k1: NVIDIA A100-SXM4-40GB, n=200 batch=14400 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 540 (108 SMs), blocks per launch 540, launches 27
+  median 647.221 us/matrix (min 646.889 max 647.251) over 3 runs
+prof_dense waves_n200_k2: NVIDIA A100-SXM4-40GB, n=200 batch=14400 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 540 (108 SMs), blocks per launch 1080, launches 14
+  median 641.192 us/matrix (min 641.065 max 641.936) over 3 runs
+prof_dense waves_n200_k3: NVIDIA A100-SXM4-40GB, n=200 batch=14400 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 540 (108 SMs), blocks per launch 1620, launches 9
+  median 638.557 us/matrix (min 638.444 max 639.055) over 3 runs
+prof_dense waves_n200_k4: NVIDIA A100-SXM4-40GB, n=200 batch=14400 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 540 (108 SMs), blocks per launch 1652, launches 9
+  median 682.382 us/matrix (min 681.861 max 682.531) over 3 runs
+prof_dense waves_n200_k6: NVIDIA A100-SXM4-40GB, n=200 batch=14400 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 540 (108 SMs), blocks per launch 1652, launches 9
+  median 682.477 us/matrix (min 680.645 max 685.615) over 3 runs
+prof_dense waves_n400_k1: NVIDIA A100-SXM4-40GB, n=400 batch=1000 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 324 (108 SMs), blocks per launch 324, launches 4
+  median 5696.285 us/matrix (min 5695.125 max 5705.203) over 3 runs
+prof_dense waves_n400_k2: NVIDIA A100-SXM4-40GB, n=400 batch=1000 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 324 (108 SMs), blocks per launch 416, launches 3
+  median 6659.291 us/matrix (min 6654.449 max 6677.653) over 3 runs
+prof_dense waves_n400_k3: NVIDIA A100-SXM4-40GB, n=400 batch=1000 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 324 (108 SMs), blocks per launch 416, launches 3
+  median 6679.321 us/matrix (min 6653.471 max 6701.256) over 3 runs
+prof_dense waves_n400_k4: NVIDIA A100-SXM4-40GB, n=400 batch=1000 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 324 (108 SMs), blocks per launch 416, launches 3
+  median 6666.370 us/matrix (min 6663.741 max 6678.949) over 3 runs
+prof_dense waves_n400_k6: NVIDIA A100-SXM4-40GB, n=400 batch=1000 gen=dpr1_lin_s1_d1 storage=auto threads=0; resident blocks 324 (108 SMs), blocks per launch 416, launches 3
+  median 6676.428 us/matrix (min 6667.911 max 6695.842) over 3 runs

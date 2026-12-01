@@ -1,0 +1,23 @@
+/work/batched-dgeev-cuda/data/families/combustion_gri30.bin: n=54, 10000 matrices, sample 20; info!=0 in file: 0
+  matrix 0: ||A||_F=8.535e+12, max eta/(n u): GPU 0.000, numpy dgeev 0.000; rightmost lambda=80.058383+0j, rel. forward error vs 50 digits 1.06e-10
+  matrix 526: ||A||_F=4.193e+13, max eta/(n u): GPU 0.000, numpy dgeev 0.000; rightmost lambda=112528.63+0j, rel. forward error vs 50 digits 5.21e-13
+  matrix 1052: ||A||_F=1.505e+13, max eta/(n u): GPU 0.000, numpy dgeev 0.000; rightmost lambda=187.80034+0j, rel. forward error vs 50 digits 5.48e-10
+  matrix 1578: ||A||_F=4.412e+12, max eta/(n u): GPU 0.000, numpy dgeev 0.000; rightmost lambda=70173.459+0j, rel. forward error vs 50 digits 9.73e-13
+  matrix 2105: ||A||_F=4.560e+12, max eta/(n u): GPU 0.000, numpy dgeev 0.000; rightmost lambda=438.53451+0j, rel. forward error vs 50 digits 1.13e-12
+  matrix 2631: ||A||_F=8.926e+12, max eta/(n u): GPU 0.000, numpy dgeev 0.000; rightmost lambda=254075.61+0j, rel. forward error vs 50 digits 1.17e-13
+  matrix 3157: ||A||_F=5.096e+13, max eta/(n u): GPU 0.000, numpy dgeev 0.000; rightmost lambda=7000.1323+0j, rel. forward error vs 50 digits 6.68e-12
+  matrix 3683: ||A||_F=2.082e+12, max eta/(n u): GPU 0.000, numpy dgeev 0.000; rightmost lambda=0.00010844481+0j, rel. forward error vs 50 digits 8.59e-05
+  matrix 4210: ||A||_F=3.119e+12, max eta/(n u): GPU 0.000, numpy dgeev 0.000; rightmost lambda=224.06747+0j, rel. forward error vs 50 digits 1.49e-10
+  matrix 4736: ||A||_F=3.207e+12, max eta/(n u): GPU 0.000, numpy dgeev 0.000; rightmost lambda=25.234407+0j, rel. forward error vs 50 digits 5.28e-12
+  matrix 5262: ||A||_F=7.806e+12, max eta/(n u): GPU 0.000, numpy dgeev 0.000; rightmost lambda=1972.0391+0j, rel. forward error vs 50 digits 2.43e-13
+  matrix 5788: ||A||_F=1.104e+12, max eta/(n u): GPU 0.000, numpy dgeev 0.000; rightmost lambda=1.2916295e-05+0j, rel. forward error vs 50 digits 1.40e-03
+  matrix 6315: ||A||_F=1.125e+13, max eta/(n u): GPU 0.000, numpy dgeev 0.000; rightmost lambda=20510.802+0j, rel. forward error vs 50 digits 4.74e-13
+  matrix 6841: ||A||_F=2.043e+13, max eta/(n u): GPU 0.000, numpy dgeev 0.000; rightmost lambda=0.00082364272+0j, rel. forward error vs 50 digits 1.11e-04
+  matrix 7367: ||A||_F=2.084e+13, max eta/(n u): GPU 0.000, numpy dgeev 0.000; rightmost lambda=61.122471+0j, rel. forward error vs 50 digits 1.13e-09
+  matrix 7893: ||A||_F=4.703e+12, max eta/(n u): GPU 0.000, numpy dgeev 0.000; rightmost lambda=1.7586743e-05+0j, rel. forward error vs 50 digits 1.97e-03
+  matrix 8420: ||A||_F=3.338e+13, max eta/(n u): GPU 0.000, numpy dgeev 0.000; rightmost lambda=39225.83+0j, rel. forward error vs 50 digits 3.23e-13
+  matrix 8946: ||A||_F=9.520e+12, max eta/(n u): GPU 0.000, numpy dgeev 0.000; rightmost lambda=0.00022360393+0j, rel. forward error vs 50 digits 2.97e-04
+  matrix 9472: ||A||_F=4.170e+13, max eta/(n u): GPU 0.000, numpy dgeev 0.000; rightmost lambda=178995.78+0j, rel. forward error vs 50 digits 7.58e-13
+  matrix 9999: ||A||_F=3.215e+12, max eta/(n u): GPU 0.000, numpy dgeev 0.000; rightmost lambda=6.6983627+0j, rel. forward error vs 50 digits 1.07e-10
+SUMMARY backward error eta/(n u): GPU max 0.000 median 0.000; numpy dgeev max 0.000 median 0.000
+SUMMARY rightmost-eigenvalue forward error: max 1.97e-03, median 5.65e-11 (u = 1.11e-16)

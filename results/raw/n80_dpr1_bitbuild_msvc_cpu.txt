@@ -1,0 +1,25 @@
+bench_gpu_eigvals: n=80 batch=14400 gen=dpr1 reps=5 (warm-up + median of reps)
+GPU: NVIDIA GeForce RTX 4070 SUPER (sm_89, 56 SMs, 2535 MHz boost, FP32:FP64 = 64:1, 99 KB shared/block opt-in)
+CUDA runtime 13030, driver 13030; CPU threads available 20; kernel build: --fmad=false (bit-identical to CPU core)
+dumped 14400 matrices to <repo>\build\win\n80_dpr1.bin
+
+== CPU, this binary (MSVC /O2 /fp:strict), same matrices ==
+CPU[msvc] 1 thread, burst (1000 matrices): median 1092.6 us/matrix (min 1041.8 max 1095.5)
+CPU[msvc] 20 threads, burst (rest 4 s, 14400 matrices): median 114.7 us/matrix (min 113.7 max 115.8)
+CPU[msvc] 20 threads, sustained (15 passes, 30 s): median 145.8 us/matrix (first 112.0 last 143.7 min 112.0 max 148.4)
+
+== GPU (NVIDIA GeForce RTX 4070 SUPER) ==
+GPU shared, kernel only (data resident)          median    182.0 us/matrix (min 181.9 max 182.1)  [SM 2775 MHz (2535-2775), mem 10251, 62 W, 56 C]
+GPU shared, end-to-end, pageable host memory     median    189.6 us/matrix (min 189.3 max 190.1)  [SM 2775 MHz (2760-2775), mem 10251, 63 W, 58 C]
+GPU shared, end-to-end, pinned host memory       median    187.1 us/matrix (min 187.1 max 187.3)  [SM 2760 MHz (2760-2760), mem 10251, 63 W, 58 C]
+   (shared) GPU info != 0: 0 (CPU 0); info mismatches vs CPU: 0; worst rel. eigenvalue difference vs CPU: 0.00e+00
+GPU global, kernel only (data resident)          median     73.1 us/matrix (min 73.1 max 73.2)  [SM 2760 MHz (2760-2760), mem 10251, 133 W, 62 C]
+GPU global, end-to-end, pageable host memory     median     80.2 us/matrix (min 79.9 max 80.3)  [SM 2760 MHz (2760-2760), mem 10251, 126 W, 61 C]
+GPU global, end-to-end, pinned host memory       median     77.5 us/matrix (min 77.4 max 77.6)  [SM 2760 MHz (2760-2760), mem 10251, 128 W, 61 C]
+   (global) GPU info != 0: 0 (CPU 0); info mismatches vs CPU: 0; worst rel. eigenvalue difference vs CPU: 0.00e+00
+GPU auto, kernel only (data resident)            median     73.0 us/matrix (min 73.0 max 73.1)  [SM 2760 MHz (2760-2760), mem 10251, 133 W, 61 C]
+GPU auto, end-to-end, pageable host memory       median     80.0 us/matrix (min 79.9 max 80.2)  [SM 2760 MHz (2760-2760), mem 10251, 126 W, 60 C]
+GPU auto, end-to-end, pinned host memory         median     77.5 us/matrix (min 77.4 max 77.6)  [SM 2760 MHz (2760-2760), mem 10251, 128 W, 60 C]
+   (auto) GPU info != 0: 0 (CPU 0); info mismatches vs CPU: 0; worst rel. eigenvalue difference vs CPU: 0.00e+00
+
+(FP32:FP64 throughput ratio 64:1 on this GPU; figures do not transfer across GPU classes.)

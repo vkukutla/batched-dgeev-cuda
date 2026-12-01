@@ -1,0 +1,8 @@
+bench_families dense: combustion_gri30, n=54, 10000 matrices; GPU NVIDIA A100-SXM4-40GB; kernel build: fma (default)
+  GPU vs CPU port (this binary): bit-identical 0 / 10000
+  info flags: info=0: 10000;  not converged/failed: 0
+  GPU vs MinGW CPU port (g++ -ffp-contract=off): bit-identical 0 / 10000
+  GPU vs reference LAPACK DGEEV: bit-identical 0 / 10000; max matched |dlambda| / max|lambda| over the differing matrices: 2.3e-13
+  timing on 14400 matrices (file repeated cyclically), median of 5 (CPU: 3) runs, microseconds per matrix:
+    (host: 12 hardware threads)
+    GPU kernel only 4.23 (min 4.22, max 5.34);  GPU end to end (pinned) 6.86;  CPU port, all threads: 72.25

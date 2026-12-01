@@ -1,0 +1,51 @@
+bench_hybrid_probe: NVIDIA A100-SXM4-40GB (sm_80), family dpr1_lin_s1_d1, reps 7, rest 4.0 s, CPU worker threads auto, hardware threads 12
+n=200 B=14400  gpu only (multigpu G=1)  median   690.3 us/matrix (min 689.5 max 691.3)
+    run 0: 601.3 us/matrix, cpu 2176, decision 0, share 0.000, rates cpu 0 gpu 0
+    run 1: 600.9 us/matrix, cpu 2183, decision 0, share 0.000, rates cpu 0 gpu 0
+    run 2: 601.2 us/matrix, cpu 2177, decision 0, share 0.000, rates cpu 0 gpu 0
+    run 3: 601.5 us/matrix, cpu 2180, decision 0, share 0.000, rates cpu 0 gpu 0
+    run 4: 601.5 us/matrix, cpu 2180, decision 0, share 0.000, rates cpu 0 gpu 0
+    run 5: 601.3 us/matrix, cpu 2169, decision 0, share 0.000, rates cpu 0 gpu 0
+    run 6: 601.3 us/matrix, cpu 2182, decision 0, share 0.000, rates cpu 0 gpu 0
+n=200 B=14400  hybrid dynamic           median   601.3 us/matrix (min 600.9 max 601.5)  1.148x vs gpu  bits identical  cpu 2182 of 14400 matrices
+    run 0: 677.8 us/matrix, cpu 288, decision 2, share 0.020, rates cpu 0 gpu 0
+    run 1: 677.8 us/matrix, cpu 288, decision 2, share 0.020, rates cpu 0 gpu 0
+    run 2: 676.9 us/matrix, cpu 288, decision 2, share 0.020, rates cpu 0 gpu 0
+    run 3: 678.1 us/matrix, cpu 288, decision 2, share 0.020, rates cpu 0 gpu 0
+    run 4: 677.0 us/matrix, cpu 288, decision 2, share 0.020, rates cpu 0 gpu 0
+    run 5: 677.9 us/matrix, cpu 288, decision 2, share 0.020, rates cpu 0 gpu 0
+    run 6: 677.3 us/matrix, cpu 288, decision 2, share 0.020, rates cpu 0 gpu 0
+n=200 B=14400  hybrid static s=0.02     median   677.8 us/matrix (min 676.9 max 678.1)  1.018x vs gpu  bits identical  cpu 288 of 14400 matrices
+    run 0: 655.8 us/matrix, cpu 720, decision 2, share 0.050, rates cpu 0 gpu 0
+    run 1: 655.5 us/matrix, cpu 720, decision 2, share 0.050, rates cpu 0 gpu 0
+    run 2: 655.8 us/matrix, cpu 720, decision 2, share 0.050, rates cpu 0 gpu 0
+    run 3: 656.0 us/matrix, cpu 720, decision 2, share 0.050, rates cpu 0 gpu 0
+    run 4: 656.1 us/matrix, cpu 720, decision 2, share 0.050, rates cpu 0 gpu 0
+    run 5: 656.3 us/matrix, cpu 720, decision 2, share 0.050, rates cpu 0 gpu 0
+    run 6: 656.4 us/matrix, cpu 720, decision 2, share 0.050, rates cpu 0 gpu 0
+n=200 B=14400  hybrid static s=0.05     median   656.0 us/matrix (min 655.5 max 656.4)  1.052x vs gpu  bits identical  cpu 720 of 14400 matrices
+    run 0: 620.0 us/matrix, cpu 1440, decision 2, share 0.100, rates cpu 0 gpu 0
+    run 1: 619.6 us/matrix, cpu 1440, decision 2, share 0.100, rates cpu 0 gpu 0
+    run 2: 620.8 us/matrix, cpu 1440, decision 2, share 0.100, rates cpu 0 gpu 0
+    run 3: 620.2 us/matrix, cpu 1440, decision 2, share 0.100, rates cpu 0 gpu 0
+    run 4: 619.7 us/matrix, cpu 1440, decision 2, share 0.100, rates cpu 0 gpu 0
+    run 5: 620.8 us/matrix, cpu 1440, decision 2, share 0.100, rates cpu 0 gpu 0
+    run 6: 620.1 us/matrix, cpu 1440, decision 2, share 0.100, rates cpu 0 gpu 0
+n=200 B=14400  hybrid static s=0.10     median   620.1 us/matrix (min 619.6 max 620.8)  1.113x vs gpu  bits identical  cpu 1440 of 14400 matrices
+    run 0: 760.4 us/matrix, cpu 2880, decision 2, share 0.200, rates cpu 0 gpu 0
+    run 1: 761.3 us/matrix, cpu 2880, decision 2, share 0.200, rates cpu 0 gpu 0
+    run 2: 763.6 us/matrix, cpu 2880, decision 2, share 0.200, rates cpu 0 gpu 0
+    run 3: 760.6 us/matrix, cpu 2880, decision 2, share 0.200, rates cpu 0 gpu 0
+    run 4: 758.6 us/matrix, cpu 2880, decision 2, share 0.200, rates cpu 0 gpu 0
+    run 5: 761.6 us/matrix, cpu 2880, decision 2, share 0.200, rates cpu 0 gpu 0
+    run 6: 760.9 us/matrix, cpu 2880, decision 2, share 0.200, rates cpu 0 gpu 0
+n=200 B=14400  hybrid static s=0.20     median   760.9 us/matrix (min 758.6 max 763.6)  0.907x vs gpu  bits identical  cpu 2880 of 14400 matrices
+    run 0: 601.3 us/matrix, cpu 2191, decision 2, share 0.148, rates cpu 254 gpu 1462
+    run 1: 602.2 us/matrix, cpu 2183, decision 2, share 0.149, rates cpu 255 gpu 1461
+    run 2: 601.3 us/matrix, cpu 2189, decision 2, share 0.148, rates cpu 253 gpu 1460
+    run 3: 601.8 us/matrix, cpu 2185, decision 2, share 0.148, rates cpu 253 gpu 1459
+    run 4: 601.6 us/matrix, cpu 2189, decision 2, share 0.148, rates cpu 254 gpu 1462
+    run 5: 601.5 us/matrix, cpu 2185, decision 2, share 0.148, rates cpu 253 gpu 1461
+    run 6: 601.3 us/matrix, cpu 2190, decision 2, share 0.148, rates cpu 253 gpu 1462
+n=200 B=14400  probe                    median   601.5 us/matrix (min 601.3 max 602.2)  1.148x vs gpu  bits identical  cpu 2190 of 14400 matrices  [probe 1080 matrices: cpu 253/s gpu 1462/s -> share 0.148, split]
+n=200 B=14400  best static share 0.10 (620.1 us/matrix); probe 601.5 us/matrix = -3.0% below the best static (within 5%)

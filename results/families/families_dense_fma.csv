@@ -1,0 +1,5 @@
+family,n,matrices,gpu,build,gpu_eq_host_port_all,info_nonzero,gpu_eq_host_port,gpu_eq_mingw_port,gpu_eq_dgeev,ref_count,maxdiff_vs_dgeev_rel,timing_batch,us_per_matrix_kernel,us_per_matrix_e2e,us_per_matrix_cpu_port
+power_kundur,52,1000,NVIDIA GeForce RTX 4070 SUPER,fma,0,0,0,0,0,1000,3.4e-13,14400,18.417,20.529,24.913
+power_ieee14,62,1000,NVIDIA GeForce RTX 4070 SUPER,fma,0,0,0,0,0,1000,9.84e-14,14400,22.351,25.189,35.958
+power_ieee39fix,190,1000,NVIDIA GeForce RTX 4070 SUPER,fma,0,0,0,0,0,1000,3.92e-05,3462,453.771,479.191,611.323
+combustion_gri30,54,10000,NVIDIA GeForce RTX 4070 SUPER,fma,0,0,0,0,0,10000,8.88e-14,14400,15.789,18.040,26.293

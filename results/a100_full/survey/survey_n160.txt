@@ -1,0 +1,6 @@
+convergence_survey: 94 (family, n) cells, 282000 matrices, 8 threads
+mix                  matrices  port fail  nonfinite   !=pipeline   DGEEV fail !=DGEEV(n<=75)  95% upper bound / matrix
+standard               198000          0          0            0            0       0/0        1.51e-05
+vf_families             54000          0          0            0            0       0/0        5.55e-05
+ea_adversarial          30000          0          0            0            0       0/0        9.99e-05
+ALL                    282000          0          0            0            0       0/0        1.06e-05

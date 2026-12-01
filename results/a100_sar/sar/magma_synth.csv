@@ -1,0 +1,7 @@
+source,kind,n,set_size,solver,streams,issue,matrices,us_per_matrix,us_min,us_max,reps,info_nonzero,max_err_vs_port,gpu,cuda_runtime,cusolver,magma,build,notes
+random,random,32,1000,magma_dgeev,1,loop,992,2011.087,2011.087,2011.087,1,0,4.245e-14,NVIDIA A100-SXM4-40GB,12090,11.7.5,2.10.0,bit,MagmaNoVec; host pointers; one host thread; lwork=2112
+random,random,80,1000,magma_dgeev,1,loop,992,8326.211,8326.211,8326.211,1,0,3.496e-14,NVIDIA A100-SXM4-40GB,12090,11.7.5,2.10.0,bit,MagmaNoVec; host pointers; one host thread; lwork=5280
+random,random,160,1000,magma_dgeev,1,loop,864,22868.378,22868.378,22868.378,1,0,8.209e-14,NVIDIA A100-SXM4-40GB,12090,11.7.5,2.10.0,bit,MagmaNoVec; host pointers; one host thread; lwork=10560
+dpr1,dpr1,32,1000,magma_dgeev,1,loop,992,1932.091,1932.091,1932.091,1,0,1.175e-13,NVIDIA A100-SXM4-40GB,12090,11.7.5,2.10.0,bit,MagmaNoVec; host pointers; one host thread; lwork=2112
+dpr1,dpr1,80,1000,magma_dgeev,1,loop,992,8166.268,8166.268,8166.268,1,0,3.709e-14,NVIDIA A100-SXM4-40GB,12090,11.7.5,2.10.0,bit,MagmaNoVec; host pointers; one host thread; lwork=5280
+dpr1,dpr1,160,1000,magma_dgeev,1,loop,544,35045.903,35045.903,35045.903,1,0,4.935e-14,NVIDIA A100-SXM4-40GB,12090,11.7.5,2.10.0,bit,MagmaNoVec; host pointers; one host thread; lwork=10560

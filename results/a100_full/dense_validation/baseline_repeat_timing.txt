@@ -1,0 +1,15 @@
+Mon Oct 12 02:31:48 UTC 2026
+bench_dense_baseline: gen=dpr1_lin_s1_d1 reps=7 (median), one thread, interleaved
+    n matrices |       port      fpipe  fpipe_hrd     fdgeev | fpipe/port  hrd/port fdgeev/port | bit-equal port==fpipe, port==fdgeev
+   64      697 |     1091.4     1247.3     1221.1     1221.0 |     1.143     1.119     1.119 | 697/697, 697/697
+   80      394 |     1936.1     2122.0     2124.3     3455.3 |     1.096     1.097     1.785 | 394/394, 0/394
+  128      106 |     7267.5     7710.3     7716.2    10173.6 |     1.061     1.062     1.400 | 106/106, 0/106
+  200       32 |    23440.3    24485.8    25066.4    43059.1 |     1.045     1.069     1.837 | 32/32, 0/32
+columns are microseconds per matrix (median over reps); fpipe/port > 1 means the port is faster.
+bench_dense_baseline: gen=random_normal reps=7 (median), one thread, interleaved
+    n matrices |       port      fpipe  fpipe_hrd     fdgeev | fpipe/port  hrd/port fdgeev/port | bit-equal port==fpipe, port==fdgeev
+   64      635 |     1213.9     1357.5     1360.6     1360.3 |     1.118     1.121     1.121 | 635/635, 635/635
+   80      354 |     2144.0     2391.7     2394.2     3526.1 |     1.115     1.117     1.645 | 354/354, 0/354
+  128       94 |     8060.4     8667.1     8660.8    10323.4 |     1.075     1.074     1.281 | 94/94, 0/94
+  200       29 |    26391.2    27783.1    28342.7    45915.5 |     1.053     1.074     1.740 | 29/29, 0/29
+columns are microseconds per matrix (median over reps); fpipe/port > 1 means the port is faster.

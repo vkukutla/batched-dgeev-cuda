@@ -1,0 +1,21 @@
+bench_gpu_eigvals: n=80 batch=14400 gen=dpr1 reps=5 (warm-up + median of reps)
+GPU: NVIDIA A100-SXM4-40GB (sm_80, 108 SMs, 1410 MHz boost, FP32:FP64 = 2:1, 163 KB shared/block opt-in)
+CUDA runtime 12090, driver 13000; CPU threads available 12; kernel build: --fmad=false (bit-identical to CPU core)
+
+== CPU, this binary (MSVC /O2 /fp:strict), same matrices ==
+
+== GPU (NVIDIA A100-SXM4-40GB) ==
+GPU shared, kernel only (data resident)          median     25.5 us/matrix (min 25.5 max 25.5)  [SM 1410 MHz (1275-1410), mem 1215, 134 W, 38 C]
+GPU shared, end-to-end, pageable host memory     median     37.4 us/matrix (min 37.3 max 37.7)  [SM 1410 MHz (1410-1410), mem 1215, 133 W, 38 C]
+GPU shared, end-to-end, pinned host memory       median     30.3 us/matrix (min 30.3 max 30.3)  [SM 1410 MHz (1410-1410), mem 1215, 132 W, 38 C]
+   (shared) GPU info != 0: 0 (CPU 0); info mismatches vs CPU: 0; worst rel. eigenvalue difference vs CPU: 0.00e+00
+GPU global, kernel only (data resident)          median     43.3 us/matrix (min 43.3 max 43.3)  [SM 1410 MHz (1410-1410), mem 1215, 219 W, 44 C]
+GPU global, end-to-end, pageable host memory     median     55.2 us/matrix (min 55.1 max 55.3)  [SM 1410 MHz (1410-1410), mem 1215, 195 W, 44 C]
+GPU global, end-to-end, pinned host memory       median     48.0 us/matrix (min 48.0 max 48.1)  [SM 1410 MHz (1410-1410), mem 1215, 177 W, 45 C]
+   (global) GPU info != 0: 0 (CPU 0); info mismatches vs CPU: 0; worst rel. eigenvalue difference vs CPU: 0.00e+00
+GPU auto, kernel only (data resident)            median     43.3 us/matrix (min 43.3 max 43.4)  [SM 1410 MHz (1410-1410), mem 1215, 221 W, 47 C]
+GPU auto, end-to-end, pageable host memory       median     55.1 us/matrix (min 55.1 max 55.2)  [SM 1410 MHz (1410-1410), mem 1215, 210 W, 46 C]
+GPU auto, end-to-end, pinned host memory         median     48.1 us/matrix (min 48.0 max 48.1)  [SM 1410 MHz (1410-1410), mem 1215, 247 W, 48 C]
+   (auto) GPU info != 0: 0 (CPU 0); info mismatches vs CPU: 0; worst rel. eigenvalue difference vs CPU: 0.00e+00
+
+(FP32:FP64 throughput ratio 2:1 on this GPU; figures do not transfer across GPU classes.)

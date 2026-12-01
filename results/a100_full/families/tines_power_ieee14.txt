@@ -1,0 +1,8 @@
+Kokkos::OpenMP::initialize WARNING: OMP_PROC_BIND environment variable not set
+  In general, for best performance with OpenMP 4.0 or better set OMP_PROC_BIND=spread and OMP_PLACES=threads
+  For best performance with OpenMP 3.1 set OMP_PROC_BIND=true
+  For unit testing set OMP_PROC_BIND=false
+bench_tines power_ieee14: n=62, 1000 matrices, 12 OpenMP threads (12 hardware)
+  Tines (Hessenberg + Schur with Q, Serial team): Schur not converged for 0 matrices; max matched |dlambda|/max|lambda| vs reference DGEEV: 4.86e-05
+  microseconds per matrix:  Tines 12 threads 175.51 | Tines 1 thread 1136.38 | lapack_cpp port 12 threads 77.21 | port 1 thread 570.02
+  ratio Tines / port: 2.27 (12 threads), 1.99 (1 thread)

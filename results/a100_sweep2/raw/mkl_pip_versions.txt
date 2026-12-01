@@ -1,0 +1,5 @@
+intel-openmp       2026.1.2
+mkl                2026.1.0
+mkl-include        2026.1.0
+onemkl-license     2026.1.0
+tbb                2023.1.0

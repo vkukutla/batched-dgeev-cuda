@@ -1,0 +1,22 @@
+bench_gpu_eigvals: n=80 batch=14400 gen=dpr1 reps=5 (warm-up + median of reps)
+GPU: NVIDIA GeForce RTX 4070 SUPER (sm_89, 56 SMs, 2535 MHz boost, FP32:FP64 = 64:1, 99 KB shared/block opt-in)
+CUDA runtime 13030, driver 13030; CPU threads available 20; kernel build: default (FMA contraction on)
+
+== CPU, this binary (MSVC /O2 /fp:strict), same matrices ==
+
+== GPU (NVIDIA GeForce RTX 4070 SUPER) ==
+GPU shared, kernel only (data resident)          median    164.6 us/matrix (min 164.4 max 165.0)  [SM 2790 MHz (2535-2790), mem 10251, 59 W, 48 C]
+GPU shared, end-to-end, pageable host memory     median    172.2 us/matrix (min 172.2 max 172.3)  [SM 2775 MHz (2775-2775), mem 10251, 60 W, 51 C]
+GPU shared, end-to-end, pinned host memory       median    169.5 us/matrix (min 169.4 max 169.8)  [SM 2775 MHz (2775-2775), mem 10251, 61 W, 53 C]
+   (shared) GPU info != 0: 0 (CPU 0); info mismatches vs CPU: 0; worst rel. eigenvalue difference vs CPU: 3.02e-08
+GPU global, kernel only (data resident)          median     62.6 us/matrix (min 62.4 max 62.7)  [SM 2760 MHz (2760-2775), mem 10251, 144 W, 62 C]
+GPU global, end-to-end, pageable host memory     median     69.4 us/matrix (min 69.2 max 69.6)  [SM 2760 MHz (2760-2760), mem 10251, 135 W, 62 C]
+GPU global, end-to-end, pinned host memory       median     66.7 us/matrix (min 66.6 max 66.9)  [SM 2760 MHz (2760-2760), mem 10251, 138 W, 62 C]
+   (global) GPU info != 0: 0 (CPU 0); info mismatches vs CPU: 0; worst rel. eigenvalue difference vs CPU: 3.02e-08
+GPU auto, kernel only (data resident)            median     62.4 us/matrix (min 62.4 max 62.5)  [SM 2760 MHz (2760-2760), mem 10251, 145 W, 62 C]
+GPU auto, end-to-end, pageable host memory       median     69.4 us/matrix (min 69.1 max 69.4)  [SM 2760 MHz (2760-2760), mem 10251, 134 W, 62 C]
+GPU auto, end-to-end, pinned host memory         median     66.7 us/matrix (min 66.5 max 66.8)  [SM 2760 MHz (2760-2760), mem 10251, 138 W, 61 C]
+   (auto) GPU info != 0: 0 (CPU 0); info mismatches vs CPU: 0; worst rel. eigenvalue difference vs CPU: 3.02e-08
+GPU cuSOLVER Xgeev looped: 20890.9 us/matrix (measured over 30 matrices)
+
+(FP32:FP64 throughput ratio 64:1 on this GPU; figures do not transfer across GPU classes.)

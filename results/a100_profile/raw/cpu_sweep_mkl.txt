@@ -1,0 +1,93 @@
+bench_cpu: eigenvalues only, gen=dpr1_lin_s1_d1 seed=1 reps=3 (median) warmup=1, hardware threads=12
+  vendor: Intel oneMKL 2026.0.1 (20260612), MKL_CBWR=(unset), MKL_NUM_THREADS=1, threading layer SEQUENTIAL
+  Eigen 3.4.0
+  OPENBLAS_NUM_THREADS=1
+  OMP_NUM_THREADS=(unset)
+
+N=16 batch=100000 (204.8 MB per copy)
+  impl            threads    ms/batch     min ms     max ms   us/matrix  failed    vs ref  max|dl|/|l|  identical
+  ours                  1     3782.12    3770.61    3802.55       37.82       0       n/a    0.000e+00 100000/100000
+  ours                 12      487.24     486.75     489.23        4.87       0       n/a    0.000e+00 100000/100000
+  mkl                   1     3898.40    3898.13    3899.89       38.98       0       n/a    2.348e-07     0/100000
+  mkl                  12      445.97     445.78     446.12        4.46       0       n/a    2.348e-07     0/100000
+  mkl_lahqr             1     6226.49    6226.15    6226.55       62.26       0       n/a    5.043e-07     0/100000
+  mkl_lahqr            12      858.35     856.60     859.39        8.58       0       n/a    5.043e-07     0/100000
+  vs ref = reference dgeev_ time / this time at the same thread count; max|dl|/|l| and identical
+  against ours over matrices with info == 0 on both sides.
+
+N=32 batch=100000 (819.2 MB per copy)
+  impl            threads    ms/batch     min ms     max ms   us/matrix  failed    vs ref  max|dl|/|l|  identical
+  ours                  1    19420.38   19414.56   19443.13      194.20       0       n/a    0.000e+00 100000/100000
+  ours                 12     2590.14    2589.43    2590.53       25.90       0       n/a    0.000e+00 100000/100000
+  mkl                   1    16263.50   16231.34   16272.80      162.63       0       n/a    1.804e-06     0/100000
+  mkl                  12     2049.32    2049.28    2051.09       20.49       0       n/a    1.804e-06     0/100000
+  mkl_lahqr             1    23423.01   23404.96   23464.11      234.23       0       n/a    5.256e-07     0/100000
+  mkl_lahqr            12     3241.51    3240.36    3244.58       32.42       0       n/a    5.256e-07     0/100000
+  vs ref = reference dgeev_ time / this time at the same thread count; max|dl|/|l| and identical
+  against ours over matrices with info == 0 on both sides.
+
+N=48 batch=66667 (1228.8 MB per copy)
+  impl            threads    ms/batch     min ms     max ms   us/matrix  failed    vs ref  max|dl|/|l|  identical
+  ours                  1    34170.71   34130.11   34217.53      512.56       0       n/a    0.000e+00 66667/66667
+  ours                 12     4694.63    4692.39    4698.50       70.42       0       n/a    0.000e+00 66667/66667
+  mkl                   1    25909.73   25848.98   25977.36      388.64       0       n/a    4.646e-08     0/66667
+  mkl                  12     3392.59    3391.52    3395.40       50.89       0       n/a    4.646e-08     0/66667
+  mkl_lahqr             1    35837.03   35808.87   35871.76      537.55       0       n/a    9.578e-08     0/66667
+  mkl_lahqr            12     5022.94    5019.69    5026.41       75.34       0       n/a    9.578e-08     0/66667
+  vs ref = reference dgeev_ time / this time at the same thread count; max|dl|/|l| and identical
+  against ours over matrices with info == 0 on both sides.
+
+N=64 batch=28125 (921.6 MB per copy)
+  impl            threads    ms/batch     min ms     max ms   us/matrix  failed    vs ref  max|dl|/|l|  identical
+  ours                  1    30864.71   30846.98   30876.89     1097.41       0       n/a    0.000e+00 28125/28125
+  ours                 12     4193.76    4192.89    4198.05      149.11       0       n/a    0.000e+00 28125/28125
+  mkl                   1    21188.09   21181.06   21217.89      753.35       0       n/a    3.604e-08     0/28125
+  mkl                  12     2871.48    2871.09    2872.99      102.10       0       n/a    3.604e-08     0/28125
+  mkl_lahqr             1    29011.86   29011.56   29024.58     1031.53       0       n/a    1.256e-08     0/28125
+  mkl_lahqr            12     4133.47    4133.08    4135.86      146.97       0       n/a    1.256e-08     0/28125
+  vs ref = reference dgeev_ time / this time at the same thread count; max|dl|/|l| and identical
+  against ours over matrices with info == 0 on both sides.
+
+N=80 batch=14400 (737.3 MB per copy)
+  impl            threads    ms/batch     min ms     max ms   us/matrix  failed    vs ref  max|dl|/|l|  identical
+  ours                  1    27790.57   27691.48   27795.38     1929.90       0       n/a    0.000e+00 14400/14400
+  ours                 12     3946.79    3944.22    3947.32      274.08       0       n/a    0.000e+00 14400/14400
+  mkl                   1    18336.08   18317.08   18398.42     1273.34       0       n/a    3.892e-08     0/14400
+  mkl                  12     2425.64    2422.57    2425.70      168.45       0       n/a    3.892e-08     0/14400
+  mkl_lahqr             1    24353.70   24350.34   24360.96     1691.23       0       n/a    1.357e-07     0/14400
+  mkl_lahqr            12     3495.62    3493.59    3496.05      242.75       0       n/a    1.357e-07     0/14400
+  vs ref = reference dgeev_ time / this time at the same thread count; max|dl|/|l| and identical
+  against ours over matrices with info == 0 on both sides.
+
+N=128 batch=3516 (460.8 MB per copy)
+  impl            threads    ms/batch     min ms     max ms   us/matrix  failed    vs ref  max|dl|/|l|  identical
+  ours                  1    24844.56   24781.76   24872.69     7066.14       0       n/a    0.000e+00  3516/3516 
+  ours                 12     3541.52    3534.57    3541.73     1007.26       0       n/a    0.000e+00  3516/3516 
+  mkl                   1    26116.87   26114.41   26132.48     7428.01       0       n/a    1.263e-07     0/3516 
+  mkl                  12     3559.68    3557.58    3560.47     1012.42       0       n/a    1.263e-07     0/3516 
+  mkl_lahqr             1    19515.20   19481.58   19516.87     5550.40       0       n/a    1.808e-07     0/3516 
+  mkl_lahqr            12     2727.51    2727.47    2729.50      775.74       0       n/a    1.808e-07     0/3516 
+  vs ref = reference dgeev_ time / this time at the same thread count; max|dl|/|l| and identical
+  against ours over matrices with info == 0 on both sides.
+
+N=200 batch=922 (295.0 MB per copy)
+  impl            threads    ms/batch     min ms     max ms   us/matrix  failed    vs ref  max|dl|/|l|  identical
+  ours                  1    21379.96   21368.08   21462.12    23188.68       0       n/a    0.000e+00   922/922  
+  ours                 12     3201.69    3198.93    3202.20     3472.55       0       n/a    0.000e+00   922/922  
+  mkl                   1    16722.00   16715.25   16726.40    18136.66       0       n/a    2.735e-09     0/922  
+  mkl                  12     2358.18    2357.75    2360.35     2557.68       0       n/a    2.735e-09     0/922  
+  mkl_lahqr             1    14009.48   13993.03   14012.91    15194.66       0       n/a    1.570e-09     0/922  
+  mkl_lahqr            12     2137.26    2136.06    2139.85     2318.07       0       n/a    1.570e-09     0/922  
+  vs ref = reference dgeev_ time / this time at the same thread count; max|dl|/|l| and identical
+  against ours over matrices with info == 0 on both sides.
+
+N=400 batch=115 (147.2 MB per copy)
+  impl            threads    ms/batch     min ms     max ms   us/matrix  failed    vs ref  max|dl|/|l|  identical
+  ours                  1    20838.94   20791.88   20843.44   181208.20       0       n/a    0.000e+00   115/115  
+  ours                 12     3223.36    3219.58    3224.31    28029.20       0       n/a    0.000e+00   115/115  
+  mkl                   1     9019.64    9010.03    9030.71    78431.64       0       n/a    1.552e-10     0/115  
+  mkl                  12     1348.93    1342.76    1353.69    11729.85       0       n/a    1.552e-10     0/115  
+  mkl_lahqr             1    12653.80   12648.93   12663.65   110033.02       0       n/a    1.006e-10     0/115  
+  mkl_lahqr            12     2043.38    2037.62    2046.48    17768.49       0       n/a    1.006e-10     0/115  
+  vs ref = reference dgeev_ time / this time at the same thread count; max|dl|/|l| and identical
+  against ours over matrices with info == 0 on both sides.

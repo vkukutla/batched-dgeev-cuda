@@ -1,0 +1,31 @@
+sha256 of the dumps captured on this machine (left) and of the shared Windows dumps (right)
+vf_ieee370_N50_it1.bin 199d184d85c1ef71 5464e66b73adac94 DIFFERENT
+vf_ieee370_N50_it2.bin 02a467b2f5d95a4b 1cdf8b6a6e34db6e DIFFERENT
+vf_ieee370_N50_it3.bin e61881bb7e8b054a 98fc222eb593dc0f DIFFERENT
+vf_ieee370_N50_it4.bin d4cabd02ea154f0b 799a06a759a1aa0e DIFFERENT
+vf_ieee370_N50_it5.bin ca053d92e602ff4e ed99f11c2fa71f62 DIFFERENT
+vf_skrf_N50_it1.bin 5cc5f4357cf5c32f 47f6fd6d147960ad DIFFERENT
+vf_skrf_N50_it2.bin 513db52472db6223 367bd0216a609993 DIFFERENT
+vf_skrf_N50_it3.bin 00aa0796dd2c3764 40ae2563ca11ed61 DIFFERENT
+vf_skrf_N50_it4.bin 0acce921681dad47 24faf7e141e93f29 DIFFERENT
+vf_skrf_N50_it5.bin f4ea856a5d4dd808 bbcf7a2314fb6184 DIFFERENT
+vf_synth_N50_it1.bin ebecf1dc409a561a e7fb3b6a37225d7a DIFFERENT
+vf_synth_N50_it2.bin b7a5d1b1d692eec8 725dc62e8adff570 DIFFERENT
+vf_synth_N50_it3.bin 4eb0cbbbe30c6e94 2fa928a88a12ee75 DIFFERENT
+vf_synth_N50_it4.bin e5e68271f3cb659c 6fa68f73a5dea36f DIFFERENT
+vf_synth_N50_it5.bin 2a43c275e18807fd 2fb7ba46ead94b3f DIFFERENT
+vf_ieee370_N50_it1.bin differing bytes: 10822 of 154296
+vf_ieee370_N50_it2.bin differing bytes: 19929 of 154296
+vf_ieee370_N50_it3.bin differing bytes: 20184 of 154296
+vf_ieee370_N50_it4.bin differing bytes: 20502 of 154296
+vf_ieee370_N50_it5.bin differing bytes: 20786 of 154296
+vf_skrf_N50_it1.bin differing bytes: 4302 of 40616
+vf_skrf_N50_it2.bin differing bytes: 8637 of 40616
+vf_skrf_N50_it3.bin differing bytes: 8949 of 40616
+vf_skrf_N50_it4.bin differing bytes: 9126 of 40616
+vf_skrf_N50_it5.bin differing bytes: 9482 of 40616
+vf_synth_N50_it1.bin differing bytes: 79330 of 1331696
+vf_synth_N50_it2.bin differing bytes: 154503 of 1331696
+vf_synth_N50_it3.bin differing bytes: 161175 of 1331696
+vf_synth_N50_it4.bin differing bytes: 164122 of 1331696
+vf_synth_N50_it5.bin differing bytes: 166495 of 1331696

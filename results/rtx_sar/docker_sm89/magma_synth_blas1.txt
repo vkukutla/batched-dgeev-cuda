@@ -1,0 +1,8 @@
+bench_vendor_gpu: NVIDIA GeForce RTX 4070 SUPER (sm_89, 56 SMs), CUDA runtime 12090, driver 13040, cuSOLVER 11.7.5, MAGMA 2.10.0; kernel build bit; dgeev_eigvals_max_n (shared path) = 111; host threads 6
+all solvers eigenvalues only: Xgeev jobvl=jobvr=CUSOLVER_EIG_MODE_NOVECTOR; XsyevBatched jobz=NOVECTOR (symmetric part, upper bound only); magma_dgeev(MagmaNoVec, MagmaNoVec)
+
+== random (random), n = 80, 1000 matrices in the set ==
+  magma_dgeev  S=1  loop       672 matrices     7350.45 us/matrix (min 7350.45 max 7350.45, 1 rep)  info!=0: 0  max err vs port 2.38e-14  MagmaNoVec; host pointers; one host thread; lwork=5280
+
+== dpr1 (dpr1), n = 80, 1000 matrices in the set ==
+  magma_dgeev  S=1  loop       688 matrices     8721.28 us/matrix (min 8721.28 max 8721.28, 1 rep)  info!=0: 0  max err vs port 2.87e-14  MagmaNoVec; host pointers; one host thread; lwork=5280

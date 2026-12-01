@@ -1,0 +1,5 @@
+bench_dense_baseline: gen=dpr1_lin_s1_d1 reps=5 (median), one thread, interleaved
+    n matrices |       port      fpipe  fpipe_hrd     fdgeev | fpipe/port  hrd/port fdgeev/port | bit-equal port==fpipe, port==fdgeev
+   80      388 |     1964.0     2155.4     2157.2     3486.0 |     1.097     1.098     1.775 | 388/388, 0/388
+  128      105 |     7268.4     7712.9     7713.4    10184.1 |     1.061     1.061     1.401 | 105/105, 0/105
+columns are microseconds per matrix (median over reps); fpipe/port > 1 means the port is faster.
