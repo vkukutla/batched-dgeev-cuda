@@ -11,6 +11,7 @@
   <img alt="C++17, header-only core" src="https://img.shields.io/badge/C%2B%2B-17%20header--only-6250d6?style=flat-square&labelColor=2b3137">
   <img alt="Numerics: bit-identical to LAPACK 3.12" src="https://img.shields.io/badge/numerics-bit--identical%20to%20LAPACK%203.12-6250d6?style=flat-square&labelColor=2b3137">
   <img alt="Platforms: Linux and Windows" src="https://img.shields.io/badge/platform-Linux%20%7C%20Windows-6250d6?style=flat-square&labelColor=2b3137">
+  <a href="https://doi.org/10.5281/zenodo.24731234"><img alt="DOI: 10.5281/zenodo.24731234" src="https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24731234-6250d6?style=flat-square&labelColor=2b3137"></a>
   <img alt="Python binding via ctypes" src="https://img.shields.io/badge/python-ctypes%20binding-6250d6?style=flat-square&labelColor=2b3137">
 </p>
 
@@ -418,7 +419,7 @@ The motivation is the author's earlier work on GPU vector fitting (V. Kukutla, R
 
 ## Citing
 
-If you use this software, please cite this repository (GitHub's "Cite this repository" button reads [`CITATION.cff`](CITATION.cff)):
+Releases are archived at Zenodo: [doi:10.5281/zenodo.24731234](https://doi.org/10.5281/zenodo.24731234) resolves to the latest version. If you use this software, please cite this repository (GitHub's "Cite this repository" button reads [`CITATION.cff`](CITATION.cff)):
 
 ```bibtex
 @software{kukutla2026batcheddgeev,
@@ -426,6 +427,8 @@ If you use this software, please cite this repository (GitHub's "Cite this repos
   title  = {batched-dgeev-cuda: bit-reproducible batched eigenvalues of small nonsymmetric matrices
             on {GPU}s, with a certified {E}hrlich--{A}berth solver for diagonal-plus-rank-one matrices},
   year   = {2026},
+  version = {1.0.0},
+  doi    = {10.5281/zenodo.24731234},
   url    = {https://github.com/vkukutla/batched-dgeev-cuda}
 }
 ```
