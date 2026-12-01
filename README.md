@@ -352,7 +352,7 @@ GitHub does not run pages from a repository view: download [`docs/vf-explorer/in
 | Across builds | identical across GCC `-O0…-O3` and `-Os`, MSVC `/fp:strict`, `/fp:precise`, nvcc `--fmad=false` (2,542 matrices); the negative controls (`-ffp-contract=fast`, `-ffast-math`, `/fp:fast`, nvcc's default FMA) differ, as they must |
 | Backward error | every computed eigenvalue has $\eta = \sigma_{\min}(A - \lambda I)/\lVert A \rVert_F \le 0.88\,n u$; `DCHKHS`-style ratios at most 4.9 (LAPACK's threshold is 20) |
 | Ehrlich–Aberth certificate | 15,595 checks on 1,086 adversarial matrices (near-multiple, coalescing, clustered, heavy-tailed, small d, zeros near 0): **no certified set violated its radius**; `D → −D` rejected 656 of 656 |
-| Convergence survey | 4,046,805 matrices of orders 64, 80 and 160, and 4,805 public-data vector-fitting matrices: 0 failures, 0 deviations from the Fortran pipeline (exact 95% upper bound 7.4·10⁻⁷ per matrix) |
+| Convergence survey | 4,046,805 matrices (4,042,000 generated at orders 64, 80 and 160, and 4,805 from public vector-fitting data): 0 failures, 0 deviations from the Fortran pipeline (exact 95% upper bound 7.4·10⁻⁷ per matrix) |
 | `compute-sanitizer` | memcheck, racecheck, synccheck, initcheck clean (desktop GPU tests) |
 
 Evidence files and what was *not* tested: [docs/correctness.md](docs/correctness.md).
@@ -419,7 +419,7 @@ The motivation is the author's earlier work on GPU vector fitting (V. Kukutla, R
 
 ## Citing
 
-Releases are archived at Zenodo: [doi:10.5281/zenodo.24731234](https://doi.org/10.5281/zenodo.24731234) resolves to the latest version. If you use this software, please cite this repository (GitHub's "Cite this repository" button reads [`CITATION.cff`](CITATION.cff)):
+A short [technical report](docs/paper/paper.pdf) summarizes the design, the proofs and the measurements. Releases are archived at Zenodo: [doi:10.5281/zenodo.24731234](https://doi.org/10.5281/zenodo.24731234) resolves to the latest version. If you use this software, please cite this repository (GitHub's "Cite this repository" button reads [`CITATION.cff`](CITATION.cff)):
 
 ```bibtex
 @software{kukutla2026batcheddgeev,

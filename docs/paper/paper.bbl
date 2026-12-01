@@ -1,0 +1,269 @@
+\begin{thebibliography}{35}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Aberth(1973)]{aberth1973}
+O.~Aberth.
+\newblock Iteration methods for finding all zeros of a polynomial
+  simultaneously.
+\newblock \emph{Mathematics of Computation}, 27\penalty0 (122):\penalty0
+  339--344, 1973.
+\newblock \doi{10.1090/S0025-5718-1973-0329236-7}.
+
+\bibitem[Anderson(2017)]{anderson2017nrm2}
+E.~Anderson.
+\newblock Algorithm 978: Safe scaling in the level 1 {BLAS}.
+\newblock \emph{ACM Transactions on Mathematical Software}, 44\penalty0
+  (1):\penalty0 12:1--12:28, 2017.
+\newblock \doi{10.1145/3061665}.
+
+\bibitem[Anderson et~al.(1999)Anderson, Bai, Bischof, Blackford, Demmel,
+  Dongarra, {Du Croz}, Greenbaum, Hammarling, McKenney, and Sorensen]{lapackug}
+E.~Anderson, Z.~Bai, C.~Bischof, L.~S. Blackford, J.~Demmel, J.~Dongarra,
+  J.~{Du Croz}, A.~Greenbaum, S.~Hammarling, A.~McKenney, and D.~Sorensen.
+\newblock \emph{{LAPACK} Users' Guide}.
+\newblock SIAM, Philadelphia, PA, third edition, 1999.
+\newblock \doi{10.1137/1.9780898719604}.
+
+\bibitem[Bini and Robol(2014)]{bini2014secular}
+D.~A. Bini and L.~Robol.
+\newblock Solving secular and polynomial equations: A multiprecision algorithm.
+\newblock \emph{Journal of Computational and Applied Mathematics},
+  272:\penalty0 276--292, 2014.
+\newblock \doi{10.1016/j.cam.2013.04.037}.
+
+\bibitem[Boisvert et~al.(1997)Boisvert, Pozo, Remington, Barrett, and
+  Dongarra]{boisvert1997matrixmarket}
+R.~F. Boisvert, R.~Pozo, K.~Remington, R.~F. Barrett, and J.~J. Dongarra.
+\newblock Matrix {M}arket: a web resource for test matrix collections.
+\newblock In \emph{The Quality of Numerical Software: Assessment and
+  Enhancement}, pages 125--137. Springer, Boston, MA, 1997.
+\newblock \doi{10.1007/978-1-5041-2940-4_9}.
+
+\bibitem[Braess and Hadeler(1973)]{braess1973simultaneous}
+D.~Braess and K.-P. Hadeler.
+\newblock Simultaneous inclusion of the zeros of a polynomial.
+\newblock \emph{Numerische Mathematik}, 21\penalty0 (2):\penalty0 161--165,
+  1973.
+
+\bibitem[Braman et~al.(2002{\natexlab{a}})Braman, Byers, and
+  Mathias]{braman2002aed}
+K.~Braman, R.~Byers, and R.~Mathias.
+\newblock The multishift {QR} algorithm. {P}art {II}: Aggressive early
+  deflation.
+\newblock \emph{SIAM Journal on Matrix Analysis and Applications}, 23\penalty0
+  (4):\penalty0 948--973, 2002{\natexlab{a}}.
+\newblock \doi{10.1137/S0895479801384585}.
+
+\bibitem[Braman et~al.(2002{\natexlab{b}})Braman, Byers, and
+  Mathias]{braman2002multishift}
+K.~Braman, R.~Byers, and R.~Mathias.
+\newblock The multishift {QR} algorithm. {P}art {I}: Maintaining well-focused
+  shifts and level 3 performance.
+\newblock \emph{SIAM Journal on Matrix Analysis and Applications}, 23\penalty0
+  (4):\penalty0 929--947, 2002{\natexlab{b}}.
+\newblock \doi{10.1137/S0895479801384573}.
+
+\bibitem[Carstensen(1991)]{carstensen1991}
+C.~Carstensen.
+\newblock Inclusion of the roots of a polynomial based on {G}erschgorin's
+  theorem.
+\newblock \emph{Numerische Mathematik}, 59\penalty0 (1):\penalty0 349--360,
+  1991.
+\newblock \doi{10.1007/BF01385785}.
+
+\bibitem[Cui et~al.(2021)Cui, Li, and Tomsovic]{cui2021andes}
+H.~Cui, F.~Li, and K.~Tomsovic.
+\newblock Hybrid symbolic-numeric framework for power system modeling and
+  analysis.
+\newblock \emph{IEEE Transactions on Power Systems}, 36\penalty0 (2):\penalty0
+  1373--1384, 2021.
+\newblock \doi{10.1109/TPWRS.2020.3017019}.
+
+\bibitem[Demmel and Nguyen(2015)]{demmel2015reproducible}
+J.~Demmel and H.~D. Nguyen.
+\newblock Parallel reproducible summation.
+\newblock \emph{IEEE Transactions on Computers}, 64\penalty0 (7):\penalty0
+  2060--2070, 2015.
+\newblock \doi{10.1109/TC.2014.2345391}.
+
+\bibitem[Dongarra et~al.(2017)Dongarra, Hammarling, Higham, Relton,
+  Valero-Lara, and Zounon]{dongarra2017batchedblas}
+J.~Dongarra, S.~Hammarling, N.~J. Higham, S.~D. Relton, P.~Valero-Lara, and
+  M.~Zounon.
+\newblock The design and performance of batched {BLAS} on modern
+  high-performance computing systems.
+\newblock \emph{Procedia Computer Science}, 108:\penalty0 495--504, 2017.
+\newblock \doi{10.1016/j.procs.2017.05.138}.
+\newblock International Conference on Computational Science (ICCS 2017).
+
+\bibitem[Ehrlich(1967)]{ehrlich1967}
+L.~W. Ehrlich.
+\newblock A modified {N}ewton method for polynomials.
+\newblock \emph{Communications of the ACM}, 10\penalty0 (2):\penalty0 107--108,
+  1967.
+\newblock \doi{10.1145/363067.363115}.
+
+\bibitem[Francis(1961)]{francis1961}
+J.~G.~F. Francis.
+\newblock The {QR} transformation: A unitary analogue to the {LR}
+  transformation, {P}art 1.
+\newblock \emph{The Computer Journal}, 4\penalty0 (3):\penalty0 265--271, 1961.
+\newblock \doi{10.1093/comjnl/4.3.265}.
+
+\bibitem[Ganeshan et~al.(2020)Ganeshan, Elumalai, Achar, and
+  Lee]{ganeshan2020gvf}
+S.~Ganeshan, N.~K. Elumalai, R.~Achar, and W.~K. Lee.
+\newblock {GVF}: {GPU}-based vector fitting for modeling of multiport tabulated
+  data networks.
+\newblock \emph{IEEE Transactions on Components, Packaging and Manufacturing
+  Technology}, 10\penalty0 (8):\penalty0 1375--1387, 2020.
+\newblock \doi{10.1109/TCPMT.2020.3004569}.
+
+\bibitem[Golub and {Van Loan}(2013)]{golub2013}
+G.~H. Golub and C.~F. {Van Loan}.
+\newblock \emph{Matrix Computations}.
+\newblock Johns Hopkins University Press, Baltimore, MD, fourth edition, 2013.
+\newblock ISBN 978-1-4214-0794-4.
+
+\bibitem[Goodwin et~al.(2025)Goodwin, Moffat, Schoegl, Speth, and
+  Weber]{cantera}
+D.~G. Goodwin, H.~K. Moffat, I.~Schoegl, R.~L. Speth, and B.~W. Weber.
+\newblock Cantera: An object-oriented software toolkit for chemical kinetics,
+  thermodynamics, and transport processes, version 3.2.0, 2025.
+\newblock URL \url{https://www.cantera.org}.
+
+\bibitem[Guennebaud et~al.(2021)Guennebaud, Jacob, et~al.]{eigen}
+G.~Guennebaud, B.~Jacob, et~al.
+\newblock Eigen, version 3.4.0, 2021.
+\newblock URL \url{https://eigen.tuxfamily.org}.
+
+\bibitem[Gustavsen(2006)]{gustavsen2006relaxed}
+B.~Gustavsen.
+\newblock Improving the pole relocating properties of vector fitting.
+\newblock \emph{IEEE Transactions on Power Delivery}, 21\penalty0 (3):\penalty0
+  1587--1592, 2006.
+\newblock \doi{10.1109/TPWRD.2005.860281}.
+
+\bibitem[Gustavsen and Semlyen(1999)]{gustavsen1999vf}
+B.~Gustavsen and A.~Semlyen.
+\newblock Rational approximation of frequency domain responses by vector
+  fitting.
+\newblock \emph{IEEE Transactions on Power Delivery}, 14\penalty0 (3):\penalty0
+  1052--1061, 1999.
+\newblock \doi{10.1109/61.772353}.
+
+\bibitem[Haidar et~al.(2018)Haidar, Abdelfattah, Zounon, Tomov, and
+  Dongarra]{haidar2018batched}
+A.~Haidar, A.~Abdelfattah, M.~Zounon, S.~Tomov, and J.~Dongarra.
+\newblock A guide for achieving high performance with very small matrices on
+  {GPU}: A case study of batched {LU} and {C}holesky factorizations.
+\newblock \emph{IEEE Transactions on Parallel and Distributed Systems},
+  29\penalty0 (5):\penalty0 973--984, 2018.
+\newblock \doi{10.1109/TPDS.2017.2783929}.
+
+\bibitem[Higham(2002)]{higham2002accuracy}
+N.~J. Higham.
+\newblock \emph{Accuracy and Stability of Numerical Algorithms}.
+\newblock SIAM, Philadelphia, PA, second edition, 2002.
+\newblock ISBN 978-0-89871-521-7.
+\newblock \doi{10.1137/1.9780898718027}.
+
+\bibitem[James et~al.(2014)James, Langou, and Lowery]{james2014balancing}
+R.~James, J.~Langou, and B.~R. Lowery.
+\newblock On matrix balancing and eigenvector computation, 2014.
+\newblock URL \url{https://arxiv.org/abs/1401.5766}.
+
+\bibitem[Kim et~al.(2023)Kim, D{\'\i}az-Ibarra, Najm, Z{\'a}dor, and
+  Safta]{kim2023tchem}
+K.~Kim, O.~H. D{\'\i}az-Ibarra, H.~N. Najm, J.~Z{\'a}dor, and C.~Safta.
+\newblock {TChem}: A performance portable parallel software toolkit for complex
+  kinetic mechanisms.
+\newblock \emph{Computer Physics Communications}, 285:\penalty0 108628, 2023.
+\newblock \doi{10.1016/j.cpc.2022.108628}.
+
+\bibitem[Kim et~al.(2025)Kim, D{\'\i}az-Ibarra, Safta, and Najm]{tines}
+K.~Kim, O.~H. D{\'\i}az-Ibarra, C.~Safta, and H.~N. Najm.
+\newblock {TINES}: Time integration, newton and eigen solver, 2025.
+\newblock URL \url{https://github.com/sandialabs/tines}.
+\newblock BSD-2-Clause; Kokkos-based batched solvers including a hybrid-GPU
+  nonsymmetric eigensolver.
+
+\bibitem[Kukutla et~al.(2025)Kukutla, Achar, and Lee]{tcgvf2025}
+V.~Kukutla, R.~Achar, and W.-K. Lee.
+\newblock {TC-GVF}: Tensor core {GPU}-based vector fitting via accelerated
+  tall-skinny {QR} solvers.
+\newblock \emph{IEEE Transactions on Components, Packaging and Manufacturing
+  Technology}, 15\penalty0 (1):\penalty0 54--63, 2025.
+\newblock \doi{10.1109/TCPMT.2024.3410298}.
+
+\bibitem[{NVIDIA}(2026)]{cusolver}
+{NVIDIA}.
+\newblock {cuSOLVER} library, {CUDA} toolkit 13.4.
+\newblock NVIDIA CUDA Toolkit documentation, 2026.
+\newblock URL \url{https://docs.nvidia.com/cuda/cusolver/}.
+
+\bibitem[Parlett and Reinsch(1969)]{parlett1969balancing}
+B.~N. Parlett and C.~Reinsch.
+\newblock Balancing a matrix for calculation of eigenvalues and eigenvectors.
+\newblock \emph{Numerische Mathematik}, 13\penalty0 (4):\penalty0 293--304,
+  1969.
+\newblock \doi{10.1007/BF02165404}.
+
+\bibitem[Smith et~al.(1999)Smith, Golden, Frenklach, Moriarty, Eiteneer,
+  Goldenberg, Bowman, Hanson, Song, William C.~Gardiner, Lissianski, and
+  Qin]{gri30}
+G.~P. Smith, D.~M. Golden, M.~Frenklach, N.~W. Moriarty, B.~Eiteneer,
+  M.~Goldenberg, C.~T. Bowman, R.~K. Hanson, S.~Song, J.~William C.~Gardiner,
+  V.~V. Lissianski, and Z.~Qin.
+\newblock {GRI-Mech} 3.0.
+\newblock Gas Research Institute reaction mechanism, 1999.
+\newblock URL
+  \url{http://combustion.berkeley.edu/gri-mech/version30/text30.html}.
+
+\bibitem[{The mpmath development team}(2023)]{mpmath}
+{The mpmath development team}.
+\newblock mpmath: a {P}ython library for arbitrary-precision floating-point
+  arithmetic, version 1.3.0, 2023.
+\newblock URL \url{https://mpmath.org}.
+
+\bibitem[Tokura et~al.(2017)Tokura, Honda, Ito, Nakano, Nishino, Hirota, and
+  Saeki]{tokura2017bulk}
+H.~Tokura, T.~Honda, Y.~Ito, K.~Nakano, M.~Nishino, Y.~Hirota, and M.~Saeki.
+\newblock An efficient {GPU} implementation of bulk computation of the
+  eigenvalue problem for many small real non-symmetric matrices.
+\newblock \emph{International Journal of Networking and Computing}, 7\penalty0
+  (2):\penalty0 227--247, 2017.
+\newblock \doi{10.15803/ijnc.7.2_227}.
+
+\bibitem[Tomov et~al.(2010)Tomov, Nath, and Dongarra]{tomov2010hybrid}
+S.~Tomov, R.~Nath, and J.~Dongarra.
+\newblock Accelerating the reduction to upper {H}essenberg, tridiagonal, and
+  bidiagonal forms through hybrid {GPU}-based computing.
+\newblock \emph{Parallel Computing}, 36\penalty0 (12):\penalty0 645--654, 2010.
+\newblock \doi{10.1016/j.parco.2010.06.001}.
+
+\bibitem[Watkins(2007)]{watkins2007}
+D.~S. Watkins.
+\newblock \emph{The Matrix Eigenvalue Problem: {GR} and {K}rylov Subspace
+  Methods}.
+\newblock SIAM, Philadelphia, PA, 2007.
+\newblock \doi{10.1137/1.9780898717808}.
+
+\bibitem[Yoo et~al.(2020)Yoo, Lu, and Chen]{yoo2020cema}
+C.~S. Yoo, T.~Lu, and J.~H. Chen.
+\newblock Chemical explosive mode analysis for diagnostics of direct numerical
+  simulations.
+\newblock In \emph{Data Analysis for Direct Numerical Simulations of Turbulent
+  Combustion}, pages 89--108. Springer, Cham, 2020.
+\newblock \doi{10.1007/978-3-030-44718-2_5}.
+
+\bibitem[Zhang et~al.(2026)Zhang, Wang, Zhang, et~al.]{openblas}
+X.~Zhang, Q.~Wang, Y.~Zhang, et~al.
+\newblock {OpenBLAS}: An optimized {BLAS} library, version 0.3.34, 2026.
+\newblock URL \url{https://www.openblas.net}.
+
+\end{thebibliography}
