@@ -4,7 +4,7 @@
   "name": "batched-dgeev-cuda",
   "description": "Batched eigenvalues of small real nonsymmetric matrices on CUDA GPUs and multicore CPUs: a bit-reproducible port of LAPACK DGEEV (eigenvalues only) and a certified Ehrlich-Aberth solver for diagonal-plus-rank-one matrices.",
   "identifier": "https://doi.org/10.5281/zenodo.24731234",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "datePublished": "2026-12-01",
   "license": "https://spdx.org/licenses/BSD-3-Clause",
   "codeRepository": "https://github.com/vkukutla/batched-dgeev-cuda",

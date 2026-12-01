@@ -427,7 +427,7 @@ A short [technical report](docs/paper/paper.pdf) summarizes the design, the proo
   title  = {batched-dgeev-cuda: bit-reproducible batched eigenvalues of small nonsymmetric matrices
             on {GPU}s, with a certified {E}hrlich--{A}berth solver for diagonal-plus-rank-one matrices},
   year   = {2026},
-  version = {1.0.0},
+  version = {1.0.1},
   doi    = {10.5281/zenodo.24731234},
   url    = {https://github.com/vkukutla/batched-dgeev-cuda}
 }

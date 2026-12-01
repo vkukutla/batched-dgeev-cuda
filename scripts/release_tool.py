@@ -134,7 +134,7 @@ def main():
     sub = ap.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("release")
     r.add_argument("--out")
-    r.add_argument("--version", default="1.0.0")
+    r.add_argument("--version", default="1.0.1")
     r.set_defaults(fn=cmd_release)
     a = ap.parse_args()
     sys.exit(a.fn(a))
