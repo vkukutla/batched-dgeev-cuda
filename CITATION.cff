@@ -9,6 +9,7 @@ authors:
   - family-names: Kukutla
     given-names: Vinay
     orcid: "https://orcid.org/0009-0005-7947-0025"
+    affiliation: "Independent researcher"
 license: BSD-3-Clause
 repository-code: "https://github.com/vkukutla/batched-dgeev-cuda"
 abstract: >-

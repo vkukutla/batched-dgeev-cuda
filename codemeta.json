@@ -14,7 +14,7 @@
   "softwareRequirements": ["CMake >= 3.18", "C++17 compiler (GCC 13.3, MSVC 19.44)", "CUDA toolkit with nvcc", "reference LAPACK 3.12 (tests and baselines only)"],
   "keywords": ["batched linear algebra", "eigenvalues", "LAPACK", "CUDA", "bit reproducibility", "vector fitting"],
   "author": [
-    {"@type": "Person", "@id": "https://orcid.org/0009-0005-7947-0025", "givenName": "Vinay", "familyName": "Kukutla"}
+    {"@type": "Person", "@id": "https://orcid.org/0009-0005-7947-0025", "givenName": "Vinay", "familyName": "Kukutla", "affiliation": {"@type": "Organization", "name": "Independent researcher"}}
   ],
   "buildInstructions": "https://github.com/vkukutla/batched-dgeev-cuda#building",
   "readme": "https://github.com/vkukutla/batched-dgeev-cuda#readme"
