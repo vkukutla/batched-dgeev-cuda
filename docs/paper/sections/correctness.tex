@@ -18,19 +18,18 @@ Kahan, Frank, Wilkinson companion and Matrix Market nonsymmetric-eigenvalue-prob
 CPU port against \rt{DGEEV} & bit-identical for $n \le 75$ (3{,}700 of 3{,}700) \\
 Multishift option against \rt{DGEEV} & bit-identical up to order 458 (29{,}081 of 29{,}081; desktop,
 GCC 16.2). Orders 2 to 129 were repeated on Linux with GCC 13.3 (14{,}270 matrices) \\
-GPU against CPU port & bit-identical on every test matrix: 31{,}228 matrices of 53 orders from 0 to 80 (desktop GPU, default storage policy); both storage paths and the CPU port agree on 1{,}676 matrices of orders 2, 7, 16, 40 and 80 (A100); orders 112, 128, 160, 200, 256 and 400 with ten matrices each, with the automatic storage choice, which is the global-memory path above order 143 on the A100; and 13{,}000 matrices from power-system and combustion models of orders 52 to 190 (desktop GPU) \\
+GPU against CPU port & bit-identical in every comparison: 31{,}228 comparisons of 11{,}095 generated matrices on the desktop GPU, and further sets on the A100 and the desktop GPU (details below) \\
 Across builds & identical for GCC \rt{-O0} to \rt{-O3}, Clang 22.1.8 with \rt{-ffp-contract=off},
 MSVC \rt{/fp:strict} and \rt{/fp:precise} and nvcc \rt{--fmad=false} (2{,}542 matrices). Builds that
-permit contraction give different bits \\
+contract multiplications and additions into fused instructions give different bits where the target has such instructions \\
 Backward error & the smallest singular value of $A - \lambda I$, divided by $\|A\|_F$, is at most $0.88\,n u$ for every eigenvalue computed
 on the validation set \\
-Certificate & 1{,}086 adversarial matrices (near-multiple, coalescing, clustered, heavy-tailed,
-small $d$, zeros near 0). The test suite makes 15{,}595 assertions with a budget of 64 sweeps and
+Certificate & 1{,}086 adversarial matrices. The test suite makes 15{,}595 assertions with a budget of 64 sweeps and
 13{,}934 with the default 16, and none fails. The solver was accepted on 656 of the matrices with 64
-sweeps and on 497 with 16. No accepted zero lay outside its radius plus the error bound of the dense
-comparison; on 116 matrices checked against 50-digit zeros none lay outside the radius alone \\
+sweeps and on 497 with 16. No accepted zero lay outside its radius plus the dense kernel's first-order error estimate. All 656 and all 497
+accepted matrices were also checked against independent high-precision zeros: none lay outside its radius alone \\
 Convergence survey (CPU port) & 4{,}042{,}000 generated matrices of orders 64, 80 and 160 and
-4{,}805 vector-fitting relocation matrices of order 50, of which 705 come from public data \cite{vfdata} and
+4{,}805 vector-fitting relocation matrices of order 50, of which 705 come from public data \cite{vfdata,vfit3data} and
 4{,}100 from a synthetic network: no failure and no deviation from the pipeline \\
 \bottomrule
 \end{tabular}
@@ -38,7 +37,9 @@ Convergence survey (CPU port) & 4{,}042{,}000 generated matrices of orders 64, 8
 
 \paragraph{Conditions for bit identity.}
 We call two results bit-identical when every output double has the same 64-bit pattern and \rt{info}
-is equal. Bit identity says which floating-point operations are performed in which order; it does not
+is equal. The GPU tests are the one exception: they count any NaN as equal to any NaN
+(\rt{tests/gpu/test\_gpu\_vs\_cpu.cu}), whereas the digests of the cross-build comparison hash the exact bits,
+including those of the non-finite families. Bit identity says which floating-point operations are performed in which order; it does not
 say that the results are correctly rounded. It holds only if contraction of multiplications and
 additions into fused operations is off and the other fast-math options are not used. With GCC this
 is \rt{-ffp-contract=off}, and the optimisation level, \rt{-march=native}, unrolling and vectorisation
@@ -52,13 +53,23 @@ compilers or any GPU other than the two used here, and the Clang and MSVC builds
 On the host, the rounding mode and the flush-to-zero bits are per-thread state that other code can change;
 the CPU drivers check them once per call.
 
+\paragraph{GPU against the CPU port.}
+On the desktop GPU, with the default storage policy, the 31{,}228 comparisons are of 11{,}095 generated matrices of 53 orders from 0 to 80, in
+batches of 1, 7, 14 and 400. On the A100, both storage paths and the CPU port agree on 1{,}676 matrices (generator families at orders 2, 7, 16, 40
+and 80, each family matrix under two leading dimensions, and fixed cases of orders 0 to 3). Orders 112, 128, 160, 200, 256 and 400 were
+run with ten matrices each and the automatic storage choice, which is the global-memory path above order 143 on the A100. Finally, 13{,}000 matrices from power-system and
+combustion models of orders 52 to 190 agree on the desktop GPU.
+
 \paragraph{Test families.}
-The validation set consists of the 21 \rt{DDRVEV} matrix types, named matrices, and generated families
+The validation set of 481 matrices consists of the 441 matrices of the 21 \rt{DDRVEV} matrix types
+(three repetitions at each of seven orders) and 40 named matrices. The cross-build set of 2{,}542 matrices holds 378
+\rt{DDRVEV}-type matrices, 9 named matrices and 2{,}155 matrices of generated families
 of random, diagonal-plus-rank-one, non-finite, badly scaled and hard-to-converge matrices. Beyond these
 we used state matrices of three power-system models, generated with ANDES (orders 52, 62 and 190, 1{,}000
 samples each) and 10{,}000 chemical Jacobians of order 54 of the GRI-Mech 3.0 methane--air mechanism
 generated with Cantera; the GPU result is bit-identical to the CPU port on all of them.
-The adversarial suite for the certificate has orders 16, 33 and 80 and eight seeds per family. Its
+The adversarial suite for the certificate has orders 16, 33 and 80 and eight seeds per family, except the
+repeated-pole family, which has two seeds and six matrices. Its
 families are near-multiple zeros (clusters of two or three), coalescing real and complex pairs
 (separations from $10^{-2}$ down to $10^{-12}$), clustered poles, small $d$, heavy-tailed residues,
 a zero near the origin, all-real zeros from symmetric positive definite data, and repeated poles. They
@@ -76,16 +87,25 @@ bitwise agreement. If \rt{DLAHQR} fails to converge on a matrix, that matrix is 
 With the default budget of 16 sweeps only part of the adversarial suite is accepted (497 of 1{,}086)
 and the rest falls back to the dense kernel, so the cost of rejection is time. The larger number of
 assertions in Table~\ref{tab:correct} comes from the 64-sweep runs, which accept more matrices (656).
-The assertion counts, the matrices accepted and the matrices checked against 50-digit zeros are three
-different quantities. The assertions test each accepted zero against the radius plus the error bound of
-the dense kernel, with a worst ratio of distance to that sum of 0.173. The 116 matrices checked at 50
-digits are those whose true zeros are distinct and could be computed; on them the largest ratio of
-the true error to the certified radius was 0.0625.
+The assertion counts, the matrices accepted and the matrices checked against reference zeros are three
+different quantities. Of the 15{,}595 assertions 5{,}350 are inclusion tests (4{,}325 of the 13{,}934 at the
+default budget); the others check status codes, structure and the driver. An inclusion test compares each accepted zero with the radius plus
+a first-order estimate of the error of the dense kernel, with a worst ratio of distance to that sum of 0.173.
+
+The check against reference zeros covers every accepted matrix. We dumped all 656 matrices accepted with 64 sweeps (and all 497
+accepted with 16), formed the numerator $q$ exactly from the stored $(p, r, d)$ in ball arithmetic of 1{,}200 bits with python-flint 0.9.0
+\cite{flint}, and isolated its $n$ zeros with certified enclosures of width at most $10^{-80}$. The solver's output does not enter
+these references. Each computed zero was matched to the nearest reference zero. All 656 matrices could be checked (none had a
+multiple zero or $d = 0$), the matching was one-to-one on every matrix, and no zero lay outside its radius. The largest ratio of the
+true error to the certified radius was 0.0625; over the families, the median per matrix of the certified relative bound divided by the
+true maximum relative error lies between 340 and 2{,}300. At the default
+budget all 497 accepted matrices were checked, with the same largest ratio. An earlier check of every sixth accepted matrix (116
+matrices) used 50-digit references refined from the solver's own output, and agrees.
 
 We compared both paths with 50-digit reference zeros computed with mpmath \cite{mpmath}. Of 150
 matrices of order 80 taken from the timing grid of Section~\ref{sec:perf}, 149 were certified, and
 on each of those the structured path had a smaller error than the dense kernel, by a factor of at least
-39 (Figure~\ref{fig:ea}, bottom), where both errors are measured against the zeros of the data
+39 on the A100 (32 on the desktop GPU) (Figure~\ref{fig:ea}, bottom), where both errors are measured against the zeros of the data
 $(p, r, d)$. This is a property of the problem formulation and would be the same
 on a CPU. The structured path solves the secular equation of that data. The dense kernel
 solves the rounded matrix $H$, a different problem, with a normwise backward-stable method \cite{golub2013,higham2002accuracy}, whose

@@ -1,0 +1,1 @@
+8 input files compared with the committed digests, 0 differ, 26 only in new, 438 only in committed

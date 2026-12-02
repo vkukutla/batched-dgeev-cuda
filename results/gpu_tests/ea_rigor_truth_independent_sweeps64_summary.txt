@@ -1,0 +1,12 @@
+flint 0.9.0, working precision 1200 bits
+656 of 656 accepted matrices checked; inclusion violated in 0; non-bijective matching in 0
+family       matrices checked                 unchecked (reason)  max err/R  median R/err med bound/true   zeros  err=0
+cluster            96      96                                  -  6.250e-02     8.001e+01      9.394e+02    4128      0
+coalesce          112     112                                  -  7.169e-03     2.943e+03      1.740e+03    4008      0
+heavy              48      48                                  -  6.250e-02     8.031e+01      1.039e+03    2064      0
+nearmult           55      55                                  -  8.546e-03     2.361e+03      1.064e+03    1783      0
+realspd            24      24                                  -  6.243e-02     1.043e+02      3.363e+02    1032      0
+smalld            240     240                                  -  6.228e-02     5.421e+02      1.474e+03   10320      0
+zero0              81      81                                  -  8.483e-03     3.469e+03      2.278e+03    3274      0
+all               656     656                                     6.250e-02     8.002e+02      1.288e+03   26609
+orders of the checked matrices: [16, 33, 80]; multiplicities > 1 among checked: 0

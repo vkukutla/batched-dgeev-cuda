@@ -1,0 +1,19 @@
+== GPU-free verification (quick), work directory /w/build/gpu_free
+== 1. CPU tests of the C++ core against reference LAPACK (tests/Makefile)
+PASS  CPU unit and end-to-end tests (27 test programs, see /w/results/repro/gpu_free/cpu_tests.log)
+== 2. regenerated DDRVEV-type and named matrices: port vs Fortran, and CPU digests vs the committed GPU digests
+      (regenerated inputs differ in the last bits from the recorded ones: libm of this platform; only the
+       bitwise columns are compared and the GPU-digest check is skipped)
+TOTAL 441 matrices; port == Fortran DGEBAL/DGEHD2/DLAHQR pipeline bit for bit: 441; port == DGEEV bit for bit (n<=75): 252 of 252; worst DCHKHS ratio (1-4) 6.96
+PASS  441 LAPACK-type matrices: port == Fortran DGEBAL/DGEHD2/DLAHQR pipeline and == DGEEV (n <= 75) exactly as committed
+PASS  named matrices (Grcar, Kahan, Frank, Wilkinson companion, NEP): bitwise columns as committed
+PASS  GPU = CPU: 34 regenerated input files bit-identical to the GPU run's inputs, CPU digests equal the GPU digests of the 4070 SUPER run
+      (inputs of other files differ in the last bits on this platform and were not compared: libm)
+== 3. backward error eta = sigma_min(A - lambda I)/||A||_F and forward error against kappa u ||A||
+SKIP  accuracy values: the regenerated LAPACK-type inputs differ from the recorded ones in the last bits (platform libm), so eta and the forward errors are not comparable with accuracy_types.csv
+== 4. committed GPU outputs of the Ehrlich-Aberth kernel against 50-digit references (mpmath)
+PASS  EA outputs: no inclusion violated; values equal results/ea_rigor/truth_results.csv (40 rows compared, 0 mismatching cells, 0 rows only in new, 134 only in committed)
+== summary: 5 passed, 0 failed, 1 skipped
+   Not covered without a GPU: the GPU timings; the live execution of the Ehrlich-Aberth kernel and its directed-rounding
+   certificate (replayed here from the committed GPU outputs); nvcc-specific behaviour on a new CUDA version.
+exit 0

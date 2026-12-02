@@ -19,38 +19,47 @@ dated: NVIDIA and AMD are both extending their solver libraries, and a batched n
 a later release would change them.
 
 \paragraph{Published GPU solvers.}
-Tokura et al.\ \cite{tokura2017bulk} computed the eigenvalues of many real nonsymmetric matrices of
-order up to 30 on a GPU. We found no public code for that work, and we could not compare against it.
+Tokura et al.\ \cite{tokura2017bulk,tokura2016candar} computed the eigenvalues of many real nonsymmetric matrices of
+order up to 30 on a GPU. A public repository of the first author, \rt{hirokitokura/tokura\_zgeev\_batched}
+\cite{tokura_repo}, holds CUDA code for the complex non-Hermitian case: its README states an MIT licence, matrices of order
+at most 64, eigenvalues only and no balancing, and links the journal article. We did not compare against it,
+because it works in complex arithmetic and is limited to order 64, so its input is of a different type from ours.
 For one large matrix, StarNEig runs a task-based multishift QR algorithm with partial GPU support
 \cite{myllykoski2020starneig}. Our kernel covers orders from a few to several hundred, keeps
-the balancing step of \rt{DGEBAL}, and is bit-identical to a CPU reference. Of the libraries above,
+the balancing step of \rt{DGEBAL}, and is bit-identical to a CPU reference. Of the general-purpose libraries above,
 only Tines and Kokkos Kernels offer a batched nonsymmetric interface, the latter on the host only,
-and neither claims agreement with LAPACK in bits, and Section~\ref{sec:perf} compares our kernel with Tines.
+and neither claims agreement with LAPACK in bits. Section~\ref{sec:perf} compares our kernel with Tines.
 
 \paragraph{Reproducibility.}
 Reproducible summation fixes the result of a sum independently of the order of accumulation
 \cite{demmel2015reproducible,collange2015reproducibility,ahrens2020reprobl}. Intel's Conditional
 Numerical Reproducibility fixes the code path of oneMKL for a given instruction-set level
 \cite{intel2025cnr}. cuBLAS returns the same bits from run to run on GPUs of the same architecture and
-number of multiprocessors, but not across toolkit versions or with several active streams
+number of streaming multiprocessors (SMs), but not across toolkit versions or with several active streams
 \cite{nvidia_cublas_repro}; PyTorch states that results may differ between CPU and GPU even with
 identical seeds \cite{pytorch_determinism}; and batch-invariant kernels make the result of language
 model inference independent of the batch \cite{he2025nondeterminism}. Each of these fixes an order of
 operations chosen for the device. We keep the operation sequence of the reference and parallelize only
-where doing so cannot change it, so that the CPU, the GPU and LAPACK agree. We found no earlier
+where doing so cannot change it, so that the CPU, the GPU and LAPACK agree. Reproducible LU factorizations based on ExBLAS \cite{iakymchuk2019lu} and conjugate-gradient solvers that are
+bitwise reproducible between CPU and GPU \cite{mukunoki2021cg} come closest in aim, but they solve other problems. We found no earlier
 report of agreement in bits between a GPU dense eigensolver and reference LAPACK; this is the result of
 a literature search in December 2026, not a proof that none exists.
 
 \paragraph{Ehrlich--Aberth and the certificate.}
 The Ehrlich--Aberth iteration \cite{ehrlich1967,aberth1973} is the engine of MPSolve, whose secular
 solver (\rt{secsolve}) of Bini and Robol \cite{bini2014secular} works in multiprecision arithmetic on
-the CPU and uses the structured-matrix form of the problem to decide when to stop. Our path differs in
-setting and in the guarantee. It runs in fixed double precision, on a batch of GPU matrices with
-possibly complex-conjugate spectra, and it makes no claim about the iteration. After the iteration it
-tests an inclusion criterion for each matrix in directed rounding, and it falls back to the dense
-kernel on a failure. We have not compared the stopping rule of \rt{secsolve} with this criterion. The
-fallback is needed because the iteration is not globally convergent: Grabbel, Srkalovic and Schleicher
-\cite{grabbel2026ea} construct polynomials of degree 7 and higher for which an open set of starting
-vectors converges to an attracting cycle instead of the zeros. The certificate catches a wrong answer
+the CPU. By its abstract and introduction, it uses Gershgorin-type inclusion disks for secular functions, in which a connected component of $k$
+disks contains $k$ roots, to stop the iteration and to give guaranteed a posteriori error bounds; the secular
+form is that of a diagonal-plus-rank-one matrix. The test of this paper is of the same kind. What the paper adds is its evaluation:
+the test is made in fixed double precision with directed rounding and a running error bound for the evaluation of
+the secular function, on a batch of GPU matrices with possibly complex-conjugate spectra, and a matrix that fails it
+goes to the dense kernel. We read the abstract and introduction of Bini and Robol and not their treatment of the stopping rule in detail,
+and we have not compared that rule with this criterion. Bini, Gemignani and Pan \cite{binigemignani2005} give QR
+eigenvalue algorithms for secular equations, and Ghidouche et al.\ \cite{ghidouche2017} run the Ehrlich--Aberth iteration
+for polynomials of high degree on a GPU. The fallback is needed because the iteration is not
+generally convergent. Grabbel, Srkalovic and Schleicher \cite{grabbel2026ea} (a recent preprint) show that for an open set of
+polynomials of degree 7 and higher an attracting cycle of period 4 attracts an open set of starting
+vectors, so that there is no convergence guarantee. The certificate catches a wrong answer
 from such a run, and the dense kernel supplies the right one. The inclusion test is the Gershgorin
-argument for the zeros of a polynomial \cite{smith1970,braess1973simultaneous,elsner1973,carstensen1991}.
+argument for the zeros of a polynomial \cite{smith1970,braess1973simultaneous,elsner1973,carstensen1991}. Börsch-Supan
+\cite{borschsupan1970} bounds polynomial zeros by Lagrange interpolation, which leads to the same correction $w_i$.

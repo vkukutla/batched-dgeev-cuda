@@ -36,18 +36,57 @@ decision are evaluated with the floating-point operations of the Fortran in the 
 entry is a NaN. Then the windowed procedure performs the same sequence of scalings as the serial
 routine and returns the same $M$, \rt{SCALE}, \rt{ILO} and \rt{IHI}, bit for bit.
 \end{proposition}
-\begin{proof}[Proof sketch]
-Induction on the number of scalings in a sweep. As long as the serial loop does not scale, the state
-$(M, \rt{SCALE})$ is unchanged, so its decisions at successive indices are all decisions on the
-current state. The kernel computes the same decisions in parallel from that state; writes are
-separated from the evaluation by barriers. The smallest index $s$ that decides to scale is therefore
-the first index at which the serial loop scales, and both perform the same three assignments on the
-same operands: row $s$ is multiplied by $1/f$, column $s$ by $f$, and \rt{SCALE}$(s)$ is updated,
-with $f$ a power of two. Both continue at $s+1$ on the new state, and a window with no scaling
-decision is passed over by both. A sweep ends at \rt{IHI} in both, and is repeated in both exactly
-when a scaling occurred. One detail differs in form only: the Fortran's \rt{IDAMAX} is replaced by an
-integer maximum over IEEE bit patterns, which orders non-negative doubles as their values do and
-returns the same element.
+\begin{proof}
+Let $K = \rt{ILO}$ and $L = \rt{IHI}$ be the values after the permutation phase. In the Fortran the scaling phase is
+a loop that repeats while the flag \rt{NOCONV} is set; one pass visits $i = K, \dots, L$ in order. A \emph{state} is the pair
+$(M, \rt{SCALE})$. For an index $i$ and a state $\Sigma$ let $\delta(i,\Sigma)$ be the outcome of the body of the
+loop for $i$: either \emph{skip}, or \emph{scale by $f$}, where $f$ is a power of two. The body reads column $i$ and
+row $i$ of $M$ (the two norms and the two maxima of absolute values over the ranges that the Fortran
+uses) and $\rt{SCALE}(i)$, evaluates the loops that double or halve $f$, and either leaves the state
+unchanged or performs three assignments: $\rt{SCALE}(i) \leftarrow \rt{SCALE}(i) f$, row $i$ of $M$ (columns $K$ to $N$)
+$\leftarrow$ row $i$ times $1/f$, and column $i$ (rows $1$ to $L$) $\leftarrow$ column $i$ times $f$. Because $f$ is a power of
+two, $1/f$ is exact, and each multiplication is exact unless it overflows or underflows; the bodies guard
+against this by the thresholds \rt{SFMIN1} and \rt{SFMAX1}, and the kernel performs the same multiplications on the same operands. The
+function $\delta$ depends on nothing but $\Sigma$ and $i$, and by hypothesis the kernel evaluates it with the
+same floating-point operations in the same order as the Fortran (the norm is the \rt{DNRM2} accumulation with the
+class of each entry read off the bit pattern, and the maxima are those of \rt{IDAMAX}, see below).
+
+\emph{Claim.} Let a pass of the serial loop start in state $\Sigma_0$ at index $i_0$. Let $s$ be the smallest index
+$i \ge i_0$ with $\delta(i, \Sigma_0) \ne \text{skip}$, if there is one. Then the serial loop skips all $i$ with $i_0 \le i < s$, and at $s$ it applies the three
+assignments with $f = f(s,\Sigma_0)$ to $\Sigma_0$ and continues at $s+1$ in the state $\Sigma_1$ so obtained. If there is no such index, the serial loop skips all $i \ge i_0$ in this pass and leaves the state unchanged.
+
+\emph{Proof of the claim.} A skip does not change the state, so the state at every index $i$ with $i_0 \le i \le s$ is $\Sigma_0$, and the outcome at $i$ is $\delta(i,\Sigma_0)$. This
+is skip for $i < s$ and scale for $i = s$ by the choice of $s$.
+
+\emph{The kernel.} The kernel takes the indices in windows $\{i_0,\dots,\min(L, i_0+31)\}$. For one window it
+evaluates $\delta(i,\Sigma)$ for every index of the window from the current state $\Sigma$, in parallel and without writing to $M$ or \rt{SCALE}; the
+threads write only the factor $f$ into the free array \rt{TAU} and the index into a shared
+variable by an atomic minimum, which is order independent. A barrier separates these reads from the writes
+that follow. If no index of the window has a non-skip outcome, the kernel continues with the next window
+in the same state. By the claim with $\Sigma_0 = \Sigma$, the serial loop skips all indices of the
+window too, so after the window both are at the same index in the same state. Otherwise the atomic minimum is the smallest index $s$ of the window with a non-skip outcome, and by the
+claim it is the first index at which the serial loop changes the state. The kernel applies the three assignments of the loop body with
+the stored $f$: $\rt{SCALE}(s)$ is multiplied by $f$ by one thread, then row $s$ is multiplied by $1/f$ (barrier), then column $s$
+by $f$ (barrier). The Fortran performs the same assignments in the same order, and each assignment touches distinct
+entries, so which thread performs it does not matter. The kernel then starts the next window at $s+1$ in the new state,
+as the serial loop continues at $s+1$ in $\Sigma_1$. The state at the start of each window of the kernel therefore equals the state of the
+serial loop at the same index, by induction on the number of windows processed, and when
+the pass reaches $L$ the two states are equal.
+
+\emph{The outer loop.} The kernel sets its flag \rt{NOCONV} exactly when some index in the pass was scaled,
+which is the condition under which the Fortran sets it, and starts another pass in the same state. The two
+loops therefore run the same number of passes. Each pass either scales (the exponent of some \rt{SCALE}$(i)$ changes
+and the thresholds of the bodies bound the number of such changes) or ends the loop, so the loop terminates, in both programs after the
+same pass. At the end the two states are equal, so $M$, \rt{SCALE}, \rt{ILO} and \rt{IHI} agree in every bit; \rt{ILO} and \rt{IHI} are
+not changed by the scaling phase.
+
+\emph{Details of form.} (i) The Fortran's \rt{IDAMAX} returns the first element of maximal modulus and the code uses its
+value, so only that value matters. The kernel takes an integer maximum over the bit patterns of the absolute values. For
+non-negative doubles, that is, for patterns without the sign bit, the integer order is the order of the values, so
+the maximum is the same element. A NaN has a pattern above that of infinity, and the kernel then
+hands the pass to a verbatim copy of the serial code; with the hypothesis that no entry is a NaN this branch is
+never taken. (ii) The classification of an entry in \rt{DNRM2} against \rt{TSML} and \rt{TBIG} is made on the bit pattern for the same reason,
+and the accumulators are updated in the order of the Fortran. \qed
 \end{proof}
 
 \paragraph{The reflector.}
@@ -72,13 +111,13 @@ and \rt{SAFMIN} is $2^{-969}$.
 The kernel body is the same whether the matrix sits in shared memory or in global memory owned by
 the block. Which is faster depends on the GPU, because the kernel spends its time waiting on short
 dependent chains and gains more from many resident blocks than from a faster single block. On an RTX
-4070 SUPER a multiprocessor holds one shared-memory block of order 80 or, from the occupancy limits, 20 global-memory blocks, and
-the global-memory path is 2.5 times faster (73.1 against 182.0\us{} per matrix). An A100 multiprocessor
+4070 SUPER an SM holds one shared-memory block of order 80 (its 99\,KB opt-in limit against 53.1\,KB per block) or several global-memory blocks, and
+the global-memory path is 2.5 times faster (73.1 against 182.0\us{} per matrix). An A100 SM
 holds three shared-memory blocks. The ratio of single-precision (FP32) to double-precision (FP64) throughput is 2:1 on the A100 and 64:1 on
 the desktop GPU. On the A100 the shared-memory path is faster at order 80 by a factor that depends on the
 thread count of the global-memory path. For a batch of 14{,}400 and the same thread count for both paths
 the ratio lies between 1.3 (96 threads) and 2.3 (256 threads) over the six settings from 32 to 256
-threads; it is 1.7 against the global-memory path at its default of 32 threads (25.4 against
+threads (\rt{results/a100\_sweep2/raw/gpu\_sweep\_storage.txt}, order 80: 1.47, 1.96, 1.32, 1.34, 1.69, 2.32); it is 1.7 against the global-memory path at its default of 32 threads (25.4 against
 43.0\us{}), and the shared-memory path wins up to about order 100. The default choice is made from the device's FP64 rate, with two constants
 that were measured on one GPU of each kind.
 

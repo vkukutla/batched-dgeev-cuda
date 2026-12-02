@@ -18,7 +18,7 @@ $cudaBin = Join-Path $cudaRoot "bin"
 $vcvars = if ($env:VCVARS) { $env:VCVARS } else { "C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Auxiliary\Build\vcvars64.bat" }
 $inc = @("-I`"$root\include`"", "-I`"$root\tests\common`"", "-I`"$root\tests\gpu`"", "-I`"$root\cuda`"", "-I`"$root\bench`"")
 $host_flags = "-Xcompiler `"/fp:strict /O2 /EHsc /wd4819`""
-$lib = "`"$root\cuda\dgeev_eigvals_batched.cu`" `"$root\cuda\dpr1_eigvals_ea.cu`" `"$root\cuda\dpr1_eigvals_driver.cu`" `"$root\cuda\lapack_cpp_c.cu`""
+$lib = "`"$root\cuda\dgeev_eigvals_batched.cu`" `"$root\cuda\dpr1_eigvals_ea.cu`" `"$root\cuda\dpr1_eigvals_driver.cu`" `"$root\cuda\lapack_cpp_c.cu`" `"$root\cuda\dgeev_eigvals_pipeline.cu`""
 
 function Invoke-Shell([string]$cmdline) {
   $savedPath = $env:PATH

@@ -1,6 +1,6 @@
 \section{Proofs}\label{app:proofs}
 
-Both proofs below are hand derivations checked against the source of version 1.1.0 and not checked by
+Both proofs below are hand derivations checked against the source of version 1.1.1 and not checked by
 machine. Line numbers refer to \rt{cuda/dgeev\_eigvals\_batched.cu} for the reflector and to
 \rt{cuda/dpr1\_eigvals\_ea.cu} for the structured kernel. We write $u = 2^{-53}$, $\mathrm{fl}$ for a result
 rounded to nearest, and $|v|_1 = |\Re v| + |\Im v|$ and $|v|_2$ for the two norms of a complex number, so that
@@ -91,6 +91,9 @@ $1+\delta$. Both components of $\hat\imath$ are therefore the components of $1/\
 $(1+\vartheta)^{-1}(1+\delta)$ and one further factor each, so the error vector has modulus at most
 $\varepsilon_b|1/\hat d|$ with $\varepsilon_b = (1+u)^2/(1-2u-u^2) - 1 = 4u + O(u^2)$. The underflow of a
 product $d_xs$ is an absolute error at most $2^{-1075}$ against $|\hat\imath|_2 \ge 10^{-144}$, again negligible.
+When $\hat t$ is formed, this absolute error in a component of $\hat\imath$ is multiplied by $|r_k|$, so it is a
+perturbation of $\hat\imath$ of relative size about $10^{-180}$ in the worst case allowed by the range check; it lies far below the
+second-order terms of the next paragraph, which are of the order of $u^2$, and is covered by them.
 \item[(c)] For the complex product, let $a$ and $b$ be the two exact real products in a part. The part
 is $\mathrm{fl}(\mathrm{fl}(a)\mp\mathrm{fl}(b))$, whose error is at most $u(|a|+|b|)(1+u) + u|a\mp b| \le
 (2+u)u(|a|+|b|)$ plus the underflow terms of the two products. By the Cauchy--Schwarz inequality

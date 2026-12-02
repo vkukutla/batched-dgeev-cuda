@@ -13,9 +13,10 @@ Batched BLAS and batched LU and Cholesky factorizations are established on GPUs
 The nonsymmetric eigenvalue problem is not covered in the same way. As of December 2026, cuSOLVER's
 \rt{Xgeev} \cite{cusolver} and MAGMA's \rt{dgeev} \cite{magmadoc} each take one matrix per call, and
 rocSOLVER has no nonsymmetric eigensolver \cite{rocsolver}. Section~\ref{sec:related} gives the
-versions, the two libraries that do offer a batched nonsymmetric solver (Kokkos Kernels and Tines),
-and the one published GPU code for this problem. In brief, Tokura et al.\ \cite{tokura2017bulk}
-reported a batched GPU solver for orders up to 30, and we found no public code for it; Sandia's Tines
+versions, the two general-purpose libraries that do offer a batched nonsymmetric solver (Kokkos Kernels and Tines),
+and the published GPU code for this problem. In brief, Tokura et al.\ \cite{tokura2017bulk}
+reported a batched GPU solver for real matrices of orders up to 30, and a public repository of the first author holds CUDA code for the complex case
+of order up to 64; Sandia's Tines
 \cite{tines,kim2023tchem} computes a Schur form with accumulated transformations and does not balance.
 
 We also wanted the dense GPU path to give the LAPACK answer exactly. If a batch is split between a CPU
@@ -31,12 +32,12 @@ Our contributions are the following results.
 \item A batched CUDA kernel for the eigenvalue path of \rt{DGEEV}, namely scaling, balancing,
 Hessenberg reduction and Francis double-shift QR \cite{francis1961,francis1962,lapackug}. Built
 without fused multiply-add contraction, it agrees bit for bit with a header-only C++ port on the CPU
-and with the Fortran routines \rt{DGEBAL}, \rt{DGEHD2} and \rt{DLAHQR}. These routines are the whole
-of \rt{DGEEV}'s eigenvalue path for $n \le 75$; above that order the kernel agrees with \rt{DGEEV} to
+and with the Fortran routines \rt{DGEBAL}, \rt{DGEHD2} and \rt{DLAHQR}. These routines are
+\rt{DGEEV}'s eigenvalue path for $n \le 75$, except that \rt{DHSEQR} calls \rt{DLAQR0} when \rt{DLAHQR} fails to converge; above that order the kernel agrees with \rt{DGEEV} to
 the level of the backward error (Section~\ref{sec:dense}).
 \item A parallel form of the scaling loop of \rt{DGEBAL} and a fast path for \rt{DLARFG}. The fast path is proved
-to reproduce the Fortran result (Proposition~\ref{prop:larfg}) and the parallel scaling is argued to
-(Proposition~\ref{prop:bal}, proof sketch); both are confirmed bit-identical on the test sets.
+to reproduce the Fortran result (Proposition~\ref{prop:larfg}) and the parallel scaling is proved to
+(Proposition~\ref{prop:bal}); both are confirmed bit-identical on the test sets.
 \item A batched Ehrlich--Aberth solver for diagonal-plus-rank-one (DPR1) matrices that returns an
 inclusion certificate per matrix, evaluated in directed rounding, and hands uncertified matrices to
 the dense kernel. The certificate, not bitwise agreement with \rt{DGEEV}, is the guarantee of this path

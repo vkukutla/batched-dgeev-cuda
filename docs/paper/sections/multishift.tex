@@ -1,4 +1,4 @@
-\section{Matching \rt{DGEEV} above order 75}\label{sec:multishift}
+\subsection{Matching \rt{DGEEV} above order 75}\label{sec:multishift}
 
 Reference \rt{DGEEV} changes algorithm at order 76. It replaces double-shift QR by small-bulge
 multishift QR with aggressive early deflation \cite{braman2002multishift,braman2002aed}, and from
@@ -8,7 +8,7 @@ option. When both sides are compiled with \rt{-ffp-contract=off}, and \rt{DGEEV}
 order the option accepts.
 
 We ported it so that results can be matched against \rt{DGEEV} at these orders, and found no speed
-advantage. On one desktop core it was between equal and 40\% slower than the default path, and MKL
+advantage on one core. On one desktop core it was between equal and 40\% slower than the default path; on 20 desktop threads it was 4 to 5\% faster in two of eight cells (DPR1 at $n = 128$ and $400$) and slower in the other six. MKL
 runs the same family of algorithms far faster at orders 200 and 400. The GPU kernel uses double-shift
 QR at every order.
 

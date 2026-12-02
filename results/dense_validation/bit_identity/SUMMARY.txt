@@ -1,10 +1,11 @@
 Cross-build bit identity of the dense eigenvalue path (2026-10-11, Windows 11, i7-12700, RTX 4070 SUPER)
 =====================================================================================================
 
-Input set (all_inputs_list.txt, 446 files, 2,542 matrices): 441 LAPACK DDRVEV-type matrices (21 types x 3 repetitions, n = 5, 10, 16, 35,
-80, 100), 14 named matrices (Grcar, rotated Kahan, Frank, Wilkinson companion, 5 Matrix Market NEP matrices incl. n = 200), and the
+Input set (all_inputs_list.txt, 446 files, 2,542 matrices): 378 LAPACK DDRVEV-type matrices (21 types x 3 repetitions x 6 orders, n = 5, 10, 16, 35,
+80, 100), 9 named matrices (Grcar, rotated Kahan, Frank, Wilkinson companion, 5 Matrix Market NEP matrices incl. n = 200), and 2,155 matrices of the
 generator families of tests/common/generators.hpp at n = 3, 16, 40, 80, 130 (seeds 0..4), including the non-finite, scaling-boundary and hard-convergence
-families. The family matrices were generated ONCE (g++ build) and stored as .bin, because std::normal_distribution is implementation-defined:
+families. (Corrected 2026-12-02: an earlier version of this line gave 441 and 14 for the first two groups; 441 is the DDRVEV-type count of the
+separate 481-matrix validation set of dense_validate_types.csv, which has n = 128 as a seventh order and adds 40 named matrices.) The family matrices were generated ONCE (g++ build) and stored as .bin, because std::normal_distribution is implementation-defined:
 MSVC's and libstdc++'s generators produce different matrices from the same seed.
 
 Program: tests/validation/dense_digest.cpp (CPU, header-only core) / dense_gpu_run.cu (GPU). A "dump" is the raw bytes (n, info, wr, wi) of every result; "digest" an FNV-1a

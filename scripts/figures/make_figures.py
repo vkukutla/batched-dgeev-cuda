@@ -65,6 +65,7 @@ plt.rcParams.update({
     "xtick.color": MUTED, "ytick.color": MUTED, "axes.grid": True, "grid.color": GRID, "grid.linewidth": 0.6,
     "axes.spines.top": False, "axes.spines.right": False, "legend.frameon": False, "lines.linewidth": 1.6,
     "lines.markersize": 4.5, "savefig.bbox": "tight", "savefig.dpi": 200,
+    "pdf.fonttype": 42, "ps.fonttype": 42,  # embedded TrueType (no Type 3 fonts in the PDFs)
 })
 
 
@@ -273,8 +274,10 @@ if ea_rows:
     axes[1].set_ylabel("matrices sent to the dense kernel (%)")
     axes[0].set_title("EA with certificate, then fallback", fontsize=8.5, color=INK)
     axes[1].set_title("fallback rate", fontsize=8.5, color=INK)
-    axes[1].legend(fontsize=7.5)
-    fig.tight_layout()
+    h, l = axes[1].get_legend_handles_labels()
+    fig.legend(h, l, loc="lower center", ncol=3, bbox_to_anchor=(0.5, -0.02), fontsize=7.5, title="pole distribution",
+               title_fontsize=7.5)  # one legend for both panels
+    fig.tight_layout(rect=(0, 0.12, 1, 1))
     save(fig, "ea_scale")
 
 truth_p = os.path.join(ROOT, "results", CLOUD_TAG, "ea_truth.csv") if PLAT == "cloud" else os.path.join(ROOT, "results", "ea_truth.csv")
@@ -290,8 +293,8 @@ if truth:
     ax.set_yscale("log")
     ax.set_xlim(lo, hi)
     ax.set_ylim(lo, hi)
-    ax.set_xlabel("dense kernel: max relative error")
-    ax.set_ylabel("Ehrlich--Aberth: max relative error")
+    ax.set_xlabel("dense kernel (solves the rounded $H$):\nmax relative error against the zeros of $(p, r, d)$")
+    ax.set_ylabel("Ehrlich--Aberth (solves $(p, r, d)$):\nmax relative error")
     ax.text(2e-17, 3e-6, "EA less accurate", color=MUTED, fontsize=7)
     ax.text(3e-9, 1e-12, "EA more accurate", color=MUTED, fontsize=7)
     save(fig, "ea_truth")

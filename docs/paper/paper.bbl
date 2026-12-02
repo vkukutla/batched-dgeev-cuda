@@ -1,4 +1,4 @@
-\begin{thebibliography}{50}
+\begin{thebibliography}{60}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -19,7 +19,9 @@ O.~Aberth.
 \newblock ROCm documentation, 2026.
 \newblock URL
   \url{https://rocm.docs.amd.com/projects/rocSOLVER/en/latest/reference/lapack.html}.
-\newblock Accessed 2026-12-02.
+\newblock The page was headed ``rocSOLVER 3.38.0 Documentation'' on 2 December
+  2026; the URL is unversioned, and no versioned page of release 3.38.0 was
+  found. Accessed 2 December 2026.
 
 \bibitem[Ahrens et~al.(2020)Ahrens, Demmel, and Nguyen]{ahrens2020reprobl}
 W.~Ahrens, J.~Demmel, and H.~D. Nguyen.
@@ -32,7 +34,7 @@ W.~Ahrens, J.~Demmel, and H.~D. Nguyen.
 E.~Anderson.
 \newblock Algorithm 978: Safe scaling in the level 1 {BLAS}.
 \newblock \emph{ACM Transactions on Mathematical Software}, 44\penalty0
-  (1):\penalty0 12:1--12:28, 2017.
+  (1):\penalty0 1--28, 2017.
 \newblock \doi{10.1145/3061665}.
 
 \bibitem[Anderson et~al.(1999)Anderson, Bai, Bischof, Blackford, Demmel,
@@ -50,13 +52,29 @@ D.~A. Bini and L.~Robol.
   272:\penalty0 276--292, 2014.
 \newblock \doi{10.1016/j.cam.2013.04.037}.
 
+\bibitem[Bini et~al.(2005)Bini, Gemignani, and Pan]{binigemignani2005}
+D.~A. Bini, L.~Gemignani, and V.~Y. Pan.
+\newblock Fast and stable {QR} eigenvalue algorithms for generalized companion
+  matrices and secular equations.
+\newblock \emph{Numerische Mathematik}, 100\penalty0 (3):\penalty0 373--408,
+  2005.
+\newblock \doi{10.1007/s00211-005-0595-4}.
+
 \bibitem[Boisvert et~al.(1997)Boisvert, Pozo, Remington, Barrett, and
   Dongarra]{boisvert1997matrixmarket}
 R.~F. Boisvert, R.~Pozo, K.~Remington, R.~F. Barrett, and J.~J. Dongarra.
 \newblock Matrix {M}arket: a web resource for test matrix collections.
-\newblock In \emph{The Quality of Numerical Software: Assessment and
-  Enhancement}, pages 125--137. Springer, Boston, MA, 1997.
+\newblock In R.~F. Boisvert, editor, \emph{The Quality of Numerical Software:
+  Assessment and Enhancement}, pages 125--137. Springer, Boston, MA, 1997.
 \newblock \doi{10.1007/978-1-5041-2940-4_9}.
+
+\bibitem[B{\"o}rsch-Supan(1970)]{borschsupan1970}
+W.~B{\"o}rsch-Supan.
+\newblock Residuenabsch{\"a}tzung f{\"u}r {P}olynom-{N}ullstellen mittels
+  {L}agrange-{I}nterpolation.
+\newblock \emph{Numerische Mathematik}, 14\penalty0 (3):\penalty0 287--296,
+  1970.
+\newblock \doi{10.1007/BF02163336}.
 
 \bibitem[Braess and Hadeler(1973)]{braess1973simultaneous}
 D.~Braess and K.-P. Hadeler.
@@ -161,6 +179,13 @@ S.~Ganeshan, N.~K. Elumalai, R.~Achar, and W.~K. Lee.
   Technology}, 10\penalty0 (8):\penalty0 1375--1387, 2020.
 \newblock \doi{10.1109/TCPMT.2020.3004569}.
 
+\bibitem[Ghidouche et~al.(2017)Ghidouche, Sider, Couturier, and
+  Guyeux]{ghidouche2017}
+K.~Ghidouche, A.~Sider, R.~Couturier, and C.~Guyeux.
+\newblock Efficient high degree polynomial root finding using {GPU}.
+\newblock \emph{Journal of Computational Science}, 18:\penalty0 46--56, 2017.
+\newblock \doi{10.1016/j.jocs.2016.12.004}.
+
 \bibitem[Golub and {Van Loan}(2013)]{golub2013}
 G.~H. Golub and C.~F. {Van Loan}.
 \newblock \emph{Matrix Computations}.
@@ -174,18 +199,20 @@ D.~G. Goodwin, H.~K. Moffat, I.~Schoegl, R.~L. Speth, and B.~W. Weber.
 \newblock Cantera: An object-oriented software toolkit for chemical kinetics,
   thermodynamics, and transport processes, version 3.2.0, 2025.
 \newblock URL \url{https://www.cantera.org}.
+\newblock Version DOI 10.5281/zenodo.17620923, released 17 November 2025.
+  Accessed 2 December 2026.
 
 \bibitem[Grabbel et~al.(2026)Grabbel, Srkalovic, and Schleicher]{grabbel2026ea}
 T.~Grabbel, N.~Srkalovic, and D.~Schleicher.
-\newblock The {E}hrlich--{A}berth root finder is not generally convergent,
-  2026.
+\newblock The {E}hrlich--{A}berth root finder is not generally convergent.
+\newblock arXiv:2611.02143 [math.NA], preprint, 2026.
 \newblock URL \url{https://arxiv.org/abs/2611.02143}.
 
 \bibitem[Guennebaud et~al.(2021)Guennebaud, Jacob, et~al.]{eigen}
 G.~Guennebaud, B.~Jacob, et~al.
 \newblock Eigen, version 3.4.0, 2021.
 \newblock URL \url{https://libeigen.gitlab.io/}.
-\newblock Accessed 2026-12-02.
+\newblock Accessed 2 December 2026.
 
 \bibitem[Gustavsen(2006)]{gustavsen2006relaxed}
 B.~Gustavsen.
@@ -193,6 +220,15 @@ B.~Gustavsen.
 \newblock \emph{IEEE Transactions on Power Delivery}, 21\penalty0 (3):\penalty0
   1587--1592, 2006.
 \newblock \doi{10.1109/TPWRD.2005.860281}.
+
+\bibitem[Gustavsen(2026)]{vfit3data}
+B.~Gustavsen.
+\newblock {VFIT3} example data of the vector fitting package.
+\newblock {SINTEF} Energy Research, 2026.
+\newblock URL
+  \url{https://www.sintef.no/globalassets/project/vectfit/vfit3.zip}.
+\newblock Fetched with the script \texttt{scripts/vf/fetch\_data.py}. Accessed
+  2 December 2026.
 
 \bibitem[Gustavsen and Semlyen(1999)]{gustavsen1999vf}
 B.~Gustavsen and A.~Semlyen.
@@ -217,7 +253,7 @@ H.~He and {Thinking Machines Lab}.
 \newblock Thinking Machines Lab: Connectionism, Sept. 2025.
 \newblock URL
   \url{https://thinkingmachines.ai/blog/defeating-nondeterminism-in-llm-inference/}.
-\newblock Accessed 2026-12-02.
+\newblock DOI 10.64434/tml.20250910. Accessed 2 December 2026.
 
 \bibitem[Higham(2002)]{higham2002accuracy}
 N.~J. Higham.
@@ -226,26 +262,37 @@ N.~J. Higham.
 \newblock ISBN 978-0-89871-521-7.
 \newblock \doi{10.1137/1.9780898718027}.
 
-\bibitem[{IEEE 370 Open Source Authors}(2020)]{vfdata}
+\bibitem[Horn and Johnson(2013)]{hornjohnson2013}
+R.~A. Horn and C.~R. Johnson.
+\newblock \emph{Matrix Analysis}.
+\newblock Cambridge University Press, 2 edition, 2013.
+
+\bibitem[Iakymchuk et~al.(2019)Iakymchuk, Graillat, Defour, and
+  Quintana-Ort{\'\i}]{iakymchuk2019lu}
+R.~Iakymchuk, S.~Graillat, D.~Defour, and E.~S. Quintana-Ort{\'\i}.
+\newblock Hierarchical approach for deriving a reproducible unblocked {LU}
+  factorization.
+\newblock \emph{The International Journal of High Performance Computing
+  Applications}, 33:\penalty0 791--803, 2019.
+\newblock \doi{10.1177/1094342019832968}.
+
+\bibitem[{IEEE 370 Open Source Authors}(2026)]{vfdata}
 {IEEE 370 Open Source Authors}.
 \newblock {IEEE P370} open-source repository (touchstone test cases), commit
   2453e7e.
-\newblock IEEE Open Source, 2020.
+\newblock IEEE Open Source, 2026.
 \newblock URL \url{https://opensource.ieee.org/elec-char/ieee-370}.
-\newblock BSD-3-Clause. Fetched with the script
-  \texttt{scripts/vf/fetch\_data.py}, together with the {VFIT3} example data of
-  Gustavsen from {SINTEF},
-  \url{https://www.sintef.no/globalassets/project/vectfit/vfit3.zip}. Accessed
-  2026-12-02.
+\newblock BSD-3-Clause; commit 2453e7e is dated 10 October 2026. Fetched with
+  the script \texttt{scripts/vf/fetch\_data.py}. Accessed 2 December 2026.
 
 \bibitem[{Innovative Computing Laboratory, University of
   Tennessee}(2026)]{magmadoc}
 {Innovative Computing Laboratory, University of Tennessee}.
-\newblock {MAGMA} 2.10.0 documentation: magma\_dgeev.
-\newblock MAGMA documentation, 2026.
+\newblock {MAGMA} 2.10.0: documentation and source of \texttt{magma\_dgeev}.
+\newblock MAGMA source, tag v2.10.0, 2026.
 \newblock URL
-  \url{https://icl.utk.edu/projectsfiles/magma/doxygen/group__magma__geev.html}.
-\newblock Accessed 2026-12-02.
+  \url{https://github.com/icl-utk-edu/magma/blob/v2.10.0/src/dgeev.cpp}.
+\newblock Accessed 2 December 2026.
 
 \bibitem[{Intel Corporation}(2025)]{intel2025cnr}
 {Intel Corporation}.
@@ -254,19 +301,30 @@ N.~J. Higham.
 \newblock Intel documentation, 2025.
 \newblock URL
   \url{https://www.intel.com/content/www/us/en/docs/onemkl/developer-guide-linux/2025-1/get-started-with-conditional-num-reproducibility.html}.
-\newblock Accessed 2026-10-11.
+\newblock Guide version 2025.1; the benchmarks of this paper use oneMKL
+  2026.0.1 (results/a100\_profile/raw). Accessed 11 October 2026.
 
 \bibitem[James et~al.(2014)James, Langou, and Lowery]{james2014balancing}
 R.~James, J.~Langou, and B.~R. Lowery.
-\newblock On matrix balancing and eigenvector computation, 2014.
+\newblock On matrix balancing and eigenvector computation.
+\newblock arXiv:1401.5766 [math.NA], 2014.
 \newblock URL \url{https://arxiv.org/abs/1401.5766}.
+
+\bibitem[Johansson et~al.(2026)]{flint}
+F.~Johansson et~al.
+\newblock python-flint 0.9.0: Python bindings for {FLINT} and {Arb}.
+\newblock Python package, 2026.
+\newblock URL \url{https://pypi.org/project/python-flint/}.
+\newblock Version used for the independent reference zeros; the ball arithmetic
+  is that of Arb (Johansson, IEEE Trans. Comput. 66(8), 2017). Accessed 2
+  December 2026.
 
 \bibitem[Kim et~al.(2021)Kim, D{\'\i}az-Ibarra, Safta, and Najm]{tines}
 K.~Kim, O.~H. D{\'\i}az-Ibarra, C.~Safta, and H.~N. Najm.
-\newblock {TINES}: Time integration, newton and eigen solver, 2021.
+\newblock {TINES: Time Integration, Newton and Eigen Solver}, 2021.
 \newblock URL \url{https://github.com/sandialabs/tines}.
 \newblock BSD-2-Clause; Kokkos-based batched solvers including a hybrid-GPU
-  nonsymmetric eigensolver. Accessed 2026-10-11.
+  nonsymmetric eigensolver. Accessed 11 October 2026.
 
 \bibitem[Kim et~al.(2023)Kim, D{\'\i}az-Ibarra, Najm, Z{\'a}dor, and
   Safta]{kim2023tchem}
@@ -284,6 +342,15 @@ V.~Kukutla, R.~Achar, and W.-K. Lee.
   Technology}, 15\penalty0 (1):\penalty0 54--63, 2025.
 \newblock \doi{10.1109/TCPMT.2024.3410298}.
 
+\bibitem[Mukunoki et~al.(2021)Mukunoki, Ozaki, Ogita, and
+  Iakymchuk]{mukunoki2021cg}
+D.~Mukunoki, K.~Ozaki, T.~Ogita, and R.~Iakymchuk.
+\newblock Conjugate gradient solvers with high accuracy and bit-wise
+  reproducibility between {CPU} and {GPU} using {Ozaki} scheme.
+\newblock In \emph{The International Conference on High Performance Computing
+  in Asia-Pacific Region (HPC Asia 2021)}, pages 100--109, 2021.
+\newblock \doi{10.1145/3432261.3432270}.
+
 \bibitem[Myllykoski and Mikkelsen(2021)]{myllykoski2020starneig}
 M.~Myllykoski and C.~C.~K. Mikkelsen.
 \newblock Task-based, {GPU}-accelerated and robust library for solving dense
@@ -298,7 +365,7 @@ M.~Myllykoski and C.~C.~K. Mikkelsen.
 \newblock NVIDIA CUDA Toolkit documentation, 2026{\natexlab{a}}.
 \newblock URL
   \url{https://docs.nvidia.com/cuda/archive/13.4.1/cusolver/index.html}.
-\newblock Accessed 2026-12-02. The routine list of the current 13.5
+\newblock Accessed 2 December 2026. The routine list of the current 13.5
   documentation was also checked.
 
 \bibitem[{NVIDIA}(2026{\natexlab{b}})]{nvidia_cublas_repro}
@@ -308,7 +375,7 @@ M.~Myllykoski and C.~C.~K. Mikkelsen.
 \newblock NVIDIA CUDA Toolkit documentation, 2026{\natexlab{b}}.
 \newblock URL
   \url{https://docs.nvidia.com/cuda/archive/13.4.1/cublas/index.html#results-reproducibility}.
-\newblock Accessed 2026-12-02.
+\newblock Accessed 2 December 2026.
 
 \bibitem[Parlett and Reinsch(1969)]{parlett1969balancing}
 B.~N. Parlett and C.~Reinsch.
@@ -322,17 +389,18 @@ B.~N. Parlett and C.~Reinsch.
 \newblock Reproducibility ({PyTorch} 2.14 documentation).
 \newblock PyTorch documentation, 2026.
 \newblock URL \url{https://docs.pytorch.org/docs/2.14/notes/randomness.html}.
-\newblock Accessed 2026-12-02.
+\newblock Accessed 2 December 2026.
 
 \bibitem[Rajamanickam et~al.(2021)Rajamanickam, Acer, Berger-Vergiat, Dang,
   Ellingwood, Harvey, Kelley, Trott, Wilke, and Yamazaki]{kokkoskernels}
 S.~Rajamanickam, S.~Acer, L.~Berger-Vergiat, V.~Dang, N.~Ellingwood, E.~Harvey,
   B.~Kelley, C.~R. Trott, J.~Wilke, and I.~Yamazaki.
 \newblock Kokkos {K}ernels: Performance portable sparse/dense linear algebra
-  and graph kernels, 2021.
+  and graph kernels.
+\newblock arXiv:2103.11991, 2021.
 \newblock URL \url{https://arxiv.org/abs/2103.11991}.
 \newblock Source code at https://github.com/kokkos/kokkos-kernels, versions
-  5.2.2 and 5.3.0 read on 2026-12-02.
+  5.2.2 and 5.3.0 read on 2 December 2026.
 
 \bibitem[Smith(1970)]{smith1970}
 B.~T. Smith.
@@ -341,23 +409,41 @@ B.~T. Smith.
 \newblock \emph{Journal of the ACM}, 17\penalty0 (4):\penalty0 661--674, 1970.
 \newblock \doi{10.1145/321607.321615}.
 
-\bibitem[Smith et~al.(n.d.)Smith, Golden, Frenklach, Moriarty, Eiteneer,
+\bibitem[Smith et~al.(undated)Smith, Golden, Frenklach, Moriarty, Eiteneer,
   Goldenberg, Bowman, Hanson, Song, Gardiner, Lissianski, and Qin]{gri30}
 G.~P. Smith, D.~M. Golden, M.~Frenklach, N.~W. Moriarty, B.~Eiteneer,
   M.~Goldenberg, C.~T. Bowman, R.~K. Hanson, S.~Song, W.~C. Gardiner, Jr.,
   V.~V. Lissianski, and Z.~Qin.
 \newblock {GRI-Mech} 3.0.
-\newblock Gas Research Institute reaction mechanism, n.d.
+\newblock Gas Research Institute reaction mechanism, undated.
 \newblock URL
   \url{http://combustion.berkeley.edu/gri-mech/version30/text30.html}.
-\newblock The cited page carries no date. Accessed 2026-12-02.
+\newblock Accessed 2 December 2026.
 
 \bibitem[{The mpmath development team}(2023)]{mpmath}
 {The mpmath development team}.
 \newblock mpmath: a {P}ython library for arbitrary-precision floating-point
   arithmetic, version 1.3.0, 2023.
 \newblock URL \url{https://mpmath.org}.
-\newblock Accessed 2026-10-11.
+\newblock Accessed 11 October 2026.
+
+\bibitem[Tokura(2021)]{tokura_repo}
+H.~Tokura.
+\newblock tokura\_zgeev\_batched: bulk computation of the eigenvalue problem
+  for many small complex matrices on {GPU}.
+\newblock GitHub repository, commit 68bde17 (28 April 2021), README states an
+  {MIT} licence, 2021.
+\newblock URL \url{https://github.com/hirokitokura/tokura_zgeev_batched}.
+\newblock Accessed 2 December 2026.
+
+\bibitem[Tokura et~al.(2016)Tokura, Honda, Ito, Nakano, Nishino, Hirota, and
+  Saeki]{tokura2016candar}
+H.~Tokura, T.~Honda, Y.~Ito, K.~Nakano, M.~Nishino, Y.~Hirota, and M.~Saeki.
+\newblock {GPU}-accelerated bulk computation of the eigenvalue problem for many
+  small real non-symmetric matrices.
+\newblock In \emph{2016 Fourth International Symposium on Computing and
+  Networking (CANDAR)}, pages 490--496, 2016.
+\newblock \doi{10.1109/CANDAR.2016.0091}.
 
 \bibitem[Tokura et~al.(2017)Tokura, Honda, Ito, Nakano, Nishino, Hirota, and
   Saeki]{tokura2017bulk}
@@ -386,14 +472,15 @@ D.~S. Watkins.
 C.~S. Yoo, T.~Lu, and J.~H. Chen.
 \newblock Chemical explosive mode analysis for diagnostics of direct numerical
   simulations.
-\newblock In \emph{Data Analysis for Direct Numerical Simulations of Turbulent
-  Combustion}, pages 89--108. Springer, Cham, 2020.
+\newblock In H.~Pitsch and A.~Attili, editors, \emph{Data Analysis for Direct
+  Numerical Simulations of Turbulent Combustion}, pages 89--108. Springer,
+  Cham, 2020.
 \newblock \doi{10.1007/978-3-030-44718-2_5}.
 
 \bibitem[Zhang et~al.(2026)Zhang, Wang, Zhang, et~al.]{openblas}
 X.~Zhang, Q.~Wang, Y.~Zhang, et~al.
 \newblock {OpenBLAS}: An optimized {BLAS} library, version 0.3.34, 2026.
-\newblock URL \url{http://www.openmathlib.org/OpenBLAS}.
-\newblock Accessed 2026-12-02.
+\newblock URL \url{https://www.openmathlib.org/OpenBLAS}.
+\newblock Accessed 2 December 2026.
 
 \end{thebibliography}

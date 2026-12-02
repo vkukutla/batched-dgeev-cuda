@@ -21,7 +21,7 @@ at poles that $\sigma$ does not see.
 Pole relocation in relaxed vector fitting has this form \cite[Eq.~(10)]{gustavsen2006relaxed}. There
 $p_k$ are the current poles, $r_k$ come from the fitted residues $\tilde c_k$ of the weight function
 $\sigma$, and $d$ is its relaxed constant $\tilde d$. The new poles are the eigenvalues of $H$. The method
-keeps $|\tilde d| \ge 10^{-8}$, so $d \ne 0$. A caller who holds $p$, $r$ and $d$ can skip the dense
+keeps $|\tilde d| \ge 10^{-8}$ \cite{gustavsen2006relaxed}, so $d \ne 0$. A caller who holds $p$, $r$ and $d$ can skip the dense
 eigensolver, and the structured path takes exactly these data.
 
 The kernel applies the Ehrlich--Aberth iteration \cite{ehrlich1967,aberth1973} to $q$, as MPSolve does
@@ -35,8 +35,7 @@ $O(n^2)$ operations per matrix, where the dense path costs $O(n^3)$ in total. Th
 differences of poles, so the kernel assumes distinct poles and nonzero residues and does not deflate
 other inputs. With a repeated pole the starting value divides by zero and the matrix is flagged; the six
 adversarial matrices with a repeated pole all fell back under both sweep budgets
-(\rt{results/gpu\_tests/ea\_rigor\_default.txt} and \rt{ea\_rigor\_sweeps64.txt}, families \rt{dup} and
-\rt{dup\_poles}). What is certified below does not depend on these assumptions, because it is a statement
+(\rt{results/gpu\_tests/ea\_rigor\_default.txt} and \rt{ea\_rigor\_sweeps64.txt}, family \rt{dup\_poles}; the line \rt{dup} of the logs is its total). What is certified below does not depend on these assumptions, because it is a statement
 about $q$.
 
 \paragraph{Iteration.}
@@ -85,9 +84,10 @@ real.
 \paragraph{The certificate.}
 Once the iteration has stopped, the kernel tests whether its approximations provably isolate the zeros
 of $q$. The test is the Gershgorin argument for simultaneous inclusion of polynomial zeros. Results of
-this kind go back to Smith \cite{smith1970} and Elsner \cite{elsner1973}. The form below, with a
-single radius per approximation, is that of Braess and Hadeler \cite{braess1973simultaneous};
-Carstensen \cite{carstensen1991} gives a sharper Gershgorin-based inclusion through a modified
+this kind go back to Smith \cite{smith1970}, and were developed by Braess and Hadeler
+\cite{braess1973simultaneous} and by Elsner \cite{elsner1973}, whose note follows theirs. The form below, with a
+single radius per approximation, belongs to this family; we have not checked which of these papers first states exactly this form.
+Carstensen \cite{carstensen1991} gives a sharper generalisation based on Gershgorin's theorem, through a modified
 companion matrix. We do not claim the theorem. Our contribution is the floating-point
 realisation of its hypotheses on the GPU, stated as Proposition~\ref{prop:code}.
 
@@ -105,7 +105,7 @@ monic of degree $n$ and equals $q(x_i)$ at $z = x_i$. Two monic polynomials of d
 at $n$ distinct points coincide, so the zeros of $q$ are the eigenvalues of
 $X - \mathbf 1 w^{\mathsf T}$. Column $i$ of this matrix has the Gershgorin disc
 $B(x_i - w_i, (n-1)|w_i|) \subseteq B(x_i, R_i)$. A union of $m$ Gershgorin discs disjoint from the
-remaining ones contains exactly $m$ eigenvalues \cite{golub2013}, and here every disc is disjoint from
+remaining ones contains exactly $m$ eigenvalues \cite[Thm.~6.1.7]{hornjohnson2013}, and here every disc is disjoint from
 the others. For the last statement, the disc is centred on the real axis, so it contains
 $\bar\zeta_i$ together with $\zeta_i$, and $\bar\zeta_i$ is a zero of the real polynomial $q$. The disc
 holds exactly one zero, so $\bar\zeta_i = \zeta_i$.
@@ -178,25 +178,31 @@ agrees (accepted and flagged counts, median and maximum relative radius to three
 median structured backward error, median sweep count and number of real zeros;
 \rt{results/gpu\_tests/ea\_rigor\_default.txt} and \rt{ea\_rigor\_sweeps64.txt} against
 \rt{results/a100\_full/raw/test\_ea\_rigor\_bit\_default.txt} and \rt{test\_ea\_rigor\_bit\_sweeps64.txt}), and
-a second A100 run reproduces the first. On the 20 vector-fitting iteration records (four data sets, five iterations each), the 360 compared entries (acceptance, status, route and
-sweep counts, relative radius and backward error to four significant digits) agree
-(the file \rt{vf\_summary\_bit.csv} in \rt{results/ea\_eval} against its copy in \rt{results/a100\_full/ea\_eval}).
+a second A100 run reproduces the first. On the 20 vector-fitting iteration records (four data sets, five iterations each), all 51 columns other than the timings and the name of the GPU, and
+all 1{,}020 entries in them, agree exactly (acceptance, status, route and
+sweep counts, relative radius and backward error, and the counts of the comparison against 50-digit zeros; the file \rt{vf\_summary\_bit.csv} in \rt{results/ea\_eval} against its copy in \rt{results/a100\_full/ea\_eval}).
 These are observations at the printed precision, not a bitwise comparison, and the logs do not show
 agreement across CUDA versions.
 
 \paragraph{Structured backward error.}
-For each $i$ let $\eta_i = \sigma_\uparrow(x_i)\big/T_\downarrow$, where $\sigma_\uparrow(x_i)$ is the upper
-bound on $|\sigma(x_i)|$ used for the radius and $T_\downarrow$ is a lower bound of
-$\tfrac1{\sqrt2}\sum_k(|\Re t_k|+|\Im t_k|)$, which is itself at most $\sum_k |t_k|$, with $t_k = r_k/(x_i-p_k)$. Then $x_i$ is an
+For each $i$ the kernel reports $\eta_i = \sigma_\uparrow(x_i)\big/T_{\mathrm{lo}}$, where $\sigma_\uparrow(x_i)$ is the upper
+bound on $|\sigma(x_i)|$ used for the radius and $T_{\mathrm{lo}}$ is $0.999999 \cdot 0.7071067$ times the computed sum of
+$|\Re t_k|+|\Im t_k|$, with $t_k = r_k/(x_i-p_k)$ (\rt{cuda/dpr1\_eigvals\_ea.cu}, lines 361--365). Since
+$|\Re t|+|\Im t| \ge |t| \ge (|\Re t|+|\Im t|)/\sqrt2$, the quantity $T_{\mathrm{lo}}$ is meant to be a lower bound of
+$\sum_k |t_k|$. The factor $0.999999$ is chosen to cover the rounding error of the computed sum, which is of the order
+of $10^{-14}$ relative by Appendix~\ref{app:code}, but we have not carried that step through to a proof, so $\eta_i$ is an
+estimate, not a certified bound. If $T_{\mathrm{lo}} \le \sum_k |t_k|$, then $x_i$ is an
 exact zero of $d+\sum_k r_k(1+\delta_k)/(z-p_k)$ with $|\delta_k|\le\eta_i$ (take
-$\delta_k=-\sigma(x_i)\,(|t_k|/t_k)/\sum_j|t_j|$). The kernel reports $\max_i\eta_i$ per matrix. A relative
+$\delta_k=-\sigma(x_i)\,(|t_k|/t_k)/\sum_j|t_j|$), where the $\delta_k$ are in general complex, so the perturbed residues
+are not conjugate-closed even when the data are. The kernel reports $\max_i\eta_i$ per matrix. A relative
 perturbation of the residues is as benign as the noise in a vector fit, which is why we use it. The
 bound is conservative by at most a factor $\sqrt2$ in the norm and by the looseness of $\sigma_\uparrow$.
 
 \paragraph{Scope of the radii.}
 The radii are absolute. The reported $\max_i R_i/|x_i|$ bounds the relative error only for zeros with
-$R_i < |x_i|$, and says nothing about a zero whose modulus is of the size of its radius. On the 116
-matrices checked at 50 digits, the median ratio of the radius to the true error is between 200 and 2{,}700
-over the families (\rt{results/gpu\_tests/ea\_rigor\_truth\_summary.txt}). The factor $n$
+$R_i < |x_i|$, and says nothing about a zero whose modulus is of the size of its radius. On the 656
+matrices accepted with 64 sweeps, all checked against independent reference zeros (Section~\ref{sec:correct}), the per-matrix median over each family of
+the certified relative bound divided by the true maximum relative error is between 340 and 2{,}300
+(\rt{results/gpu\_tests/ea\_rigor\_truth\_independent\_sweeps64\_summary.txt}). The factor $n$
 from Gershgorin's theorem explains only part of this; the rest comes from the running error bound and
 the correction $w_i$.

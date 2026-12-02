@@ -13,7 +13,7 @@
 \usepackage[colorlinks=true,allcolors=blue!50!black,
   pdftitle={Bit-reproducible batched eigenvalues of small nonsymmetric matrices on GPUs, with a certified Ehrlich-Aberth solver for diagonal-plus-rank-one matrices},
   pdfauthor={Vinay Kukutla},
-  pdfsubject={Batched GPU eigenvalue solver for small real nonsymmetric matrices; version 1.1.0},
+  pdfsubject={Batched GPU eigenvalue solver for small real nonsymmetric matrices; version 1.1.1},
   pdfkeywords={batched eigenvalue solver, GPU, nonsymmetric eigenvalue problem, bitwise reproducibility, Ehrlich-Aberth, LAPACK}]{hyperref}
 
 \newtheorem{theorem}{Theorem}
@@ -28,7 +28,7 @@ with a certified Ehrlich--Aberth solver for diagonal-plus-rank-one matrices}
 \href{https://orcid.org/0009-0005-7947-0025}{0009-0005-7947-0025}. Corresponding and accountable
 author. The manuscript and the code were drafted by Anthropic's Claude under the author's direction;
 see the section on provenance and use of AI tools.}}
-\date{Version 1.1.0, December 2026\\Preprint, not peer reviewed}
+\date{Version 1.1.1, December 2026\\Preprint, not peer reviewed}
 
 \begin{document}
 \maketitle
@@ -40,7 +40,7 @@ explosive-mode analysis each solve one small nonsymmetric eigenvalue problem per
 times, yet cuSOLVER and MAGMA take one matrix per call for this problem. We present
 \rt{batched-dgeev-cuda}, an open-source C++17 and CUDA library that computes the eigenvalues, without
 eigenvectors, of a batch of small real matrices. The dense path is a port of \rt{DGEBAL},
-\rt{DGEHD2} and \rt{DLAHQR}, which are the eigenvalue path of LAPACK~3.12.1 \rt{DGEEV} for $n \le 75$,
+\rt{DGEHD2} and \rt{DLAHQR}, which are the eigenvalue path of LAPACK~3.12.1 \rt{DGEEV} for $n \le 75$ when \rt{DLAHQR} converges,
 with one CUDA thread block per matrix. Built without floating-point contraction, it returns the bits
 of the CPU port on every compiler we tested and the bits of those Fortran routines. Above order 75 the
 GPU agrees with \rt{DGEEV} to the backward error, and a CPU-only option restores bitwise agreement up
@@ -54,11 +54,14 @@ constant data; a matrix that cannot be certified goes to the dense kernel. This 
 radius and is not claimed to be bitwise reproducible. On an NVIDIA A100 the dense kernel needs
 25.4\us{} per matrix of order~80 in a batch of 14{,}400, 6.6 times less than Intel MKL on the 12
 virtual CPUs (6 cores) of a VM of the same type, or 5.6 times with the transfers from pinned host
-memory included. On a desktop with an RTX 4070 SUPER it is about level with our CPU port on 20
-threads. On the A100 the structured path, with its certificate and the dense fallback, is 8.9 to 51
+memory included. On a desktop with an RTX 4070 SUPER it takes 73.0\us, which is 1.1 to 2.0 times faster than our CPU port
+on 20 threads, depending on the compiler and on whether the port runs after a rest or sustained. On the A100 the structured path, with its certificate and the dense fallback, is 8.9 to 51
 times faster than the dense kernel at order~80 over 30 timing configurations, both measured with fused
 multiply-add enabled. Code, tests and raw logs are archived at Zenodo,
 doi:10.5281/zenodo.24731234.
+
+\medskip\noindent\textbf{Keywords:} batched eigenvalue solver; GPU; nonsymmetric eigenvalue problem; bitwise
+reproducibility; Ehrlich--Aberth iteration; LAPACK; vector fitting.
 \end{abstract}
 
 \input{sections/intro}
@@ -71,9 +74,9 @@ doi:10.5281/zenodo.24731234.
 
 \input{sections/correctness}
 
-\input{sections/performance}
-
 \input{sections/multishift}
+
+\input{sections/performance}
 
 \input{sections/limitations}
 

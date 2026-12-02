@@ -1,11 +1,11 @@
 \section{Reproducibility and availability}\label{sec:repro}
 
 The software is available under the BSD 3-Clause license at
-\url{https://github.com/vkukutla/batched-dgeev-cuda}. This paper describes version 1.1.0. The
+\url{https://github.com/vkukutla/batched-dgeev-cuda}. This paper describes version 1.1.1. The
 repository is archived at Zenodo under the concept DOI
 \href{https://doi.org/10.5281/zenodo.24731234}{10.5281/zenodo.24731234}, which resolves to the latest
-version; the code described here is the release tagged 1.1.0. An earlier report on the same library, version 1.0.1, is in the same archive. This paper
-replaces it.
+version; the code described here is the release tagged 1.1.1. Earlier versions of the same library, 1.0.1 and 1.1.0, are in the same archive; this paper
+replaces the report of 1.0.1, and version 1.1.0 has an earlier text of it.
 
 For each measured number in this paper the repository has the raw log or CSV file, except the
 platform effect on regenerated inputs described below, which is documented in
@@ -18,7 +18,8 @@ measurements on an A100.
 
 Correctness results replicate bitwise, with one exception. Some test inputs are generated with the C
 library's \rt{log}, \rt{exp}, \rt{sin} and \rt{cos}, which differ in the last bit between Windows and
-glibc. On Linux, 13 of the 47 regenerated input files differ from the ones the GPU read, so the GPU-free
-check compares digests only for the 34 inputs that are bit-identical and compares the bitwise columns
-only for the others. For timings we expect agreement within 10\% for GPU kernel times on the same GPU
+glibc. On Linux, 13 of the 47 regenerated input files differ from the ones the GPU read, and 34 are
+bit-identical to them. The GPU-free check compares digests only for inputs that are bit-identical and
+have a stored GPU digest, which on Linux are 8 files (all 8 digests agree); it compares the bitwise columns
+only for the others (log in \rt{results/linux\_gpu\_free\_2026-12-02}). For timings we expect agreement within 10\% for GPU kernel times on the same GPU
 model and within 25\% for CPU times.

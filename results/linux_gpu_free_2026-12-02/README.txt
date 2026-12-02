@@ -1,0 +1,3 @@
+Run of scripts/reproduce/verify_gpu_free.sh --quick on 2026-12-02 in the repository image (Dockerfile; gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0; reference LAPACK 3.12.1), on the source tree of commit ef70ceaf215f3f86b03780d5616c0843b7446d98 (cuda/ and include/ unchanged since). Desktop, Docker Desktop with WSL2, no GPU.
+Result: 5 passed, 0 failed, 1 skipped (accuracy values: platform libm). CPU unit tests: 27 programs, ALL PASSED (results/dlaqr0_c3/laqr0/cpu_tests.txt had test_dlasy2 failing on NaN operands; see results/dlaqr0_desktop/README.md).
+Digests: 34 of the 47 regenerated input files are bit-identical to the files the GPU read (13 differ: libm); 8 of these 34 have a stored GPU digest, 0 differ.

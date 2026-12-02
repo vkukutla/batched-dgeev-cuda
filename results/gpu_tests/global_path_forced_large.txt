@@ -1,0 +1,15 @@
+test_global_path on NVIDIA GeForce RTX 4070 SUPER (max shared n = 111)
+  forced-global n=2 done
+  forced-global n=7 done
+  forced-global n=16 done
+  forced-global n=40 done
+  forced-global n=80 done
+forced: 1676 matrices (global == shared == CPU core)
+  auto n=112: 10 cases, shared bytes 103040 (max shared n 111)
+  auto n=128: 10 cases, shared bytes 134144 (max shared n 111)
+  auto n=160: 10 cases, shared bytes 208640 (max shared n 111)
+  auto n=200: 10 cases, shared bytes 324800 (max shared n 111)
+  auto n=256: 10 cases, shared bytes 530432 (max shared n 111)
+  auto n=400: 10 cases, shared bytes 1289600 (max shared n 111)
+large: 60 matrices (auto == CPU core)
+test_global_path: 3412 checks, 0 failures -> PASS

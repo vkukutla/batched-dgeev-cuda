@@ -209,7 +209,7 @@ generated). Where a row of a table mixes sessions, `vm_times.txt` of each direct
 | GPU against CPU port | `results/gpu_tests/gpu_vs_cpu_bit.txt`, `gpu_vs_cpu_bit_ref400.txt`; `results/a100_sweep2/raw/tests.txt` |
 | Across builds (2,542 matrices); Clang 22.1.8 | `results/dense_validation/bit_identity/SUMMARY.txt`, `results/a100_full/dense_validation/bit_identity/SUMMARY_cloud.txt`; `results/clang_bitid/variants.txt` |
 | Backward error (0.88 n u) | `results/dense_validation/accuracy_types.csv`, `accuracy_named.csv` (column `eta_max_nu`) |
-| Certificate (1,086 matrices; 15,595 and 13,934 checks; 116 matrices at 50 digits) | `results/gpu_tests/ea_rigor_sweeps64.txt`, `ea_rigor_default.txt`, `ea_rigor_truth_summary.txt` |
+| Certificate (1,086 matrices; 15,595 and 13,934 checks; 656 and 497 accepted matrices checked against independent reference zeros) | `results/gpu_tests/ea_rigor_sweeps64.txt`, `ea_rigor_default.txt`; reruns of 2 December 2026 with every accepted matrix dumped (`--dump-every 1`): `ea_rigor_sweeps64_dumpall.txt`, `ea_rigor_default_dumpall.txt` (same assertion counts), dumps `ea_rigor_*_dump_all.csv.gz`, and the reference check `scripts/ea_rigor_truth_independent.py` (python-flint 0.9.0, 1,200-bit ball arithmetic, roots of q from (p, r, d), no use of the solver's output): `ea_rigor_truth_independent_{sweeps64,default}_{results.csv,summary.txt}`. The earlier sample of 116 matrices (every sixth, Newton refinement from the solver's output): `ea_rigor_truth_summary.txt` |
 | Convergence survey (4,042,000 matrices) | `results/a100_full/survey/survey_n64.txt`, `survey_n80.txt`, `survey_n160.txt` |
 | Vector-fitting matrices (4,805: 705 public, 4,100 synthetic) | `results/a100_full/ea_eval/vf_summary.csv` (column `K`) |
 
@@ -244,3 +244,23 @@ Structured-path numbers in the text: `ea_fma.csv` (ratio `us_dense / us_combined
 (K-weighted `us_cpu_ea / us_cpu_dense`: 1,126 / 569 = 1.98 over 4,805 matrices of order 50).
 Profile evidence for the latency explanation: `results/a100_profile/ncu_summary.csv` (`n80_auto_bit`: FP64 pipe 15.9%, 3 blocks per multiprocessor), `ncu_stalls.csv` (`barrier` 53.5%; global path `long_scoreboard` 83.1%).
 Same-algorithm CPU baselines: `results/a100_full/dense_validation/baseline_random_normal.csv` (cloud), `results/dense_validation/baseline_random_normal.csv` (desktop).
+
+## Revision of 2 December 2026 (version 1.1.1): evidence for the changed statements
+
+Correctness and method reruns only (no new timings; the timing statements of the paper use the logs listed above).
+
+| Statement | Evidence |
+|---|---|
+| Linux CPU unit tests: 27 programs, all pass, `test_dlasy2` 4,795,325 checks (GCC 13.3, repository image, commit ef70cea) | `results/dlaqr0_c3/laqr0/cpu_tests_rerun_2026-12-02.txt` (the earlier `cpu_tests.txt` ends with `test_dlasy2` failing on NaN operands, see `results/dlaqr0_desktop/README.md`); `results/linux_gpu_free_2026-12-02/` |
+| 13 of 47 regenerated inputs differ on Linux; 34 identical, 8 of them with a stored GPU digest, 0 digests differ | `results/linux_gpu_free_2026-12-02/{verify_gpu_free_quick.txt,compare_digests.txt,digests_cpu.txt}`, `README.txt` |
+| All 656 (64 sweeps) and 497 (default) accepted matrices checked against independent reference zeros; largest error / radius 0.0625; per-matrix median bound / true error 340 to 2,300 over the families | `results/gpu_tests/ea_rigor_truth_independent_{sweeps64,default}_{summary.txt,results.csv}`; dumps `ea_rigor_*_dump_all.csv.gz`; logs `ea_rigor_*_dumpall.txt` (15,595 and 13,934 checks); `scripts/ea_rigor_truth_independent.py` |
+| 5,350 of 15,595 and 4,325 of 13,934 assertions are inclusion tests | counted in `tests/gpu/test_ea_rigor.cu` against `ea_rigor_sweeps64.txt`, `ea_rigor_default.txt` (review audit, D-items) |
+| Global-memory path test on the desktop: 3,412 checks, 0 failures | `results/gpu_tests/global_path_forced_large.txt` (the earlier `global_path.txt` is a header line only) |
+| Composition of the 481-matrix validation set and the 2,542-matrix cross-build set | `results/dense_validation/bit_identity/SUMMARY.txt` (corrected), `dense_validate_types.csv`, `dense_validate_named.csv`, `all_inputs_list.txt` |
+| Vector-fitting records: all 51 non-timing columns (1,020 entries) agree between desktop and A100 | `results/ea_eval/vf_summary_bit.csv` against `results/a100_full/ea_eval/vf_summary_bit.csv` |
+| Shared against global storage ratios 1.47, 1.96, 1.32, 1.34, 1.69, 2.32 at 32 to 256 threads | `results/a100_sweep2/raw/gpu_storage` log `gpu_sweep_storage.txt` |
+| Factor of at least 39 (A100) and 32.1 (desktop log) | `results/a100_full/ea_truth.csv`; `results/ea_truth.log` (`results/ea_truth.csv` is a byte copy of the A100 file) |
+| Desktop CPU port on 20 threads 80.5 / 107.6 us (GCC, rest / sustained), 114.7 / 145.8 us (MSVC); GPU 73.0 us | `results/raw/n80_dpr1_mingw_cpu.txt`, `n80_dpr1_bitbuild_msvc_cpu.txt`, `cpu_sweep.csv` |
+| MKL on the desktop, 50.4 us at n = 80, 243.2 at 128 (`dpr1_log4_jitter`, 20 threads) | `results/dlaqr0_desktop/stage2b_mkl.csv` |
+| Host interface from pinned memory 19% at n = 80; pageable 11 to 47% (a fifth VM) | `results/a100_host2/raw/overlap.csv` |
+| CPU control rows agree within 1.5% between two VMs; A100 kernel 25.4 us on three VMs | `results/a100_profile/raw/cpu_sweep_mkl.csv` against `results/a100_full/raw/cpu_sweep.csv`; `a100_sweep2/raw/n80_dpr1_bitbuild_gpu.txt`, `a100_sar/sar/vendor_synth.csv`, `a100_host2/raw/overlap.csv` |

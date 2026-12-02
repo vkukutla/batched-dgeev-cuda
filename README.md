@@ -76,7 +76,7 @@ GPU libraries ship batched solvers for LU, QR, Cholesky, symmetric eigenproblems
 | rocSOLVER 3.38.0 | no nonsymmetric eigensolver |
 | Kokkos Kernels 5.2.2 | a batched interface exists; on the host it calls LAPACKE `dgeev`, and the serial and team-level device versions stop at a compile-time "not implemented" assertion |
 | Sandia Tines (Kokkos) | batched Francis double-shift QR built for chemistry Jacobians; computes a Schur form with accumulated transformations and does not balance. On the same CPU and threads this port is 1.5 to 2.9 times faster than Tines' CPU path (cloud Xeon, 12 threads). On the A100 the kernel is 1.3 to 3.4 times faster than Tines' GPU path on four application families ([details](docs/results.md#gpu-baselines-from-other-libraries)) |
-| Tokura et al. (2017) | batched, orders up to 30, no public code |
+| Tokura et al. (2017) | batched, real matrices of order up to 30; a public repository of the first author holds CUDA code for complex matrices of order up to 64, which we did not compare against |
 
 What this repository adds is **bit identity with LAPACK across CPU compilers and the GPU**, an exact parallelization of `DGEBAL`'s serial balancing, and a certified structured solver for the vector-fitting case. For 10,000 matrices of order 80 the options have been a CPU thread pool or a loop over single-matrix GPU calls. (We timed such a loop over cuSOLVER `Xgeev` for completeness: 13,030 µs per matrix on the A100, 513 times slower than this kernel; issued from eight host threads on eight streams it reaches 4,924 µs, and a loop over MAGMA `dgeev` 8,166 µs. A looped one-matrix-per-call routine is a reference point, not a competitive baseline.)
 
@@ -255,7 +255,7 @@ Four ideas carry the design:
 1. **The free-index rule.** A loop is split across threads only over an index whose iterations are independent, and every sum stays inside one thread in the Fortran's order. Parallelization changes *which thread* performs an operation, never its operands or their order. That is why the GPU, compiled with `--fmad=false`, returns the CPU's eigenvalues bit for bit, and why the result does not depend on the batch size, the number of threads or the device.
 2. **Parallel balancing, exactly.** `DGEBAL` makes about 320 dependent norm computations per 80×80 matrix (mean 324.8 over 200 matrices, `results/balancing_rounds.txt`). But nothing changes until some index actually scales, so every index can decide speculatively from the current matrix, and the *smallest* index that decides to scale is exactly the first change the serial loop would make. The kernel applies that one scaling and lets the later indices decide again: the same sequence of scalings in about 100 parallel rounds (mean 104.2) instead of about 320 serial steps. [Proof](docs/algorithms.md#proposition-1-parallel-balancing-equals-serial-dgebal).
 3. **A bit-pattern fast path in the reflector.** The order-3 Householder reflector (`DLARFG`) has overflow, underflow and rescaling branches that are almost never taken. The kernel tests on IEEE bit patterns whether an input can reach them; if not, a fast path executes exactly the Fortran's operations, otherwise the unmodified port runs. [Proof](docs/algorithms.md#proposition-2-bit-pattern-branches-of-dlarfg).
-4. **Storage follows the device.** The same kernel body runs with the matrix in shared memory or in per-block global memory. At n = 80 only one shared-memory block fits on a 4070 S multiprocessor, against 20 global-memory blocks, so global memory is 2.5 times faster there; the A100 (32 FP64 units per multiprocessor, room for three blocks) is 1.7 times faster with shared memory up to order 100. The default policy reads the device's FP64 rate.
+4. **Storage follows the device.** The same kernel body runs with the matrix in shared memory or in per-block global memory. At n = 80 only one shared-memory block fits on a 4070 S multiprocessor, against several global-memory blocks, so global memory is 2.5 times faster there; the A100 (32 FP64 units per multiprocessor, room for three blocks) is 1.7 times faster with shared memory up to order 100. The default policy reads the device's FP64 rate.
 
 Stages, thread assignment, the tuning history and the proofs: **[docs/algorithms.md](docs/algorithms.md)**.
 
@@ -321,7 +321,7 @@ flowchart LR
 </p>
 
 - **Speed.** 8.9 to 51 times faster than the dense kernel over the 30 configurations of the order-80 grid on the A100 (24 to 51 times for residue scale s <= 1e-3, 34 to 51 with no real poles; 8.9 to 17 times in the 14 configurations where some matrices fall back, s >= 0.01), and 1.6 to 22.9 times on relocation matrices of order 50 from public vector-fitting data (3.7 to 16.3 pooled per iteration). At small residues the gain grows with order, from 5.6 times at n = 16 to about 260 at n = 256.
-- **Accuracy.** Against 50-digit references EA was more accurate than the dense kernel on all 149 certified matrices among the 150 checked in the order-80 grid, by a factor of at least 39. The two solve different problems: EA solves the secular equation of the data $(p, r, d)$, which in vector fitting *are* the primary data; the dense kernel solves the rounded matrix $H$, whose normwise-backward-stable QR returns absolute errors that are large for the small zeros of a badly graded matrix.
+- **Accuracy.** Against 50-digit references EA was more accurate than the dense kernel on all 149 certified matrices among the 150 checked in the order-80 grid, by a factor of at least 39 on the A100 (32 on the desktop GPU). The two solve different problems: EA solves the secular equation of the data $(p, r, d)$, which in vector fitting *are* the primary data; the dense kernel solves the rounded matrix $H$, whose normwise-backward-stable QR returns absolute errors that are large for the small zeros of a badly graded matrix.
 - **No claim about end-to-end vector fitting.** Only the eigenvalue step is measured.
 
 <p align="center">
@@ -363,7 +363,7 @@ Evidence files and what was *not* tested: [docs/correctness.md](docs/correctness
 - **The default path is bit-identical to `DGEEV` only for n ≤ 75** (and always to the Fortran `DGEBAL → DGEHD2 → DLAHQR` pipeline). Matching `DGEEV` above that needs the multishift option: CPU only, orders up to 458, not faster.
 - **A matrix on which `DLAHQR` does not converge** comes back with `info > 0` for a host retry. This has been seen only on matrices built to defeat the algorithm.
 - **Two platforms, one machine of each kind**, and GPU, CPU, compiler and OS differ at once; no platform-independent ratio is claimed. No H100, no many-core CPU, no aarch64, Intel-compiler or non-sm_80/sm_89 testing; Clang 22.1.8 was tested on the desktop only.
-- **Host interface.** The single-stream host-pointer call is 11 to 47% slower than the kernel alone at n = 80 to 200; the pipelined call closes the gap. The hybrid CPU+GPU scheduler is no faster than the GPU alone on the cloud VM.
+- **Host interface.** The single-stream host-pointer call is 11 to 47% slower than the kernel alone at n = 80 to 200 from pageable memory (19% at n = 80 from pinned memory); the pipelined call closes the gap. The hybrid CPU+GPU scheduler is no faster than the GPU alone on the cloud VM.
 - **Multiple GPUs** were tested with one GPU listed several times (correctness and overhead, not multi-GPU speed-up).
 - **Ehrlich–Aberth** needs pole–residue form with d ≠ 0; the certificate's radii are about a factor n looser than the true error and it fails on near-multiple zeros (those matrices fall back to the dense kernel).
 - **Tensor cores do not help as it stands:** the matrix work is 29% of block time at n = 80, and consists of matrix–vector and rank-one updates, not matrix–matrix products. A multishift restructuring would be needed, at the price of bit identity.
@@ -427,7 +427,7 @@ A [paper](docs/paper/paper.pdf) summarizes the design, the proofs and the measur
   title  = {batched-dgeev-cuda: bit-reproducible batched eigenvalues of small nonsymmetric matrices
             on {GPU}s, with a certified {E}hrlich--{A}berth solver for diagonal-plus-rank-one matrices},
   year   = {2026},
-  version = {1.1.0},
+  version = {1.1.1},
   doi    = {10.5281/zenodo.24731234},
   url    = {https://github.com/vkukutla/batched-dgeev-cuda}
 }
