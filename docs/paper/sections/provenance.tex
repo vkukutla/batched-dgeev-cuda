@@ -1,0 +1,24 @@
+\section*{Provenance and use of AI tools}
+
+The code, the experiments' scripts and the text of this paper were drafted by Anthropic's Claude,
+used through Claude Code. The commit trailers of the development repository (all branches) name three models: Claude Sonnet~5.5 (103 commits), Claude Opus~5.5 (9) and Claude Fable~5.2
+(7). The public archive starts from a single commit and does not carry them. The author specified the work, chose the
+problems and the comparisons, reviewed the generated code, results and text, ran the experiments, and
+takes responsibility for the content. By stage:
+\begin{itemize}
+\item \emph{Method.} The author chose to port \rt{DGEEV}'s eigenvalue path and to require bitwise
+agreement with LAPACK; the AI proposed the parallel scaling loop, the reflector fast path and the form
+of the inclusion certificate, and wrote the arguments for them. The author reviewed these arguments.
+The proofs in Appendix~\ref{app:proofs} were written by the AI and are not machine-checked.
+\item \emph{Code and tests.} The AI wrote and debugged the CUDA and C++ code and the tests; the author
+reviewed them.
+\item \emph{Experiments.} The AI wrote the benchmark and analysis scripts. The author ran them on the
+two platforms.
+\item \emph{Analysis and writing.} The AI drafted the analysis, this paper and the repository's
+documentation. The author read the results against the logs and edited the text.
+\item \emph{Figures.} The AI wrote the figure scripts; the author checked the figures against the data.
+\end{itemize}
+The references were checked against Crossref, DataCite, publisher or arXiv records, or the live
+documentation page, by the AI during the revision of this paper, and the author is responsible for them.
+The motivation is the author's earlier work on GPU vector fitting \cite{tcgvf2025}; the kernels
+described here are not part of that work, and none of its data are used.

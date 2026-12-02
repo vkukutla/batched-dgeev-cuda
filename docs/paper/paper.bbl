@@ -1,4 +1,4 @@
-\begin{thebibliography}{35}
+\begin{thebibliography}{50}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -12,6 +12,21 @@ O.~Aberth.
 \newblock \emph{Mathematics of Computation}, 27\penalty0 (122):\penalty0
   339--344, 1973.
 \newblock \doi{10.1090/S0025-5718-1973-0329236-7}.
+
+\bibitem[{Advanced Micro Devices, Inc.}(2026)]{rocsolver}
+{Advanced Micro Devices, Inc.}
+\newblock {rocSOLVER} 3.38.0 documentation: {LAPACK} functions.
+\newblock ROCm documentation, 2026.
+\newblock URL
+  \url{https://rocm.docs.amd.com/projects/rocSOLVER/en/latest/reference/lapack.html}.
+\newblock Accessed 2026-12-02.
+
+\bibitem[Ahrens et~al.(2020)Ahrens, Demmel, and Nguyen]{ahrens2020reprobl}
+W.~Ahrens, J.~Demmel, and H.~D. Nguyen.
+\newblock Algorithms for efficient reproducible floating point summation.
+\newblock \emph{ACM Transactions on Mathematical Software}, 46\penalty0
+  (3):\penalty0 1--49, 2020.
+\newblock \doi{10.1145/3389360}.
 
 \bibitem[Anderson(2017)]{anderson2017nrm2}
 E.~Anderson.
@@ -48,6 +63,7 @@ D.~Braess and K.-P. Hadeler.
 \newblock Simultaneous inclusion of the zeros of a polynomial.
 \newblock \emph{Numerische Mathematik}, 21\penalty0 (2):\penalty0 161--165,
   1973.
+\newblock \doi{10.1007/BF01436301}.
 
 \bibitem[Braman et~al.(2002{\natexlab{a}})Braman, Byers, and
   Mathias]{braman2002aed}
@@ -74,6 +90,14 @@ C.~Carstensen.
 \newblock \emph{Numerische Mathematik}, 59\penalty0 (1):\penalty0 349--360,
   1991.
 \newblock \doi{10.1007/BF01385785}.
+
+\bibitem[Collange et~al.(2015)Collange, Defour, Graillat, and
+  Iakymchuk]{collange2015reproducibility}
+C.~Collange, D.~Defour, S.~Graillat, and R.~Iakymchuk.
+\newblock Numerical reproducibility for the parallel reduction on multi- and
+  many-core architectures.
+\newblock \emph{Parallel Computing}, 49:\penalty0 83--97, 2015.
+\newblock \doi{10.1016/j.parco.2015.09.001}.
 
 \bibitem[Cui et~al.(2021)Cui, Li, and Tomsovic]{cui2021andes}
 H.~Cui, F.~Li, and K.~Tomsovic.
@@ -107,12 +131,26 @@ L.~W. Ehrlich.
   1967.
 \newblock \doi{10.1145/363067.363115}.
 
+\bibitem[Elsner(1973)]{elsner1973}
+L.~Elsner.
+\newblock A remark on simultaneous inclusions of the zeros of a polynomial by
+  {G}ershgorin's theorem.
+\newblock \emph{Numerische Mathematik}, 21\penalty0 (5):\penalty0 425--427,
+  1973.
+\newblock \doi{10.1007/BF01436492}.
+
 \bibitem[Francis(1961)]{francis1961}
 J.~G.~F. Francis.
 \newblock The {QR} transformation: A unitary analogue to the {LR}
   transformation, {P}art 1.
 \newblock \emph{The Computer Journal}, 4\penalty0 (3):\penalty0 265--271, 1961.
 \newblock \doi{10.1093/comjnl/4.3.265}.
+
+\bibitem[Francis(1962)]{francis1962}
+J.~G.~F. Francis.
+\newblock The {QR} transformation, {P}art 2.
+\newblock \emph{The Computer Journal}, 4\penalty0 (4):\penalty0 332--345, 1962.
+\newblock \doi{10.1093/comjnl/4.4.332}.
 
 \bibitem[Ganeshan et~al.(2020)Ganeshan, Elumalai, Achar, and
   Lee]{ganeshan2020gvf}
@@ -128,6 +166,7 @@ G.~H. Golub and C.~F. {Van Loan}.
 \newblock \emph{Matrix Computations}.
 \newblock Johns Hopkins University Press, Baltimore, MD, fourth edition, 2013.
 \newblock ISBN 978-1-4214-0794-4.
+\newblock \doi{10.56021/9781421407944}.
 
 \bibitem[Goodwin et~al.(2025)Goodwin, Moffat, Schoegl, Speth, and
   Weber]{cantera}
@@ -136,10 +175,17 @@ D.~G. Goodwin, H.~K. Moffat, I.~Schoegl, R.~L. Speth, and B.~W. Weber.
   thermodynamics, and transport processes, version 3.2.0, 2025.
 \newblock URL \url{https://www.cantera.org}.
 
+\bibitem[Grabbel et~al.(2026)Grabbel, Srkalovic, and Schleicher]{grabbel2026ea}
+T.~Grabbel, N.~Srkalovic, and D.~Schleicher.
+\newblock The {E}hrlich--{A}berth root finder is not generally convergent,
+  2026.
+\newblock URL \url{https://arxiv.org/abs/2611.02143}.
+
 \bibitem[Guennebaud et~al.(2021)Guennebaud, Jacob, et~al.]{eigen}
 G.~Guennebaud, B.~Jacob, et~al.
 \newblock Eigen, version 3.4.0, 2021.
-\newblock URL \url{https://eigen.tuxfamily.org}.
+\newblock URL \url{https://libeigen.gitlab.io/}.
+\newblock Accessed 2026-12-02.
 
 \bibitem[Gustavsen(2006)]{gustavsen2006relaxed}
 B.~Gustavsen.
@@ -165,6 +211,14 @@ A.~Haidar, A.~Abdelfattah, M.~Zounon, S.~Tomov, and J.~Dongarra.
   29\penalty0 (5):\penalty0 973--984, 2018.
 \newblock \doi{10.1109/TPDS.2017.2783929}.
 
+\bibitem[He and {Thinking Machines Lab}(2025)]{he2025nondeterminism}
+H.~He and {Thinking Machines Lab}.
+\newblock Defeating nondeterminism in {LLM} inference.
+\newblock Thinking Machines Lab: Connectionism, Sept. 2025.
+\newblock URL
+  \url{https://thinkingmachines.ai/blog/defeating-nondeterminism-in-llm-inference/}.
+\newblock Accessed 2026-12-02.
+
 \bibitem[Higham(2002)]{higham2002accuracy}
 N.~J. Higham.
 \newblock \emph{Accuracy and Stability of Numerical Algorithms}.
@@ -172,10 +226,47 @@ N.~J. Higham.
 \newblock ISBN 978-0-89871-521-7.
 \newblock \doi{10.1137/1.9780898718027}.
 
+\bibitem[{IEEE 370 Open Source Authors}(2020)]{vfdata}
+{IEEE 370 Open Source Authors}.
+\newblock {IEEE P370} open-source repository (touchstone test cases), commit
+  2453e7e.
+\newblock IEEE Open Source, 2020.
+\newblock URL \url{https://opensource.ieee.org/elec-char/ieee-370}.
+\newblock BSD-3-Clause. Fetched with the script
+  \texttt{scripts/vf/fetch\_data.py}, together with the {VFIT3} example data of
+  Gustavsen from {SINTEF},
+  \url{https://www.sintef.no/globalassets/project/vectfit/vfit3.zip}. Accessed
+  2026-12-02.
+
+\bibitem[{Innovative Computing Laboratory, University of
+  Tennessee}(2026)]{magmadoc}
+{Innovative Computing Laboratory, University of Tennessee}.
+\newblock {MAGMA} 2.10.0 documentation: magma\_dgeev.
+\newblock MAGMA documentation, 2026.
+\newblock URL
+  \url{https://icl.utk.edu/projectsfiles/magma/doxygen/group__magma__geev.html}.
+\newblock Accessed 2026-12-02.
+
+\bibitem[{Intel Corporation}(2025)]{intel2025cnr}
+{Intel Corporation}.
+\newblock Getting started with conditional numerical reproducibility,
+  {Developer Guide for Intel oneAPI Math Kernel Library for Linux}, 2025.1.
+\newblock Intel documentation, 2025.
+\newblock URL
+  \url{https://www.intel.com/content/www/us/en/docs/onemkl/developer-guide-linux/2025-1/get-started-with-conditional-num-reproducibility.html}.
+\newblock Accessed 2026-10-11.
+
 \bibitem[James et~al.(2014)James, Langou, and Lowery]{james2014balancing}
 R.~James, J.~Langou, and B.~R. Lowery.
 \newblock On matrix balancing and eigenvector computation, 2014.
 \newblock URL \url{https://arxiv.org/abs/1401.5766}.
+
+\bibitem[Kim et~al.(2021)Kim, D{\'\i}az-Ibarra, Safta, and Najm]{tines}
+K.~Kim, O.~H. D{\'\i}az-Ibarra, C.~Safta, and H.~N. Najm.
+\newblock {TINES}: Time integration, newton and eigen solver, 2021.
+\newblock URL \url{https://github.com/sandialabs/tines}.
+\newblock BSD-2-Clause; Kokkos-based batched solvers including a hybrid-GPU
+  nonsymmetric eigensolver. Accessed 2026-10-11.
 
 \bibitem[Kim et~al.(2023)Kim, D{\'\i}az-Ibarra, Najm, Z{\'a}dor, and
   Safta]{kim2023tchem}
@@ -185,13 +276,6 @@ K.~Kim, O.~H. D{\'\i}az-Ibarra, H.~N. Najm, J.~Z{\'a}dor, and C.~Safta.
 \newblock \emph{Computer Physics Communications}, 285:\penalty0 108628, 2023.
 \newblock \doi{10.1016/j.cpc.2022.108628}.
 
-\bibitem[Kim et~al.(2025)Kim, D{\'\i}az-Ibarra, Safta, and Najm]{tines}
-K.~Kim, O.~H. D{\'\i}az-Ibarra, C.~Safta, and H.~N. Najm.
-\newblock {TINES}: Time integration, newton and eigen solver, 2025.
-\newblock URL \url{https://github.com/sandialabs/tines}.
-\newblock BSD-2-Clause; Kokkos-based batched solvers including a hybrid-GPU
-  nonsymmetric eigensolver.
-
 \bibitem[Kukutla et~al.(2025)Kukutla, Achar, and Lee]{tcgvf2025}
 V.~Kukutla, R.~Achar, and W.-K. Lee.
 \newblock {TC-GVF}: Tensor core {GPU}-based vector fitting via accelerated
@@ -200,11 +284,31 @@ V.~Kukutla, R.~Achar, and W.-K. Lee.
   Technology}, 15\penalty0 (1):\penalty0 54--63, 2025.
 \newblock \doi{10.1109/TCPMT.2024.3410298}.
 
-\bibitem[{NVIDIA}(2026)]{cusolver}
+\bibitem[Myllykoski and Mikkelsen(2021)]{myllykoski2020starneig}
+M.~Myllykoski and C.~C.~K. Mikkelsen.
+\newblock Task-based, {GPU}-accelerated and robust library for solving dense
+  nonsymmetric eigenvalue problems.
+\newblock \emph{Concurrency and Computation: Practice and Experience},
+  33\penalty0 (11):\penalty0 e5915, 2021.
+\newblock \doi{10.1002/cpe.5915}.
+
+\bibitem[{NVIDIA}(2026{\natexlab{a}})]{cusolver}
 {NVIDIA}.
 \newblock {cuSOLVER} library, {CUDA} toolkit 13.4.
-\newblock NVIDIA CUDA Toolkit documentation, 2026.
-\newblock URL \url{https://docs.nvidia.com/cuda/cusolver/}.
+\newblock NVIDIA CUDA Toolkit documentation, 2026{\natexlab{a}}.
+\newblock URL
+  \url{https://docs.nvidia.com/cuda/archive/13.4.1/cusolver/index.html}.
+\newblock Accessed 2026-12-02. The routine list of the current 13.5
+  documentation was also checked.
+
+\bibitem[{NVIDIA}(2026{\natexlab{b}})]{nvidia_cublas_repro}
+{NVIDIA}.
+\newblock {cuBLAS} library, {CUDA} toolkit 13.4, section 2.1.4: Results
+  reproducibility.
+\newblock NVIDIA CUDA Toolkit documentation, 2026{\natexlab{b}}.
+\newblock URL
+  \url{https://docs.nvidia.com/cuda/archive/13.4.1/cublas/index.html#results-reproducibility}.
+\newblock Accessed 2026-12-02.
 
 \bibitem[Parlett and Reinsch(1969)]{parlett1969balancing}
 B.~N. Parlett and C.~Reinsch.
@@ -213,22 +317,47 @@ B.~N. Parlett and C.~Reinsch.
   1969.
 \newblock \doi{10.1007/BF02165404}.
 
-\bibitem[Smith et~al.(1999)Smith, Golden, Frenklach, Moriarty, Eiteneer,
-  Goldenberg, Bowman, Hanson, Song, William C.~Gardiner, Lissianski, and
-  Qin]{gri30}
+\bibitem[{PyTorch Contributors}(2026)]{pytorch_determinism}
+{PyTorch Contributors}.
+\newblock Reproducibility ({PyTorch} 2.14 documentation).
+\newblock PyTorch documentation, 2026.
+\newblock URL \url{https://docs.pytorch.org/docs/2.14/notes/randomness.html}.
+\newblock Accessed 2026-12-02.
+
+\bibitem[Rajamanickam et~al.(2021)Rajamanickam, Acer, Berger-Vergiat, Dang,
+  Ellingwood, Harvey, Kelley, Trott, Wilke, and Yamazaki]{kokkoskernels}
+S.~Rajamanickam, S.~Acer, L.~Berger-Vergiat, V.~Dang, N.~Ellingwood, E.~Harvey,
+  B.~Kelley, C.~R. Trott, J.~Wilke, and I.~Yamazaki.
+\newblock Kokkos {K}ernels: Performance portable sparse/dense linear algebra
+  and graph kernels, 2021.
+\newblock URL \url{https://arxiv.org/abs/2103.11991}.
+\newblock Source code at https://github.com/kokkos/kokkos-kernels, versions
+  5.2.2 and 5.3.0 read on 2026-12-02.
+
+\bibitem[Smith(1970)]{smith1970}
+B.~T. Smith.
+\newblock Error bounds for zeros of a polynomial based upon {G}erschgorin's
+  theorems.
+\newblock \emph{Journal of the ACM}, 17\penalty0 (4):\penalty0 661--674, 1970.
+\newblock \doi{10.1145/321607.321615}.
+
+\bibitem[Smith et~al.(n.d.)Smith, Golden, Frenklach, Moriarty, Eiteneer,
+  Goldenberg, Bowman, Hanson, Song, Gardiner, Lissianski, and Qin]{gri30}
 G.~P. Smith, D.~M. Golden, M.~Frenklach, N.~W. Moriarty, B.~Eiteneer,
-  M.~Goldenberg, C.~T. Bowman, R.~K. Hanson, S.~Song, J.~William C.~Gardiner,
+  M.~Goldenberg, C.~T. Bowman, R.~K. Hanson, S.~Song, W.~C. Gardiner, Jr.,
   V.~V. Lissianski, and Z.~Qin.
 \newblock {GRI-Mech} 3.0.
-\newblock Gas Research Institute reaction mechanism, 1999.
+\newblock Gas Research Institute reaction mechanism, n.d.
 \newblock URL
   \url{http://combustion.berkeley.edu/gri-mech/version30/text30.html}.
+\newblock The cited page carries no date. Accessed 2026-12-02.
 
 \bibitem[{The mpmath development team}(2023)]{mpmath}
 {The mpmath development team}.
 \newblock mpmath: a {P}ython library for arbitrary-precision floating-point
   arithmetic, version 1.3.0, 2023.
 \newblock URL \url{https://mpmath.org}.
+\newblock Accessed 2026-10-11.
 
 \bibitem[Tokura et~al.(2017)Tokura, Honda, Ito, Nakano, Nishino, Hirota, and
   Saeki]{tokura2017bulk}
@@ -264,6 +393,7 @@ C.~S. Yoo, T.~Lu, and J.~H. Chen.
 \bibitem[Zhang et~al.(2026)Zhang, Wang, Zhang, et~al.]{openblas}
 X.~Zhang, Q.~Wang, Y.~Zhang, et~al.
 \newblock {OpenBLAS}: An optimized {BLAS} library, version 0.3.34, 2026.
-\newblock URL \url{https://www.openblas.net}.
+\newblock URL \url{http://www.openmathlib.org/OpenBLAS}.
+\newblock Accessed 2026-12-02.
 
 \end{thebibliography}

@@ -144,10 +144,9 @@
   title   = {{TINES}: Time Integration, Newton and Eigen Solver},
   publisher = {Sandia National Laboratories},
   organization = {Sandia National Laboratories},
-  year    = {2025},
+  year    = {2021},
   url     = {https://github.com/sandialabs/tines},
-  note    = {BSD-2-Clause; Kokkos-based batched solvers including a hybrid-GPU nonsymmetric eigensolver},
-  lastaccessed = {2026-10-11}
+  note    = {BSD-2-Clause; Kokkos-based batched solvers including a hybrid-GPU nonsymmetric eigensolver. Accessed 2026-10-11}
 }
 
 @article{kim2023tchem,
@@ -165,8 +164,8 @@
   title        = {{cuSOLVER} Library, {CUDA} Toolkit 13.4},
   howpublished = {NVIDIA CUDA Toolkit documentation},
   year         = {2026},
-  url          = {https://docs.nvidia.com/cuda/cusolver/},
-  lastaccessed = {2026-10-11}
+  url          = {https://docs.nvidia.com/cuda/archive/13.4.1/cusolver/index.html},
+  note         = {Accessed 2026-12-02. The routine list of the current 13.5 documentation was also checked}
 }
 
 @misc{eigen,
@@ -174,8 +173,8 @@
   title   = {Eigen, version 3.4.0},
   year    = {2021},
   version = {3.4.0},
-  url     = {https://eigen.tuxfamily.org},
-  lastaccessed = {2026-10-11}
+  url     = {https://libeigen.gitlab.io/},
+  note    = {Accessed 2026-12-02}
 }
 
 @misc{openblas,
@@ -183,8 +182,8 @@
   title   = {{OpenBLAS}: An optimized {BLAS} library, version 0.3.34},
   year    = {2026},
   version = {0.3.34},
-  url     = {https://www.openblas.net},
-  lastaccessed = {2026-10-11}
+  url     = {http://www.openmathlib.org/OpenBLAS},
+  note    = {Accessed 2026-12-02}
 }
 
 @misc{mpmath,
@@ -193,7 +192,7 @@
   year    = {2023},
   version = {1.3.0},
   url     = {https://mpmath.org},
-  lastaccessed = {2026-10-11}
+  note    = {Accessed 2026-10-11}
 }
 
 @article{cui2021andes,
@@ -208,12 +207,12 @@
 }
 
 @misc{gri30,
-  author       = {Gregory P. Smith and David M. Golden and Michael Frenklach and Nigel W. Moriarty and Boris Eiteneer and Mikhail Goldenberg and C. Thomas Bowman and Ronald K. Hanson and Soonho Song and William C. Gardiner, Jr. and Vitali V. Lissianski and Zhiwei Qin},
+  author       = {Gregory P. Smith and David M. Golden and Michael Frenklach and Nigel W. Moriarty and Boris Eiteneer and Mikhail Goldenberg and C. Thomas Bowman and Ronald K. Hanson and Soonho Song and Gardiner, Jr., William C. and Vitali V. Lissianski and Zhiwei Qin},
   title        = {{GRI-Mech} 3.0},
-  year         = {1999},
+  year         = {n.d.},
   howpublished = {Gas Research Institute reaction mechanism},
   url          = {http://combustion.berkeley.edu/gri-mech/version30/text30.html},
-  lastaccessed = {2026-10-11}
+  note         = {The cited page carries no date. Accessed 2026-12-02}
 }
 
 @misc{cantera,
@@ -232,7 +231,8 @@
   publisher = {Johns Hopkins University Press},
   address   = {Baltimore, MD},
   year      = {2013},
-  isbn      = {978-1-4214-0794-4}
+  isbn      = {978-1-4214-0794-4},
+  doi       = {10.56021/9781421407944}
 }
 
 @book{higham2002accuracy,
@@ -350,7 +350,8 @@
   volume    = {21},
   number    = {2},
   pages     = {161--165},
-  year      = {1973}
+  year      = {1973},
+  doi       = {10.1007/BF01436301}
 }
 
 @article{tomov2010hybrid,
@@ -362,4 +363,155 @@
   pages   = {645--654},
   year    = {2010},
   doi     = {10.1016/j.parco.2010.06.001}
+}
+
+@article{francis1962,
+  author  = {John G. F. Francis},
+  title   = {The {QR} transformation, {P}art 2},
+  journal = {The Computer Journal},
+  volume  = {4},
+  number  = {4},
+  pages   = {332--345},
+  year    = {1962},
+  doi     = {10.1093/comjnl/4.4.332}
+}
+
+@article{smith1970,
+  author  = {Brian T. Smith},
+  title   = {Error bounds for zeros of a polynomial based upon {G}erschgorin's theorems},
+  journal = {Journal of the ACM},
+  volume  = {17},
+  number  = {4},
+  pages   = {661--674},
+  year    = {1970},
+  doi     = {10.1145/321607.321615}
+}
+
+@article{elsner1973,
+  author  = {Ludwig Elsner},
+  title   = {A remark on simultaneous inclusions of the zeros of a polynomial by {G}ershgorin's theorem},
+  journal = {Numerische Mathematik},
+  volume  = {21},
+  number  = {5},
+  pages   = {425--427},
+  year    = {1973},
+  doi     = {10.1007/BF01436492}
+}
+
+@misc{grabbel2026ea,
+  author        = {Torben Grabbel and Nedim Srkalovic and Dierk Schleicher},
+  title         = {The {E}hrlich--{A}berth root finder is not generally convergent},
+  year          = {2026},
+  eprint        = {2611.02143},
+  archivePrefix = {arXiv},
+  doi           = {10.48550/arXiv.2611.02143},
+  url           = {https://arxiv.org/abs/2611.02143}
+}
+
+@misc{kokkoskernels,
+  author        = {Sivasankaran Rajamanickam and Seher Acer and Luc Berger-Vergiat and Vinh Dang and Nathan Ellingwood and Evan Harvey and Brian Kelley and Christian R. Trott and Jeremiah Wilke and Ichitaro Yamazaki},
+  title         = {Kokkos {K}ernels: Performance portable sparse/dense linear algebra and graph kernels},
+  year          = {2021},
+  eprint        = {2103.11991},
+  archivePrefix = {arXiv},
+  doi           = {10.48550/arXiv.2103.11991},
+  url           = {https://arxiv.org/abs/2103.11991},
+  note          = {Source code at https://github.com/kokkos/kokkos-kernels, versions 5.2.2 and 5.3.0 read on 2026-12-02}
+}
+
+@misc{rocsolver,
+  author       = {{Advanced Micro Devices, Inc.}},
+  title        = {{rocSOLVER} 3.38.0 documentation: {LAPACK} functions},
+  howpublished = {ROCm documentation},
+  year         = {2026},
+  url          = {https://rocm.docs.amd.com/projects/rocSOLVER/en/latest/reference/lapack.html},
+  note         = {Accessed 2026-12-02}
+}
+
+@misc{magmadoc,
+  author       = {{Innovative Computing Laboratory, University of Tennessee}},
+  title        = {{MAGMA} 2.10.0 documentation: magma\_dgeev},
+  howpublished = {MAGMA documentation},
+  year         = {2026},
+  url          = {https://icl.utk.edu/projectsfiles/magma/doxygen/group__magma__geev.html},
+  note         = {Accessed 2026-12-02}
+}
+
+@misc{vfdata,
+  author       = {{IEEE 370 Open Source Authors}},
+  title        = {{IEEE P370} open-source repository (Touchstone test cases), commit 2453e7e},
+  howpublished = {IEEE Open Source},
+  year         = {2020},
+  url          = {https://opensource.ieee.org/elec-char/ieee-370},
+  note         = {BSD-3-Clause. Fetched with the script \texttt{scripts/vf/fetch\_data.py}, together with the {VFIT3} example data of Gustavsen from {SINTEF}, \url{https://www.sintef.no/globalassets/project/vectfit/vfit3.zip}. Accessed 2026-12-02}
+}
+
+@article{ahrens2020reprobl,
+  author  = {Willow Ahrens and James Demmel and Hong Diep Nguyen},
+  title   = {Algorithms for efficient reproducible floating point summation},
+  journal = {ACM Transactions on Mathematical Software},
+  volume  = {46},
+  number  = {3},
+  pages   = {1--49},
+  year    = {2020},
+  doi     = {10.1145/3389360}
+}
+
+@article{collange2015reproducibility,
+  author  = {Caroline Collange and David Defour and Stef Graillat and Roman Iakymchuk},
+  title   = {Numerical reproducibility for the parallel reduction on multi- and many-core architectures},
+  journal = {Parallel Computing},
+  volume  = {49},
+  pages   = {83--97},
+  year    = {2015},
+  doi     = {10.1016/j.parco.2015.09.001}
+}
+
+@misc{intel2025cnr,
+  author       = {{Intel Corporation}},
+  title        = {Getting Started with Conditional Numerical Reproducibility, {Developer Guide for Intel oneAPI Math Kernel Library for Linux}, 2025.1},
+  howpublished = {Intel documentation},
+  year         = {2025},
+  url          = {https://www.intel.com/content/www/us/en/docs/onemkl/developer-guide-linux/2025-1/get-started-with-conditional-num-reproducibility.html},
+  note         = {Accessed 2026-10-11}
+}
+
+@misc{nvidia_cublas_repro,
+  author       = {{NVIDIA}},
+  title        = {{cuBLAS} Library, {CUDA} Toolkit 13.4, Section 2.1.4: Results Reproducibility},
+  howpublished = {NVIDIA CUDA Toolkit documentation},
+  year         = {2026},
+  url          = {https://docs.nvidia.com/cuda/archive/13.4.1/cublas/index.html#results-reproducibility},
+  note         = {Accessed 2026-12-02}
+}
+
+@misc{pytorch_determinism,
+  author       = {{PyTorch Contributors}},
+  title        = {Reproducibility ({PyTorch} 2.14 documentation)},
+  howpublished = {PyTorch documentation},
+  year         = {2026},
+  url          = {https://docs.pytorch.org/docs/2.14/notes/randomness.html},
+  note         = {Accessed 2026-12-02}
+}
+
+@misc{he2025nondeterminism,
+  author       = {Horace He and {Thinking Machines Lab}},
+  title        = {Defeating Nondeterminism in {LLM} Inference},
+  howpublished = {Thinking Machines Lab: Connectionism},
+  year         = {2025},
+  month        = sep,
+  doi          = {10.64434/tml.20250910},
+  url          = {https://thinkingmachines.ai/blog/defeating-nondeterminism-in-llm-inference/},
+  note         = {Accessed 2026-12-02}
+}
+
+@article{myllykoski2020starneig,
+  author  = {Mirko Myllykoski and Carl Christian Kjelgaard Mikkelsen},
+  title   = {Task-based, {GPU}-accelerated and robust library for solving dense nonsymmetric eigenvalue problems},
+  journal = {Concurrency and Computation: Practice and Experience},
+  volume  = {33},
+  number  = {11},
+  pages   = {e5915},
+  year    = {2021},
+  doi     = {10.1002/cpe.5915}
 }

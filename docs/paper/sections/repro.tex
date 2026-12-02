@@ -1,0 +1,24 @@
+\section{Reproducibility and availability}\label{sec:repro}
+
+The software is available under the BSD 3-Clause license at
+\url{https://github.com/vkukutla/batched-dgeev-cuda}. This paper describes version 1.1.0. The
+repository is archived at Zenodo under the concept DOI
+\href{https://doi.org/10.5281/zenodo.24731234}{10.5281/zenodo.24731234}, which resolves to the latest
+version; the code described here is the release tagged 1.1.0. An earlier report on the same library, version 1.0.1, is in the same archive. This paper
+replaces it.
+
+For each measured number in this paper the repository has the raw log or CSV file, except the
+platform effect on regenerated inputs described below, which is documented in
+\rt{docs/reproducing.md}. The file \rt{results/MANIFEST.md} maps the tables and figures to scripts and logs. A few quantities that are not
+measurements, such as the peak FP64 rates, are constants in the figure scripts and are marked as such
+in the text. There are three ways to reproduce. The first needs no GPU: it checks bit identity against
+the Fortran, recomputes the error measures and replays the stored GPU outputs of the structured path
+against the 50-digit zeros. The second runs any item on an NVIDIA GPU, and the third repeats the cloud
+measurements on an A100.
+
+Correctness results replicate bitwise, with one exception. Some test inputs are generated with the C
+library's \rt{log}, \rt{exp}, \rt{sin} and \rt{cos}, which differ in the last bit between Windows and
+glibc. On Linux, 13 of the 47 regenerated input files differ from the ones the GPU read, so the GPU-free
+check compares digests only for the 34 inputs that are bit-identical and compares the bitwise columns
+only for the others. For timings we expect agreement within 10\% for GPU kernel times on the same GPU
+model and within 25\% for CPU times.

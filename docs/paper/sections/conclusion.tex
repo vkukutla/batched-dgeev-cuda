@@ -1,0 +1,24 @@
+\section{Conclusion}\label{sec:conclusion}
+
+We have written a batched CUDA solver for the eigenvalues of small real nonsymmetric matrices. Its
+dense path is a port of the eigenvalue path of \rt{DGEEV} that agrees bit for bit with the Fortran
+routines \rt{DGEBAL}, \rt{DGEHD2} and \rt{DLAHQR} on the compilers and flags we tested, and with
+\rt{DGEEV} itself for orders up to 75. The two changes that parallelize the kernel, the scaling loop
+of \rt{DGEBAL} and the fast path of \rt{DLARFG}, leave every result unchanged on our tests. For diagonal-plus-rank-one
+matrices, a second path returns an inclusion radius per eigenvalue evaluated in directed rounding, and
+the dense kernel handles every matrix that the test rejects. The guarantee of that path is the radius,
+not agreement in bits.
+
+Above order 75, \rt{DGEEV} uses multishift QR with aggressive early deflation, and the GPU kernel does
+not. A CPU port of that path agrees with \rt{DGEEV} bit for bit up to order 458, so the library can
+be checked against the reference at those orders, and it gives no speed advantage. The bitwise claim for the
+dense path is therefore a claim about one algorithm and one reference build, not about GPU
+eigensolvers in general.
+
+The limits are those of Section~\ref{sec:limits}. The library computes eigenvalues only, in double
+precision, for standard problems. Small batches are slow. Only two machines were measured. The certificate
+rests on stated hypotheses and a proof written by hand, and its radii are conservative. A compiler that
+contracts multiply-add operations changes the bits.
+
+The next steps are a batched kernel for the multishift path, eigenvectors, and measurements on more
+GPUs. The logs behind every measured number are in the repository (Section~\ref{sec:repro}).

@@ -1,0 +1,56 @@
+\section{Related work}\label{sec:related}
+
+\paragraph{Libraries.}
+We checked the library statements below against their documentation or source on 2 December 2026.
+cuSOLVER 13.5 documents one nonsymmetric eigensolver, \rt{cusolverDnXgeev}, for a single matrix; its
+batched eigensolvers (\rt{syevjBatched}, \rt{XsyevBatched} and \rt{heevjBatched}) are symmetric or
+Hermitian, and the routine list of the archived 13.4 documentation is the same \cite{cusolver}.
+MAGMA 2.10.0 documents \rt{magma\_dgeev} for one $N \times N$ matrix \cite{magmadoc}; in its source the
+Hessenberg reduction can use MAGMA's hybrid routines \cite{tomov2010hybrid} and the QR iteration is
+always a call to host \rt{dhseqr}. The documentation of rocSOLVER 3.38.0 lists Hessenberg reduction, including batched
+forms, but no \rt{geev}, \rt{hseqr}, \rt{gebal} or eigenvector routine for general matrices
+\cite{rocsolver}. Kokkos Kernels \cite{kokkoskernels} has a batched \rt{Eigendecomposition} for
+nonsymmetric matrices. In versions 5.2.2 and 5.3.0 the serial form calls \rt{LAPACKE\_dgeev} on the
+host when built with LAPACKE or MKL, and on the device it ends in a static assertion that the case is not implemented; the team form
+is a static assertion on every backend. Sandia's Tines \cite{tines}, written for chemical Jacobians
+\cite{kim2023tchem}, is a batched Francis QR iteration, and its documentation
+describes the GPU version as a hybrid one with the QR iteration on the CPU. These statements are
+dated: NVIDIA and AMD are both extending their solver libraries, and a batched nonsymmetric routine in
+a later release would change them.
+
+\paragraph{Published GPU solvers.}
+Tokura et al.\ \cite{tokura2017bulk} computed the eigenvalues of many real nonsymmetric matrices of
+order up to 30 on a GPU. We found no public code for that work, and we could not compare against it.
+For one large matrix, StarNEig runs a task-based multishift QR algorithm with partial GPU support
+\cite{myllykoski2020starneig}. Our kernel covers orders from a few to several hundred, keeps
+the balancing step of \rt{DGEBAL}, and is bit-identical to a CPU reference. Of the libraries above,
+only Tines and Kokkos Kernels offer a batched nonsymmetric interface, the latter on the host only,
+and neither claims agreement with LAPACK in bits, and Section~\ref{sec:perf} compares our kernel with Tines.
+
+\paragraph{Reproducibility.}
+Reproducible summation fixes the result of a sum independently of the order of accumulation
+\cite{demmel2015reproducible,collange2015reproducibility,ahrens2020reprobl}. Intel's Conditional
+Numerical Reproducibility fixes the code path of oneMKL for a given instruction-set level
+\cite{intel2025cnr}. cuBLAS returns the same bits from run to run on GPUs of the same architecture and
+number of multiprocessors, but not across toolkit versions or with several active streams
+\cite{nvidia_cublas_repro}; PyTorch states that results may differ between CPU and GPU even with
+identical seeds \cite{pytorch_determinism}; and batch-invariant kernels make the result of language
+model inference independent of the batch \cite{he2025nondeterminism}. Each of these fixes an order of
+operations chosen for the device. We keep the operation sequence of the reference and parallelize only
+where doing so cannot change it, so that the CPU, the GPU and LAPACK agree. We found no earlier
+report of agreement in bits between a GPU dense eigensolver and reference LAPACK; this is the result of
+a literature search in December 2026, not a proof that none exists.
+
+\paragraph{Ehrlich--Aberth and the certificate.}
+The Ehrlich--Aberth iteration \cite{ehrlich1967,aberth1973} is the engine of MPSolve, whose secular
+solver (\rt{secsolve}) of Bini and Robol \cite{bini2014secular} works in multiprecision arithmetic on
+the CPU and uses the structured-matrix form of the problem to decide when to stop. Our path differs in
+setting and in the guarantee. It runs in fixed double precision, on a batch of GPU matrices with
+possibly complex-conjugate spectra, and it makes no claim about the iteration. After the iteration it
+tests an inclusion criterion for each matrix in directed rounding, and it falls back to the dense
+kernel on a failure. We have not compared the stopping rule of \rt{secsolve} with this criterion. The
+fallback is needed because the iteration is not globally convergent: Grabbel, Srkalovic and Schleicher
+\cite{grabbel2026ea} construct polynomials of degree 7 and higher for which an open set of starting
+vectors converges to an attracting cycle instead of the zeros. The certificate catches a wrong answer
+from such a run, and the dense kernel supplies the right one. The inclusion test is the Gershgorin
+argument for the zeros of a polynomial \cite{smith1970,braess1973simultaneous,elsner1973,carstensen1991}.

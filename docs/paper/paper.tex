@@ -10,7 +10,11 @@
 \usepackage{xcolor}
 \usepackage[skip=6pt]{caption}
 \usepackage[numbers,sort&compress]{natbib}
-\usepackage[colorlinks=true,allcolors=blue!50!black]{hyperref}
+\usepackage[colorlinks=true,allcolors=blue!50!black,
+  pdftitle={Bit-reproducible batched eigenvalues of small nonsymmetric matrices on GPUs, with a certified Ehrlich-Aberth solver for diagonal-plus-rank-one matrices},
+  pdfauthor={Vinay Kukutla},
+  pdfsubject={Batched GPU eigenvalue solver for small real nonsymmetric matrices; version 1.1.0},
+  pdfkeywords={batched eigenvalue solver, GPU, nonsymmetric eigenvalue problem, bitwise reproducibility, Ehrlich-Aberth, LAPACK}]{hyperref}
 
 \newtheorem{theorem}{Theorem}
 \newtheorem{proposition}{Proposition}
@@ -21,8 +25,10 @@
 \title{Bit-reproducible batched eigenvalues of small nonsymmetric matrices on GPUs,
 with a certified Ehrlich--Aberth solver for diagonal-plus-rank-one matrices}
 \author{Vinay Kukutla\thanks{Independent researcher. ORCID
-\href{https://orcid.org/0009-0005-7947-0025}{0009-0005-7947-0025}.}}
-\date{Technical report accompanying \rt{batched-dgeev-cuda} version 1.0.1\\December 2026}
+\href{https://orcid.org/0009-0005-7947-0025}{0009-0005-7947-0025}. Corresponding and accountable
+author. The manuscript and the code were drafted by Anthropic's Claude under the author's direction;
+see the section on provenance and use of AI tools.}}
+\date{Version 1.1.0, December 2026\\Preprint, not peer reviewed}
 
 \begin{document}
 \maketitle
@@ -30,451 +36,61 @@ with a certified Ehrlich--Aberth solver for diagonal-plus-rank-one matrices}
 \begin{abstract}
 \noindent
 Pole relocation in vector fitting, Monte Carlo small-signal studies of power systems and chemical
-explosive-mode analysis all solve one small nonsymmetric eigenvalue problem per item, thousands of
-times. GPU libraries have batched solvers for most dense factorizations, but for this problem cuSOLVER
-and MAGMA still take one matrix per call. \rt{batched-dgeev-cuda} is an open-source C++17 and CUDA
-library that computes the eigenvalues, without eigenvectors, of a batch of small real matrices. The
-dense path is a port of the eigenvalue path of LAPACK~3.12 \rt{DGEEV} with one CUDA thread block per
-matrix. Built without floating-point contraction, it returns the bits of the CPU port on every
-compiler we tested and the bits of the Fortran routines it translates. Two changes to the serial
-algorithm speed the kernel up and leave every result unchanged: the scaling loop of \rt{DGEBAL} is
-run in parallel, and the Householder reflector takes a fast path chosen from IEEE bit patterns. For
+explosive-mode analysis each solve one small nonsymmetric eigenvalue problem per item, thousands of
+times, yet cuSOLVER and MAGMA take one matrix per call for this problem. We present
+\rt{batched-dgeev-cuda}, an open-source C++17 and CUDA library that computes the eigenvalues, without
+eigenvectors, of a batch of small real matrices. The dense path is a port of \rt{DGEBAL},
+\rt{DGEHD2} and \rt{DLAHQR}, which are the eigenvalue path of LAPACK~3.12.1 \rt{DGEEV} for $n \le 75$,
+with one CUDA thread block per matrix. Built without floating-point contraction, it returns the bits
+of the CPU port on every compiler we tested and the bits of those Fortran routines. Above order 75 the
+GPU agrees with \rt{DGEEV} to the backward error, and a CPU-only option restores bitwise agreement up
+to order 458. The reference is LAPACK and BLAS built without contraction; OpenBLAS does not reproduce
+these bits. Two changes to the serial algorithm speed the kernel up and leave every result
+unchanged on our tests: a parallel scaling loop and a fast path for the Householder reflector. For
 diagonal-plus-rank-one matrices, which include the pole-relocation matrices of relaxed vector fitting,
 a second path runs an Ehrlich--Aberth iteration on the secular equation and attaches to each matrix an
-inclusion certificate evaluated in directed rounding; a matrix that cannot be certified goes to the
-dense kernel. On an NVIDIA A100 the dense kernel needs 25.4\us{} per matrix of order~80 in a batch of
-14{,}400, 6.6 times less than Intel MKL on the 12 virtual CPUs of the same cloud host; on a desktop
-with an RTX 4070 SUPER it is about level with our own CPU port on 20 threads. The structured path is
-8.9 to 51 times faster than the dense kernel at order~80. The code, the tests and the raw log behind
-each number are in the repository. This report has not been peer reviewed.
+inclusion certificate, evaluated in directed rounding, for the zeros of the stored pole, residue and
+constant data; a matrix that cannot be certified goes to the dense kernel. This path guarantees a
+radius and is not claimed to be bitwise reproducible. On an NVIDIA A100 the dense kernel needs
+25.4\us{} per matrix of order~80 in a batch of 14{,}400, 6.6 times less than Intel MKL on the 12
+virtual CPUs (6 cores) of a VM of the same type, or 5.6 times with the transfers from pinned host
+memory included. On a desktop with an RTX 4070 SUPER it is about level with our CPU port on 20
+threads. On the A100 the structured path, with its certificate and the dense fallback, is 8.9 to 51
+times faster than the dense kernel at order~80 over 30 timing configurations, both measured with fused
+multiply-add enabled. Code, tests and raw logs are archived at Zenodo,
+doi:10.5281/zenodo.24731234.
 \end{abstract}
 
-\section{Introduction}
+\input{sections/intro}
 
-We want all eigenvalues of each of $B$ independent real $n \times n$ matrices, where $n$ runs from a
-few tens to a few hundred and $B$ is in the thousands. Vector fitting
-\cite{gustavsen1999vf,gustavsen2006relaxed} is the case that prompted this work: each iteration
-relocates the poles of every fitted response by solving such a problem. GPU implementations of vector
-fitting exist \cite{ganeshan2020gvf,tcgvf2025}; this report is about the eigenvalue step alone. State
-matrices of power-system models \cite{cui2021andes} and the chemical Jacobians of explosive-mode
-analysis \cite{yoo2020cema} give batches of the same shape, and we use both as test families.
+\input{sections/related}
 
-Batched BLAS and batched LU and Cholesky factorizations are established on GPUs
-\cite{dongarra2017batchedblas,haidar2018batched}, and cuSOLVER has a batched symmetric eigensolver.
-The nonsymmetric eigenvalue problem is not covered in the same way. In October 2026, cuSOLVER's
-\rt{Xgeev} \cite{cusolver} took one matrix per call, as did MAGMA's hybrid \rt{dgeev}, whose QR
-iteration runs on the CPU \cite{tomov2010hybrid}. rocSOLVER had no nonsymmetric eigensolver. Kokkos
-Kernels had a batched interface that called LAPACKE on the host and stopped at a compile-time
-assertion on the device. Tokura et al.\ \cite{tokura2017bulk} reported a batched GPU solver for orders
-up to 30, without public code. The closest existing software is Sandia's Tines
-\cite{tines,kim2023tchem}, a batched Francis QR iteration written for chemistry Jacobians; it computes
-a Schur form with accumulated transformations and does not balance.
+\input{sections/dense}
 
-We also wanted the GPU to give the LAPACK answer exactly. If a batch is split between a CPU and a GPU,
-the eigenvalues of a matrix should not depend on which device solved it, and a GPU result should be
-checkable against LAPACK by comparing bits. Reproducible summation is a studied problem
-\cite{demmel2015reproducible}; the QR iteration adds data-dependent branches, so that a difference of
-one bit in a deflation test sends the rest of the computation down another path.
+\input{sections/ea}
 
-The library provides the following.
-\begin{enumerate}
-\item A batched CUDA kernel for the eigenvalue path of \rt{DGEEV}: scaling, balancing, Hessenberg
-reduction and Francis double-shift QR \cite{francis1961,lapackug}. Built without fused multiply-add
-contraction, it agrees bit for bit with a header-only C++ port on the CPU and with the Fortran
-routines \rt{DGEBAL}, \rt{DGEHD2} and \rt{DLAHQR} (Section~\ref{sec:dense}).
-\item A parallel form of the scaling loop of \rt{DGEBAL} and a fast path for \rt{DLARFG}, each with
-an argument that it reproduces the Fortran result (Propositions~\ref{prop:bal}
-and~\ref{prop:larfg}).
-\item A batched Ehrlich--Aberth solver for diagonal-plus-rank-one (DPR1) matrices that returns an
-inclusion certificate per matrix and hands uncertified matrices to the dense kernel
-(Section~\ref{sec:ea}).
-\item A CPU option that reproduces reference \rt{DGEEV} bit for bit up to order 458, covering the
-orders above 75 where \rt{DGEEV} switches to multishift QR (Section~\ref{sec:multishift}).
-\item Measurements on two platforms, with the raw logs, and a way to check the correctness results
-without a GPU (Sections~\ref{sec:correct} to~\ref{sec:repro}).
-\end{enumerate}
+\input{sections/correctness}
 
-\section{The dense kernel}\label{sec:dense}
+\input{sections/performance}
 
-\paragraph{One thread block per matrix.}
-A small matrix offers little parallelism. The Francis bulge chase is a chain of thousands of dependent
-steps, each an order-3 reflector followed by an update of a few rows and columns
-\cite{watkins2007,golub2013}. The parallelism is across matrices: each matrix gets one CUDA thread
-block of 32 to 192 threads, which runs \rt{DLASCL}, \rt{DGEBAL}, \rt{DGEHD2}, \rt{DLAHQR} and the
-final unscaling without returning to the host. Within a block, the threads share work only in loops
-whose iterations LAPACK already treats as independent.
+\input{sections/multishift}
 
-\paragraph{Which loops are split.}
-A loop is divided among threads only over an index whose iterations are independent, and every sum is
-accumulated by a single thread in the order of the Fortran. Take the left Householder update
-$C \leftarrow (I - \tau v v^{\mathsf T}) C$. The threads take different columns $j$, and each forms
-$w_j = v^{\mathsf T} C(:,j)$ serially; summing a column by a tree across threads would round
-differently. With this restriction, parallel execution decides which thread performs an operation and
-leaves the operands and their order alone. The eigenvalues are then independent of the batch size, of
-the number of threads in a block and of the device, and with \rt{--fmad=false} they are those of the
-CPU port.
+\input{sections/limitations}
 
-\paragraph{Parallel balancing.}
-The scaling phase of \rt{DGEBAL} \cite{parlett1969balancing,james2014balancing} visits the indices one
-after another, and the decision at an index depends on the scalings made before it. For a matrix of
-order 80 that is about 250 dependent norm computations. Most of them change nothing: the matrix is
-only modified when an index scales. The kernel therefore evaluates the decision for a window of 32
-indices on the current matrix, applies the scaling of the smallest index that wants one, and starts
-the next window after that index. About 60 such rounds do the work of the 250 serial steps.
+\input{sections/conclusion}
 
-\begin{proposition}\label{prop:bal}
-Let $M$ be the matrix after the permutation phase of \rt{DGEBAL}. Suppose the norms and the scaling
-decision are evaluated with the floating-point operations of the Fortran in the same order, and no
-entry is a NaN. Then the windowed procedure performs the same sequence of scalings as the serial
-routine and returns the same $M$, \rt{SCALE}, \rt{ILO} and \rt{IHI}, bit for bit.
-\end{proposition}
-\begin{proof}[Proof sketch]
-Induction on the number of scalings in a sweep. As long as the serial loop does not scale, the state
-$(M, \rt{SCALE})$ is unchanged, so its decisions at successive indices are all decisions on the
-current state. The kernel computes the same decisions in parallel from that state; writes are
-separated from the evaluation by barriers. The smallest index $s$ that decides to scale is therefore
-the first index at which the serial loop scales, and both perform the same three assignments on the
-same operands: row $s$ is multiplied by $1/f$, column $s$ by $f$, and \rt{SCALE}$(s)$ is updated,
-with $f$ a power of two. Both continue at $s+1$ on the new state, and a window with no scaling
-decision is passed over by both. A sweep ends at \rt{IHI} in both, and is repeated in both exactly
-when a scaling occurred. One detail differs in form only: the Fortran's \rt{IDAMAX} is replaced by an
-integer maximum over IEEE bit patterns, which orders non-negative doubles as their values do and
-returns the same element.
-\end{proof}
+\input{sections/repro}
 
-\paragraph{The reflector.}
-The order-3 reflector of the bulge chase comes from \rt{DLARFG}, which has branches for overflow,
-underflow and rescaling that almost no input reaches. The kernel checks the exponent bits of the
-input to see whether those branches are reachable.
+\input{sections/provenance}
 
-\begin{proposition}\label{prop:larfg}
-Let $\alpha$ be finite and let $x_1,\dots,x_m$, $m \in \{1,2\}$, satisfy
-$2^{-511} \le |x_j| \le 2^{486}$. Then in \rt{DLARFG} of LAPACK~3.12 the routine \rt{DNRM2} uses only
-its middle accumulator and returns $\sqrt{x_1^2 + x_2^2} > 0$ without overflow or underflow,
-\rt{DLAPY2} takes its generic branch, the computed $\beta$ satisfies $|\beta| > \rt{SAFMIN}$, and the
-rescaling loop is not entered. The fast path performs the remaining operations in the same order; for
-any other input the kernel calls the unmodified port.
-\end{proposition}
-\noindent
-The bounds $2^{-511}$ and $2^{486}$ are the thresholds of Blue's algorithm in the current \rt{DNRM2}
-\cite{anderson2017nrm2}. Each square lies in $[2^{-1022}, 2^{972}]$, the norm is at least $2^{-511}$,
-and \rt{SAFMIN} is $2^{-969}$.
+\section*{Funding and competing interests}
+The author received no funding for this work and has no competing interests.
 
-\paragraph{Shared or global memory.}
-The kernel body is the same whether the matrix sits in shared memory or in global memory owned by
-the block. Which is faster depends on the GPU, because the kernel spends its time waiting on short
-dependent chains and gains more from many resident blocks than from a faster single block. On an RTX
-4070 SUPER a multiprocessor holds one shared-memory block of order 80 or 20 global-memory blocks, and
-the global-memory path is 2.5 times faster. An A100 multiprocessor holds three shared-memory blocks
-and has sixteen times the FP64 units; there the shared-memory path is 1.7 times faster at order 80 and
-wins up to about order 100. The default choice is made from the device's FP64 rate, with two constants
-that were measured on one GPU of each kind.
-
-\section{Diagonal-plus-rank-one matrices}\label{sec:ea}
-
-Let $H = \Lambda - \tfrac{1}{d}\, b c^{\mathsf T}$, where $\Lambda$ is diagonal or block diagonal
-with $2\times 2$ blocks for complex-conjugate pairs. The eigenvalues of $H$ are the zeros of the
-secular function
-\[
-  \sigma(z) = d + \sum_{k=1}^{n} \frac{r_k}{z - p_k},
-\]
-in which the poles $p_k$ are the eigenvalues of $\Lambda$ and the residues $r_k$ are determined by $b$
-and $c$. Pole relocation in relaxed vector fitting has this form \cite[Eq.~(10)]{gustavsen2006relaxed},
-and that method keeps $|\tilde d| \ge 10^{-8}$, so $d \ne 0$. A caller who holds $p$, $r$ and $d$ can
-skip the dense eigensolver.
-
-The kernel applies the Ehrlich--Aberth iteration \cite{ehrlich1967,aberth1973} to $\sigma$, as MPSolve
-does for secular equations \cite{bini2014secular}, with one thread per zero:
-\[
-  z_i \leftarrow z_i - \left(\frac{\sigma'(z_i)}{\sigma(z_i)} + \sum_{k}\frac{1}{z_i-p_k}
-          - \sum_{j\ne i}\frac{1}{z_i - z_j}\right)^{-1}.
-\]
-The starting values lie next to the poles. The iteration is given 16 sweeps by default and stops on a
-backward-error test. One sweep costs $O(n^2)$ operations per matrix, where the dense path costs
-$O(n^3)$ in total. When the input is closed under conjugation, the converged zeros are symmetrized,
-and the output consists of exact conjugate pairs and exactly real numbers.
-
-\paragraph{The certificate.}
-Once the iteration has stopped, the kernel tests whether its approximations provably isolate the
-zeros. The test is the Gershgorin argument for simultaneous inclusion of polynomial zeros
-\cite{braess1973simultaneous,carstensen1991}.
-
-\begin{theorem}\label{thm:incl}
-Let $q$ be monic of degree $n$, let $x_1,\dots,x_n$ be pairwise distinct complex numbers, put
-$w_i = q(x_i) / \prod_{j \ne i}(x_i - x_j)$, and let $R_i \ge n\,|w_i|$. If the closed discs
-$B(x_i, R_i)$ are pairwise disjoint, then each contains exactly one zero $\zeta_i$ of $q$, counted
-with multiplicity, so $|x_i - \zeta_i| \le R_i$ for all $i$. If in addition $q$ has real coefficients,
-the set $\{x_i\}$ is closed under conjugation and $x_i$ is real, then $\zeta_i$ is real.
-\end{theorem}
-\begin{proof}
-Let $X = \operatorname{diag}(x)$ and $\mathbf 1 = (1,\dots,1)^{\mathsf T}$. The polynomial
-$\det(zI - X + \mathbf 1 w^{\mathsf T}) = \prod_j (z - x_j)\,\bigl(1 + \sum_i w_i/(z - x_i)\bigr)$ is
-monic of degree $n$ and equals $q(x_i)$ at $z = x_i$. Two monic polynomials of degree $n$ that agree
-at $n$ distinct points coincide, so the zeros of $q$ are the eigenvalues of
-$X - \mathbf 1 w^{\mathsf T}$. Column $i$ of this matrix has the Gershgorin disc
-$B(x_i - w_i, (n-1)|w_i|) \subseteq B(x_i, R_i)$. A union of $m$ Gershgorin discs disjoint from the
-remaining ones contains exactly $m$ eigenvalues, and here every disc is disjoint from the others. For
-the last statement, the zero set of a real polynomial and a disc centred on the real axis are both
-invariant under conjugation, so a single zero in such a disc equals its conjugate.
-\end{proof}
-
-In the kernel, $q$ is the monic numerator of $\sigma$. The quantities in the hypotheses are computed
-with CUDA's directed-rounding intrinsics. $|\sigma(x_i)|$ is bounded above with a running error bound
-for its rounded evaluation. The products $\prod_k |x_i - p_k|$ are bounded above and the products
-$\prod_{j\ne i}|x_i - x_j|$ below, each carried as a mantissa and an exponent. The radii are rounded
-up and the distances in the disjointness test are rounded down. The bound is used as computed, with
-no added margin.
-
-\begin{proposition}\label{prop:code}
-Assume that $p$, $r$ and $d$ are finite doubles with $d \ne 0$; that the scaling of the data by a
-power of two is exact; that every $|x_i - p_k|^2$ and $|x_i - x_j|^2$ lies in $[10^{-288}, 10^{288}]$
-and $x_i \ne p_k$; that the directed-rounding intrinsics are correctly rounded; and that the kernel is
-compiled without flush-to-zero and without \rt{--use\_fast\_math}. Then for every matrix the kernel
-accepts, the hypotheses of Theorem~\ref{thm:incl} hold with the radii $R_i$ it reports.
-\end{proposition}
-\noindent
-The kernel checks the second and third assumptions at run time and rejects a matrix that violates
-them. The proof of Proposition~\ref{prop:code} is a term-by-term derivation of the running error
-bound, with the complex operations written out in real arithmetic. We did it by hand, and it has not
-been checked by machine.
-
-A matrix that fails the test, did not converge within the sweep budget, or has $|d| < 10^{-8}$ is
-solved by the dense kernel, and the driver reports the route taken by each matrix. Non-finite input
-is rejected with an error code, as in the dense path.
-
-The radii are absolute. The reported $\max_i R_i/|x_i|$ bounds the relative error only for zeros with
-$R_i < |x_i|$, and says nothing about a zero whose modulus is of the size of its radius. The factor
-$n$ from Gershgorin's theorem makes the radius about $n$ times larger than the actual error of a
-well-separated zero. Near-multiple zeros produce overlapping discs, and such matrices fall back.
-
-\section{Correctness evidence}\label{sec:correct}
-
-Throughout, $u = 2^{-53}$ is the unit roundoff and ``the pipeline'' means the sequence
-\rt{DGEBAL}, \rt{DGEHD2}, \rt{DLAHQR} of reference LAPACK 3.12.1, compiled with
-\rt{-ffp-contract=off}. Table~\ref{tab:correct} collects the checks; the log of each is in the
-repository.
-
-\begin{table}[ht]
-\centering\small
-\caption{Correctness checks.}\label{tab:correct}
-\begin{tabular}{@{}p{0.33\linewidth}p{0.62\linewidth}@{}}
-\toprule
-Check & Result \\
-\midrule
-CPU port against the pipeline & 6{,}950 of 6{,}950 matrices bit-identical (every order from 2 to 400,
-five seeded families), and all 481 matrices of a validation set: the 21 \rt{DDRVEV} types, Grcar,
-Kahan, Frank, Wilkinson companion and Matrix Market NEP matrices \cite{boisvert1997matrixmarket} \\
-CPU port against \rt{DGEEV} & bit-identical for $n \le 75$ (3{,}700 of 3{,}700) \\
-Multishift option against \rt{DGEEV} & bit-identical up to order 458 (29{,}081 of 29{,}081; desktop,
-GCC 16.2). Orders 2 to 129 were repeated on Linux with GCC 13.3 (14{,}270 matrices) \\
-GPU against CPU port & bit-identical on every test matrix, both storage paths, orders 1 to 400 \\
-Across builds & identical for GCC \rt{-O0} to \rt{-O3}, MSVC \rt{/fp:strict} and \rt{/fp:precise}
-and nvcc \rt{--fmad=false} (2{,}542 matrices). Builds that permit contraction give different bits \\
-Backward error & $\sigma_{\min}(A - \lambda I)/\|A\|_F \le 0.88\,n u$ for every eigenvalue computed
-on the validation set \\
-Certificate & 1{,}086 adversarial matrices (near-multiple, coalescing, clustered, heavy-tailed,
-small $d$, zeros near 0); 15{,}595 checks with a budget of 64 sweeps and 13{,}934 with the default
-16. No certified set violated its radius \\
-Convergence survey (CPU port) & 4{,}042{,}000 generated matrices of orders 64, 80 and 160 and
-4{,}805 matrices from public vector-fitting data: no failure and no deviation from the pipeline \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-Above order 75 the default path and \rt{DGEEV} use different QR algorithms and agree to the level of
-the backward error, not bitwise; Section~\ref{sec:multishift} covers the option that restores
-bitwise agreement. If \rt{DLAHQR} fails to converge on a matrix, that matrix is returned with
-\rt{info > 0}, as LAPACK does. We have seen this only on matrices constructed for the purpose.
-
-The adversarial families are hard for the certificate by design. With the default budget of 16 sweeps
-only part of them is accepted and the rest falls back, which is why the larger number of checks in
-Table~\ref{tab:correct} comes from the 64-sweep runs.
-
-We compared both paths with 50-digit reference zeros computed with mpmath \cite{mpmath}. Of 150
-matrices of order 80 taken from the timing grid of Section~\ref{sec:perf}, 149 were certified, and
-on each of those the structured path was more accurate than the dense kernel, by a factor of at least
-39 (Figure~\ref{fig:ea}, bottom). This is a property of the problem formulation and would be the same
-on a CPU. The structured path solves the secular equation of the data $(p, r, d)$. The dense kernel
-solves the rounded matrix $H$ with a normwise backward-stable method \cite{higham2002accuracy}, whose
-absolute errors are large relative to the small eigenvalues of a badly graded matrix.
-
-\section{Performance}\label{sec:perf}
-
-\paragraph{Platforms and conventions.}
-The main platform is a Google Cloud \rt{a2-highgpu-1g} Spot VM with an NVIDIA A100-SXM4-40GB and 12
-virtual CPUs (6 cores) of an Intel Xeon at 2.2\,GHz, running CUDA 12.9.1 and GCC 13.3 in a pinned
-container image. The second is a desktop with an Intel i7-12700 and an RTX 4070 SUPER under Windows 11
-with CUDA 13.4. ``Kernel'' times keep the data on the device; ``end to end'' includes the transfers.
-Our own rows and the CPU libraries are medians of five runs after a warm-up, on batches of 14{,}400
-matrices. Two test sets are used at order 80: DPR1 matrices whose eigenvalues spread over three
-decades, and matrices with $N(0,1)$ entries.
-
-\begin{table}[ht]
-\centering\small
-\caption{Time per matrix in microseconds at order 80 on the cloud platform. The CPU rows were
-measured in an earlier session than the A100 rows; the CPU code did not change in between.}
-\label{tab:n80}
-\begin{tabular}{@{}lrr@{}}
-\toprule
-Solver & DPR1 & random \\
-\midrule
-Reference LAPACK \rt{dgeev}, 1 thread & 3{,}484 & 3{,}534 \\
-OpenBLAS \rt{dgeev} \cite{openblas}, 1 thread & 4{,}113 & 4{,}266 \\
-Eigen 3.4 \cite{eigen}, 1 thread & 2{,}566 & 3{,}247 \\
-This work, CPU, 1 thread & 1{,}988 & 2{,}137 \\
-This work, CPU, 12 threads & 276.4 & 300.5 \\
-Intel oneMKL 2026.0.1 \rt{dgeev}, 12 threads & 168 & 193 \\
-This work, A100, kernel & 25.4 & 26.8 \\
-This work, A100, end to end & 30.2 & 31.6 \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\paragraph{Dense kernel.}
-At order 80 the A100 kernel is 78 times faster than the same code on one Xeon thread and 10.9 times
-faster than on all twelve (Table~\ref{tab:n80}). MKL, run sequentially with one matrix per thread, is
-the strongest CPU solver we measured and beats our CPU port at most orders: by 1.1 to 1.6 times for
-$16 \le n \le 80$ and by 2.4 times at $n = 400$. The A100 kernel is 6.6 times faster than MKL at
-$n = 80$; over orders 16 to 400 the ratio lies between 15.8 and 2.0, the latter at $n = 400$
-(Figure~\ref{fig:sweep}). These
-ratios are against six cores. A server with many more would narrow them.
-
-The desktop GPU gains much less. The RTX 4070 SUPER kernel takes 73.0\us{} per matrix at order 80,
-which is roughly what our CPU port achieves on all 20 threads of the i7, and the fastest CPU library
-on that machine is ahead of the GPU for $n \le 64$ and again at 200 and 400.
-
-Counting floating-point operations exactly, the kernel reaches between 1.0 and 3.2\% of the A100's
-FP64 peak. It is limited by the latency of dependent operations, which also explains why the A100,
-with 18 times the FP64 peak of the RTX 4070 SUPER, is only 2.9 times faster. Allowing fused
-multiply-add saves 4\% on the A100 and 17\% on the desktop GPU, and gives up bitwise agreement with
-the CPU.
-
-\begin{figure}[ht]
-\centering
-\includegraphics[width=\linewidth]{cpu_gpu_sweep.pdf}
-\caption{Time per matrix divided by $n^3$ for orders 16 to 400. Left: one thread of the cloud
-platform's CPU. Right: 12 threads of that CPU, and the GPU kernel on the A100 and on the RTX 4070
-SUPER.}\label{fig:sweep}
-\end{figure}
-
-\paragraph{Other GPU libraries.}
-Table~\ref{tab:vendor} places the kernel next to cuSOLVER and MAGMA. Both take one matrix per call, so
-we called them in a loop, and \rt{Xgeev} also from several host threads with one stream each. These
-rows were timed once over about a thousand matrices. They show what a user gets today from a loop,
-and should not be read as a comparison of algorithms. At order 160 every multi-stream \rt{Xgeev} run
-ended with a cuSOLVER error, so only the single-stream time exists there.
-
-\begin{table}[ht]
-\centering\small
-\caption{Time per matrix in microseconds on the A100 at order 80. The first row repeats
-Table~\ref{tab:n80} in a separate session.}\label{tab:vendor}
-\begin{tabular}{@{}lrr@{}}
-\toprule
-Solver & DPR1 & random \\
-\midrule
-This work, kernel & 25.4 & 26.7 \\
-cuSOLVER \rt{Xgeev}, one stream & 13{,}297 & 16{,}724 \\
-cuSOLVER \rt{Xgeev}, eight streams and host threads & 4{,}924 & 6{,}389 \\
-MAGMA 2.10.0 \rt{dgeev}, looped & 8{,}166 & 8{,}326 \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-Tines is the one library with a batched GPU path. We ran it on the A100 on four application
-families, with 1{,}000 matrices for each of three power-system models generated with ANDES
-\cite{cui2021andes} (orders 52, 62 and 190) and 10{,}000 combustion Jacobians of GRI-Mech~3.0
-\cite{gri30} generated with Cantera \cite{cantera} (order 54). Our kernel was 2.5, 3.4, 1.3 and 2.5
-times faster, in that order. Tines did not converge on 9 matrices of the first family and 5 of the
-third. It also accumulates Schur vectors and does not balance, so it does more work per matrix, and
-we ran a single team and vector setting. On the RTX 4070 SUPER the ratios were between 2.3 and 4.9.
-
-\paragraph{Structured path.}
-The timing grid at order 80 has 30 configurations. They vary the distribution of the poles (linear,
-or logarithmic over four or seven decades) and the residue scale $s$, the size of the residues
-relative to the poles, from $10^{-6}$ to $1$. On the A100 the Ehrlich--Aberth path, with the certificate and with the dense
-fallback for the matrices it rejects, is 34 to 51 times faster than the dense kernel for small $s$.
-For $s$ near 1 up to 4.5\% of the matrices fall back and the gain drops to between 8.9 and 17
-(Figure~\ref{fig:ea}, top). On the RTX 4070 SUPER the range over the grid is 3.1 to 10. Relocation
-matrices computed from public vector-fitting data gave 3.7 to 16.3 on the A100. For small residues
-the gain grows with the order, from 5.6 at $n = 16$ to about 260 at $n = 256$.
-
-The method needs the GPU to pay off: a C++ build of the same iteration on one Xeon core is 2.0 times
-slower than the dense CPU port. We measured the eigenvalue step only, and have no result on what it
-does to the run time of a complete vector-fitting code.
-
-\begin{figure}[ht]
-\centering
-\includegraphics[width=0.85\linewidth]{ea_scale.pdf}\\[6pt]
-\includegraphics[width=0.42\linewidth]{ea_truth.pdf}
-\caption{Top: time per matrix of the structured path including fallback, and the share of matrices
-that fall back, against the residue scale $s$ (order 80, A100). Bottom: maximum relative error of the
-structured path against that of the dense kernel, both with respect to 50-digit references.}
-\label{fig:ea}
-\end{figure}
-
-\section{Matching \rt{DGEEV} above order 75}\label{sec:multishift}
-
-Reference \rt{DGEEV} changes algorithm at order 76. It replaces double-shift QR by small-bulge
-multishift QR with aggressive early deflation \cite{braman2002multishift,braman2002aed}, and from
-order 139 it also blocks the Hessenberg reduction. The library has a CPU port of this path as an
-option. When both sides are compiled with \rt{-ffp-contract=off}, and \rt{DGEEV} is called with the
-\rt{LWORK} returned by its workspace query, the results agree bit for bit up to order 458, the largest
-order the option accepts.
-
-We ported it so that results can be matched against \rt{DGEEV} at these orders, and found no speed
-advantage. On one desktop core it was between equal and 40\% slower than the default path, and MKL
-runs the same family of algorithms far faster at orders 200 and 400. The GPU kernel uses double-shift
-QR at every order.
-
-\section{Limitations}\label{sec:limits}
-
-\begin{itemize}
-\item The library computes eigenvalues of real double-precision standard eigenproblems. It has no
-eigenvectors or Schur vectors, no complex or single-precision version, and no generalized problem.
-\item Small batches are slow. A single matrix of order 80 takes 7.7\,ms on the A100, and the GPU
-needs about a thousand matrices in flight to reach its throughput.
-\item The CPU port is slower than MKL at most orders. Its purpose is to be the bitwise reference for
-the GPU.
-\item The comparison with CPUs uses 12 virtual CPUs, which was the cloud quota we had. We did not
-measure a many-core server, an H100, an aarch64 machine or a non-NVIDIA GPU.
-\item Multi-GPU scheduling was exercised by listing one GPU several times. That tests correctness and
-overhead; it does not show a speed-up from a second GPU.
-\item The host interface costs time. The single-stream call with host pointers is 11 to 47\% slower
-than the kernel alone at orders 80 to 200, and the pipelined call is needed to close that gap. The
-hybrid CPU+GPU scheduler helped on the desktop and gave nothing on the cloud platform.
-\item Only two machines were measured, one per platform, and several comparisons differ in sign or
-size between them.
-\item The certificate depends on the hypotheses of Proposition~\ref{prop:code} and on a proof done
-by hand. Its radii are absolute and about a factor $n$ larger than the errors.
-\item Bitwise agreement was verified for the compilers and flags listed in Table~\ref{tab:correct}
-and for LAPACK 3.12.1. Another LAPACK version, or a compiler that contracts $a\cdot b + c$, can
-change the bits.
-\end{itemize}
-
-\section{Reproducibility and availability}\label{sec:repro}
-
-The software is available under the BSD 3-Clause license at
-\url{https://github.com/vkukutla/batched-dgeev-cuda} and is archived at Zenodo,
-\href{https://doi.org/10.5281/zenodo.24731234}{doi:10.5281/zenodo.24731234}. For each number in this
-report the repository has the raw log or CSV file, and \rt{results/MANIFEST.md} maps tables and
-figures to scripts and logs. There are three ways to reproduce. The first needs no GPU: in about two
-minutes it checks bit identity against the Fortran, recomputes the error measures and replays the
-stored GPU outputs of the structured path against the 50-digit zeros. The second runs any item on an
-NVIDIA GPU, and the third repeats the cloud measurements on an A100. Correctness results should
-replicate bitwise. For timings we expect agreement within 10\% for GPU kernel times on the same GPU
-model and within 25\% for CPU times.
-
-\section*{Provenance and use of AI tools}
-
-Generative AI tools (Anthropic's Claude, used through Claude Code) assisted with writing and debugging
-the code and tests, with the analysis and figure scripts, and with drafting this report and the
-documentation it summarizes. The author specified the work, reviewed and checked the generated code,
-results and text, ran all experiments, and takes responsibility for the content. The motivation is the
-author's earlier work on GPU vector fitting \cite{tcgvf2025}; the kernels described here are not part
-of that work, and none of its data are used. Where a number in this report and a log in the repository
-differ, the log is authoritative.
-
+\setlength{\bibsep}{2pt}
 \bibliographystyle{abbrvnat}
 \bibliography{refs}
+
+\appendix
+\input{sections/appendix_proofs}
 
 \end{document}

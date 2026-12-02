@@ -1,0 +1,84 @@
+\section{The dense kernel}\label{sec:dense}
+
+\paragraph{One thread block per matrix.}
+A small matrix offers little parallelism. The Francis bulge chase is a long chain of dependent
+steps, each an order-3 reflector followed by an update of a few rows and columns
+\cite{watkins2007,golub2013}. The parallelism is across matrices: each matrix gets one CUDA thread
+block of 32 to 192 threads by default, which runs \rt{DLASCL}, \rt{DGEBAL}, \rt{DGEHD2}, \rt{DLAHQR} and the
+final unscaling without returning to the host. Within a block, the threads share work only in loops
+whose iterations LAPACK already treats as independent.
+
+\paragraph{Which loops are split.}
+A loop is divided among threads only over an index whose iterations are independent, and every sum is
+accumulated by a single thread in the order of the Fortran. Take the left Householder update
+$C \leftarrow (I - \tau v v^{\mathsf T}) C$. The threads take different columns $j$, and each forms
+$w_j = v^{\mathsf T} C(:,j)$ serially; summing a column by a tree across threads would round
+differently. With this restriction, parallel execution decides which thread performs an operation and
+leaves the operands and their order alone. Two scans of \rt{DLAHQR}, the search for a negligible
+subdiagonal entry and the search for the start of the bulge, stop in the Fortran at the first index that
+passes a test. In the kernel each thread tests some indices and the extreme passing index is taken with an
+atomic maximum. This is safe because the tests only read the matrix and have no side effects, so the index
+found is the one at which the serial scan stops. The eigenvalues are then independent of the batch size, of
+the number of threads in a block and of the device, and with \rt{--fmad=false} they are those of the
+CPU port.
+
+\paragraph{Parallel balancing.}
+The scaling phase of \rt{DGEBAL} \cite{parlett1969balancing,james2014balancing} visits the indices one
+after another, and the decision at an index depends on the scalings made before it. For a matrix of
+order 80 that is about 320 dependent norm computations (mean 324.8 over 200 log-spaced DPR1 matrices). Most of them change nothing: the matrix is
+only modified when an index scales. The kernel therefore evaluates the decision for a window of 32
+indices on the current matrix, applies the scaling of the smallest index that wants one, and starts
+the next window after that index. About 100 such rounds (mean 104.2, range 83 to 126) do the work of the 320 serial steps, a reduction by a factor of 3.1.
+
+\begin{proposition}\label{prop:bal}
+Let $M$ be the matrix after the permutation phase of \rt{DGEBAL}. Suppose the norms and the scaling
+decision are evaluated with the floating-point operations of the Fortran in the same order, and no
+entry is a NaN. Then the windowed procedure performs the same sequence of scalings as the serial
+routine and returns the same $M$, \rt{SCALE}, \rt{ILO} and \rt{IHI}, bit for bit.
+\end{proposition}
+\begin{proof}[Proof sketch]
+Induction on the number of scalings in a sweep. As long as the serial loop does not scale, the state
+$(M, \rt{SCALE})$ is unchanged, so its decisions at successive indices are all decisions on the
+current state. The kernel computes the same decisions in parallel from that state; writes are
+separated from the evaluation by barriers. The smallest index $s$ that decides to scale is therefore
+the first index at which the serial loop scales, and both perform the same three assignments on the
+same operands: row $s$ is multiplied by $1/f$, column $s$ by $f$, and \rt{SCALE}$(s)$ is updated,
+with $f$ a power of two. Both continue at $s+1$ on the new state, and a window with no scaling
+decision is passed over by both. A sweep ends at \rt{IHI} in both, and is repeated in both exactly
+when a scaling occurred. One detail differs in form only: the Fortran's \rt{IDAMAX} is replaced by an
+integer maximum over IEEE bit patterns, which orders non-negative doubles as their values do and
+returns the same element.
+\end{proof}
+
+\paragraph{The reflector.}
+The order-3 reflector of the bulge chase comes from \rt{DLARFG}, which has branches for overflow,
+underflow and rescaling that almost no input reaches. The kernel checks the exponent bits of the
+input to see whether those branches are reachable.
+
+\begin{proposition}\label{prop:larfg}
+Let $\alpha$ be finite and let $x_1,\dots,x_m$, $m \in \{1,2\}$, satisfy
+$2^{-511} \le |x_j| \le 2^{486}$. Then in \rt{DLARFG} of LAPACK~3.12 the routine \rt{DNRM2} uses only
+its middle accumulator and returns $\sqrt{x_1^2 + x_2^2} > 0$ without overflow or underflow,
+\rt{DLAPY2} takes its generic branch when $\alpha \ne 0$ and returns $\|x\|_2$ when $\alpha = 0$, the computed $\beta$ satisfies $|\beta| > \rt{SAFMIN}$, and the
+rescaling loop is not entered. The fast path performs the remaining operations in the same order; for
+any other input the kernel calls the unmodified port. The proof is in Appendix~\ref{app:larfg}.
+\end{proposition}
+\noindent
+The bounds $2^{-511}$ and $2^{486}$ are the thresholds of Blue's algorithm in the current \rt{DNRM2}
+\cite{anderson2017nrm2}. Each square lies in $[2^{-1022}, 2^{972}]$, the norm is at least $2^{-511}$,
+and \rt{SAFMIN} is $2^{-969}$.
+
+\paragraph{Shared or global memory.}
+The kernel body is the same whether the matrix sits in shared memory or in global memory owned by
+the block. Which is faster depends on the GPU, because the kernel spends its time waiting on short
+dependent chains and gains more from many resident blocks than from a faster single block. On an RTX
+4070 SUPER a multiprocessor holds one shared-memory block of order 80 or, from the occupancy limits, 20 global-memory blocks, and
+the global-memory path is 2.5 times faster (73.1 against 182.0\us{} per matrix). An A100 multiprocessor
+holds three shared-memory blocks. The ratio of single-precision (FP32) to double-precision (FP64) throughput is 2:1 on the A100 and 64:1 on
+the desktop GPU. On the A100 the shared-memory path is faster at order 80 by a factor that depends on the
+thread count of the global-memory path. For a batch of 14{,}400 and the same thread count for both paths
+the ratio lies between 1.3 (96 threads) and 2.3 (256 threads) over the six settings from 32 to 256
+threads; it is 1.7 against the global-memory path at its default of 32 threads (25.4 against
+43.0\us{}), and the shared-memory path wins up to about order 100. The default choice is made from the device's FP64 rate, with two constants
+that were measured on one GPU of each kind.
+

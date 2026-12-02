@@ -1,7 +1,7 @@
 {
-  "title": "batched-dgeev-cuda: bit-reproducible batched eigenvalues of small nonsymmetric matrices on GPUs, with a certified solver for vector-fitting pole relocation",
+  "title": "batched-dgeev-cuda: bit-reproducible batched eigenvalues of small nonsymmetric matrices on GPUs, with a certified Ehrlich–Aberth solver for diagonal-plus-rank-one matrices",
   "upload_type": "software",
-  "description": "Header-only C++17 and CUDA library for the eigenvalues (no eigenvectors) of batches of small real nonsymmetric matrices: a port of LAPACK 3.12 DGEEV whose results are bit-identical across CPU compilers and the GPU when built without floating-point contraction, and an Ehrlich-Aberth solver with a per-matrix inclusion certificate for diagonal-plus-rank-one matrices. Includes the tests, benchmarks, raw logs and scripts that reproduce every number in the README and docs.",
+  "description": "Header-only C++17 and CUDA library for the eigenvalues (no eigenvectors) of batches of small real nonsymmetric matrices: a port of LAPACK 3.12.1 DGEEV whose results are bit-identical across CPU compilers and the GPU when built without floating-point contraction, and an Ehrlich-Aberth solver with a per-matrix inclusion certificate for diagonal-plus-rank-one matrices. Includes the tests, benchmarks, raw logs and scripts that reproduce every number in the README and docs.",
   "creators": [
     {"name": "Kukutla, Vinay", "affiliation": "Independent researcher", "orcid": "0009-0005-7947-0025"}
   ],

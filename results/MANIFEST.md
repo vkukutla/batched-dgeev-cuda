@@ -193,3 +193,54 @@ in the Docker image, `docker_sm89/`). They feed the section "GPU baselines from 
 | `results/dlaqr0_desktop/` | the scripts and commands in its `README.md` | baseline, gate sweeps against reference `DGEEV`, coverage, CPU timings (stages 2a and 2b) on the desktop |
 | `results/dlaqr0_c3/` | `scripts/gcp_run.sh`, stages `laqr0_time`, `laqr0_check` | gate sweep to order 129, unit tests and timing on a `c3-standard-8` VM |
 | `results/dlaqr0_a100/` | `scripts/gcp_run.sh`, stages `tests`, `tools`, `dvgpu` | GPU tests and output digests on an A100 after the changes to the core |
+
+## The paper `docs/paper/` (tables and figures)
+
+Every measured number in the paper comes from one of the files below. The tables of the paper are typed by hand from these files (they are not
+generated). Where a row of a table mixes sessions, `vm_times.txt` of each directory gives the date and the VM of the session.
+
+**Table "Correctness checks" (`tab:correct`, `docs/paper/sections/correctness.tex`).**
+
+| Row | Evidence |
+|---|---|
+| CPU port against the pipeline (6,950 of 6,950; 481 validation matrices) | `results/dense_validation/order_sweep_full.{txt,csv}` (repeated on the Xeon: `results/a100_host/dense_validation/order_sweep_full.txt`); `dense_validate_types.csv` (441), `dense_validate_named.csv` (40) |
+| CPU port against `DGEEV`, n <= 75 (3,700 of 3,700) | `results/dense_validation/order_sweep_full.txt`, SUMMARY |
+| Multishift option against `DGEEV` (29,081 of 29,081; 14,270 on Linux) | `results/dlaqr0_desktop/gate1bc_families.txt`, `gate1bc_ddrvev.txt`, `gate1bc_401_458.txt`; `results/dlaqr0_c3/laqr0/gate_sweep.txt` |
+| GPU against CPU port | `results/gpu_tests/gpu_vs_cpu_bit.txt`, `gpu_vs_cpu_bit_ref400.txt`; `results/a100_sweep2/raw/tests.txt` |
+| Across builds (2,542 matrices); Clang 22.1.8 | `results/dense_validation/bit_identity/SUMMARY.txt`, `results/a100_full/dense_validation/bit_identity/SUMMARY_cloud.txt`; `results/clang_bitid/variants.txt` |
+| Backward error (0.88 n u) | `results/dense_validation/accuracy_types.csv`, `accuracy_named.csv` (column `eta_max_nu`) |
+| Certificate (1,086 matrices; 15,595 and 13,934 checks; 116 matrices at 50 digits) | `results/gpu_tests/ea_rigor_sweeps64.txt`, `ea_rigor_default.txt`, `ea_rigor_truth_summary.txt` |
+| Convergence survey (4,042,000 matrices) | `results/a100_full/survey/survey_n64.txt`, `survey_n80.txt`, `survey_n160.txt` |
+| Vector-fitting matrices (4,805: 705 public, 4,100 synthetic) | `results/a100_full/ea_eval/vf_summary.csv` (column `K`) |
+
+**Table "Time per matrix at order 80" (`tab:n80`, `docs/paper/sections/performance.tex`).** Three VM instances of the type `a2-highgpu-1g`
+(`vm_times.txt` of each directory). The minimum and maximum of the runs are in the same files.
+
+| Row | Evidence | Runs |
+|---|---|---|
+| Reference LAPACK, OpenBLAS, Eigen, 1 thread (DPR1) | `results/a100_full/raw/cpu_sweep.txt`, block N=80 (columns `min ms`, `max ms`, divided by 14,400) | 5 after 1 warm-up |
+| the same, random | `results/a100_full/raw/cpu_random80.txt` | 5 after 1 warm-up |
+| This work, CPU, 1 and 12 threads | `results/a100_full/raw/n80_dpr1_gcc_cpu.txt`, `n80_random_gcc_cpu.txt` (`bench/cpu_timing.hpp`: 1 thread 1,000 matrices and max(3, reps/2) = 3 runs; 12 threads 5 runs; 4 s rest, warm-up on 64 matrices) | 3 and 5 |
+| Intel oneMKL 2026.0.1, 12 threads | `results/a100_profile/raw/cpu_sweep_mkl.{txt,csv}` (DPR1), `cpu_random80_mkl.{txt,csv}` (random); the VM is that of `results/a100_profile/vm_times.txt` | 3 after 1 warm-up |
+| This work, A100, kernel and end to end (pinned host memory) | `results/a100_sweep2/raw/n80_dpr1_bitbuild_gpu.txt`, `n80_random_bitbuild_gpu.txt` ("GPU auto", min and max on each line) | 5 after 1 warm-up |
+| End to end, pageable host memory (37.3, 38.6) | the same two files | 5 |
+| FMA saving (24.4 against 25.4; 62.4 against 73.0) | `results/a100_sweep2/raw/n80_dpr1_fma_gpu.txt`; `results/raw/n80_dpr1_fma_gpu.txt`, `results/raw/n80_dpr1_bitbuild_msvc_cpu.txt` | 5 |
+
+**Table "MKL and the A100 by order" (`tab:mkl`).** MKL: `results/a100_profile/raw/cpu_sweep_mkl.csv` (`us_per_matrix`, impl `mkl`, 12 threads, batch size column `batch`).
+A100: `results/a100_sweep2/raw/gpu_sweep_auto.txt` (milliseconds with four decimals, median of 3 runs after 1 warm-up; n = 400 is the batch of 1,000 because the batch of 14,400 was skipped).
+The ratio is MKL divided by the A100. The MKL curve of Figure 1 is the same CSV.
+
+**Table "Other GPU libraries" (`tab:vendor`).** `results/a100_sar/sar/vendor_synth.csv` (our kernel: 5 runs, `us_min`, `us_max`; `Xgeev`: one pass over 992 matrices at
+order 80, `reps` = 1, no spread), `results/a100_sar/sar/magma_synth.csv` (one pass). Order 160: `vendor_synth.csv` rows `xgeev` (the `threads` rows with 4, 8, 16 streams are marked
+FAILED; error text in `vendor_synth.txt`; the `serial` rows ran). Tines: `results/a100_sar/sar/tines_gpu.csv`, `tines_gpu_ours.csv`.
+
+**Figures.** Figure "order sweep" (`docs/figures/cpu_gpu_sweep.pdf`): `scripts/figures/make_figures.py`; inputs `results/a100_full/raw/cpu_sweep.csv`,
+`results/a100_profile/raw/cpu_sweep_mkl.csv` (the MKL curve; cloud pass only), `results/a100_sweep2/raw/gpu_sweep_auto.txt`, `results/raw/gpu_sweep_auto.txt`.
+Figure "structured path" (`docs/figures/ea_scale.pdf`, `ea_truth.pdf`): `make_figures.py`; inputs `results/a100_sweep2/raw/ea_fma.csv` (30 configurations, build
+`fmad=true`, the dense baseline is the FMA build of the dense kernel: median 20 us, 14.1 to 25.5 us over the grid) and `results/a100_full/ea_truth.csv`.
+Structured-path numbers in the text: `ea_fma.csv` (ratio `us_dense / us_combined`: 8.9 to 51 over 30 rows; 24 to 51 for s <= 1e-3; 8.9 to 17 over the 14 rows with `flagged` > 0),
+`results/raw/ea_fma.csv` (RTX 4070 SUPER, 3.1 to 9.9), `results/a100_sweep2/raw/ea_nsweep.csv` (5.6 at n = 16, 263 at n = 256),
+`results/a100_full/ea_eval/vf_summary.csv` (`us_dense / us_drv16`: 1.6 to 22.9; pooled per iteration over the public data sets 3.7 to 16.3), `vf_summary_bit.csv`
+(K-weighted `us_cpu_ea / us_cpu_dense`: 1,126 / 569 = 1.98 over 4,805 matrices of order 50).
+Profile evidence for the latency explanation: `results/a100_profile/ncu_summary.csv` (`n80_auto_bit`: FP64 pipe 15.9%, 3 blocks per multiprocessor), `ncu_stalls.csv` (`barrier` 53.5%; global path `long_scoreboard` 83.1%).
+Same-algorithm CPU baselines: `results/a100_full/dense_validation/baseline_random_normal.csv` (cloud), `results/dense_validation/baseline_random_normal.csv` (desktop).

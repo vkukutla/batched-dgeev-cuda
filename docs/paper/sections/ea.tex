@@ -1,0 +1,202 @@
+\section{Diagonal-plus-rank-one matrices}\label{sec:ea}
+
+\paragraph{Setting.}
+Let $H = \Lambda - \tfrac{1}{d}\, b c^{\mathsf T}$ with real $b, c \in \mathbb R^n$ and real $d \ne 0$. The
+matrix $\Lambda$ is real block diagonal. Its $1\times 1$ blocks are real poles, and its $2\times 2$ blocks
+$\bigl(\begin{smallmatrix} a & w\\ -w & a\end{smallmatrix}\bigr)$ with $w>0$ have the eigenvalues
+$a \pm \mathrm i w$. The poles $p_1,\dots,p_n$ are the eigenvalues of $\Lambda$, so a block contributes
+$a + \mathrm i w$ and $a - \mathrm i w$. The residues are $r_k = b_k c_k$ for a real pole. For a block
+in which $b$ has the entries $(\beta_1,\beta_2)$ and $c$ has $(\gamma_1,\gamma_2)$, the residue is
+$r = \tfrac12(\gamma_1 + \mathrm i\gamma_2)(\beta_1 - \mathrm i\beta_2)$ at $a + \mathrm i w$ and
+$\bar r$ at $a - \mathrm i w$. With these definitions $c^{\mathsf T}(zI-\Lambda)^{-1}b = \sum_k r_k/(z-p_k)$, and
+\[
+  \det(zI - H) = q(z) := \frac{\sigma(z)}{d}\prod_{k=1}^{n}(z-p_k), \qquad
+  \sigma(z) = d + \sum_{k=1}^{n} \frac{r_k}{z - p_k}.
+\]
+The polynomial $q(z) = \prod_k (z-p_k) + d^{-1}\sum_k r_k \prod_{j\ne k}(z-p_j)$ is monic of degree $n$,
+and its zeros are the eigenvalues of $H$ for any poles and residues. They are the zeros of the secular
+function $\sigma$ only if the poles are distinct and every residue is nonzero; otherwise $q$ has zeros
+at poles that $\sigma$ does not see.
+
+Pole relocation in relaxed vector fitting has this form \cite[Eq.~(10)]{gustavsen2006relaxed}. There
+$p_k$ are the current poles, $r_k$ come from the fitted residues $\tilde c_k$ of the weight function
+$\sigma$, and $d$ is its relaxed constant $\tilde d$. The new poles are the eigenvalues of $H$. The method
+keeps $|\tilde d| \ge 10^{-8}$, so $d \ne 0$. A caller who holds $p$, $r$ and $d$ can skip the dense
+eigensolver, and the structured path takes exactly these data.
+
+The kernel applies the Ehrlich--Aberth iteration \cite{ehrlich1967,aberth1973} to $q$, as MPSolve does
+for secular equations \cite{bini2014secular}, with one thread block per matrix and one thread per zero:
+\[
+  z_i \leftarrow z_i - \left(\frac{\sigma'(z_i)}{\sigma(z_i)} + \sum_{k}\frac{1}{z_i-p_k}
+          - \sum_{j\ne i}\frac{1}{z_i - z_j}\right)^{-1},
+\]
+where the bracket is $q'(z_i)/q(z_i)$ minus the repulsion of the other approximations. One sweep costs
+$O(n^2)$ operations per matrix, where the dense path costs $O(n^3)$ in total. The formula divides by
+differences of poles, so the kernel assumes distinct poles and nonzero residues and does not deflate
+other inputs. With a repeated pole the starting value divides by zero and the matrix is flagged; the six
+adversarial matrices with a repeated pole all fell back under both sweep budgets
+(\rt{results/gpu\_tests/ea\_rigor\_default.txt} and \rt{ea\_rigor\_sweeps64.txt}, families \rt{dup} and
+\rt{dup\_poles}). What is certified below does not depend on these assumptions, because it is a statement
+about $q$.
+
+\paragraph{Iteration.}
+Poles and residues are divided by the smallest power of two $2^e$ that exceeds every component of
+every pole. The division is exact; the kernel checks it and flags the matrix otherwise. The update
+is Jacobi style. In each sweep every unfinished thread evaluates $\sigma$, $\sigma'$ and
+$\sum_k (z_i-p_k)^{-1}$ in one loop over the poles in index order, and the repulsion sum over $j$ in
+index order, from the approximations written at the end of the previous sweep. A barrier separates
+the reads from the writes. A zero that has stopped keeps its value, and other zeros still read it.
+
+\emph{Starting values.} The zero for pole $p_k$ starts from one Newton step on its own term,
+\[
+  z_k^{(0)} = p_k - \frac{r_k}{d + \sum_{j\ne k} r_j/(p_k - p_j)}.
+\]
+A start at a real pole is moved off the real axis by $\pm 0.1\,|z_k^{(0)}|\,\mathrm i$, with the sign
+alternating by the rank of the pole among the real poles, because with real data the iteration cannot
+leave the real axis and two real poles could never produce a complex pair. After the fourth sweep
+every zero that has not stopped is multiplied by $1 + 0.05\,e^{\mathrm i\phi_i}$, where
+$\phi_i = 2\pi\,\mathrm{frac}(7\cdot 0.6180339887\, i + 0.3)$ depends on the thread index only. This
+breaks a symmetric stall of two real zeros that start as a conjugate pair. These rules and the budget of 16
+sweeps are heuristics chosen from failures of the plain iteration; they change how many matrices
+fall back and how long the kernel runs, and nothing in the certificate depends on them.
+
+\emph{Stopping tests.} A zero stops when the correction it has just applied satisfies
+$|z_i^{\mathrm{new}} - z_i^{\mathrm{old}}| \le 10^{-14}\,|z_i^{\mathrm{new}}|$, or when $\sigma$ is at the noise
+floor of its own evaluation in two consecutive sweeps, that is, when
+$|\sigma(z_i)|_1 \le 8u\,(|d| + \sum_k |t_k|_1)$ with $t_k = r_k/(z_i-p_k)$ and $u = 2^{-53}$, where
+$|\cdot|_1$ adds the absolute values of the real and imaginary parts and $\sigma(z_i)$ is the value
+computed in the sweep. The second test lets a zero near the origin stop, which a purely relative test
+cannot do. A zero with $\sigma(z_i) = 0$ exactly stops at once. The block runs until all its zeros have
+stopped or the budget of 16 sweeps is spent; in the second case, or if any approximation is not finite,
+the matrix is flagged (status 1).
+
+\emph{Symmetrisation.} If $(p,r)$ is exactly conjugate-closed, that is, every real pole has a real
+residue and every non-real pair $(p_k, r_k)$ has as many exact copies of $(\bar p_k, \bar r_k)$ as of itself, and
+$d$ is real, then $q$ has real coefficients and the converged approximations are symmetrised before the
+certificate. For each $i$ the kernel finds the $j \ne i$ that minimises $|z_j - \bar z_i|$. If this
+distance is not smaller than $|z_i - \bar z_i|$, twice the distance from $z_i$ to the real axis, $z_i$ is replaced by
+$(\Re z_i, +0)$. Otherwise $i$ and $j$ must choose each other, or the matrix is flagged, and the two are
+replaced by $a \pm \mathrm i b$ with $a = (\Re z_i + \Re z_j)/2$ and $b = (|\Im z_i| + |\Im z_j|)/2$.
+The output then has the layout of \rt{DGEEV}: the two members of a pair are adjacent, the one with positive
+imaginary part first, with equal real parts and exactly opposite imaginary parts, and every real zero has
+imaginary part $+0$. Other input is returned without symmetrisation and without a claim that any zero is
+real.
+
+\paragraph{The certificate.}
+Once the iteration has stopped, the kernel tests whether its approximations provably isolate the zeros
+of $q$. The test is the Gershgorin argument for simultaneous inclusion of polynomial zeros. Results of
+this kind go back to Smith \cite{smith1970} and Elsner \cite{elsner1973}. The form below, with a
+single radius per approximation, is that of Braess and Hadeler \cite{braess1973simultaneous};
+Carstensen \cite{carstensen1991} gives a sharper Gershgorin-based inclusion through a modified
+companion matrix. We do not claim the theorem. Our contribution is the floating-point
+realisation of its hypotheses on the GPU, stated as Proposition~\ref{prop:code}.
+
+\begin{theorem}\label{thm:incl}
+Let $q$ be monic of degree $n$, let $x_1,\dots,x_n$ be pairwise distinct complex numbers, put
+$w_i = q(x_i) / \prod_{j \ne i}(x_i - x_j)$, and let $R_i \ge n\,|w_i|$. If the closed discs
+$B(x_i, R_i)$ are pairwise disjoint, then each contains exactly one zero $\zeta_i$ of $q$, counted
+with multiplicity, so $|x_i - \zeta_i| \le R_i$ for all $i$. If in addition $q$ has real coefficients
+and $x_i$ is real, then $\zeta_i$ is real.
+\end{theorem}
+\begin{proof}
+Let $X = \operatorname{diag}(x)$ and $\mathbf 1 = (1,\dots,1)^{\mathsf T}$. The polynomial
+$\det(zI - X + \mathbf 1 w^{\mathsf T}) = \prod_j (z - x_j)\,\bigl(1 + \sum_i w_i/(z - x_i)\bigr)$ is
+monic of degree $n$ and equals $q(x_i)$ at $z = x_i$. Two monic polynomials of degree $n$ that agree
+at $n$ distinct points coincide, so the zeros of $q$ are the eigenvalues of
+$X - \mathbf 1 w^{\mathsf T}$. Column $i$ of this matrix has the Gershgorin disc
+$B(x_i - w_i, (n-1)|w_i|) \subseteq B(x_i, R_i)$. A union of $m$ Gershgorin discs disjoint from the
+remaining ones contains exactly $m$ eigenvalues \cite{golub2013}, and here every disc is disjoint from
+the others. For the last statement, the disc is centred on the real axis, so it contains
+$\bar\zeta_i$ together with $\zeta_i$, and $\bar\zeta_i$ is a zero of the real polynomial $q$. The disc
+holds exactly one zero, so $\bar\zeta_i = \zeta_i$.
+\end{proof}
+\noindent
+The theorem does not need the set $\{x_i\}$ to be closed under conjugation; the kernel makes it so only to
+produce the output layout above.
+
+In the kernel the polynomial is the $q$ of the setting and $d \ne 0$ makes it monic. The quantities in
+the hypotheses are computed with CUDA's directed-rounding intrinsics. $|\sigma(x_i)|$ is bounded above
+with a running error bound for its rounded evaluation, which has the form
+$u\,(10\,T + A) + (8n+32)\,2^{-1074}$ with $T$ the sum of the $\ell_1$ norms of the terms and $A$ the
+sum of the $\ell_1$ norms of the $n$ partial sums. The products $\prod_k |x_i - p_k|$ are bounded above and
+the products $\prod_{j\ne i}|x_i - x_j|$ below, each carried as a mantissa and an exponent. The radii are
+rounded up and the distances in the disjointness test are rounded down. The bound is used as computed,
+with no safety factor beyond the constants of Proposition~\ref{prop:code}.
+
+\begin{proposition}\label{prop:code}
+Assume that $p$, $r$ and $d$ are finite doubles with $d \ne 0$; that the scaling of the data by a
+power of two is exact; that every $|x_i - p_k|^2$ and $|x_i - x_j|^2$ lies in $[10^{-288}, 10^{288}]$
+and $x_i \ne p_k$; that the directed-rounding intrinsics are correctly rounded; that the kernel is
+compiled without flush-to-zero and without \rt{--use\_fast\_math}; and that the outputs
+$2^{e}x_i$ after rescaling are representable without rounding and the rescaled radii are finite. Then
+for every matrix the kernel accepts, the hypotheses of Theorem~\ref{thm:incl} hold for the data
+$(p,r,d)$ with the radii $R_i$ it reports. If in addition the data are exactly conjugate-closed and
+the kernel has symmetrised its output, every output with imaginary part $+0$ is enclosed by a disc that
+contains a real zero.
+\end{proposition}
+\noindent
+The kernel checks the second and third assumptions at run time and rejects a matrix that violates
+them. The last assumption is not checked; it can fail only for zeros or radii near the ends of the
+double range after rescaling. The intrinsics are not contracted by the compiler and the FP32 options
+do not touch FP64, so the build assumption restates the validated configuration rather than a further
+requirement of the proof. The proof, with the constants $10$ and $8n+32$ and every step matched to the
+kernel, is in Appendix~\ref{app:code}. It is a hand derivation and has not been checked by machine.
+
+\paragraph{What is certified.}
+The discs enclose the zeros of $q$ for the stored pole, residue and constant data $(p, r, d)$, taken as
+exact doubles, and these are the eigenvalues of the exact matrix those data define. They say nothing
+about the eigenvalues of a floating-point $H$ that a caller formed from $b$, $c$ and $d$, and nothing
+about how the stored residues $r_k$ were computed. A matrix that is solved by the dense kernel carries the
+radius $-1$ and a backward-stable result for a rounded $H$ built by the driver from $(p,r,d)$, so one batch can
+contain both kinds of guarantee; the route is reported for each matrix.
+
+\paragraph{Acceptance policy.}
+A matrix is accepted only if every check below passes, in this order, and otherwise is solved by the dense
+kernel.
+\begin{enumerate}
+\item $p$, $r$ and $d$ are finite and $d \ne 0$ (otherwise the driver reports an invalid matrix).
+\item The power-of-two scaling is exact and $|e| \le 900$.
+\item The iteration has stopped within the budget with finite approximations; for conjugate-closed data
+the symmetrisation found a consistent pairing; and no two approximations are exactly equal (status 1).
+\item Every $|x_i - p_k|^2$ and $|x_i - x_j|^2$ lies in $[10^{-288}, 10^{288}]$, every radius is finite,
+and the discs are pairwise disjoint, tested as $\mathrm{dist}_\downarrow(x_i,x_j)^2 > (R_i + R_j)^2$ with the left
+side rounded down and the right side rounded up (status 2).
+\item $|d| \ge 10^{-8}$, the safeguard of relaxed vector fitting; otherwise the matrix takes the dense
+kernel even if the certificate holds.
+\end{enumerate}
+Apart from the last threshold, no check needs a tolerance chosen by the user, and no heuristic of the iteration
+can turn a wrong set of zeros into an accepted one. Non-finite input is rejected with an error code, as in the
+dense path. Near-multiple zeros give overlapping discs and fall back.
+
+\paragraph{Reproducibility.}
+The structured path is not claimed to be bitwise reproducible. The iteration calls \rt{hypot} and
+\rt{sincospi}, which are not correctly rounded and may differ between CUDA versions, and it uses plain
+arithmetic operators whose bits depend on whether the compiler contracts multiplications and additions.
+Its guarantee is the radius, which does not depend on the bits of the iteration. We did compare the two
+GPUs. On the adversarial suite, every line of the per-family tables of the A100 and of the RTX 4070 SUPER
+agrees (accepted and flagged counts, median and maximum relative radius to three significant digits,
+median structured backward error, median sweep count and number of real zeros;
+\rt{results/gpu\_tests/ea\_rigor\_default.txt} and \rt{ea\_rigor\_sweeps64.txt} against
+\rt{results/a100\_full/raw/test\_ea\_rigor\_bit\_default.txt} and \rt{test\_ea\_rigor\_bit\_sweeps64.txt}), and
+a second A100 run reproduces the first. On the 20 vector-fitting iteration records (four data sets, five iterations each), the 360 compared entries (acceptance, status, route and
+sweep counts, relative radius and backward error to four significant digits) agree
+(the file \rt{vf\_summary\_bit.csv} in \rt{results/ea\_eval} against its copy in \rt{results/a100\_full/ea\_eval}).
+These are observations at the printed precision, not a bitwise comparison, and the logs do not show
+agreement across CUDA versions.
+
+\paragraph{Structured backward error.}
+For each $i$ let $\eta_i = \sigma_\uparrow(x_i)\big/T_\downarrow$, where $\sigma_\uparrow(x_i)$ is the upper
+bound on $|\sigma(x_i)|$ used for the radius and $T_\downarrow$ is a lower bound of
+$\tfrac1{\sqrt2}\sum_k(|\Re t_k|+|\Im t_k|)$, which is itself at most $\sum_k |t_k|$, with $t_k = r_k/(x_i-p_k)$. Then $x_i$ is an
+exact zero of $d+\sum_k r_k(1+\delta_k)/(z-p_k)$ with $|\delta_k|\le\eta_i$ (take
+$\delta_k=-\sigma(x_i)\,(|t_k|/t_k)/\sum_j|t_j|$). The kernel reports $\max_i\eta_i$ per matrix. A relative
+perturbation of the residues is as benign as the noise in a vector fit, which is why we use it. The
+bound is conservative by at most a factor $\sqrt2$ in the norm and by the looseness of $\sigma_\uparrow$.
+
+\paragraph{Scope of the radii.}
+The radii are absolute. The reported $\max_i R_i/|x_i|$ bounds the relative error only for zeros with
+$R_i < |x_i|$, and says nothing about a zero whose modulus is of the size of its radius. On the 116
+matrices checked at 50 digits, the median ratio of the radius to the true error is between 200 and 2{,}700
+over the families (\rt{results/gpu\_tests/ea\_rigor\_truth\_summary.txt}). The factor $n$
+from Gershgorin's theorem explains only part of this; the rest comes from the running error bound and
+the correction $w_i$.

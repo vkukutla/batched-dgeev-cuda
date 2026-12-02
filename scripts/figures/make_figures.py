@@ -53,12 +53,12 @@ if PLAT == "cloud":
     os.makedirs(IMG, exist_ok=True)
 
 # Categorical slots in fixed order (validated palette), plus ink and grid tones.
-C = {"ours": "#2a78d6", "ref": "#52514e", "openblas": "#eb6834", "eigen": "#1baf7a", "gpu": "#6250d6",
+C = {"mkl": "#b8860b", "ours": "#2a78d6", "ref": "#52514e", "openblas": "#eb6834", "eigen": "#1baf7a", "gpu": "#6250d6",
      "s1": "#2a78d6", "s2": "#eb6834", "s3": "#1baf7a"}
 INK, MUTED, GRID = "#0b0b0b", "#52514e", "#e4e3df"
-LABEL = {"ours": "this work (CPU)", "ref": "reference LAPACK", "openblas": "OpenBLAS", "eigen": "Eigen",
+LABEL = {"mkl": "Intel oneMKL", "ours": "this work (CPU)", "ref": "reference LAPACK", "openblas": "OpenBLAS", "eigen": "Eigen",
          "gpu": "this work (GPU kernel)"}
-MARK = {"ours": "o", "ref": "s", "openblas": "^", "eigen": "D", "gpu": "v"}
+MARK = {"mkl": "P", "ours": "o", "ref": "s", "openblas": "^", "eigen": "D", "gpu": "v"}
 
 plt.rcParams.update({
     "font.family": "serif", "font.size": 8.5, "axes.edgecolor": MUTED, "axes.labelcolor": INK,
@@ -96,6 +96,12 @@ cpu_t = {(int(r["n"]), r["impl"], int(r["threads"])): float(r["us_per_matrix"]) 
 rnd = list(csv.DictReader(open(os.path.join(RAW, "cpu_random80.csv"))))
 rnd_t = {(r["impl"], int(r["threads"])): float(r["us_per_matrix"]) for r in rnd}
 ns = sorted({k[0] for k in cpu_t})
+# Intel oneMKL dgeev, sequential, one matrix per thread: a separate session on another VM of the same type (results/a100_profile).
+_mkl_csv = os.path.join(ROOT, "results", "a100_profile", "raw", "cpu_sweep_mkl.csv")
+mkl_t = {}
+if PLAT == "cloud" and os.path.exists(_mkl_csv):
+    mkl_t = {(int(r["n"]), int(r["threads"])): float(r["us_per_matrix"]) for r in csv.DictReader(open(_mkl_csv))
+             if r["impl"] == "mkl"}
 allthr = max(k[2] for k in cpu_t)
 THR = r"\d+ threads"          # "20 threads" on the desktop, "12 threads" on the cloud VM
 
@@ -190,6 +196,9 @@ for ax, thr, title in ((axes[0], 1, f"one thread ({CPUNAME})"), (axes[1], allthr
     for impl in ("ref", "openblas", "eigen", "ours"):
         ys = [cpu_t[(n, impl, thr)] * 1000 / n ** 3 for n in ns]
         ax.plot(ns, ys, marker=MARK[impl], color=C[impl], label=LABEL[impl])
+    if mkl_t:
+        mn = [n for n in ns if (n, thr) in mkl_t]
+        ax.plot(mn, [mkl_t[(n, thr)] * 1000 / n ** 3 for n in mn], marker=MARK["mkl"], color=C["mkl"], label=LABEL["mkl"])
     if thr == allthr:
         gn = [n for n in ns if n in sweepA and sweepA[n][2] is not None]
         ax.plot(gn, [sweepA[n][3 if sweepA[n][3] else 2] * 1000 / n ** 3 for n in gn], marker=MARK["gpu"],
@@ -204,8 +213,8 @@ for ax, thr, title in ((axes[0], 1, f"one thread ({CPUNAME})"), (axes[1], allthr
     ax.set_xlabel("matrix order $n$")
 axes[0].set_ylabel("time per matrix / $n^3$  (ns)")
 axes[1].set_ylabel("time per matrix / $n^3$  (ns)")
-for ax in axes:
-    ax.set_ylim(bottom=0)
+axes[0].set_ylim(bottom=0)
+axes[1].set_yscale("log")  # the A100 curve lies far below the CPU curves; a linear axis cannot tell it from zero
 h, l = axes[1].get_legend_handles_labels()
 fig.legend(h, l, loc="lower center", ncol=3, bbox_to_anchor=(0.5, -0.08), fontsize=7.5)
 fig.tight_layout(rect=(0, 0.12, 1, 1))
@@ -247,8 +256,11 @@ if ea_rows:
         axes[1].plot(s, [100 * int(r["flagged"]) / int(r["batch"]) for r in rows], marker="o", color=col, label=lab)
     dense = statistics.median(float(r["us_dense"]) for r in ea_rows if int(r["n"]) == 80)
     axes[0].axhline(dense, color=C["gpu"], lw=1.2)
-    axes[0].text(1.2e-6, dense * 0.85, f"dense GPU kernel, median ({dense:.0f} $\\mu$s)", color=INK,
-                 fontsize=7.5, va="top")
+    # the dense baseline of this grid is the FMA build of the kernel, timed on each configuration (not the 25.4 us bit-identical build)
+    dvals = [float(r["us_dense"]) for r in ea_rows if int(r["n"]) == 80]
+    axes[0].text(1.2e-6, dense * 0.85,
+                 f"dense kernel, FMA build: median over the grid {dense:.0f} $\\mu$s\n(range {min(dvals):.0f} to {max(dvals):.0f} $\\mu$s)",
+                 color=INK, fontsize=7.5, va="top")
     axes[0].set_yscale("log")
     axes[0].set_yticks([0.3, 1, 3, 10, 30])
     axes[0].yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"{v:g}"))

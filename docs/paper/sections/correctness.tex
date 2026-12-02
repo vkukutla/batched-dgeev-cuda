@@ -1,0 +1,93 @@
+\section{Correctness evidence}\label{sec:correct}
+
+Throughout, $u = 2^{-53}$ is the unit roundoff and ``the pipeline'' means the sequence
+\rt{DGEBAL}, \rt{DGEHD2}, \rt{DLAHQR} of reference LAPACK 3.12.1, compiled with
+\rt{-ffp-contract=off}. Table~\ref{tab:correct} collects the checks; the log of each is in the
+repository.
+
+\begin{table}[ht]
+\centering\small
+\caption{Correctness checks.}\label{tab:correct}
+\begin{tabular}{@{}p{0.33\linewidth}p{0.62\linewidth}@{}}
+\toprule
+Check & Result \\
+\midrule
+CPU port against the pipeline & 6{,}950 of 6{,}950 matrices bit-identical (every order from 2 to 400,
+five seeded families), and all 481 matrices of a validation set: the 21 matrix types of LAPACK's \rt{DDRVEV} test driver, Grcar,
+Kahan, Frank, Wilkinson companion and Matrix Market nonsymmetric-eigenvalue-problem (NEP) matrices \cite{boisvert1997matrixmarket} \\
+CPU port against \rt{DGEEV} & bit-identical for $n \le 75$ (3{,}700 of 3{,}700) \\
+Multishift option against \rt{DGEEV} & bit-identical up to order 458 (29{,}081 of 29{,}081; desktop,
+GCC 16.2). Orders 2 to 129 were repeated on Linux with GCC 13.3 (14{,}270 matrices) \\
+GPU against CPU port & bit-identical on every test matrix: 31{,}228 matrices of 53 orders from 0 to 80 (desktop GPU, default storage policy); both storage paths and the CPU port agree on 1{,}676 matrices of orders 2, 7, 16, 40 and 80 (A100); orders 112, 128, 160, 200, 256 and 400 with ten matrices each, with the automatic storage choice, which is the global-memory path above order 143 on the A100; and 13{,}000 matrices from power-system and combustion models of orders 52 to 190 (desktop GPU) \\
+Across builds & identical for GCC \rt{-O0} to \rt{-O3}, Clang 22.1.8 with \rt{-ffp-contract=off},
+MSVC \rt{/fp:strict} and \rt{/fp:precise} and nvcc \rt{--fmad=false} (2{,}542 matrices). Builds that
+permit contraction give different bits \\
+Backward error & the smallest singular value of $A - \lambda I$, divided by $\|A\|_F$, is at most $0.88\,n u$ for every eigenvalue computed
+on the validation set \\
+Certificate & 1{,}086 adversarial matrices (near-multiple, coalescing, clustered, heavy-tailed,
+small $d$, zeros near 0). The test suite makes 15{,}595 assertions with a budget of 64 sweeps and
+13{,}934 with the default 16, and none fails. The solver was accepted on 656 of the matrices with 64
+sweeps and on 497 with 16. No accepted zero lay outside its radius plus the error bound of the dense
+comparison; on 116 matrices checked against 50-digit zeros none lay outside the radius alone \\
+Convergence survey (CPU port) & 4{,}042{,}000 generated matrices of orders 64, 80 and 160 and
+4{,}805 vector-fitting relocation matrices of order 50, of which 705 come from public data \cite{vfdata} and
+4{,}100 from a synthetic network: no failure and no deviation from the pipeline \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Conditions for bit identity.}
+We call two results bit-identical when every output double has the same 64-bit pattern and \rt{info}
+is equal. Bit identity says which floating-point operations are performed in which order; it does not
+say that the results are correctly rounded. It holds only if contraction of multiplications and
+additions into fused operations is off and the other fast-math options are not used. With GCC this
+is \rt{-ffp-contract=off}, and the optimisation level, \rt{-march=native}, unrolling and vectorisation
+make no difference. With Clang 22.1.8 (desktop, GCC's C++ library) the same flag at \rt{-O0} to \rt{-O3}
+and \rt{-Os} gave identical results on all 2{,}542 matrices of the cross-build set, and at \rt{-O3} also with
+\rt{-march=native}. Clang's default is \rt{-ffp-contract=on}: on the x86-64 baseline target there is no
+fused instruction and the result is identical, but with \rt{-march=native} the default flags emit fused
+instructions and change the bits of most matrices, as do \rt{-ffp-contract=fast} and \rt{-ffast-math}. MSVC
+needs \rt{/fp:strict} or \rt{/fp:precise}, and nvcc \rt{--fmad=false}. We did not test aarch64, the Intel
+compilers or any GPU other than the two used here, and the Clang and MSVC builds were run on the desktop only.
+On the host, the rounding mode and the flush-to-zero bits are per-thread state that other code can change;
+the CPU drivers check them once per call.
+
+\paragraph{Test families.}
+The validation set consists of the 21 \rt{DDRVEV} matrix types, named matrices, and generated families
+of random, diagonal-plus-rank-one, non-finite, badly scaled and hard-to-converge matrices. Beyond these
+we used state matrices of three power-system models, generated with ANDES (orders 52, 62 and 190, 1{,}000
+samples each) and 10{,}000 chemical Jacobians of order 54 of the GRI-Mech 3.0 methane--air mechanism
+generated with Cantera; the GPU result is bit-identical to the CPU port on all of them.
+The adversarial suite for the certificate has orders 16, 33 and 80 and eight seeds per family. Its
+families are near-multiple zeros (clusters of two or three), coalescing real and complex pairs
+(separations from $10^{-2}$ down to $10^{-12}$), clustered poles, small $d$, heavy-tailed residues,
+a zero near the origin, all-real zeros from symmetric positive definite data, and repeated poles. They
+are hard for the certificate by design. The suite also perturbs the
+computed zeros after the fact and replaces $d$ by $-d$, to check that the certificate rejects wrong results.
+At 64 sweeps the sets perturbed by a relative $10^{-3}$ were rejected on 485 of 656 matrices; the other 171
+were still valid inclusions, and no certified set lay outside its radius plus the dense bound at any
+perturbation level. Replacing $d$ by $-d$ was rejected on all 656.
+
+Above order 75 the default path and \rt{DGEEV} use different QR algorithms and agree to the level of
+the backward error, not bitwise; Section~\ref{sec:multishift} covers the option that restores
+bitwise agreement. If \rt{DLAHQR} fails to converge on a matrix, that matrix is returned with
+\rt{info > 0}, as LAPACK does. We have seen this only on matrices constructed for the purpose.
+
+With the default budget of 16 sweeps only part of the adversarial suite is accepted (497 of 1{,}086)
+and the rest falls back to the dense kernel, so the cost of rejection is time. The larger number of
+assertions in Table~\ref{tab:correct} comes from the 64-sweep runs, which accept more matrices (656).
+The assertion counts, the matrices accepted and the matrices checked against 50-digit zeros are three
+different quantities. The assertions test each accepted zero against the radius plus the error bound of
+the dense kernel, with a worst ratio of distance to that sum of 0.173. The 116 matrices checked at 50
+digits are those whose true zeros are distinct and could be computed; on them the largest ratio of
+the true error to the certified radius was 0.0625.
+
+We compared both paths with 50-digit reference zeros computed with mpmath \cite{mpmath}. Of 150
+matrices of order 80 taken from the timing grid of Section~\ref{sec:perf}, 149 were certified, and
+on each of those the structured path had a smaller error than the dense kernel, by a factor of at least
+39 (Figure~\ref{fig:ea}, bottom), where both errors are measured against the zeros of the data
+$(p, r, d)$. This is a property of the problem formulation and would be the same
+on a CPU. The structured path solves the secular equation of that data. The dense kernel
+solves the rounded matrix $H$, a different problem, with a normwise backward-stable method \cite{golub2013,higham2002accuracy}, whose
+absolute errors are large relative to the small eigenvalues of a badly graded matrix.
+

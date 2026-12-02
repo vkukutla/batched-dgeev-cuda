@@ -1,0 +1,190 @@
+\section{Proofs}\label{app:proofs}
+
+Both proofs below are hand derivations checked against the source of version 1.1.0 and not checked by
+machine. Line numbers refer to \rt{cuda/dgeev\_eigvals\_batched.cu} for the reflector and to
+\rt{cuda/dpr1\_eigvals\_ea.cu} for the structured kernel. We write $u = 2^{-53}$, $\mathrm{fl}$ for a result
+rounded to nearest, and $|v|_1 = |\Re v| + |\Im v|$ and $|v|_2$ for the two norms of a complex number, so that
+$|v|_2 \le |v|_1 \le \sqrt2\,|v|_2$.
+
+\subsection{The reflector fast path}\label{app:larfg}
+
+This is the proof of Proposition~\ref{prop:larfg}. We follow \rt{DLARFG}, \rt{DNRM2} and \rt{DLAPY2} of
+LAPACK~3.12.1.
+
+\emph{The norm.} \rt{DNRM2} classifies each entry by its modulus against
+$t_{\mathrm{sml}} = 2^{\lceil(-1021-1)/2\rceil} = 2^{-511}$ and
+$t_{\mathrm{big}} = 2^{\lfloor(1024-53+1)/2\rfloor} = 2^{486}$, the values of \rt{la\_constants}. Every $x_j$
+has $t_{\mathrm{sml}} \le |x_j| \le t_{\mathrm{big}}$, so it goes to the middle accumulator, which starts at
+$0$ and receives $x_1^2$ and then $x_2^2$ when $m = 2$. Each square lies in $[2^{-1022}, 2^{972}]$, so it is a
+normal number and neither underflows nor overflows, and $0 + x_1^2 = x_1^2$. The sum of two squares is at
+most $2^{973}$. The small and large accumulators stay zero, so the routine takes its final branch with
+$\mathrm{scl} = 1$ and $\mathrm{sumsq} = \mathrm{amed}$ and returns
+$\mathrm{xnorm} = 1\cdot\sqrt{\mathrm{amed}}$, which lies in $[2^{-511}, 2^{487})$.
+
+\emph{The reflector.} Since $\mathrm{xnorm} \ne 0$, \rt{DLARFG} computes $\beta$ from
+$\mathrm{DLAPY2}(\alpha,\mathrm{xnorm})$. Neither argument is NaN, and $w = \max(|\alpha|,\mathrm{xnorm})$ is
+finite, so the test $w > \mathrm{HUGEVAL}$ is false. With $z = \min(|\alpha|,\mathrm{xnorm})$, we have $z = 0$ if
+and only if $\alpha = 0$, and then the routine returns $w = \mathrm{xnorm}$. Otherwise it returns
+$\mathrm{fl}(w\cdot\mathrm{fl}\sqrt{\mathrm{fl}(1 + \mathrm{fl}(q^2))})$ with $q = \mathrm{fl}(z/w)$; the
+radicand is at least $1$, the square root is at least $1$, and rounding is monotone, so the result is at
+least $w$. In both cases $|\beta| \ge \mathrm{xnorm} \ge 2^{-511} > 2^{-969} = \mathrm{SAFMIN}$, which is
+\rt{dlamch('S')/dlamch('E')}$ = 2^{-1022}/2^{-53}$. The rescaling branch is therefore not entered and
+$\mathrm{knt} = 0$. What remains is $\tau = (\beta - \alpha)/\beta$, the scaling of $x$ by
+$1/(\alpha - \beta)$, and $\alpha \leftarrow \beta$.
+
+\emph{The kernel.} The fast path (function \rt{reflector\_fast}, lines 377--413) takes this route only when $\alpha$ is finite and
+each $|x_j|$ lies in $[t_{\mathrm{sml}}, t_{\mathrm{big}}]$. Both are decided on the bit pattern, and
+non-negative doubles are ordered by their bit patterns, so the tests are the tests above. It then
+computes $\mathrm{amed} = x_1^2$, $\mathrm{amed} + x_2^2$, the square root, the \rt{DLAPY2} expression in
+the same order of operations, with the value $\mathrm{xnorm}$ returned when $\alpha = 0$ ($\alpha = 0$ is
+tested as an all-zero modulus pattern, so $\pm 0$ both count), $\beta = -\mathrm{copysign}(\cdot,\alpha)$,
+which is the port's \rt{fsign}, and the two quotients $(\beta-\alpha)/\beta$ and $1/(\alpha - \beta)$. These two
+divisions run in the same instruction in two lanes; each lane's result is the correctly rounded quotient of
+its own operands, so it is the quotient a single thread would compute. The entries of $x$ are then
+multiplied by the second quotient, as \rt{DSCAL} does. The build contracts nothing, so every operation is the
+IEEE operation on the same operands in the same order, and the results agree bit for bit. For any other input
+the kernel calls the unmodified port of \rt{DLARFG}.
+
+\subsection{The floating-point evaluation of the certificate}\label{app:code}
+
+This is the proof of Proposition~\ref{prop:code}. Fix an accepted matrix.
+
+\paragraph{Step 1: scaling.}
+The kernel sets $e$ with $2^{e-1} \le \max_k \max(|\Re p_k|,|\Im p_k|) < 2^e$ (a maximum of zero counts as $1$)
+and computes $p_k' = 2^{-e}p_k$, $r_k' = 2^{-e}r_k$ (lines 118--145). Acceptance requires $|e|\le 900$ and
+$p_k'\,2^e = p_k$, $r_k'\,2^e = r_k$ in every component. A product by a power of two is exact unless it
+overflows or underflows, so the equality holds exactly when $p_k'$ and $r_k'$ are the exact scalings of
+$p_k$ and $r_k$. Put
+$\sigma'(z') = d + \sum_k r'_k/(z'-p'_k)$ and $q'(z') = \sigma'(z')\,d^{-1}\prod_k(z'-p'_k)$. Then
+$\sigma'(2^{-e}z) = \sigma(z)$ and $q'(2^{-e}z) = 2^{-ne}\,q(z)$, so $q'$ is monic and its zeros are
+$2^{-e}\zeta$ for the zeros $\zeta$ of $q$. The iteration and the certificate run on $(p',r',d)$, and
+Theorem~\ref{thm:incl} for $q'$ with discs $B(x_i', R_i')$ gives the theorem for $q$ with discs
+$B(2^e x_i', 2^e R_i')$. The output is $x_i = 2^e x_i'$ by \rt{ldexp}, which equals the product by the last
+assumption of the proposition, and the reported radius is $R_i'\cdot 2^e$ rounded up (line 422), which is at
+least $2^eR_i'$ and finite by the same assumption. Disjointness, distinctness and reality are preserved by
+scaling. From now on we drop the primes.
+
+\paragraph{Step 2: what the run-time checks give.}
+For each $k$ the kernel computes $d_x = \mathrm{fl}(x_x - p_{k,x})$, $d_y = \mathrm{fl}(x_y - p_{k,y})$ and
+$nn = \mathrm{fl}(\mathrm{fl}(d_x^2) + \mathrm{fl}(d_y^2))$, and rejects the matrix unless
+$nn \in [10^{-288},10^{288}]$ (line 311). The difference of two doubles rounds to zero only if they are
+equal, because subnormal results are exact (no flush to zero), so $nn > 0$ gives $x_i \ne p_k$. It
+likewise rejects unless an upper bound $nn_u$ of $|x_i - p_k|^2$ and a lower bound $nn_l$ of
+$|x_i - x_j|^2$ lie in $[10^{-288}, 10^{288}]$ (lines 324, 332). Hence all intermediate
+quantities below are normal numbers except the four products in the complex multiplication, treated in
+Step 3.
+
+\paragraph{Step 3: one term.}
+Let $\Delta = x_i - p_k \ne 0$, $t = r_k/\Delta$ and let $\hat d = (d_x,d_y)$ be the computed difference.
+The kernel computes $s = \mathrm{fl}(1/nn)$, $\hat\imath = (\mathrm{fl}(d_x s), -\mathrm{fl}(d_y s))$ and
+$\hat t = \mathrm{fl}(r_k\hat\imath)$ with $\hat t_x = \mathrm{fl}(\mathrm{fl}(r_x\hat\imath_x) - \mathrm{fl}(r_y\hat\imath_y))$ and
+$\hat t_y = \mathrm{fl}(\mathrm{fl}(r_x\hat\imath_y) + \mathrm{fl}(r_y\hat\imath_x))$ (lines 309--315). We bound $|\hat t - t|$ in
+three stages, writing each rounding error of a single operation as a relative error of at most $u$ unless
+stated.
+\begin{enumerate}
+\item[(a)] Each component of $\hat d$ differs from that of $\Delta$ by a relative error at most $u$, so
+$|\hat d - \Delta|_2 \le u|\Delta|_2$ and $|1/\hat d - 1/\Delta| \le u/\bigl((1-u)|\Delta|\bigr)$.
+\item[(b)] Two squares and a sum give $nn = |\hat d|^2(1+\vartheta)$ with $|\vartheta| \le 2u + u^2$ up to
+underflow of a square, which is an absolute error of at most $2^{-1075}$ and a relative error below
+$10^{-35}$ in $nn$ because $nn \ge 10^{-288}$. The reciprocal and the two products add two further factors
+$1+\delta$. Both components of $\hat\imath$ are therefore the components of $1/\hat d$ with a common factor
+$(1+\vartheta)^{-1}(1+\delta)$ and one further factor each, so the error vector has modulus at most
+$\varepsilon_b|1/\hat d|$ with $\varepsilon_b = (1+u)^2/(1-2u-u^2) - 1 = 4u + O(u^2)$. The underflow of a
+product $d_xs$ is an absolute error at most $2^{-1075}$ against $|\hat\imath|_2 \ge 10^{-144}$, again negligible.
+\item[(c)] For the complex product, let $a$ and $b$ be the two exact real products in a part. The part
+is $\mathrm{fl}(\mathrm{fl}(a)\mp\mathrm{fl}(b))$, whose error is at most $u(|a|+|b|)(1+u) + u|a\mp b| \le
+(2+u)u(|a|+|b|)$ plus the underflow terms of the two products. By the Cauchy--Schwarz inequality
+$(|r_x||\hat\imath_x| + |r_y||\hat\imath_y|)^2 \le |r|_2^2|\hat\imath|_2^2$ and likewise for the other part, so the
+modulus of the error vector is at most $2\sqrt2\,u(1+u)\,|r|_2|\hat\imath|_2$ plus underflow terms. Each
+product underflows by at most $2^{-1075}$ in absolute value, so the four products contribute at most
+$2^{-1073}$ to $|\hat t - r\hat\imath|_1$.
+\end{enumerate}
+Combining the stages, $|\hat\imath - 1/\Delta|_2 \le (5u + O(u^2))/|\Delta|_2$ and
+\[
+  |\hat t - t|_2 \le (5 + 2\sqrt2)\,u\,|t|_2 + O(u^2)|t|_2 + 2^{-1073}
+  \le 7.9\,u\,|t|_2 + 2^{-1073},
+\]
+because $5 + 2\sqrt2 = 7.83$ and the second-order terms, which are below $100\,u^2$, are smaller than $0.07u$.
+Since $|t|_2 \le |\hat t|_2 + |\hat t - t|_2$, the error expressed in the computed value is
+\[
+  |\hat t - t|_2 \le 7.91\,u\,|\hat t|_1 + 3\cdot 2^{-1074}. \tag{1}
+\]
+
+\paragraph{Step 4: the sum.}
+Let $s_0 = d$ and let $s_k$ be the value after the $k$-th addition, the real and imaginary parts being added
+separately in round to nearest (lines 316--317). For doubles $a,b$ with finite sum,
+$|\mathrm{fl}(a+b) - (a+b)| \le u\,|\mathrm{fl}(a+b)|$. Indeed, if $|a+b|$ is below $2^{-1022}$ the sum is
+exact; otherwise if $|a+b| \in [2^m, 2^{m+1})$ the error is at most half the spacing $2^{m-52}$, that is
+$u\,2^m$, and $|\mathrm{fl}(a+b)| \ge 2^m$ because $2^m$ is a double. Hence $s_k = s_{k-1} + \hat t_k + e_k$ with
+$|e_k|_2 \le |e_k|_1 \le u|s_k|_1$, where $s_k$ is the \emph{computed} partial sum. The initial term $d$ is exact,
+and the equation is an identity of real numbers, so the errors of the additions are not amplified:
+\[
+  s_n - \sigma(x_i) = \sum_k (\hat t_k - t_k) + \sum_k e_k.
+\]
+Let $T \ge \sum_k |\hat t_k|_1$ and $A \ge \sum_k |s_k|_1$ be the quantities accumulated with upward rounding
+(lines 318, 320), which are at least the exact sums because every addition and the absolute values are
+rounded up. By (1) and the bound on $e_k$,
+\[
+  |\hat\sigma - \sigma(x_i)|_2 \le u\,(7.91\,T + A) + 3n\,2^{-1074} \le u\,(10\,T + A) + (8n+32)\,2^{-1074} =: E,
+\]
+and the kernel computes $E$ with upward rounding (lines 337--339), so its value is at least this bound. The
+constant 10 exceeds $7.91$ by 26\%, and the constant $8n+32$ exceeds $3n$, so the coefficients leave a margin
+over what the derivation needs. Finally $|\hat\sigma|_2 \le \mathrm{sqrt}_\uparrow(\mathrm{fl}_\uparrow(\hat\sigma_x^2) +
+\mathrm{fl}_\uparrow(\hat\sigma_y^2))$ and the kernel sets
+$\sigma_\uparrow = \mathrm{fl}_\uparrow(\mathrm{sqrt}_\uparrow(\cdot) + E)$, so $|\sigma(x_i)| \le \sigma_\uparrow$.
+If any intermediate value overflows or is NaN, then $\hat\sigma$ or $T$ or $A$ is not finite, and $\sigma_\uparrow$
+is not finite; this is rejected in Step 6.
+
+\paragraph{Step 5: the products.}
+Since $x_i \ne p_k$, $q(x_i) = \sigma(x_i)\,d^{-1}\prod_k(x_i - p_k)$, so
+\[
+  |w_i| = \frac{|\sigma(x_i)|\prod_k |x_i - p_k|}{|d|\,\prod_{j\ne i}|x_i - x_j|}.
+\]
+For the upper bound of $\prod_k|x_i-p_k|^2$ the kernel encloses the exact difference of each pair of
+components between $\mathrm{fl}_\downarrow$ and $\mathrm{fl}_\uparrow$ of the subtraction (lines 66--72), squares
+the larger modulus and adds, both rounded up, which gives $nn_u \ge |x_i - p_k|^2$. It carries the product as
+$m\,2^{\mathrm{ex}}$ with $m \in [\tfrac12, 1]$, multiplying the mantissa of each factor (split by its bit
+pattern, which is valid because the factor is a positive normal number) into $m$ rounded up; the renormalisation
+by a factor $2$ is exact. The result $\mathrm{num}$ is at least the product. The lower bound $\mathrm{den}$ of
+$\prod_{j\ne i}|x_i-x_j|^2$ is built in the same way with downward rounding from $nn_l = \mathrm{fl}_\downarrow
+(\mathrm{fl}_\downarrow(\underline a_x^2) + \mathrm{fl}_\downarrow(\underline a_y^2))$, where $\underline a_x \le |\Re(x_i-x_j)|$
+is the lower end of the enclosure (zero if the enclosure contains $0$). Thus $\mathrm{num}\ge\prod_k|x_i-p_k|^2$ and
+$\mathrm{den}\le\prod_{j\ne i}|x_i-x_j|^2$.
+
+\paragraph{Step 6: the radius.}
+Write $\mathrm{num} = m_1 2^{\epsilon_1}$ and $\mathrm{den} = m_2 2^{\epsilon_2}$. The kernel forms
+$Q = \mathrm{fl}_\uparrow(m_1/m_2)$ and $\epsilon = \epsilon_1 - \epsilon_2$; if $\epsilon$ is odd it replaces
+$Q$ by $2Q$ and $\epsilon$ by $\epsilon - 1$, both exact. Then
+$\mathrm{num}/\mathrm{den} \le Q\,2^{\epsilon}$ with $\epsilon$ even, and
+$\sqrt{\mathrm{num}/\mathrm{den}} \le \mathrm{sqrt}_\uparrow(Q)\,2^{\epsilon/2}$. The kernel computes
+$A_i = \mathrm{fl}_\uparrow(\mathrm{fl}_\uparrow(n\,\sigma_\uparrow)/|d|)$ (with $n$ exact), then
+$R_m = \mathrm{fl}_\uparrow(A_i\,\mathrm{sqrt}_\uparrow(Q))$, and rejects the matrix unless $R_m$ is finite
+(lines 343--350; this rejects every case of Step 4 in which a value was not finite, because NaN and infinity
+propagate to $R_m$ and the test precedes the clamp). It raises $R_m$ to at least $10^{-270}$, which is
+always safe, writes $R_m = f\,2^{\mathrm{ex}}$ with $f\in[\tfrac12,1)$, and sets
+$R = f\,2^{\mathrm{ex}+\epsilon/2}$, which is exact by construction when the exponent is in $[-1000,1000]$. It
+rejects an exponent above $1000$, and below $-1000$ it uses $2^{-1000}$, which is larger than the true value.
+In all cases
+\[
+  R_i \ge n\,\sigma_\uparrow\,|d|^{-1}\sqrt{\mathrm{num}/\mathrm{den}} \ge n\,|w_i|,
+\]
+by Steps 4 and 5.
+
+\paragraph{Step 7: disjointness and distinctness.}
+Each thread $i$ tests, for every $j \ne i$, the inequality $nn_l(x_i,x_j) > \mathrm{fl}_\uparrow(\mathrm{fl}_\uparrow(R_i + R_j)^2)$
+(lines 373--380). Its left side is at most $|x_i - x_j|^2$ and its right side is at least $(R_i + R_j)^2$. The
+inequality is strict, there is no safety factor, and a NaN or an infinite $R_j$ makes it fail. Every
+unordered pair is tested, so for every $i\ne j$ we have $|x_i - x_j| > R_i + R_j \ge 0$. This gives that the
+closed discs are pairwise disjoint and the $x_i$ are pairwise distinct, which are the hypotheses of
+Theorem~\ref{thm:incl} together with Step 6.
+
+\paragraph{Step 8: real zeros.}
+If $(p,r)$ is exactly conjugate-closed with real residues at real poles and $d$ is real, then $\prod_k(z-p_k)$ and
+$\sum_k r_k\prod_{j\ne k}(z-p_j)$ are invariant under complex conjugation of their coefficients, because
+conjugation permutes the multiset of pairs $(p_k, r_k)$; hence $q$ has real coefficients. When the
+kernel has symmetrised its output, an approximation with imaginary part $+0$ is a real number, and the last
+statement of Theorem~\ref{thm:incl} applies to it. This completes the proof. \qed
+
+The proof uses that the directed-rounding intrinsics are correctly rounded and not contracted, and that
+comparisons, \rt{fabs}, \rt{fmax}, multiplication by a power of two and \rt{ldexp} are exact. It does
+not use the arithmetic of the iteration itself.
