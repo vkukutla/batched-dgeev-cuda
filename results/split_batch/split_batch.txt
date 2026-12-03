@@ -1,0 +1,44 @@
+test_split_batch: NVIDIA GeForce RTX 4070 SUPER (sm_89), CUDA runtime 13050, 20 host threads
+bit-identity self-test: host identical, device 0 (0 = identical)
+dpr1_lin_s1_d1  n= 32 batch=14400 cpu           cpu=14400 gpu=    0 info!=0: 0 digest d6d319dae29620b2 same
+dpr1_lin_s1_d1  n= 32 batch=14400 gpu           cpu=    0 gpu=14400 info!=0: 0 digest d6d319dae29620b2 same
+dpr1_lin_s1_d1  n= 32 batch=14400 split-static  cpu= 7200 gpu= 7200 info!=0: 0 digest d6d319dae29620b2 same
+dpr1_lin_s1_d1  n= 32 batch=14400 split-dynamic cpu= 7167 gpu= 7233 info!=0: 0 digest d6d319dae29620b2 same
+dpr1_lin_s1_d1  n= 75 batch=14400 cpu           cpu=14400 gpu=    0 info!=0: 0 digest 130115a745709502 same
+dpr1_lin_s1_d1  n= 75 batch=14400 gpu           cpu=    0 gpu=14400 info!=0: 0 digest 130115a745709502 same
+dpr1_lin_s1_d1  n= 75 batch=14400 split-static  cpu= 7200 gpu= 7200 info!=0: 0 digest 130115a745709502 same
+dpr1_lin_s1_d1  n= 75 batch=14400 split-dynamic cpu= 6124 gpu= 8276 info!=0: 0 digest 130115a745709502 same
+dpr1_lin_s1_d1  n= 80 batch=14400 cpu           cpu=14400 gpu=    0 info!=0: 0 digest ca55ac3b3eeef7f4 same
+dpr1_lin_s1_d1  n= 80 batch=14400 gpu           cpu=    0 gpu=14400 info!=0: 0 digest ca55ac3b3eeef7f4 same
+dpr1_lin_s1_d1  n= 80 batch=14400 split-static  cpu= 7200 gpu= 7200 info!=0: 0 digest ca55ac3b3eeef7f4 same
+dpr1_lin_s1_d1  n= 80 batch=14400 split-dynamic cpu= 6361 gpu= 8039 info!=0: 0 digest ca55ac3b3eeef7f4 same
+dpr1_lin_s1_d1  n=128 batch= 2000 cpu           cpu= 2000 gpu=    0 info!=0: 0 digest bb2cc87792790202 same
+dpr1_lin_s1_d1  n=128 batch= 2000 gpu           cpu=    0 gpu= 2000 info!=0: 0 digest bb2cc87792790202 same
+dpr1_lin_s1_d1  n=128 batch= 2000 split-static  cpu= 1000 gpu= 1000 info!=0: 0 digest bb2cc87792790202 same
+dpr1_lin_s1_d1  n=128 batch= 2000 split-dynamic cpu=  741 gpu= 1259 info!=0: 0 digest bb2cc87792790202 same
+dpr1_lin_s1_d1  n=200 batch= 2000 cpu           cpu= 2000 gpu=    0 info!=0: 0 digest 374f8850f1fd1737 same
+dpr1_lin_s1_d1  n=200 batch= 2000 gpu           cpu=    0 gpu= 2000 info!=0: 0 digest 374f8850f1fd1737 same
+dpr1_lin_s1_d1  n=200 batch= 2000 split-static  cpu= 1000 gpu= 1000 info!=0: 0 digest 374f8850f1fd1737 same
+dpr1_lin_s1_d1  n=200 batch= 2000 split-dynamic cpu=  825 gpu= 1175 info!=0: 0 digest 374f8850f1fd1737 same
+random_normal   n= 32 batch=14400 cpu           cpu=14400 gpu=    0 info!=0: 0 digest a7622221bddeda09 same
+random_normal   n= 32 batch=14400 gpu           cpu=    0 gpu=14400 info!=0: 0 digest a7622221bddeda09 same
+random_normal   n= 32 batch=14400 split-static  cpu= 7200 gpu= 7200 info!=0: 0 digest a7622221bddeda09 same
+random_normal   n= 32 batch=14400 split-dynamic cpu= 7302 gpu= 7098 info!=0: 0 digest a7622221bddeda09 same
+random_normal   n= 75 batch=14400 cpu           cpu=14400 gpu=    0 info!=0: 0 digest 89d2a2024aa61e90 same
+random_normal   n= 75 batch=14400 gpu           cpu=    0 gpu=14400 info!=0: 0 digest 89d2a2024aa61e90 same
+random_normal   n= 75 batch=14400 split-static  cpu= 7200 gpu= 7200 info!=0: 0 digest 89d2a2024aa61e90 same
+random_normal   n= 75 batch=14400 split-dynamic cpu= 6121 gpu= 8279 info!=0: 0 digest 89d2a2024aa61e90 same
+random_normal   n= 80 batch=14400 cpu           cpu=14400 gpu=    0 info!=0: 0 digest 7d2bb83a31ffcc60 same
+random_normal   n= 80 batch=14400 gpu           cpu=    0 gpu=14400 info!=0: 0 digest 7d2bb83a31ffcc60 same
+random_normal   n= 80 batch=14400 split-static  cpu= 7200 gpu= 7200 info!=0: 0 digest 7d2bb83a31ffcc60 same
+random_normal   n= 80 batch=14400 split-dynamic cpu= 5250 gpu= 9150 info!=0: 0 digest 7d2bb83a31ffcc60 same
+random_normal   n=128 batch= 2000 cpu           cpu= 2000 gpu=    0 info!=0: 0 digest 5cfef1851cb789a4 same
+random_normal   n=128 batch= 2000 gpu           cpu=    0 gpu= 2000 info!=0: 0 digest 5cfef1851cb789a4 same
+random_normal   n=128 batch= 2000 split-static  cpu= 1000 gpu= 1000 info!=0: 0 digest 5cfef1851cb789a4 same
+random_normal   n=128 batch= 2000 split-dynamic cpu=  670 gpu= 1330 info!=0: 0 digest 5cfef1851cb789a4 same
+random_normal   n=200 batch= 2000 cpu           cpu= 2000 gpu=    0 info!=0: 0 digest b8c7d944f975b262 same
+random_normal   n=200 batch= 2000 gpu           cpu=    0 gpu= 2000 info!=0: 0 digest b8c7d944f975b262 same
+random_normal   n=200 batch= 2000 split-static  cpu= 1000 gpu= 1000 info!=0: 0 digest b8c7d944f975b262 same
+random_normal   n=200 batch= 2000 split-dynamic cpu=  663 gpu= 1337 info!=0: 0 digest b8c7d944f975b262 same
+40 runs, 0 bad
+PASS

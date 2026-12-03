@@ -81,10 +81,10 @@ Percentage of relocation matrices the certificate accepts, by vector-fitting ite
 ### EA time and fallback against residue scale
 
 <p align="center">
-  <img src="img/ea_scale.png" width="820" alt="Left: time per matrix of the Ehrlich–Aberth path (0.35 to 2.7 microseconds, dense fallback included) against the dense kernel's 20 microseconds, as the residue scale goes from 1e-6 to 1, for three pole bands. Right: the share of matrices sent to the dense kernel, zero up to 1e-3 and at most 4.5 percent at scale 1.">
+  <img src="img/ea_scale.png" width="820" alt="Left: time per matrix of the Ehrlich–Aberth path (0.37 to 2.9 microseconds, dense fallback included) against the dense kernel's 21 microseconds, as the residue scale goes from 1e-6 to 1, for three pole bands. Right: the share of matrices sent to the dense kernel, zero up to 1e-3 and at most 4.5 percent at scale 1.">
 </p>
 
-Order-80 grid on the A100: time per matrix of EA with certificate, including the dense fallback for every matrix it cannot certify (left), and the share of matrices that fall back (right), against the residue scale $s$. EA is 8.9 to 51 times faster than the dense kernel over the 30 configurations. [PDF](figures/ea_scale.pdf), [desktop](figures/rtx/ea_scale.pdf). Data: `results/a100_sweep2/raw/ea_fma.csv`. A light/dark redraw of the same data is in [algorithms.md](algorithms.md#the-ehrlichaberth-path-for-diagonal-plus-rank-one-matrices), made by [`assets/generate_assets.py`](assets/generate_assets.py).
+Order-80 grid on the A100: time per matrix of EA with certificate, including the dense fallback for every matrix it cannot certify (left), and the share of matrices that fall back (right), against the residue scale $s$. EA is 8.7 to 49 times faster than the dense kernel over the 30 configurations (default, bit-identical build). [PDF](figures/ea_scale.pdf), [desktop](figures/rtx/ea_scale.pdf). Data: `results/a100_fma_cost/raw/ea_bit.csv`. A light/dark redraw of the same data is in [algorithms.md](algorithms.md#the-ehrlichaberth-path-for-diagonal-plus-rank-one-matrices), made by [`assets/generate_assets.py`](assets/generate_assets.py).
 
 > [!NOTE]
 > Earlier versions of this figure had a y-axis that started at 2.5 µs, above almost all of the EA times, so the EA curves were cut off. The range is now 0.25 to 80 µs.

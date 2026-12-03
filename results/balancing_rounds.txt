@@ -2,3 +2,8 @@
 # built with instrumented copy of include/lapack_cpp/dgebal.hpp (g_sweep_begin / g_scale_event at the scaling loop and at each applied scaling)
 n=80 matrices=200: mean serial visits 324.8, mean parallel rounds 104.2 (min 83 max 126), mean scalings 96.9
 n=128 matrices=100: mean serial visits 550.4, mean parallel rounds 166.3 (min 135 max 197), mean scalings 155.6
+# 2026-12-02: the same counts with the rounds also for windows of 8, 16 and 64 indices (the kernel uses 32)
+n=80 matrices=200: mean serial visits 324.8, mean parallel rounds 104.2 (min 83 max 126), mean scalings 96.9
+  mean parallel rounds by window size: W=8 122.8, W=16 109.9, W=32 104.2, W=64 102.1
+n=128 matrices=100: mean serial visits 550.4, mean parallel rounds 166.3 (min 135 max 197), mean scalings 155.6
+  mean parallel rounds by window size: W=8 199.2, W=16 177.1, W=32 166.3, W=64 161.6

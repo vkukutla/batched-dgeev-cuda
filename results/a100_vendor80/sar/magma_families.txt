@@ -1,0 +1,1 @@
+CUDA error cudaGetDeviceProperties(&prop, 0) at bench/bench_vendor_gpu.cu:659: no CUDA-capable device is detected

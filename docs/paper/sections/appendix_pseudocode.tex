@@ -1,7 +1,7 @@
 \section{Pseudocode}\label{app:pseudo}
 
 The listings restate three procedures of the kernel in the notation of the text. They are summaries, not
-the code, and the statements of the paper refer to the code of version 1.1.2. Algorithms~\ref{alg:bal}
+the code, and the statements of the paper refer to the code of version 1.1.3. Algorithms~\ref{alg:bal}
 and~\ref{alg:larfg} run in one thread block per matrix; Algorithm~\ref{alg:cert} runs in one thread block
 per matrix with one thread per zero.
 
@@ -68,7 +68,7 @@ Appendix~\ref{app:code}). Directed-rounding operations are marked $\uparrow$ (up
   \State $R_i \gets n\,\sigma_\uparrow\,|d|^{-1}\sqrt{\mathrm{num}/\mathrm{den}}\ \uparrow$ \quad \textbf{reject} unless $R_i$ is finite
 \EndFor
 \State barrier; \quad \textbf{reject} (status 2) unless $\mathrm{dist}_\downarrow(x_i, x_j)^2 > (R_i + R_j)^2\ \uparrow$ for all $i \ne j$
-\State \textbf{reject} (dense kernel) if $|d| < 10^{-8}$
+\State \textbf{reject} (dense kernel) if $|d| < \rt{d\_tol}$ \Comment{policy; default $10^{-8}$}
 \State \textbf{accept}: output $2^{e}x_i$ with radius $2^{e}R_i\ \uparrow$
 \end{algorithmic}
 \end{algorithm}

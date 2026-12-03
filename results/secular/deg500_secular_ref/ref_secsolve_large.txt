@@ -1,0 +1,17 @@
+  400 bits, sweep 1: 0 of 500 converged
+  400 bits, sweep 2: 0 of 500 converged
+  400 bits, sweep 3: 0 of 500 converged
+  400 bits, sweep 4: 48 of 500 converged
+  400 bits, sweep 5: 197 of 500 converged
+  400 bits, sweep 6: 311 of 500 converged
+  400 bits, sweep 7: 419 of 500 converged
+  400 bits, sweep 8: 444 of 500 converged
+  400 bits, sweep 9: 468 of 500 converged
+  400 bits, sweep 10: 480 of 500 converged
+  400 bits, sweep 11: 491 of 500 converged
+  400 bits, sweep 12: 498 of 500 converged
+  400 bits, sweep 13: 500 of 500 converged
+  800 bits, sweep 1: 275 of 500 converged
+  800 bits, sweep 2: 500 of 500 converged
+max relative difference between the two precisions 4.39e-118, smallest relative separation 1.63e-06
+wrote build/families/secsolve/deg500.ref.csv (9 s)

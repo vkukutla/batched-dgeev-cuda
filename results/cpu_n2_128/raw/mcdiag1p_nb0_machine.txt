@@ -1,0 +1,3 @@
+7.0.0-1018-gcp
+kernel.numa_balancing = 0
+ 02:59:12 up 21 min,  0 user,  load average: 7.80, 9.22, 6.01

@@ -33,10 +33,11 @@ run $NVCC --fmad=false -DBENCH_BITBUILD -o "$OUT/bench_hybrid_probe" "$ROOT/benc
 run $NVCC --fmad=false -o "$OUT/test_launch_plan" "$ROOT/tests/gpu/test_launch_plan.cu" "$KERN" &
 run $NVCC --fmad=false -o "$OUT/test_global_path" "$ROOT/tests/gpu/test_global_path.cu" "$KERN" &
 run $NVCC --fmad=false -o "$OUT/test_ea" "$ROOT/tests/gpu/test_ea.cu" $EA "$KERN" &
+run $NVCC --fmad=false -o "$OUT/test_rounding_selftest" "$ROOT/tests/gpu/test_rounding_selftest.cu" "$ROOT/cuda/dpr1_eigvals_ea.cu" &
 run $NVCC --fmad=false -o "$OUT/test_ea_rigor" "$ROOT/tests/gpu/test_ea_rigor.cu" $EA "$KERN" &
 wait
 # benchmarks added in the second round of experiments, the unit/C-binding tests and the timer validation
-run $NVCC --fmad=false -o "$OUT/bench_ea_rigor" "$ROOT/bench/bench_ea_rigor.cu" "$ROOT/bench/legacy/dpr1_eigvals_ea_legacy.cu" $EA "$KERN" &
+run $NVCC --fmad=false -DBENCH_BITBUILD -o "$OUT/bench_ea_rigor" "$ROOT/bench/bench_ea_rigor.cu" "$ROOT/bench/legacy/dpr1_eigvals_ea_legacy.cu" $EA "$KERN" &
 run $NVCC --fmad=false -DBENCH_BITBUILD -o "$OUT/bench_families_bit" "$ROOT/bench/bench_families.cu" $EA "$KERN" &
 run $NVCC -o "$OUT/bench_families" "$ROOT/bench/bench_families.cu" $EA "$KERN" &
 run $NVCC -o "$OUT/timer_check" "$ROOT/bench/timer_check.cu" &
@@ -53,7 +54,7 @@ run $NVCC --fmad=false -DBENCH_BITBUILD -o "$OUT/bench_ea_eval_bit" "$ROOT/bench
 run $NVCC --fmad=false -I"$ROOT/tests/validation" -o "$OUT/dense_gpu_run_bit" "$ROOT/tests/validation/dense_gpu_run.cu" "$KERN" &
 run $NVCC -I"$ROOT/tests/validation" -o "$OUT/dense_gpu_run_fma" "$ROOT/tests/validation/dense_gpu_run.cu" "$KERN" &
 wait
-for f in bench_gpu_eigvals bench_gpu_eigvals_bit bench_ea bench_ea_bit bench_multigpu test_multigpu test_pipeline test_hybrid_probe bench_overlap bench_hybrid_probe test_global_path test_launch_plan test_ea test_ea_rigor bench_ea_rigor bench_families bench_families_bit bench_ea_eval bench_ea_eval_bit dense_gpu_run_bit dense_gpu_run_fma timer_check test_c_api example_c; do
+for f in bench_gpu_eigvals bench_gpu_eigvals_bit bench_ea bench_ea_bit bench_multigpu test_multigpu test_pipeline test_hybrid_probe bench_overlap bench_hybrid_probe test_global_path test_launch_plan test_ea test_rounding_selftest test_ea_rigor bench_ea_rigor bench_families bench_families_bit bench_ea_eval bench_ea_eval_bit dense_gpu_run_bit dense_gpu_run_fma timer_check test_c_api example_c; do
   test -x "$OUT/$f" || { echo "missing $OUT/$f"; exit 1; }
 done
 echo "built in $OUT"

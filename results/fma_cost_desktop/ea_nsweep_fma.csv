@@ -1,0 +1,11 @@
+gpu,build,n,batch,band,s,real_frac,d,family,us_ea_cert,us_ea_nocert,us_dense,us_combined,status1,status2,status1_nocert,flagged,sweeps_med,sweeps_p95,sweeps_max,bound_med,bound_max,maxrel_accepted,accepted_over_1e8,tol_violations,dense_info_nonzero
+"NVIDIA GeForce RTX 4070 SUPER",fmad=true,16,14400,lin,0.001,0,1,dpr1_lin_s0.001_d1,0.4280,0.2593,2.3420,0.4583,0,0,0,0,2,2,2,1.355e-15,1.802e-15,2.509e-14,0,0,0
+"NVIDIA GeForce RTX 4070 SUPER",fmad=true,16,14400,lin,1,0,1,dpr1_lin_s1_d1,1.1483,0.9785,2.6437,1.2346,79,0,79,79,12,15,16,1.788e-13,3.290e-09,9.564e-08,3,0,0
+"NVIDIA GeForce RTX 4070 SUPER",fmad=true,32,14400,lin,0.001,0,1,dpr1_lin_s0.001_d1,0.8225,0.4963,7.0123,0.8341,0,0,0,0,2,2,3,3.015e-15,3.827e-15,4.112e-14,0,0,0
+"NVIDIA GeForce RTX 4070 SUPER",fmad=true,32,14400,lin,1,0,1,dpr1_lin_s1_d1,2.2797,1.9604,8.3690,2.4485,106,0,106,106,12,15,16,5.413e-13,9.376e-09,1.140e-07,1,0,0
+"NVIDIA GeForce RTX 4070 SUPER",fmad=true,64,14400,lin,0.001,0,1,dpr1_lin_s0.001_d1,3.4185,2.1574,29.0503,3.4174,0,0,0,0,3,3,3,6.069e-15,8.053e-15,7.010e-14,0,0,0
+"NVIDIA GeForce RTX 4070 SUPER",fmad=true,64,14400,lin,1,0,1,dpr1_lin_s1_d1,9.1242,7.8500,34.6104,10.6667,395,0,395,395,13,16,16,1.715e-12,7.411e-09,1.746e-08,1,0,0
+"NVIDIA GeForce RTX 4070 SUPER",fmad=true,128,14400,lin,0.001,0,1,dpr1_lin_s0.001_d1,13.9270,8.9845,162.7285,13.9111,0,0,0,0,3,3,4,1.398e-14,2.983e-14,9.270e-14,0,0,0
+"NVIDIA GeForce RTX 4070 SUPER",fmad=true,128,14400,lin,1,0,1,dpr1_lin_s1_d1,37.1963,32.8837,192.3734,69.2680,2070,0,2070,2070,15,16,16,5.466e-12,2.175e-07,4.291e-08,3,0,0
+"NVIDIA GeForce RTX 4070 SUPER",fmad=true,256,14400,lin,0.001,0,1,dpr1_lin_s0.001_d1,57.0841,37.4757,1607.0578,56.9338,0,0,0,0,3,4,16,4.122e-14,2.761e-13,1.245e-13,0,0,0
+"NVIDIA GeForce RTX 4070 SUPER",fmad=true,256,14400,lin,1,0,1,dpr1_lin_s1_d1,144.6652,138.6892,1760.5477,1423.6907,10331,0,10331,10331,16,16,16,1.805e-11,3.724e-07,9.232e-08,1,0,0

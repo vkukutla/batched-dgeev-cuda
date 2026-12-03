@@ -1,0 +1,6 @@
+Cuda compilation tools, release 12.9, V12.9.86
+Build cuda_12.9.r12.9/compiler.36037853_0
+GPU 0: NVIDIA L4 (UUID: GPU-5c44803e-64eb-ba82-b3d0-3a2ed46850c3)
+driver_version, name, compute_cap
+580.178.04, NVIDIA L4, 8.9
+gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0

@@ -41,7 +41,7 @@
   </tr>
   <tr>
     <td align="center" valign="top" width="50%"><h2 align="center">6,950</h2><sub>matrices tested, all bit-identical to the Fortran pipeline (orders 2 to 400)</sub></td>
-    <td align="center" valign="top" width="50%"><h2 align="center">8.9–51×</h2><sub>faster on diagonal-plus-rank-one matrices, with certified error radii</sub></td>
+    <td align="center" valign="top" width="50%"><h2 align="center">8.7–49×</h2><sub>faster on diagonal-plus-rank-one matrices, with certified error radii</sub></td>
   </tr>
 </table>
 
@@ -57,7 +57,7 @@ The need comes from workloads that solve one small eigenproblem per item: pole r
 |---|---|---|---|
 | **What** | One CUDA thread block per matrix, running the same code as the CPU port | Ehrlich–Aberth iteration, one thread per eigenvalue, with a per-matrix inclusion certificate; falls back to the dense kernel when it cannot certify | Header-only C++17 that compiles unchanged for host and device |
 | **Where** | [`cuda/dgeev_eigvals_batched.cu`](cuda/dgeev_eigvals_batched.cu) | [`cuda/dpr1_eigvals_ea.cu`](cuda/dpr1_eigvals_ea.cu), [`cuda/dpr1_eigvals_driver.cu`](cuda/dpr1_eigvals_driver.cu) | [`include/lapack_cpp/`](include/lapack_cpp/) |
-| **Speed** | 25.4 µs per matrix at n = 80 on an A100 | 8.9 to 51 times faster than the dense kernel (A100, n = 80) | 1,988 µs per matrix at n = 80 on one Xeon thread |
+| **Speed** | 25.4 µs per matrix at n = 80 on an A100 | 8.7 to 49 times faster than the dense kernel (A100, n = 80) | 1,988 µs per matrix at n = 80 on one Xeon thread |
 | **Guarantee** | Bit-identical to the CPU and to the Fortran pipeline | Error radii evaluated in directed rounding; certificate rigorous under stated hypotheses | Same eigenvalues as the Fortran |
 
 Around them: a multi-GPU and hybrid CPU+GPU scheduler whose results do not depend on how the work was split ([`cuda/dgeev_eigvals_multigpu.cu`](cuda/dgeev_eigvals_multigpu.cu)), a C interface and a Python (`ctypes`) binding, tests against reference LAPACK, benchmark drivers (ours, reference LAPACK, OpenBLAS, Eigen, MKL, cuSOLVER), and the raw logs behind every number on this page.
@@ -78,7 +78,7 @@ GPU libraries ship batched solvers for LU, QR, Cholesky, symmetric eigenproblems
 | Sandia Tines (Kokkos) | batched Francis double-shift QR built for chemistry Jacobians; computes a Schur form with accumulated transformations and does not balance. On the same CPU and threads this port is 1.5 to 2.9 times faster than Tines' CPU path (cloud Xeon, 12 threads). On the A100 the kernel is 1.3 to 3.4 times faster than Tines' GPU path on four application families ([details](docs/results.md#gpu-baselines-from-other-libraries)) |
 | Tokura et al. (2017) | batched, real matrices of order up to 30; a public repository of the first author describes CUDA code for complex matrices of order up to 64; its sources are incomplete (three called functions are defined nowhere) and it ships only a prebuilt library for compute capability 3.0, so we could not compare against it |
 
-What this repository adds is **bit identity with LAPACK across CPU compilers and the GPU**, an exact parallelization of `DGEBAL`'s serial balancing, and a certified structured solver for the vector-fitting case. For 10,000 matrices of order 80 the options have been a CPU thread pool or a loop over single-matrix GPU calls. (We timed such a loop over cuSOLVER `Xgeev` for completeness: 13,030 µs per matrix on the A100, 513 times slower than this kernel; issued from eight host threads on eight streams it reaches 4,924 µs, and a loop over MAGMA `dgeev` 8,166 µs. A looped one-matrix-per-call routine is a reference point, not a competitive baseline.)
+What this repository adds is **bit identity with LAPACK across CPU compilers and the GPU**, an exact parallelization of `DGEBAL`'s serial balancing, and a certified structured solver for the vector-fitting case. For 10,000 matrices of order 80 the options have been a CPU thread pool or a loop over single-matrix GPU calls. (We timed such a loop over cuSOLVER `Xgeev` for completeness: 13,030 µs per matrix on the A100, 513 times slower than this kernel; issued from eight host threads on eight streams it reaches 5,034 µs, and a loop over MAGMA `dgeev` 8,129 µs. A looped one-matrix-per-call routine is a reference point, not a competitive baseline.)
 
 ## Results
 
@@ -99,7 +99,7 @@ A batch of 14,400 diagonal-plus-rank-one (DPR1) matrices of order 80, median of 
 > [!IMPORTANT]
 > **What these numbers do not say.**
 > - **The CPU port is not a CPU-speed contribution.** MKL's `dgeev` is faster than the port at most orders (1.1 to 1.6 times for 16 ≤ n ≤ 80, 2.4 times at n = 400). The claims are bit identity and portability to the GPU.
-> - **GPU-over-CPU ratios are against 12 virtual CPUs.** Against a 128-thread (64-core) Intel server, MKL needs 24.9 µs per matrix at n = 80, level with the A100's 25.4 µs, and is faster than the A100 at n = 200 and 400 (`results/cpu_n2_128/`). An H100 was not measured.
+> - **GPU-over-CPU ratios are against 12 virtual CPUs.** Against a 128-thread (64-core) Intel server, MKL needs 13.8 µs per matrix at n = 80, 1.8 times less than the A100's 25.4 µs, and is 2.8 and 5.5 times faster than the A100 at n = 200 and 400 (`results/cpu_n2_128/`, measured with `kernel.numa_balancing=0`; with the kernel's automatic NUMA balancing on, the unpinned threads stay on one socket and MKL needs 24.9 µs). An H100 was not measured.
 > - **Two platforms, and several comparisons change with the platform** (the Fortran pipeline against the port, the storage policy, the hybrid scheduler, the FMA gain). Headline timings are from a Google Cloud `a2-highgpu-1g` Spot VM (A100-SXM4-40GB, 12 vCPUs of a Xeon at 2.2 GHz, CUDA 12.9.1, GCC 13.3). The desktop numbers are a labelled second platform. [docs/results.md](docs/results.md) gives both.
 
 <p align="center">
@@ -118,7 +118,7 @@ A batch of 14,400 diagonal-plus-rank-one (DPR1) matrices of order 80, median of 
 - **Batch size.** The 4070 S reaches full speed with about a thousand matrices in flight; the A100 is still 24% slower per matrix at 1,000 than at 14,400.
 - **Launch waves.** The library cuts a batch into launches of whole resident waves. On the A100 this gains 8 to 28% at the global-memory orders, with bit-identical results, and removed an anomaly at n = 128.
 - **Storage policy differs between GPUs.** At n = 80 the shared-memory path is 1.3 to 2.3 times faster than global memory on the A100, depending on the thread count of the global path (1.7 against its default of 32 threads), and 2.5 times slower on the 4070 S; the default policy reads the device's FP64 rate.
-- **FMA.** The FMA build is 4% faster on the A100 (17% on the 4070 S) but is not bit-identical to the CPU. That is the only trade-off the `LAPACK_CPP_BIT_IDENTICAL` option makes.
+- **FMA.** The default (bit-identical) build takes 4 to 5% longer than the FMA build on the A100 at orders 48 to 100 and 11 to 18% longer from order 111 up, but 13% *less* at order 32 (reason not investigated); on the 4070 S it takes 9 to 25% longer at every order (22% at order 80: 72.7 against 59.6 µs). The FMA build is not bit-identical to the CPU or the reference; its accuracy is not worse. That is the trade-off the `LAPACK_CPP_BIT_IDENTICAL` option makes (default `ON`). Data: `results/a100_fma_cost/`, `results/fma_cost_desktop/`.
 - **Hybrid CPU+GPU.** Splitting the batch helps on the desktop (60.5 µs, 1.32 times faster than the GPU alone) and does not on the cloud platform, where the Xeon is about nine times slower than the A100.
 - **Energy.** 3.4 mJ per order-80 matrix on the A100 (NVML, measured). CPU energy was *not* measured (no RAPL on the VM).
 
@@ -211,8 +211,8 @@ int failed = dpr1::dpr1_eigvals_batched(
     route.data(), bound.data(), radius.data());
 
 // route[m] == 0: certified by Ehrlich–Aberth; radius[m*n + i] bounds |wr + i*wi - zero|.
-// route[m] in 1..4: solved by the dense kernel (EA did not converge, the certificate
-// failed, |d| < 1e-8, or non-finite data).
+// route[m] in 1..5: solved by the dense kernel (EA did not converge, the certificate
+// failed, |d| < 1e-8, non-finite data, or the device failed the rounding self-test).
 ```
 
 **Python**
@@ -316,11 +316,11 @@ flowchart LR
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/ea-dark.svg">
-    <img src="docs/assets/ea-light.svg" width="100%" alt="Left: time per matrix of the Ehrlich–Aberth path, 0.35 to 2.7 microseconds with the dense fallback included, against about 20 microseconds for the dense kernel, as the residue scale goes from 1e-6 to 1. Right: the share of matrices sent to the dense kernel, zero up to a scale of 1e-3 and at most 4.5 percent at a scale of 1.">
+    <img src="docs/assets/ea-light.svg" width="100%" alt="Left: time per matrix of the Ehrlich–Aberth path, 0.37 to 2.9 microseconds with the dense fallback included, against about 21 microseconds for the dense kernel, as the residue scale goes from 1e-6 to 1. Right: the share of matrices sent to the dense kernel, zero up to a scale of 1e-3 and at most 4.5 percent at a scale of 1.">
   </picture>
 </p>
 
-- **Speed.** 8.9 to 51 times faster than the dense kernel over the 30 configurations of the order-80 grid on the A100 (24 to 51 times for residue scale s <= 1e-3, 34 to 51 with no real poles; 8.9 to 17 times in the 14 configurations where some matrices fall back, s >= 0.01), and 1.6 to 22.9 times on relocation matrices of order 50 from public vector-fitting data (3.7 to 16.3 pooled per iteration). At small residues the gain grows with order, from 5.6 times at n = 16 to about 260 at n = 256.
+- **Speed.** In the default (bit-identical) build, 8.7 to 49 times faster than the dense kernel of the same build over the 30 configurations of the order-80 grid on the A100 (22 to 49 times for residue scale s <= 1e-3, 32 to 49 with no real poles; 8.7 to 16 times in the 14 configurations where some matrices fall back, s >= 0.01), and 1.6 to 22.3 times on relocation matrices of order 50 from public vector-fitting data (3.6 to 15.4 pooled per iteration). At small residues the gain grows with order, from 5.7 times at n = 16 to about 290 at n = 256. With FMA the grid gives 9.1 to 43; the upper ends move between sessions, because the driver's time is under 1 µs per matrix there.
 - **Accuracy.** Against 50-digit references EA was more accurate than the dense kernel on all 149 certified matrices among the 150 checked in the order-80 grid, by a factor of at least 39 on the A100 (32 on the desktop GPU). The two solve different problems: EA solves the secular equation of the data $(p, r, d)$, which in vector fitting *are* the primary data; the dense kernel solves the rounded matrix $H$, whose normwise-backward-stable QR returns absolute errors that are large for the small zeros of a badly graded matrix.
 - **No claim about end-to-end vector fitting.** Only the eigenvalue step is measured.
 
@@ -362,7 +362,7 @@ Evidence files and what was *not* tested: [docs/correctness.md](docs/correctness
 - **Eigenvalues only.** No eigenvectors or Schur vectors; real FP64 standard eigenproblems only (no `ZGEEV`, `SGEEV` or `DGGEV`, so pencil formulations are out of scope).
 - **The default path is bit-identical to `DGEEV` only for n ≤ 75** (and always to the Fortran `DGEBAL → DGEHD2 → DLAHQR` pipeline). Matching `DGEEV` above that needs the multishift option: CPU only, orders up to 458, not faster.
 - **A matrix on which `DLAHQR` does not converge** comes back with `info > 0` for a host retry. This has been seen only on matrices built to defeat the algorithm.
-- **Two platforms, one machine of each kind**, and GPU, CPU, compiler and OS differ at once; no platform-independent ratio is claimed. No H100, one many-core CPU (Intel only), no aarch64, Intel-compiler or non-sm_80/sm_89 testing; Clang 22.1.8 was tested on the desktop only.
+- **Two platforms, one machine of each kind**, and GPU, CPU, compiler and OS differ at once; no platform-independent ratio is claimed. No H100 or V100 (compute capabilities tested: 7.5, 8.0 and 8.9), one many-core CPU (Intel only), no aarch64 or Intel-compiler testing; Clang 22.1.8 was tested on the desktop only.
 - **Host interface.** The single-stream host-pointer call is 11 to 47% slower than the kernel alone at n = 80 to 200 from pageable memory (19% at n = 80 from pinned memory); the pipelined call closes the gap. The hybrid CPU+GPU scheduler is no faster than the GPU alone on the cloud VM.
 - **Multiple GPUs** were tested with one GPU listed several times (correctness and overhead, not multi-GPU speed-up).
 - **Ehrlich–Aberth** needs pole–residue form with d ≠ 0; the certificate's radii are about a factor n looser than the true error and it fails on near-multiple zeros (those matrices fall back to the dense kernel).
@@ -411,6 +411,12 @@ Replication is **bitwise** for correctness, bit identity, certificates and statu
 | [`docs/`](docs/) | detailed pages ([index](docs/README.md)), all figures (`img/`, `figures/`), README graphics (`assets/`), [porting notes](docs/porting-notes.md) |
 | [`Dockerfile`](Dockerfile), [`Apptainer.def`](Apptainer.def) | pinned reproduction environment |
 
+## Versioning and continuous integration
+
+From version 1.1.3 the interfaces documented in [docs/api.md](docs/api.md) (the C interface, the C++ drivers and the Python module) follow [semantic versioning](https://semver.org/): a change that breaks one of them raises the major version number.
+
+The workflow [`.github/workflows/gpu-free.yml`](.github/workflows/gpu-free.yml) runs the GPU-free verification (route 1 of [docs/reproducing.md](docs/reproducing.md)) on every push and pull request. It runs **no device code**. On a new CUDA release or GPU, the driver's rounding self-test runs at the first certifying call, `check_bit_identical_build` can be called to test bit identity, and the GPU tests have to be run by hand.
+
 ## Provenance and AI assistance
 
 Generative AI tools (Anthropic's Claude, used through Claude Code) assisted with writing and debugging the code and tests, with the analysis and figure scripts, and with drafting and editing this documentation. The author specified the work, reviewed and checked the generated code, results and text, ran all experiments, and takes responsibility for the content. The quantitative claims are taken from the raw logs in [`results/`](results/); where a number and a log differ, the log is authoritative.
@@ -427,7 +433,7 @@ A [paper](docs/paper/paper.pdf) summarizes the design, the proofs and the measur
   title  = {batched-dgeev-cuda: bit-reproducible batched eigenvalues of small nonsymmetric matrices
             on {GPU}s, with a certified {E}hrlich--{A}berth solver for diagonal-plus-rank-one matrices},
   year   = {2026},
-  version = {1.1.2},
+  version = {1.1.3},
   doi    = {10.5281/zenodo.24731234},
   url    = {https://github.com/vkukutla/batched-dgeev-cuda}
 }

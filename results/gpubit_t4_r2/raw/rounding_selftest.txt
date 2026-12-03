@@ -1,0 +1,1 @@
+rounding_selftest on Tesla T4 (compute capability 7.5), probe corruption 0: 0 mismatching operand pairs -> PASS

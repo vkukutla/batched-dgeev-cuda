@@ -1,0 +1,11 @@
+Excerpt of the launcher log of scripts/gcp_run.sh (full log not committed), 3 December 2026.
+n1-standard-8 + 1 x nvidia-tesla-v100, Spot, Deep Learning VM image common-cu129-ubuntu-2404-nvidia-580, us-central1-c.
+
+image family: common-cu129-ubuntu-2404-nvidia-580
+waiting for the VM (and, with a GPU, the NVIDIA driver; the first boot installs it, a few minutes)
+NVIDIA-SMI has failed because it couldn't communicate with the NVIDIA driver. Make sure that the latest NVIDIA driver is installed and running.
+(repeated 36 times)
+the machine did not come up
+2026-12-03T07:22:05Z start VM n1-standard-8 spot=1 mode=docker stages=gpubit
+2026-12-03T07:22:53Z created VM in us-central1-c
+2026-12-03T07:47:01Z deleted VM

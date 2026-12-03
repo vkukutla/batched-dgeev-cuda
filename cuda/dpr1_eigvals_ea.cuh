@@ -126,7 +126,7 @@ constexpr int kStatusCertificate = 2;  // converged but the inclusion certificat
 //           (< 1) only if every disc excludes the origin. Roots very near 0 have large bound.
 //  radius   absolute inclusion radii R_i in the units of the INPUT, [batch][n], in the output order
 //           (-1 for all entries if status != 0, 0 without certify)
-//  berr     certified structured backward error: max_i eta_i, eta_i >= |sigma(x_i)| / sum_k |r_k/(x_i-p_k)|
+//  berr     structured backward error (an ESTIMATE: its lower bound of the denominator is not proved): max_i eta_i, eta_i ~ |sigma(x_i)| / sum_k |r_k/(x_i-p_k)|
 //           -- x_i is an exact zero of D + sum_k r_k (1 + delta_k) / (z - p_k) with |delta_k| <= eta_i.
 //           Rounded up (and conservative by at most sqrt(2)); it includes the evaluation error of sigma, so
 //           it is >= about (n+10) u * (|D| + sum|t_k|) / sum|t_k|.  (-1 if status != 0, 0 without certify)
@@ -169,6 +169,17 @@ constexpr int kFlagFtz32 = 2;     // FP32 subnormals flushed to zero (-ftz=true;
 constexpr int kFlagApprox32 = 4;  // FP32 division or square root not correctly rounded (-prec-div=false,
                                   // -prec-sqrt=false; --use_fast_math)
 int build_flags();
+
+// Self-test of the FP64 rounding intrinsics the certificate is built from (__dadd, __dsub, __dmul in the modes
+// rn/ru/rd, __ddiv_rn/_ru, __drcp_rn, __dsqrt_rn/_ru/_rd) on the current device. A probe kernel evaluates them on
+// 1804 fixed operand pairs and the host derives the correctly rounded results in round-to-nearest from error-free
+// transformations (TwoSum, std::fma residuals), without changing its rounding mode. The pairs include sums and
+// products with subnormal results, so a device that flushes them to zero fails. Returns the number of pairs with a
+// wrong result (0 = pass), or -1 if the probe could not run. This tests the hypothesis "the directed-rounding
+// intrinsics are correctly rounded" of the certificate on a finite operand set; it does not prove it.
+// The DPR1 driver (dpr1_eigvals_driver.cuh) runs it once per device and certifies nothing if it fails;
+// secular_zeros_batched and secular_certify_batched do not run it.
+int rounding_selftest();
 
 }  // namespace ea
 }  // namespace cuda

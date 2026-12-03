@@ -1,0 +1,16 @@
+Excerpt of the launcher log of scripts/gcp_run.sh (full log not committed), 3 December 2026.
+a3-highgpu-1g (1 x H100), Spot, us-central1-a and us-central1-b.
+
+creating VM (a3-highgpu-1g, spot=1) in us-central1-a
+ - Quota 'GPUS_PER_GPU_FAMILY' exceeded.  Limit: 0.0 in region us-central1.
+	metric name = compute.googleapis.com/gpus_per_gpu_family
+	limit = 0.0
+	dimensions = gpu_family: NVIDIA_H100
+region: us-central1
+creating VM (a3-highgpu-1g, spot=1) in us-central1-b
+ - Quota 'GPUS_PER_GPU_FAMILY' exceeded.  Limit: 0.0 in region us-central1.
+	metric name = compute.googleapis.com/gpus_per_gpu_family
+	limit = 0.0
+	dimensions = gpu_family: NVIDIA_H100
+region: us-central1
+could not create the VM in any of: us-central1-a us-central1-b

@@ -29,6 +29,9 @@ order 80 that is about 320 dependent norm computations (mean 324.8 over 200 log-
 only modified when an index scales. The kernel therefore evaluates the decision for a window of 32
 indices on the current matrix, applies the scaling of the smallest index that wants one, and starts
 the next window after that index. About 100 such rounds (mean 104.2, range 83 to 126) do the work of the 320 serial steps, a reduction by a factor of 3.1.
+The window size is not a sensitive parameter. On the same matrices the mean number of rounds is 122.8, 109.9, 104.2 and 102.1 for windows of 8, 16, 32 and
+64 indices, against a floor of 96.9, the mean number of scalings, which no window can go below; 32 is one warp. The result is the same for
+every window size by Proposition~\ref{prop:bal} (\rt{results/balancing\_rounds.txt}).
 
 \begin{proposition}\label{prop:bal}
 Let $M$ be the matrix after the permutation phase of \rt{DGEBAL}. Suppose the norms and the scaling
@@ -103,6 +106,12 @@ rescaling loop is not entered. The fast path performs the remaining operations i
 any other input the kernel calls the unmodified port. The proof is in Appendix~\ref{app:larfg}.
 \end{proposition}
 \noindent
+A test on the device enumerates the edges of this domain: 54{,}624 vectors of length 2 and 3 whose entries lie on each threshold, one unit in the last
+place below and above it, inside the range and outside it (zero, subnormal, near underflow and overflow), with $\alpha$ zero, of either sign,
+small, large and comparable with $\|x\|_2$. All of them, 14{,}784 inside the domain and 39{,}840 outside, give the bits of the CPU port's \rt{DLARFG}
+on each GPU tested, the A100 (CUDA 12.9.1 and 13.5), the T4, an L4 and the desktop RTX 4070 SUPER (\rt{tests/gpu/test\_reflector\_fast.cu},
+\rt{results/gpubit\_*\_r2/raw/reflector\_fast.txt}, \rt{results/gpu\_tests/reflector\_fast.txt}).
+\noindent
 The bounds $2^{-511}$ and $2^{486}$ are the thresholds of Blue's algorithm in the current \rt{DNRM2}
 \cite{anderson2017nrm2}. Each square lies in $[2^{-1022}, 2^{972}]$, the norm is at least $2^{-511}$,
 and \rt{SAFMIN} is $2^{-969}$.
@@ -117,7 +126,9 @@ holds three shared-memory blocks. The ratio of single-precision (FP32) to double
 the desktop GPU. On the A100 the shared-memory path is faster at order 80 by a factor that depends on the
 thread count of the global-memory path. For a batch of 14{,}400 and the same thread count for both paths
 the ratio lies between 1.3 (96 threads) and 2.3 (256 threads) over the six settings from 32 to 256
-threads (\rt{results/a100\_sweep2/raw/gpu\_sweep\_storage.txt}, order 80: 1.47, 1.96, 1.32, 1.34, 1.69, 2.32); it is 1.7 against the global-memory path at its default of 32 threads (25.4 against
-43.0\us{}), and the shared-memory path wins up to about order 100. The default choice is made from the device's FP64 rate, with two constants
+threads (\rt{results/a100\_sweep2/raw/gpu\_sweep\_storage.txt}, order 80: 1.47, 1.96, 1.32, 1.34, 1.69, 2.32). With each
+path at its default thread count it is 1.7 (25.4 against 43.0\us{}). That exceeds the 1.47 of the run with 32 threads
+for both, 32 being the default of the global-memory path, because the shared-memory path is slower with 32 threads
+(29.1\us{}) than at its own default. The shared-memory path wins up to about order 100. The default choice is made from the device's FP64 rate, with two constants
 that were measured on one GPU of each kind.
 

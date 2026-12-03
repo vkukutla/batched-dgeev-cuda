@@ -1,0 +1,5 @@
+families_ref /work/batched-dgeev-cuda/data/families/power_kundur.bin: n=52, 1000 matrices
+  port == reference chain (DGEBAL,DGEHD2,DLAHQR) bit for bit: 1000 / 1000
+  port == reference DGEEV bit for bit:                        1000 / 1000
+  info != 0: port 0, dgeev 0
+  |port - dgeev| / (u*abnrm/rconde) over 0 matrices: max 0, mean-of-max 0, eigenvalues with rconde=0: 0

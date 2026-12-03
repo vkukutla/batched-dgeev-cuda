@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 400" width="1000" height="400" role="img" aria-labelledby="t d">
 <title id="t">Ehrlich-Aberth solver against the dense kernel, order 80</title>
-<desc id="d">Left: time per matrix against residue scale s from 1e-6 to 1. The Ehrlich-Aberth path takes 0.35 to 2.7 microseconds, the dense GPU kernel about 20. Right: share of matrices sent to the dense fallback, 0 up to s = 1e-3 and at most 4.5 percent at s = 1.</desc>
+<desc id="d">Left: time per matrix against residue scale s from 1e-6 to 1. The Ehrlich-Aberth path takes 0.37 to 2.9 microseconds, the dense GPU kernel about 21. Right: share of matrices sent to the dense fallback, 0 up to s = 1e-3 and at most 4.5 percent at s = 1.</desc>
 <rect width="1000" height="400" rx="14" fill="#0d1117"/>
 <rect x="0.5" y="0.5" width="999" height="399" rx="13.5" fill="none" stroke="#30363d"/>
 <text x="32" y="48" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="24" font-weight="650" fill="#f0f6fc">Ehrlich–Aberth against the dense kernel</text>
@@ -37,27 +37,27 @@
 <text x="470.0" y="352" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="13.5" fill="#9198a1">1</text>
 <text x="277.0" y="378" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="14" fill="#9198a1">residue scale s</text>
 <text x="32" y="136" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="14" fill="#9198a1">µs per matrix (log)</text>
-<line x1="84" y1="173.8" x2="470" y2="173.8" stroke="#8b7cf6" stroke-width="2.4"/>
-<text x="92" y="165.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#8b7cf6">dense GPU kernel, median 20 µs</text>
-<polyline points="84.0,311.3 277.0,294.3 341.3,267.6 405.7,249.0 470.0,241.3" fill="none" stroke="#58a6ff" stroke-width="2.6" stroke-linejoin="round"/>
-<circle cx="84.0" cy="311.3" r="3.8" fill="#58a6ff"/>
-<circle cx="277.0" cy="294.3" r="3.8" fill="#58a6ff"/>
-<circle cx="341.3" cy="267.6" r="3.8" fill="#58a6ff"/>
-<circle cx="405.7" cy="249.0" r="3.8" fill="#58a6ff"/>
-<circle cx="470.0" cy="241.3" r="3.8" fill="#58a6ff"/>
-<polyline points="84.0,307.1 277.0,299.8 341.3,294.1 405.7,260.5 470.0,260.8" fill="none" stroke="#f0883e" stroke-width="2.6" stroke-linejoin="round"/>
-<circle cx="84.0" cy="307.1" r="3.8" fill="#f0883e"/>
-<circle cx="277.0" cy="299.8" r="3.8" fill="#f0883e"/>
-<circle cx="341.3" cy="294.1" r="3.8" fill="#f0883e"/>
-<circle cx="405.7" cy="260.5" r="3.8" fill="#f0883e"/>
-<circle cx="470.0" cy="260.8" r="3.8" fill="#f0883e"/>
-<polyline points="84.0,307.1 277.0,299.8 341.3,294.1 405.7,267.5 470.0,261.3" fill="none" stroke="#3fb68b" stroke-width="2.6" stroke-linejoin="round"/>
-<circle cx="84.0" cy="307.1" r="3.8" fill="#3fb68b"/>
-<circle cx="277.0" cy="299.8" r="3.8" fill="#3fb68b"/>
-<circle cx="341.3" cy="294.1" r="3.8" fill="#3fb68b"/>
-<circle cx="405.7" cy="267.5" r="3.8" fill="#3fb68b"/>
-<circle cx="470.0" cy="261.3" r="3.8" fill="#3fb68b"/>
-<text x="92" y="219.3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="14" fill="#9198a1">8.9 to 51 times faster over the 30 configurations of the grid</text>
+<line x1="84" y1="172.2" x2="470" y2="172.2" stroke="#8b7cf6" stroke-width="2.4"/>
+<text x="92" y="164.2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#8b7cf6">dense GPU kernel, median 21 µs</text>
+<polyline points="84.0,309.0 277.0,290.8 341.3,263.9 405.7,245.4 470.0,238.7" fill="none" stroke="#58a6ff" stroke-width="2.6" stroke-linejoin="round"/>
+<circle cx="84.0" cy="309.0" r="3.8" fill="#58a6ff"/>
+<circle cx="277.0" cy="290.8" r="3.8" fill="#58a6ff"/>
+<circle cx="341.3" cy="263.9" r="3.8" fill="#58a6ff"/>
+<circle cx="405.7" cy="245.4" r="3.8" fill="#58a6ff"/>
+<circle cx="470.0" cy="238.7" r="3.8" fill="#58a6ff"/>
+<polyline points="84.0,304.8 277.0,297.4 341.3,290.4 405.7,260.1 470.0,256.8" fill="none" stroke="#f0883e" stroke-width="2.6" stroke-linejoin="round"/>
+<circle cx="84.0" cy="304.8" r="3.8" fill="#f0883e"/>
+<circle cx="277.0" cy="297.4" r="3.8" fill="#f0883e"/>
+<circle cx="341.3" cy="290.4" r="3.8" fill="#f0883e"/>
+<circle cx="405.7" cy="260.1" r="3.8" fill="#f0883e"/>
+<circle cx="470.0" cy="256.8" r="3.8" fill="#f0883e"/>
+<polyline points="84.0,304.8 277.0,297.4 341.3,297.9 405.7,263.7 470.0,257.5" fill="none" stroke="#3fb68b" stroke-width="2.6" stroke-linejoin="round"/>
+<circle cx="84.0" cy="304.8" r="3.8" fill="#3fb68b"/>
+<circle cx="277.0" cy="297.4" r="3.8" fill="#3fb68b"/>
+<circle cx="341.3" cy="297.9" r="3.8" fill="#3fb68b"/>
+<circle cx="405.7" cy="263.7" r="3.8" fill="#3fb68b"/>
+<circle cx="470.0" cy="257.5" r="3.8" fill="#3fb68b"/>
+<text x="92" y="219.3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="14" fill="#9198a1">8.7 to 49 times faster over the 30 configurations of the grid</text>
 <line x1="588" y1="330.0" x2="950" y2="330.0" stroke="#252c3a"/>
 <text x="578" y="335.0" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="13.5" fill="#9198a1">0</text>
 <line x1="588" y1="294.0" x2="950" y2="294.0" stroke="#252c3a"/>
@@ -86,22 +86,22 @@
 <text x="950.0" y="352" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="13.5" fill="#9198a1">1</text>
 <text x="769.0" y="378" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="14" fill="#9198a1">residue scale s</text>
 <text x="536" y="136" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="14" fill="#9198a1">matrices sent to the dense kernel (%)</text>
-<polyline points="588.0,330.0 769.0,330.0 829.3,322.8 889.7,220.0 950.0,167.8" fill="none" stroke="#58a6ff" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="588.0,330.0 769.0,330.0 829.3,322.8 889.7,220.2 950.0,167.8" fill="none" stroke="#58a6ff" stroke-width="2.6" stroke-linejoin="round"/>
 <circle cx="588.0" cy="330.0" r="3.8" fill="#58a6ff"/>
 <circle cx="769.0" cy="330.0" r="3.8" fill="#58a6ff"/>
 <circle cx="829.3" cy="322.8" r="3.8" fill="#58a6ff"/>
-<circle cx="889.7" cy="220.0" r="3.8" fill="#58a6ff"/>
+<circle cx="889.7" cy="220.2" r="3.8" fill="#58a6ff"/>
 <circle cx="950.0" cy="167.8" r="3.8" fill="#58a6ff"/>
-<polyline points="588.0,330.0 769.0,330.0 829.3,330.0 889.7,313.5 950.0,283.0" fill="none" stroke="#f0883e" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="588.0,330.0 769.0,330.0 829.3,330.0 889.7,314.2 950.0,282.8" fill="none" stroke="#f0883e" stroke-width="2.6" stroke-linejoin="round"/>
 <circle cx="588.0" cy="330.0" r="3.8" fill="#f0883e"/>
 <circle cx="769.0" cy="330.0" r="3.8" fill="#f0883e"/>
 <circle cx="829.3" cy="330.0" r="3.8" fill="#f0883e"/>
-<circle cx="889.7" cy="313.5" r="3.8" fill="#f0883e"/>
-<circle cx="950.0" cy="283.0" r="3.8" fill="#f0883e"/>
-<polyline points="588.0,330.0 769.0,330.0 829.3,330.0 889.7,311.5 950.0,279.0" fill="none" stroke="#3fb68b" stroke-width="2.6" stroke-linejoin="round"/>
+<circle cx="889.7" cy="314.2" r="3.8" fill="#f0883e"/>
+<circle cx="950.0" cy="282.8" r="3.8" fill="#f0883e"/>
+<polyline points="588.0,330.0 769.0,330.0 829.3,330.0 889.7,311.8 950.0,278.8" fill="none" stroke="#3fb68b" stroke-width="2.6" stroke-linejoin="round"/>
 <circle cx="588.0" cy="330.0" r="3.8" fill="#3fb68b"/>
 <circle cx="769.0" cy="330.0" r="3.8" fill="#3fb68b"/>
 <circle cx="829.3" cy="330.0" r="3.8" fill="#3fb68b"/>
-<circle cx="889.7" cy="311.5" r="3.8" fill="#3fb68b"/>
-<circle cx="950.0" cy="279.0" r="3.8" fill="#3fb68b"/>
+<circle cx="889.7" cy="311.8" r="3.8" fill="#3fb68b"/>
+<circle cx="950.0" cy="278.8" r="3.8" fill="#3fb68b"/>
 </svg>

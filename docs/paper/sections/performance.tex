@@ -4,8 +4,8 @@
 The main platform is a Google Cloud \rt{a2-highgpu-1g} Spot (preemptible) VM with an NVIDIA A100-SXM4-40GB and 12
 virtual CPUs (6 cores, two hardware threads each) of an Intel Xeon at 2.2\,GHz, running CUDA 12.9.1
 and GCC 13.3 in a pinned container image. The second is a desktop with an Intel i7-12700 and an
-RTX 4070 SUPER under Windows 11. The desktop kernel timings of this section (73.0, 62.4, 182.0 and 73.1\us) were made
-with CUDA 13.3 (runtime 13030); the later runs of the comparison with Tines used CUDA 13.4. ``Kernel'' times keep the data on the device; ``end
+RTX 4070 SUPER under Windows 11. The desktop kernel timings of this section (73.0, 182.0 and 73.1\us) were made
+with CUDA 13.3 (runtime 13030); the later runs, of the comparison with Tines and of the cost of bit identity and the structured path, used CUDA 13.4. ``Kernel'' times keep the data on the device; ``end
 to end'' includes the transfers, from pinned host memory (from pageable memory the same call takes
 37.3 and 38.6\us{} per matrix for the two test sets of Table~\ref{tab:n80}). Two test sets are used
 at order 80: DPR1 matrices whose eigenvalues spread over three decades, and matrices with $N(0,1)$
@@ -16,11 +16,12 @@ OpenBLAS, Eigen and CPU-port rows come from one Spot VM (a benchmark job of 11 a
 the MKL rows from a second (a profiling job of 12 October) and the A100 rows from a third (a
 benchmark job later on 12 October); all
 three are of the type above. The CPU control rows of the port, repeated in the MKL session, agree with those
-of the first VM within 1.5\% (results/a100\_profile/raw/cpu\_sweep\_mkl.csv against results/a100\_full/raw/cpu\_sweep.csv), and the
+of the first VM within 1.5\% (\rt{results/a100\_profile/raw/cpu\_sweep\_mkl.csv} against \rt{results/a100\_full/raw/cpu\_sweep.csv}), and the
 A100 kernel at order 80 takes 25.4\us{} on three of the VMs (25.4, 25.399 and 25.402\us{} in results/a100\_sweep2, a100\_sar and a100\_host2).
-The vendor GPU rows of Table~\ref{tab:vendor} come from a fourth VM (17 October). A further Spot VM, an
+The vendor GPU entries of Table~\ref{tab:vendorsingle} come from a fourth VM (17 October); those of
+Table~\ref{tab:vendor}, at order 80, were repeated on two further VMs of the same type on 3 December. A further Spot VM, an
 \rt{n2-standard-128} (two Intel Xeon sockets at 2.6\,GHz with 32 cores and 64 threads each, so 64 cores and 128 hardware threads, with AVX-512), in the same
-container image, ran the many-core CPU baseline of Table~\ref{tab:manycore} on 2 and 3 December 2026, with oneMKL 2026.2.2; the other VMs ran oneMKL 2026.0.1.
+container image, ran the many-core CPU baseline of Table~\ref{tab:manycore} on 3 December 2026, with oneMKL 2026.2.2 and with the automatic NUMA balancing of the kernel switched off (see below); the other VMs have one NUMA node and ran oneMKL 2026.0.1.
 The cloud results are the ones to compare: the desktop is a single machine in everyday use, and its timings are reported as secondary. The
 protocol differs between rows, and Table~\ref{tab:n80} states it for each: the number of runs, the
 number of matrices per run, and the smallest and largest run.
@@ -75,18 +76,19 @@ and $32$ carry the rounding of times of 0.3 and 1.3\us. These ratios are against
 \caption{Many-core CPU baseline: time per matrix in microseconds for DPR1 matrices on a 128-thread server (two Xeon sockets, 64 cores), with
 one matrix per thread, next to the A100 kernel (default storage policy; batch 14{,}400, and 1{,}000 at $n = 400$). The CPU batches are 400{,}000 matrices at $n = 16$, 14{,}400
 at $n = 80$, 4{,}096 at $n = 200$ and 1{,}024 at $n = 400$; each time is the median of three runs after a warm-up. oneMKL runs sequentially in each thread. The server is the Spot VM of
-Section~\ref{sec:perf}, threads were not pinned.}
+Section~\ref{sec:perf}; threads were not pinned, and the automatic NUMA balancing of the kernel was off (\rt{kernel.numa\_balancing=0}; with it on, the
+threads stay on one socket, see the text).}
 \label{tab:manycore}
 \begin{tabular}{@{}rrrrrrrrr@{}}
 \toprule
  & & \multicolumn{3}{c}{oneMKL, threads} & \multicolumn{3}{c}{128 threads} \\
 \cmidrule(lr){3-5}\cmidrule(l){6-8}
-$n$ & A100 & 1 & 32 & 128 & this work & OpenBLAS & reference \\
+$n$ & A100 & 1 & 64 & 128 & this work & OpenBLAS & reference \\
 \midrule
-16 & 0.3 & 24.6 & 0.78 & 0.60 & 0.72 & 1.17 & 1.11 \\
-80 & 25.4 & 1{,}007 & 33.5 & 24.9 & 40.9 & 77.9 & 67.5 \\
-200 & 651 & 17{,}422 & 551 & 399 & 477 & 699 & 717 \\
-400 & 5{,}755 & 70{,}107 & 2{,}251 & 1{,}714 & 3{,}489 & 4{,}019 & 4{,}252 \\
+16 & 0.3 & 24.6 & 0.40 & 0.31 & 0.37 & 0.65 & 0.58 \\
+80 & 25.4 & 988 & 17.5 & 13.8 & 22.9 & 44.9 & 40.1 \\
+200 & 651 & 17{,}598 & 278 & 234 & 296 & 750 & 512 \\
+400 & 5{,}755 & 70{,}081 & 1{,}141 & 1{,}045 & 2{,}479 & 4{,}446 & 3{,}304 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -116,14 +118,25 @@ $n$ & MKL & A100 kernel & ratio \\
 \end{tabular}
 \end{table}
 
-A 64-core server changes the comparison (Table~\ref{tab:manycore}). With all 128 threads, oneMKL needs 24.9\us{} per matrix at $n = 80$, level with the A100 kernel
-(25.4\us). The A100 is ahead at $n = 16$, by a factor of about 2 (0.60 against 0.3\us, a time printed with one digit), and the server is ahead at $n = 200$, by a factor of 1.6, and at $n = 400$, by 3.4.
-Our CPU port on 128 threads takes 40.9\us{} at $n = 80$ (the A100 kernel is 1.6 times faster) and is faster than OpenBLAS and reference LAPACK at all four orders, while MKL is faster than the port by 1.2 to 2.0 times. The scaling of all four solvers
-flattens at about 32 threads: for oneMKL at $n = 80$ the
-time is 33.5\us{} on 32 threads, 27.1\us{} on 64 and 24.9\us{} on 128, a fall of one quarter for four times the threads, although the machine has 64 cores. We did not find the reason (the threads were not pinned, and
-shared hardware or the sibling threads of a core are possible). With random matrices at $n = 80$ the 128-thread times are 30.8\us{} for MKL and 48.1\us{} for the port
-(\rt{results/cpu\_n2\_128/raw/manycore\_random80*.csv}). So the speed-up of the GPU over a server CPU is specific to the 12-vCPU VM that
-accompanied the GPU: against a 64-core server the A100 is level at order 80 and slower above it, and the case for the GPU then depends on the CPU cores one has available and on cost, which we did not measure.
+A 64-core server changes the comparison (Table~\ref{tab:manycore}). With all 128 threads, oneMKL needs 13.8\us{} per matrix at $n = 80$, 1.8 times less than the A100 kernel
+(25.4\us). The two are level at $n = 16$ (0.31 against 0.3\us, a time printed with one digit), and the server is ahead at $n = 200$, by a factor of 2.8, and at $n = 400$, by 5.5.
+Our CPU port on 128 threads takes 22.9\us{} at $n = 80$, 10\% less than the A100 kernel, and is faster than OpenBLAS and reference LAPACK at all four orders, while MKL is faster than the port by 1.2 to 2.4 times.
+From 1 to 64 threads the speed-up of MKL, the port and reference LAPACK is 56 to 63 at every order; the second thread of each core adds up to 27\% for MKL and makes the port slower at $n = 200$ and 400
+(2{,}084\us{} on 64 threads at $n = 400$, against 2{,}479 on 128). OpenBLAS does not scale beyond 32 threads at $n = 200$ and 400, for a reason we did not look for.
+With random matrices at $n = 80$ the 128-thread times are 16.0\us{} for MKL and 25.2\us{} for the port
+(\rt{results/cpu\_n2\_128/raw/manycore\_random80*.csv}).
+
+These times depend on a setting of the operating system. A first run of the same benchmark, with the automatic NUMA balancing of the Linux kernel on (the default of the image), flattened at about
+32 threads for all four solvers: oneMKL at $n = 80$ took 33.5\us{} on 32 threads, 27.1 on 64 and 24.9 on 128, which made the server look level with the A100.
+We then sampled the busy CPUs of each NUMA node during the runs. The threads of the pool are not pinned, and in the benchmark process, whose main thread has run for some time when the large thread counts are reached,
+all of them stayed on the NUMA node of the main thread: 64 threads occupied the 64 hardware threads of one socket, both threads of each of its 32 cores, and the other socket was idle;
+with 96 and 128 threads the median number of busy CPUs on the other node was 3 and the largest 15 (kernel 7.0). With the balancing off (\rt{kernel.numa\_balancing=0}) the threads were divided equally between the nodes, and the speed-up of
+the port at $n = 80$ rose from 34.7 to 60.2 on 64 threads and from 39.7 to 69.3 on 128. A process started afresh for each thread count was spread equally under either setting, so the effect needs
+a main thread that is already old; we did not study the mechanism in the kernel. The samples and both runs are in \rt{results/cpu\_n2\_128/raw} (\rt{mcdiag*}, and \rt{numa\_balancing\_on/} for the first run).
+The VMs of the other tables have one NUMA node. A reader who repeats a CPU baseline on a machine with more than one socket should pin the threads or switch the balancing off; otherwise the server is underestimated, here by a factor of 1.8.
+
+So the speed-up of the GPU over a CPU is specific to the 12-vCPU VM that
+accompanied the GPU: a 64-core server running MKL is faster than the A100 from order 80 upward, and the case for the GPU then depends on the CPU cores one has available and on cost, which we did not measure.
 
 The desktop GPU gains much less. The RTX 4070 SUPER kernel takes 73.0\us{} per matrix at order 80,
 against 80.5\us{} for the GCC build of our CPU port on all 20 threads of the i7 when each run follows a 4\,s rest, and 107.6\us{} when the
@@ -140,9 +153,61 @@ and \rt{ncu\_stalls.csv}). The same latency explains why the A100, with roughly 
 peak of the RTX 4070 SUPER, is only 2.9 times faster. We obtain that ratio from device specifications and clocks:
 108 SMs of 32 FP64 lanes at 1.41\,GHz against 56 of two lanes at 2.535\,GHz (the boost
 clock in our log header) or 2.76\,GHz (the clock during the runs), which gives 17.2 or 15.8. It rests
-on the architectures' unit counts, not on a measurement of ours. Allowing fused multiply-add saves 4\% of the time on the A100 and 15\% on
-the desktop GPU (24.4 against 25.4\us{} and 62.4 against 73.0\us), and gives up bitwise agreement with
-the CPU.
+on the architectures' unit counts, not on a measurement of ours.
+
+\paragraph{Cost of bit identity.}
+The default build of the library is the bit-identical one (CMake option \rt{LAPACK\_CPP\_BIT\_IDENTICAL=ON}, which compiles
+the device code with \rt{--fmad=false}). Table~\ref{tab:fma} gives what the flag costs: the order sweep of both builds, run one
+after the other in one session on each GPU. On the A100 the default build takes 4 to 5\% longer than the build with fused
+multiply-add at orders 48 to 100 and 11 to 18\% longer from order 111 upward. At order 32 it is the other way round, the
+default build taking 13\% less time (1.3 against 1.5\us{}, times printed to 0.1\us), and at order 16 the printed times are too short to give a percentage; we
+did not look for the reason. On the RTX 4070 SUPER the default build takes 9 to 25\% longer at every order, 22\% at order 80.
+
+\begin{table}[ht]
+\centering\small
+\caption{Time per matrix in microseconds of the dense kernel with fused multiply-add (FMA) and in the default, bit-identical
+build (\rt{--fmad=false}), DPR1 matrices, library storage policy, medians of three runs after a warm-up. ``Extra'' is the
+time of the default build divided by that of the FMA build, minus one. Batches of 14{,}400, and 1{,}000 at $n = 400$. The
+sweep prints times to $0.1$\us{} per matrix, so no percentage is given for the A100 at $n = 16$. A100 with CUDA 12.9.1,
+RTX 4070 SUPER with CUDA 13.4 (\rt{results/a100\_fma\_cost}, \rt{results/fma\_cost\_desktop}).}\label{tab:fma}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+ & \multicolumn{3}{c}{A100} & \multicolumn{3}{c}{RTX 4070 SUPER} \\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+$n$ & FMA & default & extra & FMA & default & extra \\
+\midrule
+16 & 0.4 & 0.3 & -- & 2.8 & 3.5 & 25\% \\
+32 & 1.5 & 1.3 & $-13$\% & 8.5 & 10.6 & 25\% \\
+48 & 4.2 & 4.4 & 5\% & 20.7 & 25.2 & 22\% \\
+64 & 12.2 & 12.7 & 4\% & 35.2 & 43.4 & 23\% \\
+80 & 24.5 & 25.5 & 4\% & 59.6 & 72.7 & 22\% \\
+100 & 55.6 & 57.8 & 4\% & 107.8 & 127.2 & 18\% \\
+111 & 95.7 & 106.4 & 11\% & 138.4 & 162.0 & 17\% \\
+128 & 144.8 & 166.0 & 15\% & 195.7 & 228.4 & 17\% \\
+200 & 554.3 & 648.9 & 17\% & 770.1 & 847.3 & 10\% \\
+400 & 4{,}875 & 5{,}732 & 18\% & 7{,}525 & 8{,}236 & 9\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+What the build with fused multiply-add gives up is the identity of the bits and not accuracy. With fused multiply-add none of the 13{,}000 application matrices
+of Table~\ref{tab:tines} has the bits of the CPU port, and 9{,}118 of the 10{,}772 matrices of order at least 1 in the GPU test pool differ (the
+other 323 of its 11{,}095 matrices have order 0; \rt{results/fpenv/selftest.txt}). The largest
+difference from the eigenvalues of reference \rt{DGEEV}, relative to the largest eigenvalue modulus of the matrix, is
+$4\times10^{-13}$, $8\times10^{-14}$ and $2\times10^{-13}$ on the three families of orders 52 to 62 and $4\times10^{-5}$ on the IEEE 39 family of order 190
+on the A100 (\rt{results/a100\_full/families/families\_dense\_fma.csv}; the desktop GPU gives $3\times10^{-13}$, $1\times10^{-13}$, $9\times10^{-14}$ and $4\times10^{-5}$).
+The last family is ill-conditioned: Tines, a correct solver, differs from \rt{DGEEV} by $5\times10^{-3}$ on it (Table~\ref{tab:tines}). We report
+this difference and not a distance in units in the last place, which has no bound for an ill-conditioned eigenvalue.
+
+A user should therefore keep the default when results have to agree with the CPU core or with LAPACK in bits, and may set
+\rt{LAPACK\_CPP\_BIT\_IDENTICAL=OFF} when backward stability is enough and Table~\ref{tab:fma} shows a gain at the order in
+question. The certificate of the structured path holds in either build, because its hypotheses are evaluated with intrinsics
+that the compiler does not contract (Proposition~\ref{prop:code}).
+
+The flag is not the whole cost of bit identity. Agreement in bits also fixes the algorithm: serial sums in the order of the
+Fortran, the unblocked \rt{DGEHD2} and double-shift \rt{DLAHQR}. We built no kernel without these constraints, so their cost
+is not measured here; the comparison with MKL in Table~\ref{tab:manycore}, which also changes the hardware, is the only
+indication we have.
 
 \begin{figure}[ht]
 \centering
@@ -169,28 +234,60 @@ The data are in \rt{results/a100\_full/dense\_validation/baseline\_random\_norma
 \rt{results/dense\_validation/baseline\_random\_normal.csv}.
 
 \paragraph{Other GPU libraries.}
-Table~\ref{tab:vendor} places the kernel next to cuSOLVER and MAGMA. Both take one matrix per call, so
-we called them in a loop, and \rt{Xgeev} also from several host threads with one stream each. The
-vendor rows were timed once, as a single pass over 992 matrices at order 80, so no spread is available for them;
-our kernel row is the median of five runs (25.388 to 25.410\us{} for DPR1 and 26.715 to 26.726\us{}
-for random). They show what a user gets today from a loop, and should not be read as a comparison of
+Tables~\ref{tab:vendor} and~\ref{tab:vendorsingle} place the kernel next to cuSOLVER and MAGMA, and
+Table~\ref{tab:tines} next to Tines. cuSOLVER and MAGMA take one matrix per call, so
+we called them in a loop, and \rt{Xgeev} also from several host threads with one stream each, which is the nearest thing to a
+batched call that cuSOLVER offers. Only order 80 was repeated: its entries (Table~\ref{tab:vendor}) are medians of five timed
+passes, a pass of a vendor entry being 992 calls, and their range is at most 3\% of the median for the vendor entries and
+0.1\% for our kernel (\rt{results/a100\_vendor80/sar/vendor80.csv}, \rt{results/a100\_magma80/sar/magma80\_blas*.csv}).
+The vendor entries of the other orders and families (Table~\ref{tab:vendorsingle}) are single passes from an earlier session
+(\rt{results/a100\_sar/sar}); they have no spread and give an order of magnitude only. MAGMA's times at order 80 change little
+with the number of OpenBLAS threads on the VM's 12 virtual CPUs: with 1, 6 and 12 threads they are
+8{,}082, 8{,}432 and 8{,}129\us{} for DPR1 and 8{,}307, 8{,}500 and 8{,}434\us{} for random matrices. The vendor entries show what a user gets today from a loop, and should not be read as a comparison of
 algorithms. At order 160 the runs with several host threads (4, 8 and 16 streams, one host thread
-per stream) ended with a cuSOLVER error, for both test sets. The same stream counts driven from a
-single host thread ran, at 27{,}490 to 27{,}601\us{} per matrix for DPR1 and 33{,}643 to 33{,}812\us{} for
-random, about the same as one stream (27{,}392 and 33{,}685\us).
+per stream) ended with a cuSOLVER error, for both test sets, and so did the run with 16 streams on the IEEE 39 family. The same stream counts driven from a
+single host thread ran at order 160, at 27{,}490 to 27{,}601\us{} per matrix for DPR1 and 33{,}643 to 33{,}812\us{} for
+random, about the same as one stream. Tines was run on the four application families only, not on the synthetic sets.
 
 \begin{table}[ht]
-\centering\small
-\caption{Time per matrix in microseconds on the A100 at order 80. The first row repeats
-Table~\ref{tab:n80} in a separate session. The vendor rows are a single timed pass.}\label{tab:vendor}
-\begin{tabular}{@{}lrr@{}}
+\centering\footnotesize
+\caption{Time per matrix in microseconds on the A100 at order 80, batch 14{,}400, medians of five passes. ``Kernel'' is this
+work with the data on the device, a set of 1{,}000 matrices repeated cyclically to the batch. \rt{Xgeev} with 8 streams uses
+one host thread per stream; 8 was the fastest of 4, 8 and 16 streams in the earlier session and the only one repeated.
+MAGMA 2.10.0 \rt{dgeev} is looped, with 12 OpenBLAS threads; its QR iteration is a host \rt{dhseqr} call
+(Section~\ref{sec:related}), so streams would not change it.}\label{tab:vendor}
+\begin{tabular}{@{}lrrrr@{}}
 \toprule
-Solver & DPR1 & random \\
+ & & \multicolumn{2}{c}{\rt{Xgeev}} & \\
+\cmidrule(lr){3-4}
+Matrices & Kernel & 1 stream & 8 streams & MAGMA \\
 \midrule
-This work, kernel & 25.4 & 26.7 \\
-cuSOLVER \rt{Xgeev}, one stream & 13{,}297 & 16{,}724 \\
-cuSOLVER \rt{Xgeev}, eight streams and host threads & 4{,}924 & 6{,}389 \\
-MAGMA 2.10.0 \rt{dgeev}, looped & 8{,}166 & 8{,}326 \\
+DPR1 & 25.4 & 13{,}363 & 5{,}034 & 8{,}129 \\
+random & 26.7 & 16{,}590 & 6{,}400 & 8{,}434 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering\footnotesize
+\caption{Orders of magnitude on the A100 at other orders and families, time per matrix in microseconds. The cuSOLVER and MAGMA
+entries are \emph{single passes} with no spread; the kernel entries are medians of five. ``Best'' is the fastest of
+\rt{Xgeev} with 4, 8 and 16 streams and host threads, with that number of streams in brackets. The kernel's set of 1{,}000
+matrices (10{,}000 for combustion) is repeated cyclically to the batch $B$.}\label{tab:vendorsingle}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ & & & & \multicolumn{2}{c}{\rt{Xgeev}} & \\
+\cmidrule(lr){5-6}
+Matrices & $n$ & $B$ & Kernel & 1 stream & Best & MAGMA \\
+\midrule
+DPR1 & 32 & 14{,}400 & 1.31 & 1{,}840 & 731 (4) & 1{,}932 \\
+random & 32 & 14{,}400 & 1.28 & 1{,}660 & 585 (8) & 2{,}011 \\
+DPR1 & 160 & 4{,}882 & 355 & 27{,}392 & failed & 35{,}046 \\
+random & 160 & 4{,}882 & 362 & 33{,}685 & failed & 22{,}868 \\
+Power system, Kundur & 52 & 14{,}400 & 5.54 & 3{,}139 & 1{,}242 (4) & 3{,}784 \\
+Power system, IEEE 14 & 62 & 14{,}400 & 7.01 & 3{,}723 & 1{,}353 (4) & 4{,}025 \\
+Power system, IEEE 39 & 190 & 3{,}462 & 400 & 21{,}724 & 5{,}486 (8) & 19{,}803 \\
+Combustion, GRI-Mech 3.0 & 54 & 14{,}400 & 4.39 & 3{,}394 & 1{,}379 (4) & 3{,}797 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -199,29 +296,69 @@ Of the libraries of Section~\ref{sec:related}, Tines is the one whose batched pa
 (as a hybrid, with the QR iteration on the CPU, by its documentation). We ran it on the A100 on four application
 families, with 1{,}000 matrices for each of three power-system models generated with ANDES
 \cite{cui2021andes} (orders 52, 62 and 190) and 10{,}000 combustion Jacobians of GRI-Mech~3.0
-\cite{gri30} generated with Cantera \cite{cantera} (order 54). Our kernel was 2.5, 3.4, 1.3 and 2.5
+\cite{gri30} generated with Cantera \cite{cantera} (order 54). Table~\ref{tab:tines} gives the times. Our kernel was 2.5, 3.4, 1.3 and 2.5
 times faster, in that order. Tines did not converge on 9 matrices of the first family and 5 of the
-third. It also accumulates Schur vectors and does not balance, so it does more work per matrix, and
-we ran a single team and vector setting. 
+third; our kernel returned \rt{info = 0} on every matrix and the bits of the CPU port. On the matrices where Tines converged its
+eigenvalues differ from those of reference \rt{DGEEV} by at most the amount in the last column, relative to the largest
+eigenvalue modulus of the matrix; we did not compute a backward error for Tines, so the column measures agreement and not accuracy.
+Tines also accumulates Schur vectors and does not balance, so it does more work per matrix, and
+we ran a single team and vector setting (16 by 16).
+
+\begin{table}[ht]
+\centering\small
+\caption{Tines (commit \rt{a718f2c}, Kokkos 3.7.02, CUDA backend, team path) and our kernel on the A100, on four application
+families. Times are microseconds per matrix, medians of five runs; the largest spread of the five runs is 2\% (Tines) and 3\% (kernel).
+``n.c.''\ is the number of matrices on which the Schur iteration of Tines did not converge. The last column is the largest
+$|\Delta\lambda|/\max|\lambda|$ between Tines and reference \rt{DGEEV} after matching the eigenvalues
+(\rt{results/a100\_sar/sar/tines\_gpu.csv} and \rt{tines\_gpu\_ours.csv}).}\label{tab:tines}
+\begin{tabular}{@{}lrrrrrrl@{}}
+\toprule
+Family & $n$ & Matrices & Tines & Kernel & Ratio & n.c. & Difference \\
+\midrule
+Power system, Kundur & 52 & 1{,}000 & 17.06 & 6.90 & 2.5 & 9 & $2.9\times10^{-7}$ \\
+Power system, IEEE 14 & 62 & 1{,}000 & 25.99 & 7.66 & 3.4 & 0 & $3.8\times10^{-5}$ \\
+Power system, IEEE 39 & 190 & 1{,}000 & 529.7 & 408.2 & 1.3 & 5 & $5.2\times10^{-3}$ \\
+Combustion, GRI-Mech 3.0 & 54 & 10{,}000 & 11.14 & 4.39 & 2.5 & 0 & $1.6\times10^{-5}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \paragraph{Structured path.}
 The timing grid at order 80 has 30 configurations. They vary the distribution of the poles (linear,
 or logarithmic over four or seven decades), the residue scale $s$, the size of the residues
 relative to the poles, from $10^{-6}$ to $1$, and the fraction of real poles (0 or 0.25). All of
-these timings, and the dense baseline they are divided by, are from the build with fused
-multiply-add: the baseline is that build of the dense kernel, 14.1 to 25.5\us{} per matrix over the
-grid, not the 25.4\us{} bit-identical kernel of Table~\ref{tab:n80}. On the A100 the Ehrlich--Aberth
-path, with the certificate and with the dense fallback for the matrices it rejects, is 24 to 51 times
-faster than the dense kernel for $s \le 10^{-3}$ (12 configurations; 34 to 51 without real poles). In the 14
-configurations in which some matrices fall back, all with $s \ge 0.01$, the gain is between 8.9 and 17
+these timings, and the dense baseline they are divided by, are from the default, bit-identical build: the baseline is the
+dense kernel of that build, 14.7 to 26.6\us{} per matrix over the grid. On the A100 the Ehrlich--Aberth
+path, with the certificate and with the dense fallback for the matrices it rejects, is 22 to 49 times
+faster than the dense kernel for $s \le 10^{-3}$ (12 configurations; 32 to 49 without real poles). In the 14
+configurations in which some matrices fall back, all with $s \ge 0.01$, the gain is between 8.7 and 16
 (Figure~\ref{fig:ea}, top); at $s = 1$ up to 4.5\% of the matrices fall back. Over all 30
-configurations the range is 8.9 to 51. On the RTX 4070 SUPER the range over the grid is 3.1 to 9.9.
-Relocation matrices of order 50 computed from public vector-fitting data gave 1.6 to 22.9 on the
-A100 over three public data sets and five iterations each (3.7 to 16.3 when the data sets are pooled
+configurations the range is 8.7 to 49. On the RTX 4070 SUPER the range over the grid is 3.0 to 10.3.
+Relocation matrices of order 50 computed from public vector-fitting data gave 1.6 to 22.3 on the
+A100 over three public data sets and five iterations each (3.6 to 15.4 when the data sets are pooled
 per iteration). For small residues ($s = 10^{-3}$, linear poles) the gain grows with the order,
-from 5.6 at $n = 16$ to 263 at $n = 256$. The structured-path timings are medians of five runs after a
+from 5.7 at $n = 16$ to 287 at $n = 256$. The structured-path timings are medians of five runs after a
 warm-up; the result files keep only the median, so we report no spread for them. The vector-fitting timings replicate 21 to 95
-distinct matrices to a batch of 14{,}400, and the kernel row of Table~\ref{tab:vendor} repeats a set of 1{,}000 matrices cyclically.
+distinct matrices to a batch of 14{,}400.
+
+The many-core baseline of Table~\ref{tab:manycore} was run on one DPR1 family only, linear poles with $s = 1$ and no
+real poles. On that family, the slowest of the grid for the structured path, the path takes 2.9\us{} per matrix on the
+A100 against 13.8\us{} for oneMKL on 128 threads, 4.7 times less (\rt{results/a100\_fma\_cost/raw/ea\_bit.csv},
+\rt{results/cpu\_n2\_128/raw/manycore\_mkl.csv}). The two times come from different VMs and sessions, and MKL attaches
+no radius to its result.
+
+With fused multiply-add, both paths measured in the same session, the grid gives 9.1 to 43 on the A100 and 2.9 to 9.4 on the
+RTX 4070 SUPER, the vector-fitting records 1.6 to 23.0 and the order sweep 5.4 to 263
+(\rt{results/a100\_fma\_cost}, \rt{results/fma\_cost\_desktop}). The upper ends of these ranges depend on the session. The time of the
+structured path is a host wall-clock time of the driver call, under 1\us{} per matrix for the smallest residues, and when nothing
+falls back the driver adds 1 to 32\% to the time of the Ehrlich--Aberth kernel. An earlier session on the A100 with fused
+multiply-add gave 8.9 to 51: the times of the two kernels agree with it within 0.5\%, those of the driver only within 28\%.
+
+The build changes the bits of the iteration, and with them slightly which matrices are accepted. No certificate failed in either
+build on the grid. The number of matrices that did not converge differs in 7 of the 30 configurations, by at most 3 matrices
+(2{,}488 matrices fall back in all in the default build and 2{,}493 with fused multiply-add), and the median, the 95th percentile and
+the maximum of the sweep counts are the same. Of the 4{,}805 vector-fitting matrices the default build accepts 4{,}754 and the
+other 4{,}757, the difference being in the synthetic network. In each build the two GPUs give the same counts.
 
 The method needs the GPU to pay off: on the 4{,}805 vector-fitting relocation matrices of order 50
 (705 from public data and 4{,}100 from a synthetic 40-port network) a C++ build of the same iteration
@@ -229,14 +366,27 @@ on one Xeon core is 2.0 times slower than the dense CPU port (1{,}126 against 56
 averaged over the matrices). We measured the eigenvalue step only, and have no result on what it
 does to the run time of a complete vector-fitting code.
 
+\paragraph{Which path to use.}
+For diagonal-plus-rank-one data, such as the relocation matrices of vector fitting, try the structured path: it
+attaches a radius and, on the data above, is faster than the dense kernel, but it does not return the bits of
+\rt{DGEEV}, and it needs the GPU. For general matrices, or when results must agree in bits, the dense kernel pays
+when the batch is already on the device or the host has few cores: at order 80, on the 12 virtual CPUs of the A100's
+VM, it is 6.6 times faster than MKL and 10.9 times faster than our CPU port. With a 64-core server, use the CPU from
+order 80 upward: MKL if bits do not matter, and our port, which returns the bits of the kernel, if they do (22.9
+against 25.4\us{} at order 80, 296 against 651 at 200 and 2{,}479 against 5{,}755 at 400, Table~\ref{tab:manycore}).
+At order 16 the server and the A100 are level, and we did not time the server at orders between 16 and 80. Neither
+path computes eigenvectors. A caller who needs the vectors of some matrices of a batch calls the host \rt{DGEEV} with
+vectors for those; for $n \le 75$ its eigenvalues are the kernel's bit for bit, under the conditions of
+Section~\ref{sec:limits}.
+
 \begin{figure}[ht]
 \centering
 \includegraphics[width=0.85\linewidth]{ea_scale.pdf}\\[6pt]
 \includegraphics[width=0.42\linewidth]{ea_truth.pdf}
 \caption{Top: time per matrix of the structured path including fallback, and the share of matrices
 that fall back, against the residue scale $s$ (order 80, A100, configurations without real poles).
-The horizontal line is the dense kernel of the build with fused multiply-add, the baseline of this
-figure: the median of its 30 timings, which range from 14 to 26\us. The legend applies to both top panels. Bottom: maximum relative error of the
+The horizontal line is the dense kernel of the default build, the baseline of this
+figure: the median of its 30 timings, which range from 15 to 27\us. The legend applies to both top panels. Bottom, from matrices of the build with fused multiply-add: maximum relative error of the
 structured path against that of the dense kernel, both measured against 50-digit zeros of the data $(p, r, d)$. The two methods solve
 different problems, the structured path that of $(p, r, d)$ and the dense kernel that of the rounded matrix $H$, so the panel does not compare
 accuracy at equal problems (Section~\ref{sec:correct}).}

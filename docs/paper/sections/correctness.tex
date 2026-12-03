@@ -17,7 +17,8 @@ five seeded families), and all 481 matrices of a validation set: the 21 matrix t
 Kahan, Frank, Wilkinson companion and Matrix Market nonsymmetric-eigenvalue-problem (NEP) matrices \cite{boisvert1997matrixmarket} \\
 CPU port against \rt{DGEEV} & bit-identical for $n \le 75$ (3{,}700 of 3{,}700) \\
 Multishift option against \rt{DGEEV} & bit-identical up to order 458 (29{,}081 of 29{,}081), on Linux with GCC 13.3 (cloud) and, separately, on the desktop with GCC 16.2 \\
-GPU against CPU port & bit-identical in every comparison, on the A100 (CUDA 12.9.1 and 13.5), the T4 and the desktop RTX 4070 SUPER: 31{,}228 comparisons of 11{,}095 generated matrices on each, and further sets (details below) \\
+GPU against CPU port & bit-identical in every comparison, on the A100 (CUDA 12.9.1 and 13.5), the T4, the L4 and the desktop RTX 4070 SUPER: 31{,}228 comparisons of 11{,}095 generated matrices on each, and further sets (details below) \\
+Reflector fast path & 54{,}624 vectors on and around the thresholds of Proposition~\ref{prop:larfg}: the device gives the bits of the CPU port's \rt{DLARFG} on all of them, on each of these GPUs \\
 Across builds & identical for GCC \rt{-O0} to \rt{-O3}, Clang 22.1.8 with \rt{-ffp-contract=off},
 MSVC \rt{/fp:strict} and \rt{/fp:precise} and nvcc \rt{--fmad=false} (2{,}542 matrices). Builds that
 contract multiplications and additions into fused instructions give different bits where the target has such instructions \\
@@ -26,9 +27,10 @@ on the validation set \\
 Certificate & 1{,}086 adversarial matrices. The test suite makes 15{,}595 assertions with a budget of 64 sweeps and
 13{,}934 with the default 16, and none fails. The solver was accepted on 656 of the matrices with 64
 sweeps and on 497 with 16. No accepted zero lay outside its radius plus the dense kernel's first-order error estimate. All 656 and all 497
-accepted matrices were also checked against independent high-precision zeros: none lay outside its radius alone. The per-family tables are identical on the A100 (both CUDA versions), the T4 and the desktop GPU \\
+accepted matrices were also checked against independent high-precision zeros: none lay outside its radius alone. The hypotheses of
+Theorem~\ref{thm:incl} were recomputed in ball arithmetic for all 26{,}609 and 19{,}699 accepted zeros and hold for each. The per-family tables are identical on the A100 (both CUDA versions), the T4, the L4 and the desktop GPU \\
 Convergence survey (CPU port) & 4{,}042{,}000 generated matrices of orders 64, 80 and 160 and
-4{,}805 vector-fitting relocation matrices of order 50, of which 705 come from public data \cite{vfdata,vfit3data} and
+4{,}805 vector-fitting relocation matrices of order 50, of which 705 come from public data \cite{vfdata,vfit3data,skrf} and
 4{,}100 from a synthetic network: no failure and no deviation from the pipeline \\
 \bottomrule
 \end{tabular}
@@ -48,21 +50,29 @@ and \rt{-Os} gave identical results on all 2{,}542 matrices of the cross-build s
 fused instruction and the result is identical, but with \rt{-march=native} the default flags emit fused
 instructions and change the bits of most matrices, as do \rt{-ffp-contract=fast} and \rt{-ffast-math}. MSVC
 needs \rt{/fp:strict} or \rt{/fp:precise}, and nvcc \rt{--fmad=false}. We did not test aarch64, the Intel
-compilers or any GPU other than the A100, the T4 and the RTX 4070 SUPER, and the Clang and MSVC builds were run on the desktop only.
+compilers or any GPU other than the A100, the T4, the L4 and the RTX 4070 SUPER, and the Clang and MSVC builds were run on the desktop only.
 On the host, the rounding mode and the flush-to-zero bits are per-thread state that other code can change;
 the CPU drivers check them once per call.
 
 \paragraph{GPU against the CPU port.}
 The main platform for these tests is the cloud VM described in Section~\ref{sec:perf}. The same test program
-was run, in the pinned container with GCC 13.3 and \rt{--fmad=false}, on an A100 with CUDA 12.9.1 and with CUDA 13.5 (driver 580.178.04), and on a T4 with
-CUDA 12.9.1 (compute capability 7.5); the CPU core is the reference. Each of these runs makes 123{,}145 checks, with no failure, in
+was run, in the pinned container with GCC 13.3 and \rt{--fmad=false}, on an A100 with CUDA 12.9.1 and with CUDA 13.5 (driver 580.178.04), and with CUDA 12.9.1 on a T4
+(compute capability 7.5) and an L4 (8.9); the CPU core is the reference (\rt{results/gpubit\_*\_r2}). Each of these runs makes 123{,}145 checks, with no failure, in
 31{,}228 comparisons of 11{,}095 generated matrices of 53 orders from 0 to 80, in batches of 1, 7, 14 and 400, with the default storage
-policy. The test of the global-memory path, with both storage paths and the CPU port, makes 3{,}412 checks on each of the three runs, again without failure
+policy. The test of the global-memory path, with both storage paths and the CPU port, makes 3{,}412 checks on each of the four runs, again without failure
 (generator families at orders 2, 7, 16, 40 and 80, each family matrix under two leading dimensions, fixed cases of orders 0 to 3, and ten
 matrices each at orders 112, 128, 160, 200, 256 and 400 with the automatic storage choice, which is the global-memory path above order 143 on the A100). On the A100 (CUDA 12.9.1) 13{,}000 matrices from power-system and
 combustion models of orders 52 to 190 are bit-identical to the CPU port, and the 12{,}000 of them of order at most 75 are bit-identical to reference \rt{DGEEV} as well.
-The desktop GPU passed the same tests, with 123{,}144 checks in the first (one fewer than on the cloud runs) and 3{,}412 in the second (logs under \rt{results/gpu\_tests}). A V100 and an L4 could not be used: no L4 capacity was available, and the driver of the
-V100 image did not load.
+The desktop GPU passed the same tests, with 123{,}145 checks in the first (as on the cloud runs) and 3{,}412 in the second (logs under \rt{results/gpu\_tests}).
+
+\paragraph{One batch split between CPU and GPU.}
+On the desktop (RTX 4070 SUPER, CUDA 13.5, 20 CPU threads) we solved batches of 14{,}400 matrices of orders 32, 75 and 80
+and of 2{,}000 matrices of orders 128 and 200, for one DPR1 family and for normally distributed entries, in four ways: on
+the CPU alone, on the GPU alone, and split between the two by the library's hybrid driver, in fixed halves and by work
+stealing. Both devices solved part of every split batch. In each of the ten cases the four runs gave the same 64-bit
+digest of the bits of \rt{wr}, \rt{wi} and \rt{info} over the whole batch
+(\rt{results/split\_batch/split\_batch.txt}). Above order 75 this is agreement of the GPU with the CPU port, not with
+\rt{DGEEV}.
 
 \paragraph{Test families.}
 The validation set of 481 matrices consists of the 441 matrices of the 21 \rt{DDRVEV} matrix types
@@ -95,6 +105,50 @@ The assertion counts, the matrices accepted and the matrices checked against ref
 different quantities. Of the 15{,}595 assertions 5{,}350 are inclusion tests (4{,}325 of the 13{,}934 at the
 default budget); the others check status codes, structure and the driver. An inclusion test compares each accepted zero with the radius plus
 a first-order estimate of the error of the dense kernel, with a worst ratio of distance to that sum of 0.173.
+
+Table~\ref{tab:accept} sets the acceptance of the structured path against the sweep budget on the three kinds of data we have. The
+adversarial suite and the secular test set of MPSolve are built to be hard, and a larger budget moves matrices from ``not converged'' to
+either accepted or ``certificate failed''. On the vector-fitting matrices the default budget accepts 98.9\%, every rejection is a matrix
+that had not converged after 16 sweeps, and 32 sweeps accept all of them; 8 sweeps accept 14\%. The median over a record of the largest relative radius of a
+matrix lies between $1.8\times10^{-13}$ and $4.8\times10^{-9}$ for the 20 records at the default budget. The default of 16 was chosen for this kind of data:
+a matrix that needs more sweeps costs less in the dense kernel than in a long iteration. No certified set was wrong at any budget.
+The vector-fitting data of the table are from IEEE P370 \cite{vfdata}, VFIT3 \cite{vfit3data} and the files shipped
+with scikit-rf \cite{skrf}, and from a synthetic network.
+
+\paragraph{The MPSolve secular test set.}
+Of the ten instances of MPSolve's secular test set \cite{bini2014secular} that we could convert to doubles, the kernel certified
+three with the default budget (\rt{rand15}, \rt{rand120} and \rt{simple}), with a median ratio of its radii to MPSolve's of 3.5, 1.3 and 0.94
+on the desktop GPU (3.7, 1.2 and 0.94 on the A100), and
+flagged the four Wilkinson-type instances and one of degree 500 at every budget up to 256 sweeps. On the four Wilkinson-type instances the dense
+kernel returns errors of order one or more with \rt{info = 0}; on the instance of degree 500 its largest relative error is $3.3 \times 10^{-14}$.
+One instance of degree 1{,}000 exceeds the largest order of the structured kernel (\rt{results/secular}, \rt{results/a100\_full/secular}). A further
+instance, \rt{test100}, is certified with 64 sweeps. The files of \rt{test100} and of the instance of degree 500 lack the line that declares a secular
+equation, so MPSolve reads their numbers as the monomial coefficients of a polynomial; we draw no comparison with it on these two, and their
+reference zeros are computed from the converted data (\rt{results/secular/deg500\_secular\_ref}). We did not compare run times: MPSolve's are
+dominated by process start-up on these files.
+
+\begin{table}[ht]
+\centering\small
+\caption{Matrices accepted by the structured path against the sweep budget (desktop GPU, bit-identical build; at 16 and 64 sweeps the A100 counts are the same, and on the adversarial suite the A100, T4 and L4 give the same counts at all four budgets from 8 to 64).
+``n.c.''\ and ``c.f.''\ are the matrices that did not converge within the budget (status 1) and those whose certificate failed (status 2), at 16 sweeps;
+both kinds go to the dense kernel. The vector-fitting rows count the distinct relocation matrices of order 50 over five iterations.
+Logs: \rt{results/gpu\_tests/ea\_rigor\_default.txt} and \rt{ea\_rigor\_sweeps*.txt}, \rt{results/ea\_eval/vf\_summary\_bit*.csv},
+\rt{results/secular/secular\_sweeps*.csv}.}\label{tab:accept}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+ & & \multicolumn{5}{c}{Accepted with budget} & \multicolumn{2}{c}{Rejected at 16} \\
+\cmidrule(lr){3-7}\cmidrule(l){8-9}
+Data & Matrices & 8 & 16 & 32 & 64 & 256 & n.c. & c.f. \\
+\midrule
+Adversarial suite & 1{,}086 & 56 & 497 & 638 & 656 & -- & 508 & 81 \\
+MPSolve secular set & 9 & -- & 3 & -- & 4 & 4 & 6 & 0 \\
+Vector fitting, IEEE 370 data & 475 & 192 & 472 & 475 & 475 & -- & 3 & 0 \\
+Vector fitting, VFIT3 data & 105 & 49 & 101 & 105 & 105 & -- & 4 & 0 \\
+Vector fitting, scikit-rf data & 125 & 12 & 109 & 125 & 125 & -- & 16 & 0 \\
+Vector fitting, synthetic network & 4{,}100 & 430 & 4{,}072 & 4{,}100 & 4{,}100 & -- & 28 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 The check against reference zeros covers every accepted matrix. We dumped all 656 matrices accepted with 64 sweeps (and all 497
 accepted with 16), formed the numerator $q$ exactly from the stored $(p, r, d)$ in ball arithmetic of 1{,}200 bits with python-flint 0.9.0

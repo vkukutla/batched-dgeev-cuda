@@ -1,3 +1,12 @@
 2026-12-02T22:41:54Z start bdc-bench-1202-1741 n2-standard-128 spot=1 mode=docker stages=manycore
 2026-12-02T22:42:07Z created bdc-bench-1202-1741 in us-central1-a
 2026-12-03T01:11:56Z deleted bdc-bench-1202-1741
+2026-12-03T01:33:19Z start bdc-bench-1202-2033 n2-standard-128 spot=1 mode=docker stages=mcdiag,mcdiag_nb0
+2026-12-03T01:33:31Z created bdc-bench-1202-2033 in us-central1-a
+2026-12-03T01:58:02Z deleted bdc-bench-1202-2033
+2026-12-03T02:37:36Z start bdc-bench-1202-2137 n2-standard-128 spot=1 mode=docker stages=mcdiag1p,mcdiag1p_nb0
+2026-12-03T02:37:47Z created bdc-bench-1202-2137 in us-central1-a
+2026-12-03T03:14:37Z deleted bdc-bench-1202-2137
+2026-12-03T03:18:34Z start bdc-bench-1202-2218 n2-standard-128 spot=1 mode=docker stages=manycore
+2026-12-03T03:18:45Z created bdc-bench-1202-2218 in us-central1-a
+2026-12-03T05:44:57Z deleted bdc-bench-1202-2218

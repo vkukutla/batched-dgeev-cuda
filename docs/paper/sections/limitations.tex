@@ -3,24 +3,48 @@
 \begin{itemize}
 \item The library computes eigenvalues of real double-precision standard eigenproblems. It has no
 eigenvectors or Schur vectors, no complex or single-precision version, and no generalized problem.
+\item The kernel runs \rt{DLAHQR} without computing the Schur form, so eigenvectors cannot be recovered from its output.
+A vector path would have to apply the transformations to the whole matrix and accumulate them, and add the back substitution of
+\rt{DTREVC}, each in the order of the reference to keep the agreement in bits. Today a caller who needs the vectors of some
+matrices of a batch calls the host \rt{DGEEV} with vectors for those matrices; for $n \le 75$ the eigenvalues it returns
+are the kernel's, bit for bit, with the build of the reference of Section~\ref{sec:correct}: computing the vectors changed
+no bit of the eigenvalues of reference \rt{DGEEV} on 15{,}000 generated matrices of orders 1 to 75
+(\rt{results/dense\_validation/geev\_jobv.txt}).
+\item The GPU kernel uses double-shift QR (\rt{DLAHQR}) at every order. The multishift path exists on the CPU only and was not
+faster there (Section~\ref{sec:multishift}), and from order~80 upward a 64-core server with MKL is ahead of the A100: by 1.8
+times at order 80, 2.8 at order 200 and 5.5 at order 400 (Table~\ref{tab:manycore}). The convergence of double-shift QR on hard inputs is a
+matter of the algorithm of the reference: the survey of Table~\ref{tab:correct} had no failure, and a matrix that does not
+converge is returned with \rt{info > 0} and can be rerun on the host (Section~\ref{sec:correct}).
 \item Small batches are slow. A single matrix of order 80 takes 7.7\,ms on the A100, and a batch
 of 1{,}000 is still 24\% slower per matrix than one of 14{,}400.
 \item The CPU port is slower than MKL at most orders. Its purpose is to be the bitwise reference for
 the GPU.
 \item The comparison with CPUs uses the 12 virtual CPUs (6 cores) of one VM type, and one 128-thread
-Intel server, on which MKL is as fast as the A100 at order 80 and faster above it. We did not
-measure an AMD server, an H100, an aarch64 machine or a non-NVIDIA GPU.
+Intel server, on which MKL is 1.8 times faster than the A100 at order 80 and further ahead above it. The server times
+were measured with the automatic NUMA balancing of the kernel off; with it on, the unpinned threads stayed on one socket and the server
+was 1.8 times slower (Section~\ref{sec:perf}). We did not
+measure an AMD server, an aarch64 machine or a non-NVIDIA GPU.
 \item The host interface costs time. The single-stream call with host pointers from pageable memory is 11 to 47\% slower
-than the kernel alone at orders 80 to 200; from pinned memory the difference is 19\% at order 80 (results/a100\_host2/raw/overlap.csv, a fifth VM of the same type).
+than the kernel alone at orders 80 to 200; from pinned memory the difference is 19\% at order 80 (\rt{results/a100\_host2/raw/overlap.csv}, a fifth VM of the same type).
 \item Timings come from one cloud platform (12 vCPUs and an A100), one 128-thread cloud server and one desktop, and several comparisons differ in sign or
 size between them.
 \item The certificate depends on the hypotheses of Proposition~\ref{prop:code} and on a proof done
-by hand and not checked by machine (Appendix~\ref{app:code}).
+by hand and not checked by machine (Appendix~\ref{app:code}). The correct rounding of the device intrinsics is tested at run time on a
+fixed operand set, which passed on the four GPU models tested, and is not proved.
 Its radii are absolute and two to three orders of magnitude larger than the errors. The structured
-path needs distinct poles and $|d| \ge 10^{-8}$, and on the adversarial suite it accepted 497 of 1{,}086
-matrices at the default budget, the rest going to the dense kernel.
+path needs distinct poles and, by default, $|d| \ge 10^{-8}$ (the option \rt{d\_tol}), and on the adversarial suite it accepted 497 of 1{,}086
+matrices at the default budget, the rest going to the dense kernel. A certificate in double-double or interval arithmetic would
+give smaller radii and would not rest on the rounding of the device intrinsics; we have not written one.
+\item The number of threads per block and the choice between shared and global memory follow a fixed rule from the number of SMs and
+the FP64 rate of the device, fitted on the A100 and the RTX 4070 SUPER (\rt{results/a100\_storage}, \rt{results/launch\_plan\_desktop});
+both can be set by the caller. The library does not tune itself on a new device.
+\item The continuous-integration workflow runs the GPU-free check only and no device code. A regression with a new
+CUDA release or device would be found by the run-time self-tests or by repeating the tests by hand
+(Section~\ref{sec:repro}).
+\item The code is CUDA. The dense path needs from another GPU backend only a build without contraction; the certificate needs
+directed rounding, which that backend would have to supply. We have ported neither.
 \item Bitwise agreement is with reference LAPACK 3.12.1 and reference BLAS built without contraction,
-on three GPU models (A100, T4, RTX 4070 SUPER), and for the compilers and flags listed in Table~\ref{tab:correct}. Another LAPACK version,
+on four GPU models (A100, T4, L4, RTX 4070 SUPER), and for the compilers and flags listed in Table~\ref{tab:correct}. Another LAPACK version,
 or a compiler that contracts $a\cdot b + c$, can change the bits; in one check at order 80, OpenBLAS's
 \rt{dgeev} matched the reference on none of 1{,}000 matrices. The multishift option was verified up to
 order 458 on Linux with GCC 13.3 and on a desktop with GCC 16.2.

@@ -1,0 +1,3 @@
+﻿bench_families secular: deg500, n=500 (real data), D=-1, batch 1000; GPU NVIDIA GeForce RTX 4070 SUPER; kernel build: bit (--fmad=false); reference: reference file (mpmath 50 digits or MPSolve)
+  EA: status 1 (0 accepted, 1 not converged, 2 certificate failed), sweeps 16, certified bound -1, max rel error vs reference 0.307 (normwise 0.23), 2309.133 us per instance
+  dense kernel on diag(p) - 1 r^T/D: info 0, max rel error vs reference 3.34e-14 (normwise 1.7e-14), 78180.662 us per instance

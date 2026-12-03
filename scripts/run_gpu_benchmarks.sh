@@ -6,7 +6,9 @@
 #     TAG     results go to results/<TAG>/raw/ (default: a100)
 #     STAGES  comma list of tests,dense,sweep,ea,multigpu,rigor,timer (default: all), and storage:
 #             the full shared/global x threads-per-block sweep behind the storage policy;
-#             rigor = adversarial EA tests and the old-vs-new certificate cost; timer = validation of the timers.
+#             rigor = adversarial EA tests and the old-vs-new certificate cost; timer = validation of the timers;
+#             fmacost = the cost of --fmad=false: dense order sweep, EA grid and order sweep, and the VF relocation
+#             matrices, each in the default FMA build and in the --fmad=false build, in one session.
 #             CPU-side and data stages (scripts/cloud/stages.sh, need the Docker image or LAPACK_REF_DIR etc.):
 #             tools n80cpu cpu cpuscale cpupipe dvbase cputests vfdata eaeval evfam crossfield secular tines survey dvgpu scatter
 #             (see the header of scripts/cloud/stages.sh); the group "all_cloud" runs them all in a sensible order
@@ -81,6 +83,35 @@ if want ea; then
   "$BIN/bench_ea" --csv "$OUT/ea_fma.csv" --dump "$OUT/ea_dump" --dump-count 20 2>&1 | tee "$OUT/ea_fma.txt"
   stamp "Ehrlich-Aberth order sweep"
   "$BIN/bench_ea" --ns 16,32,64,128,256 --bands lin --scales 1e-3,1 --real-fracs 0 --csv "$OUT/ea_nsweep.csv" 2>&1 | tee "$OUT/ea_nsweep.txt"
+fi
+# fmacost: the parts fmacost_dense, fmacost_ea and fmacost_vf can be run on their own (one container each on the cloud)
+if want fmacost || want fmacost_dense; then
+  stamp "FMA cost: dense order sweep, FMA build"
+  "$BIN/bench_gpu_eigvals" --sweep --auto-only --reps 3 2>&1 | tee "$OUT/gpu_sweep_auto_fma.txt"
+  stamp "FMA cost: dense order sweep, bit-identical build"
+  "$BIN/bench_gpu_eigvals_bit" --sweep --auto-only --reps 3 2>&1 | tee "$OUT/gpu_sweep_auto_bit.txt"
+fi
+if want fmacost || want fmacost_ea; then
+  for b in fma bit; do
+    s=""; [ $b = bit ] && s=_bit
+    rm -f "$OUT/ea_$b.csv" "$OUT/ea_nsweep_$b.csv"
+    stamp "FMA cost: Ehrlich-Aberth grid, $b build"
+    "$BIN/bench_ea$s" --csv "$OUT/ea_$b.csv" 2>&1 | tee "$OUT/ea_$b.txt"
+    stamp "FMA cost: Ehrlich-Aberth order sweep, $b build"
+    "$BIN/bench_ea$s" --ns 16,32,64,128,256 --bands lin --scales 1e-3,1 --real-fracs 0 --csv "$OUT/ea_nsweep_$b.csv" 2>&1 | tee "$OUT/ea_nsweep_$b.txt"
+  done
+fi
+if want fmacost || want fmacost_vf; then
+  VFD=$ROOT/data/vf/dump
+  [ -f "$VFD/vf_ieee370_N50_it1.bin" ] || { echo "no VF dumps in $VFD"; exit 3; }
+  VF=""
+  for ds in ieee370 vfit3 skrf synth; do for it in 1 2 3 4 5; do VF="$VF --vfm $VFD/vf_${ds}_N50_it$it.bin --label vf_${ds}_it$it"; done; done
+  for b in fma bit; do
+    s=""; [ $b = bit ] && s=_bit
+    rm -f "$OUT/vf_summary_$b.csv"
+    stamp "FMA cost: VF relocation matrices, $b build"
+    "$BIN/bench_ea_eval$s" --reps 5 --csv "$OUT/vf_summary_$b.csv" $VF 2>&1 | tee "$OUT/vf_$b.txt"
+  done
 fi
 if want multigpu; then
   rows=single,virtual,cpu,hybrid

@@ -1,0 +1,1 @@
+﻿rounding_selftest on NVIDIA GeForce RTX 4070 SUPER (compute capability 8.9), probe corruption 2: 268 mismatching operand pairs -> PASS (detected)

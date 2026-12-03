@@ -1,0 +1,19 @@
+Self-test of the FP64 rounding intrinsics behind the inclusion certificate (cuda/dpr1_eigvals_ea.cuh, rounding_selftest;
+tests/gpu/test_rounding_selftest.cu; scripts/build.ps1 rounding). Desktop: RTX 4070 SUPER (sm_89), Windows 11, CUDA 13.4,
+MSVC host compiler with /fp:strict, kernels with --fmad=false. Date 2026-12-02.
+Probe corruption 0 is the library as built; 1 to 4 are negative controls that corrupt the probe's results
+(1 round-up rounds to nearest, 2 subnormal results flushed, 3 directed division and square root round to nearest,
+4 one result of 1804 off by one unit in the last place) and must be detected.
+
+rounding_selftest on NVIDIA GeForce RTX 4070 SUPER (compute capability 8.9), probe corruption 0: 0 mismatching operand pairs -> PASS
+rounding_selftest on NVIDIA GeForce RTX 4070 SUPER (compute capability 8.9), probe corruption 1: 1168 mismatching operand pairs -> PASS (detected)
+rounding_selftest on NVIDIA GeForce RTX 4070 SUPER (compute capability 8.9), probe corruption 2: 268 mismatching operand pairs -> PASS (detected)
+rounding_selftest on NVIDIA GeForce RTX 4070 SUPER (compute capability 8.9), probe corruption 3: 1536 mismatching operand pairs -> PASS (detected)
+rounding_selftest on NVIDIA GeForce RTX 4070 SUPER (compute capability 8.9), probe corruption 4: 1 mismatching operand pairs -> PASS (detected)
+
+tests/gpu/test_ea.cu (scripts/build.ps1 test_ea), first lines and summary:
+test_ea on NVIDIA GeForce RTX 4070 SUPER: n = 8 33 80 , batch 64 per configuration
+EA build flags 0, dense kernel self-test 0 (0 = validated build)
+rounding self-test: 0 mismatching operand pairs (0 = pass); driver state 0
+driver, self-test passing: 32 of 32 on the EA route; forced failure: 0 deviations from the dense kernel
+test_ea: 9211 checks, 0 failures -> PASS

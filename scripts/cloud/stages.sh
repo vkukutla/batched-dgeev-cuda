@@ -12,6 +12,9 @@
 #        gpubit    GPU correctness tests (bit-identity with the CPU core, global path, certificate suite) on this GPU / CUDA toolkit; no timings
 #        laqr0_full  multishift gate sweep against DGEEV, orders 2..458, on Linux
 #        manycore  many-core CPU baseline: thread scaling 1 .. nproc at n = 16, 80, 200, 400 (ours, reference LAPACK, OpenBLAS, oneMKL)
+#        mcdiag, mcdiag_nb0  where the threads of the many-core runs sit (busy CPUs per NUMA node and core), with the kernel as it is
+#                  and with kernel.numa_balancing=0 (set on the host by vm_stage.sh); n = 80 and 400; ours, reference, oneMKL
+#        mcdiag1p, mcdiag1p_nb0  the manycore runs at n = 16 and 80 as they were made (one process), with the placement sampler
 #        cpupipe   OpenBLAS DGEEV and OpenBLAS DGEBAL+DGEHRD+DLAHQR next to the port (1 thread and all threads)
 #        dvbase    same-algorithm Fortran baseline (DGEBAL, DGEHD2, DLAHQR) and reference DGEEV, 1 thread, and one copy per core / per thread
 #        cputests  tests/Makefile: the C++ core against reference LAPACK
@@ -91,7 +94,8 @@ st_manycore() {
   pip install -q mkl mkl-include 2>&1 | tail -2
   pip list 2>/dev/null | grep -i -E "^(mkl|intel-openmp|tbb|onemkl)" | tee "$RAW/mkl_pip_versions.txt"
   make -C bench MKL_DIR="${MKL_DIR:-/opt/venv/lib}" EIGEN_DIR="${EIGEN_DIR:-}" build/bench_cpu_mkl || exit 1
-  { lscpu; echo; uptime; numactl --hardware 2>/dev/null; } > "$RAW/manycore_machine.txt"
+  { lscpu; echo; uptime; numactl --hardware 2>/dev/null; echo; uname -r
+    echo "kernel.numa_balancing = $(cat /proc/sys/kernel/numa_balancing 2>/dev/null || echo unreadable)"; } > "$RAW/manycore_machine.txt"
   local thr="" t nb n b
   for t in 1 4 8 16 32 64 96 128 192 256; do [ "$t" -le "$NP" ] && thr="$thr,$t"; done
   thr="${thr#,}"; [ "${thr##*,}" = "$NP" ] || thr="$thr,$NP"
@@ -110,6 +114,70 @@ st_manycore() {
   MKL_NUM_THREADS=1 MKL_THREADING_LAYER=SEQUENTIAL bench/build/bench_cpu_mkl --n 80 --batch 14400 --gen random --impl ours,mkl       --threads "$thr" --reps 3 --csv "$RAW/manycore_random80_mkl.csv" 2>&1 | tee "$RAW/manycore_random80_mkl.txt"
 }
 
+st_mcdiag() {
+  # Why does the many-core scaling flatten at 32 threads (one socket's cores)? Each run is sampled for where its threads sit
+  # (scripts/cloud/cpu_placement_sampler.py: busy CPUs per NUMA node, cores with both sibling threads busy, steal time).
+  # mcdiag runs with the kernel as it is; mcdiag_nb0 is the same after scripts/cloud/vm_stage.sh has set kernel.numa_balancing=0
+  # on the host (worker threads inherit the preferred node of the main thread only with automatic NUMA balancing on).
+  local sfx="${1:-}" o thr="" t nb n b impl sp
+  o="$RAW/mcdiag$sfx"
+  need_ref
+  make -C bench LAPACK_REF_DIR="$LAPACK_REF_DIR" OPENBLAS_DIR="${OPENBLAS_DIR:-}" EIGEN_DIR="${EIGEN_DIR:-}" all || exit 1
+  pip install -q mkl mkl-include 2>&1 | tail -2
+  make -C bench MKL_DIR="${MKL_DIR:-/opt/venv/lib}" EIGEN_DIR="${EIGEN_DIR:-}" build/bench_cpu_mkl || exit 1
+  { uname -r; echo "kernel.numa_balancing = $(cat /proc/sys/kernel/numa_balancing 2>/dev/null || echo unreadable)"
+    for f in /sys/devices/system/node/node*/distance /sys/devices/system/node/node*/cpulist; do echo "$f: $(cat "$f")"; done
+    echo "thread siblings of cpu0: $(cat /sys/devices/system/cpu/cpu0/topology/thread_siblings_list)"
+    echo "transparent_hugepage: $(cat /sys/kernel/mm/transparent_hugepage/enabled 2>/dev/null)"
+    echo; lscpu; echo; uptime; } > "${o}_machine.txt" 2>&1
+  for t in 16 32 64 96 128 192 256; do [ "$t" -le "$NP" ] && thr="$thr $t"; done
+  nb="80:14400:10 400:1024:3"   # order:batch:reps; the reps make the timed part last long enough to sample
+  rm -f "$o.csv" "$o.txt" "${o}_placement.csv"
+  stamp "many-core placement diagnosis$sfx (numa_balancing=$(cat /proc/sys/kernel/numa_balancing 2>/dev/null); threads$thr)"
+  for n in $nb; do
+    b=${n#*:}; local reps=${b#*:}; b=${b%%:*}; n=${n%%:*}
+    for impl in ours ref mkl; do
+      for t in $thr; do
+        "$PY" scripts/cloud/cpu_placement_sampler.py --out "${o}_placement.csv" --label "$n,$impl,$t" & sp=$!
+        if [ "$impl" = mkl ]; then
+          MKL_NUM_THREADS=1 MKL_THREADING_LAYER=SEQUENTIAL bench/build/bench_cpu_mkl --n "$n" --batch "$b" --gen dpr1_lin_s1_d1 \
+              --impl mkl --threads "$t" --reps "$reps" --csv "$o.csv" 2>&1 | tee -a "$o.txt"
+        else
+          bench/build/bench_cpu --n "$n" --batch "$b" --gen dpr1_lin_s1_d1 --impl "$impl" --threads "$t" --reps "$reps" \
+              --csv "$o.csv" 2>&1 | tee -a "$o.txt"
+        fi
+        kill "$sp" 2>/dev/null; wait "$sp" 2>/dev/null
+      done
+    done
+  done
+  "$PY" scripts/cloud/cpu_placement_sampler.py --summarize "${o}_placement.csv" | tee "${o}_placement_summary.txt"
+}
+st_mcdiag_nb0() { st_mcdiag _nb0; }
+
+st_mcdiag1p() {
+  # The many-core runs of st_manycore exactly as they were made (one process for all thread counts and solvers, so the main thread
+  # is old when the large thread counts run), n = 16 and 80, with the placement sampler beside them. Every output line carries
+  # its Unix time, to match the samples to the (solver, threads) row that was running. mcdiag1p_nb0: kernel.numa_balancing=0.
+  local sfx="${1:-}" o thr="" t nb n b sp
+  o="$RAW/mcdiag1p$sfx"
+  need_ref
+  make -C bench LAPACK_REF_DIR="$LAPACK_REF_DIR" OPENBLAS_DIR="${OPENBLAS_DIR:-}" EIGEN_DIR="${EIGEN_DIR:-}" all || exit 1
+  { uname -r; echo "kernel.numa_balancing = $(cat /proc/sys/kernel/numa_balancing 2>/dev/null || echo unreadable)"; uptime; } > "${o}_machine.txt" 2>&1
+  for t in 1 4 8 16 32 64 96 128 192 256; do [ "$t" -le "$NP" ] && thr="$thr,$t"; done
+  thr="${thr#,}"; [ "${thr##*,}" = "$NP" ] || thr="$thr,$NP"
+  nb="16:400000 80:14400"
+  rm -f "$o.csv" "$o.txt" "${o}_placement.csv"
+  stamp "many-core placement diagnosis, one process$sfx (numa_balancing=$(cat /proc/sys/kernel/numa_balancing 2>/dev/null); threads $thr)"
+  for n in $nb; do
+    b=${n#*:}; n=${n%%:*}
+    "$PY" scripts/cloud/cpu_placement_sampler.py --out "${o}_placement.csv" --label "$n,all,all" --interval 0.25 & sp=$!
+    stdbuf -oL bench/build/bench_cpu --n "$n" --batch "$b" --gen dpr1_lin_s1_d1 --impl ours,ref,openblas --threads "$thr" --reps 3 --csv "$o.csv" 2>&1 \
+        | while IFS= read -r line; do echo "$(date +%s.%N) $line"; done | tee -a "$o.txt"
+    kill "$sp" 2>/dev/null; wait "$sp" 2>/dev/null
+  done
+}
+st_mcdiag1p_nb0() { st_mcdiag1p _nb0; }
+
 st_gpubit() {
   # GPU correctness tests on this GPU and CUDA toolkit: the kernel against the CPU core bit for bit (default pool, as the desktop log
   # gpu_vs_cpu_bit.txt), both storage paths, and the certificate suite with 64 sweeps. No timings.
@@ -119,7 +187,16 @@ st_gpubit() {
   $X -DGPU_TEST_EXPECT_BITS -o "$W/test_gpu_vs_cpu_bit" tests/gpu/test_gpu_vs_cpu.cu cuda/dgeev_eigvals_batched.cu || exit 1
   $X -o "$W/test_global_path" tests/gpu/test_global_path.cu cuda/dgeev_eigvals_batched.cu || exit 1
   $X -o "$W/test_ea_rigor" tests/gpu/test_ea_rigor.cu cuda/dpr1_eigvals_ea.cu cuda/dpr1_eigvals_driver.cu cuda/dgeev_eigvals_batched.cu || exit 1
+  $X -o "$W/test_rounding_selftest" tests/gpu/test_rounding_selftest.cu cuda/dpr1_eigvals_ea.cu || exit 1
+  $X -DLAPACK_CPP_TEST_REFLECTOR -o "$W/test_reflector_fast" tests/gpu/test_reflector_fast.cu cuda/dgeev_eigvals_batched.cu || exit 1
   local rc=0
+  stamp "rounding self-test and reflector fast path"
+  "$W/test_rounding_selftest" > "$o/rounding_selftest.txt" 2>&1 || rc=1; tail -n 1 "$o/rounding_selftest.txt"
+  "$W/test_reflector_fast" > "$o/reflector_fast.txt" 2>&1 || rc=1; tail -n 1 "$o/reflector_fast.txt"
+  stamp "certificate suite, sweep budgets 8 and 32"
+  # the run with 8 sweeps fails two thresholds of the suite that assume a larger budget: logged, not counted
+  "$W/test_ea_rigor" --max-sweeps 8 > "$o/ea_rigor_sweeps8.txt" 2>&1 || true; tail -n 1 "$o/ea_rigor_sweeps8.txt"
+  "$W/test_ea_rigor" --max-sweeps 32 > "$o/ea_rigor_sweeps32.txt" 2>&1 || rc=1; tail -n 1 "$o/ea_rigor_sweeps32.txt"
   stamp "GPU vs CPU core, bit-identical (default pool)"
   "$W/test_gpu_vs_cpu_bit" > "$o/gpu_vs_cpu_bit.txt" 2>&1 || rc=1; tail -n 3 "$o/gpu_vs_cpu_bit.txt"
   stamp "global-memory path"
@@ -481,7 +558,7 @@ st_laqr0_check() {
 }
 
 case "$ST" in
-  laqr0_time|laqr0_check|tools|n80cpu|cpu|cpuscale|manycore|gpubit|laqr0_full|cpupipe|dvbase|cputests|vfdata|eaeval|evfam|crossfield|secular|tines|survey|dvgpu|scatter)
+  laqr0_time|laqr0_check|tools|n80cpu|cpu|cpuscale|manycore|mcdiag|mcdiag_nb0|mcdiag1p|mcdiag1p_nb0|gpubit|laqr0_full|cpupipe|dvbase|cputests|vfdata|eaeval|evfam|crossfield|secular|tines|survey|dvgpu|scatter)
     stamp "stage $ST begins"; "st_$ST"; rc=$?; stamp "stage $ST ends (exit $rc)"; exit $rc ;;
   *) echo "unknown stage $ST"; exit 2 ;;
 esac

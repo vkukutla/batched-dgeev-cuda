@@ -1,0 +1,7 @@
+2026-12-03T10:47:31Z start bdc-bench-1203-0547 a2-highgpu-1g spot=1 mode=docker stages=fmacost
+2026-12-03T10:47:59Z created bdc-bench-1203-0547 in us-central1-a
+2026-12-03T11:11:18Z deleted bdc-bench-1203-0547
+2026-12-03T11:11:50Z start bdc-bench-1203-0611 a2-highgpu-1g spot=1 mode=docker stages=fmacost_dense,fmacost_ea,fmacost_vf
+2026-12-03T11:12:29Z start bdc-bench-1203-0612 a2-highgpu-1g spot=1 mode=docker stages=fmacost_dense,fmacost_ea,fmacost_vf
+2026-12-03T11:13:08Z created bdc-bench-1203-0612 in us-central1-a
+2026-12-03T11:47:32Z deleted bdc-bench-1203-0612

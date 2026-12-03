@@ -1,0 +1,9 @@
+source,kind,n,set_size,solver,streams,issue,matrices,us_per_matrix,us_min,us_max,reps,info_nonzero,max_err_vs_port,gpu,cuda_runtime,cusolver,magma,build,notes
+random,random,80,1000,ours_kernel,1,batched,14400,26.727,26.717,26.745,5,0,0.000e+00,NVIDIA A100-SXM4-40GB,12090,11.7.5,none,bit,set repeated cyclically; data resident
+random,random,80,1000,ours_e2e,1,batched,14400,38.619,38.524,38.638,5,0,0.000e+00,NVIDIA A100-SXM4-40GB,12090,11.7.5,none,bit,set repeated cyclically; host API pageable
+random,random,80,1000,xgeev,1,threads,992,16589.931,16528.372,16606.559,5,0,3.781e-14,NVIDIA A100-SXM4-40GB,12090,11.7.5,none,bit,NOVECTOR; one handle+workspace+stream per lane; round robin; one host thread per lane
+random,random,80,1000,xgeev,8,threads,992,6400.214,6342.389,6401.171,5,0,3.781e-14,NVIDIA A100-SXM4-40GB,12090,11.7.5,none,bit,NOVECTOR; one handle+workspace+stream per lane; round robin; one host thread per lane
+dpr1,dpr1,80,1000,ours_kernel,1,batched,14400,25.415,25.397,25.420,5,0,0.000e+00,NVIDIA A100-SXM4-40GB,12090,11.7.5,none,bit,set repeated cyclically; data resident
+dpr1,dpr1,80,1000,ours_e2e,1,batched,14400,37.341,37.269,37.392,5,0,0.000e+00,NVIDIA A100-SXM4-40GB,12090,11.7.5,none,bit,set repeated cyclically; host API pageable
+dpr1,dpr1,80,1000,xgeev,1,threads,992,13363.235,13348.490,13370.331,5,0,5.570e-14,NVIDIA A100-SXM4-40GB,12090,11.7.5,none,bit,NOVECTOR; one handle+workspace+stream per lane; round robin; one host thread per lane
+dpr1,dpr1,80,1000,xgeev,8,threads,992,5034.260,5027.690,5047.312,5,0,5.570e-14,NVIDIA A100-SXM4-40GB,12090,11.7.5,none,bit,NOVECTOR; one handle+workspace+stream per lane; round robin; one host thread per lane

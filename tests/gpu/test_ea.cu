@@ -41,6 +41,7 @@
 #include <cuda_runtime.h>
 
 #include "dgeev_eigvals_batched.cuh"
+#include "dpr1_eigvals_driver.cuh"
 #include "dpr1_eigvals_ea.cuh"
 #include "dpr1_util.hpp"
 
@@ -165,6 +166,52 @@ int main(int argc, char** argv) {
 #ifndef LAPACK_CPP_ALLOW_INEXACT
     else if (ea_flags != 0 || dense != 0) FAILF("kernels not built with the validated flags (EA %d, dense %d)", ea_flags, dense);
 #endif
+  }
+
+  // Rounding intrinsics of the certificate (dpr1_eigvals_ea.cuh rounding_selftest), and the driver's reaction to a
+  // device that fails them: nothing certified, every matrix on route 5, eigenvalues those of the dense kernel.
+  {
+    namespace dd = lapack_cpp::cuda::dpr1;
+    const int rs = lcu::ea::rounding_selftest();
+    std::printf("rounding self-test: %d mismatching operand pairs (0 = pass); driver state %d\n", rs, dd::rounding_selftest_state());
+    ++g_checks;
+    if (rs != 0 || dd::rounding_selftest_state() != 0) FAILF("rounding self-test %d, driver state %d", rs, dd::rounding_selftest_state());
+    dpr1u::Config c;
+    c.band = gen::Band::Lin;
+    c.s = 1e-3;
+    c.real_frac = 0.25;
+    const int n = 16, B = 32;
+    const dpr1u::Batch b = dpr1u::make_batch(c, n, B);
+    std::vector<double> H = b.H, wr0(static_cast<std::size_t>(n) * B), wi0(wr0), wr1(wr0), wi1(wr0), wr2(wr0), wi2(wr0);
+    std::vector<double> bd1(B), bd2(B), rad2(static_cast<std::size_t>(n) * B, 7.0);
+    std::vector<int> info0(B), info1(B), info2(B), rt1(B), rt2(B);
+    const int r0 = lcu::dgeev_eigvals_batched(B, n, H.data(), n, static_cast<std::ptrdiff_t>(n) * n, wr0.data(), wi0.data(), n, info0.data(), lcu::Options());
+    const double* pp = reinterpret_cast<const double*>(b.p.data());
+    const double* rr = reinterpret_cast<const double*>(b.r.data());
+    const int r1 = dd::dpr1_eigvals_batched(B, n, pp, rr, b.D.data(), b.H.data(), n, static_cast<std::ptrdiff_t>(n) * n, wr1.data(), wi1.data(), n,
+                                            info1.data(), rt1.data(), bd1.data());
+    dd::rounding_selftest_override(3);
+    const int r2 = dd::dpr1_eigvals_batched(B, n, pp, rr, b.D.data(), b.H.data(), n, static_cast<std::ptrdiff_t>(n) * n, wr2.data(), wi2.data(), n,
+                                            info2.data(), rt2.data(), bd2.data(), rad2.data());
+    dd::rounding_selftest_override(-1);
+    long ea_routes = 0, bad = 0;
+    for (int m = 0; m < B; ++m) {
+      ea_routes += rt1[m] == dd::kRouteEa;
+      if (rt2[m] != dd::kRouteNoRounding || bd2[m] != -1.0 || info2[m] != info0[m]) ++bad;
+      for (int i = 0; i < n; ++i) {
+        const std::size_t k = static_cast<std::size_t>(m) * n + i;
+        if (rad2[k] != -1.0 || std::memcmp(&wr2[k], &wr0[k], 8) != 0 || std::memcmp(&wi2[k], &wi0[k], 8) != 0) ++bad;
+      }
+    }
+    std::printf("driver, self-test passing: %ld of %d on the EA route; forced failure: %ld deviations from the dense kernel\n", ea_routes, B, bad);
+    ++g_checks;
+    if (r0 < 0 || r1 < 0 || r2 < 0) FAILF("driver calls failed (%d %d %d)", r0, r1, r2);
+    ++g_checks;
+    if (ea_routes == 0) FAILF("no matrix certified with the self-test passing");
+    ++g_checks;
+    if (bad != 0) FAILF("forced self-test failure: %ld entries not routed to the dense kernel as route 5", bad);
+    ++g_checks;
+    if (dd::rounding_selftest_state() != 0) FAILF("override not cleared");
   }
 
   const gen::Band bands[] = {gen::Band::Lin, gen::Band::Log4, gen::Band::Wide7};

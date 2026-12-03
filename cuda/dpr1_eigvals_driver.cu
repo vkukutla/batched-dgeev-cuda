@@ -2,6 +2,7 @@
 #include "dpr1_eigvals_driver.cuh"
 
 #include <algorithm>
+#include <atomic>
 #include <cmath>
 #include <vector>
 
@@ -9,6 +10,16 @@ namespace lapack_cpp {
 namespace cuda {
 namespace dpr1 {
 namespace {
+
+constexpr int kStatusNoRounding = 3;  // driver only: the EA kernel was not run (rounding self-test failed)
+
+// One thread per matrix: marks it as not certified and clears its radii (the EA kernel is skipped).
+__global__ void k_no_rounding(int batch, int n, int* status, double* radius) {
+  const int m = blockIdx.x * blockDim.x + threadIdx.x;
+  if (m >= batch) return;
+  status[m] = kStatusNoRounding;
+  if (radius) for (int i = 0; i < n; ++i) radius[static_cast<std::ptrdiff_t>(m) * n + i] = -1.0;
+}
 
 // One thread per matrix: final route, and the list of matrices for the dense kernel.
 __global__ void k_route(int batch, int n, const double2* p, const double2* r, const double* D, const int* status,
@@ -25,6 +36,7 @@ __global__ void k_route(int batch, int n, const double2* p, const double2* r, co
   if (!finite) rt = kRouteInvalid;
   else if (status[m] == 1) rt = kRouteStatus1;
   else if (status[m] == 2) rt = kRouteStatus2;
+  else if (status[m] == kStatusNoRounding) rt = kRouteNoRounding;
   else if (status[m] != 0) rt = kRouteStatus1;
   else if (fabs(d) < d_tol) rt = kRouteSmallD;
   else rt = kRouteEa;
@@ -127,6 +139,9 @@ __global__ void k_reject(int batch, const int* route, int* info, double* bound, 
   }
 }
 
+std::atomic<int> g_rs_state[64];      // per device: 0 = not run, 1 = passed, 2 + k = k mismatching pairs
+std::atomic<int> g_rs_override{-1};
+
 int map_cuda(cudaError_t e) {
   if (e == cudaSuccess) return 0;
   return e == cudaErrorInvalidValue ? kErrBadArg : kErrCuda;
@@ -140,6 +155,24 @@ struct Free {
 };
 
 }  // namespace
+
+int rounding_selftest_state() {
+  const int ov = g_rs_override.load();
+  if (ov >= 0) return ov;
+  int dev = 0;
+  if (cudaGetDevice(&dev) != cudaSuccess) return -1;
+  std::atomic<int>& slot = g_rs_state[dev & 63];
+  int s = slot.load();
+  if (s == 0) {
+    const int r = ea::rounding_selftest();
+    if (r < 0) return -1;
+    s = r == 0 ? 1 : 2 + r;
+    slot.store(s);
+  }
+  return s == 1 ? 0 : s - 2;
+}
+
+void rounding_selftest_override(int mismatches) { g_rs_override.store(mismatches < 0 ? -1 : mismatches); }
 
 int dpr1_eigvals_batched_device(int batch, int n, const double2* p, const double2* r, const double* D,
                                 const double* h, int ldh, std::ptrdiff_t stride_h, double* wr, double* wi,
@@ -172,8 +205,18 @@ int dpr1_eigvals_batched_device(int batch, int n, const double2* p, const double
   out.bound = bound;
   out.radius = radius;
   out.berr = berr;
-  e = ea::secular_zeros_batched(batch, n, p, r, D, out, eo);
-  if (e != cudaSuccess) return map_cuda(e);
+  int rs = 0;
+  if (eo.certify) {
+    rs = rounding_selftest_state();
+    if (rs < 0) return kErrCuda;
+  }
+  if (rs == 0) {
+    e = ea::secular_zeros_batched(batch, n, p, r, D, out, eo);
+    if (e != cudaSuccess) return map_cuda(e);
+  } else {  // the rounding intrinsics failed their self-test on this device: certify nothing
+    k_no_rounding<<<(batch + 127) / 128, 128, 0, opt.stream>>>(batch, n, d_status, radius);
+    if (cudaGetLastError() != cudaSuccess) return kErrCuda;
+  }
 
   e = cudaMemsetAsync(d_count, 0, sizeof(int), opt.stream);
   if (e == cudaSuccess) {

@@ -9,6 +9,8 @@ Build (MSYS2 UCRT64 or Linux): ./autogen.sh && ./configure --disable-ui --disabl
   --disable-shared && make     (needs autoconf, automake, libtool, GMP, bison, flex)
 Per file it writes OUT_DIR/<name>.mps.csv (rank,re,im,radius) and appends to OUT_DIR/mpsolve_times.csv
 (name,n,seconds,max_radius,max_rel_radius). The secular algorithm is selected with -as, goal -Gi, output -Of.
+Files without a "Secular;" line (deg500, test100, test1000) are skipped: MPSolve reads their numbers as the monomial
+coefficients of a polynomial, so its zeros are not those of the secular equation that convert_secsolve.py sets up.
 MPSolve treats the data as the exact decimal input; convert_secsolve.py rounds the same data to double.
 """
 import argparse, csv, glob, os, re, subprocess, sys, time
@@ -40,6 +42,9 @@ def main():
     rows = []
     for pol in sorted(glob.glob(os.path.join(a.pol_dir, "*.pol"))):
         name = os.path.splitext(os.path.basename(pol))[0]
+        header = " ".join(l.split("!")[0] for l in open(pol)).lower()
+        if "secular" not in header:
+            print(f"{name}: skipped (no Secular line, MPSolve would solve a polynomial)"); continue
         t0 = time.perf_counter()
         try:
             r = subprocess.run([a.exe, "-as", "-Gi", f"-o{a.digits}", "-Of", pol], capture_output=True, text=True, timeout=a.timeout)

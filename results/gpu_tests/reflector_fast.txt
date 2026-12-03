@@ -1,0 +1,1 @@
+﻿test_reflector_fast on NVIDIA GeForce RTX 4070 SUPER: 54624 vectors (14784 in the fast-path domain, 39840 outside), 0 differ from the port (0 in the domain) -> PASS

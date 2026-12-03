@@ -27,6 +27,13 @@ one bit in a deflation test sends the rest of the computation down another path.
 to the dense path. The structured path described below is a different algorithm, and what it
 guarantees is an inclusion radius for each eigenvalue, not agreement in bits.
 
+The dense kernel has a narrow case as far as speed goes. It is 6.6 times faster than MKL on the 12 virtual CPUs of
+the VM that carries the A100 at order 80, but MKL on a 64-core server is faster than the A100 by 1.8, 2.8 and 5.5
+times at orders 80, 200 and 400 (Table~\ref{tab:manycore}). It is of use where the results must agree in bits with
+the CPU and the GPU sits beside few CPU cores, or the batch is already on the device. The paragraph at the end of
+Section~\ref{sec:perf} says which path to use when. We measured the eigenvalue step alone and have no end-to-end
+result for any of the applications above.
+
 Our contributions are the following results.
 \begin{enumerate}
 \item A batched CUDA kernel for the eigenvalue path of \rt{DGEEV}, namely scaling, balancing,
@@ -35,9 +42,9 @@ without fused multiply-add contraction, it agrees bit for bit with a header-only
 and with the Fortran routines \rt{DGEBAL}, \rt{DGEHD2} and \rt{DLAHQR}. These routines are
 \rt{DGEEV}'s eigenvalue path for $n \le 75$, except that \rt{DHSEQR} calls \rt{DLAQR0} when \rt{DLAHQR} fails to converge; above that order the kernel agrees with \rt{DGEEV} to
 the level of the backward error (Section~\ref{sec:dense}).
-\item A parallel form of the scaling loop of \rt{DGEBAL} and a fast path for \rt{DLARFG}. The fast path is proved
-to reproduce the Fortran result (Proposition~\ref{prop:larfg}) and the parallel scaling is proved to
-(Proposition~\ref{prop:bal}); both are confirmed bit-identical on the test sets.
+\item A parallel form of the scaling loop of \rt{DGEBAL} and a fast path for \rt{DLARFG}. Both are proved to
+reproduce the Fortran result (Proposition~\ref{prop:bal} for the scaling, Proposition~\ref{prop:larfg} for the
+fast path) and are confirmed bit-identical on the test sets.
 \item A batched Ehrlich--Aberth solver for diagonal-plus-rank-one (DPR1) matrices that returns an
 inclusion certificate per matrix, evaluated in directed rounding, and hands uncertified matrices to
 the dense kernel. The certificate, not bitwise agreement with \rt{DGEEV}, is the guarantee of this path
@@ -45,6 +52,7 @@ the dense kernel. The certificate, not bitwise agreement with \rt{DGEEV}, is the
 \item A CPU option that reproduces reference \rt{DGEEV} bit for bit up to order 458, which covers the
 orders above 75 where \rt{DGEEV} switches to multishift QR. It is a verification tool and not a fast
 solver: it gives no speed advantage over the default path (Section~\ref{sec:multishift}).
-\item Measurements on two platforms with the raw logs, and a way to check the correctness results
+\item Measurements on two platforms with the raw logs, including comparisons with cuSOLVER on several streams, with MAGMA and with
+the batched GPU path of Tines (Tables~\ref{tab:vendor} to~\ref{tab:tines}), and a way to check the correctness results
 without a GPU (Sections~\ref{sec:correct} to~\ref{sec:repro}).
 \end{enumerate}

@@ -30,6 +30,9 @@ try {
   Run "global_path" "test_global_path.exe" @()
   Run "multigpu" "test_multigpu.exe" @()
   Run "ea" "test_ea.exe" @()
+  Run "rounding_selftest" "test_rounding_selftest.exe" @()
+  foreach ($k in 1..4) { Run "rounding_selftest_break$k" "test_rounding_selftest_break$k.exe" @() }
+  Run "reflector_fast" "test_reflector_fast.exe" @()
   Run "ea_rigor_default" "test_ea_rigor.exe" @()
   Run "ea_rigor_sweeps64" "test_ea_rigor.exe" @("--max-sweeps", "64", "--dump", "$root\build\ea_rigor_dump.csv", "--dump-every", "6")
   Run "ea_rigor_sweeps64_nobw" "test_ea_rigor.exe" @("--max-sweeps", "64", "--bw-factor", "0")

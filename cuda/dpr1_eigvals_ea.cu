@@ -1,6 +1,6 @@
 // Ehrlich-Aberth batched root finder for DPR1 matrices: see dpr1_eigvals_ea.cuh.
 #include "dpr1_eigvals_ea.cuh"
-
+#include <vector>  // (on this line so that the line numbers cited in the paper stay valid)
 #include <cfloat>
 #include <cmath>
 
@@ -513,6 +513,198 @@ int build_flags() {
   cudaFree(d);
   if (e != cudaSuccess) return -1;
   return (hout[0] ? kFlagFmad : 0) | (hout[1] ? kFlagFtz32 : 0) | (hout[2] ? kFlagApprox32 : 0);
+}
+
+// ---------------------------------------------------------------------------------------------
+// Self-test of the FP64 rounding intrinsics the certificate is built from (see rounding_selftest in the header).
+// ---------------------------------------------------------------------------------------------
+namespace {
+
+constexpr int kRsOps = 15;
+constexpr unsigned kRsAdd = 1, kRsMul = 2, kRsDiv = 4, kRsSqrt = 8, kRsPow2Mul = 16;
+
+// out[i*15 + ...]: add rn/ru/rd, sub rn/ru/rd, mul rn/ru/rd, div rn/ru, rcp rn, sqrt rn/ru/rd of (a[i], b[i]);
+// the reciprocal is of a[i] and the square roots are of |a[i]|.
+__global__ void k_rounding_probe(int count, const double* a, const double* b, double* out) {
+  const int i = blockIdx.x * blockDim.x + threadIdx.x;
+  if (i >= count) return;
+  const double x = a[i], y = b[i], ax = fabs(x);
+  double* o = out + static_cast<std::ptrdiff_t>(i) * kRsOps;
+  o[0] = __dadd_rn(x, y);
+  o[1] = __dadd_ru(x, y);
+  o[2] = __dadd_rd(x, y);
+  o[3] = __dsub_rn(x, y);
+  o[4] = __dsub_ru(x, y);
+  o[5] = __dsub_rd(x, y);
+  o[6] = __dmul_rn(x, y);
+  o[7] = __dmul_ru(x, y);
+  o[8] = __dmul_rd(x, y);
+  o[9] = __ddiv_rn(x, y);
+  o[10] = __ddiv_ru(x, y);
+  o[11] = __drcp_rn(x);
+  o[12] = __dsqrt_rn(ax);
+  o[13] = __dsqrt_ru(ax);
+  o[14] = __dsqrt_rd(ax);
+#ifdef LAPACK_CPP_TEST_BREAK_ROUNDING
+  // Negative control of the self-test (tests/gpu/test_rounding_selftest.cu): corrupts the probe's results the way a
+  // device with wrong rounding would. It changes only this probe, never the certificate; do not define it elsewhere.
+#if LAPACK_CPP_TEST_BREAK_ROUNDING == 1  // "round up" that rounds to nearest
+  o[1] = o[0];
+  o[7] = o[6];
+#elif LAPACK_CPP_TEST_BREAK_ROUNDING == 2  // subnormal results flushed to zero
+  for (int k = 0; k < kRsOps; ++k)
+    if (fabs(o[k]) < 2.2250738585072014e-308) o[k] = 0.0;
+#elif LAPACK_CPP_TEST_BREAK_ROUNDING == 3  // division and square root rounded to nearest in every mode
+  o[10] = o[9];
+  o[13] = o[12];
+  o[14] = o[12];
+#elif LAPACK_CPP_TEST_BREAK_ROUNDING == 4  // one result in 1804 off by one unit in the last place
+  if (i == 777) o[8] = __longlong_as_double(__double_as_longlong(o[8]) + 1);
+#endif
+#endif
+}
+
+struct RsCase {
+  double a, b;
+  unsigned mask;
+};
+
+// The two directed results from the round-to-nearest result rn and the sign of (exact - rn).
+inline void rs_directed(double rn, double err, double& ru, double& rd) {
+  ru = err > 0.0 ? std::nextafter(rn, INFINITY) : rn;
+  rd = err < 0.0 ? std::nextafter(rn, -INFINITY) : rn;
+}
+
+// Expected results of one case, computed on the host in round-to-nearest with error-free transformations
+// (Knuth's TwoSum; std::fma for the residuals of the product, the quotient and the square root), so the host
+// rounding mode is never changed. Entries the mask excludes are left as NaN and not compared.
+void rs_expected(const RsCase& c, double* e) {
+  for (int k = 0; k < kRsOps; ++k) e[k] = NAN;
+  volatile double a = c.a, b = c.b;
+  if (c.mask & kRsAdd) {
+    for (int sub = 0; sub < 2; ++sub) {
+      volatile double y = sub ? -b : b;
+      volatile double s = a + y;
+      volatile double av = s - y, yv = s - av;
+      volatile double da = a - av, dy = y - yv;
+      volatile double err = da + dy;  // exact: a + y = s + err
+      e[3 * sub] = s;
+      rs_directed(s, err, e[3 * sub + 1], e[3 * sub + 2]);
+    }
+  }
+  if (c.mask & kRsMul) {
+    volatile double p = a * b;
+    rs_directed(p, std::fma(a, b, -p), e[7], e[8]);
+    e[6] = p;
+  }
+  if (c.mask & kRsPow2Mul) {  // a, b = +-2^i, +-2^j with a product below the normal range: by hand
+    int ia, ib;
+    std::frexp(a, &ia);
+    std::frexp(b, &ib);
+    const int ex = ia + ib - 2;  // |a b| = 2^ex
+    const double sg = (a < 0.0) != (b < 0.0) ? -1.0 : 1.0, dmin = 4.9406564584124654e-324;
+    if (ex >= -1074) {
+      e[6] = e[7] = e[8] = sg * std::ldexp(1.0, ex);
+    } else {  // below half of the smallest subnormal, or exactly half (ties to even): rn = 0
+      e[6] = sg * 0.0;
+      e[7] = sg > 0.0 ? dmin : -0.0;
+      e[8] = sg > 0.0 ? 0.0 : -dmin;
+    }
+  }
+  if (c.mask & kRsDiv) {
+    volatile double q = a / b;
+    const double r = std::fma(-q, b, a);  // exact: a - q b
+    double ru, rd;
+    rs_directed(q, b > 0.0 ? r : -r, ru, rd);
+    e[9] = q;
+    e[10] = ru;
+    volatile double one = 1.0;
+    e[11] = one / a;
+  }
+  if (c.mask & kRsSqrt) {
+    volatile double ax = std::fabs(a);
+    volatile double s = std::sqrt(ax);
+    e[12] = s;
+    rs_directed(s, std::fma(-s, s, ax), e[13], e[14]);
+  }
+}
+
+std::vector<RsCase> rs_cases() {
+  std::vector<RsCase> v;
+  unsigned long long st = 0x9E3779B97F4A7C15ull;
+  auto next = [&]() {
+    st ^= st >> 12;
+    st ^= st << 25;
+    st ^= st >> 27;
+    return st * 0x2545F4914F6CDD1Dull;
+  };
+  auto mk = [&](int ex) {
+    const unsigned long long u = next();
+    const double m = 1.0 + static_cast<double>(u >> 12) * 0x1p-52;
+    return std::ldexp((u & 1) ? -m : m, ex);
+  };
+  // 1536 general pairs: exponents within 60 of each other (rounding in the sum) or independent
+  for (int i = 0; i < 1536; ++i) {
+    const int ea_ = static_cast<int>(next() % 601) - 300;
+    const int eb_ = i % 2 ? static_cast<int>(next() % 601) - 300 : ea_ + static_cast<int>(next() % 121) - 60;
+    v.push_back({mk(ea_), mk(eb_), kRsAdd | kRsMul | kRsDiv | kRsSqrt});
+  }
+  // 128 pairs of subnormals, and 128 pairs of small normals whose difference is subnormal: these sums are exact,
+  // and a device that flushes subnormal results to zero returns 0 instead
+  for (int i = 0; i < 128; ++i) {
+    const double x = static_cast<double>(next() >> 20) * 0x1p-1074, y = static_cast<double>(next() >> 20) * 0x1p-1074;
+    v.push_back({(next() & 1) ? -x : x, (next() & 1) ? -y : y, kRsAdd});
+  }
+  for (int i = 0; i < 128; ++i) {
+    const double x = mk(-1022 + static_cast<int>(next() % 3));
+    const double y = x * (1.0 + static_cast<double>(1 + next() % 1000) * 0x1p-52);
+    v.push_back({x, y, kRsAdd});
+  }
+  // products of powers of two at and below the subnormal range
+  const int pw[][2] = {{-600, -460}, {-600, -474}, {-600, -600}, {-537, -538}, {-500, -550}, {-1000, -60}};
+  for (const auto& q : pw) {
+    v.push_back({std::ldexp(1.0, q[0]), std::ldexp(1.0, q[1]), kRsPow2Mul});
+    v.push_back({-std::ldexp(1.0, q[0]), std::ldexp(1.0, q[1]), kRsPow2Mul});
+  }
+  return v;
+}
+
+}  // namespace
+
+int rounding_selftest() {
+  const std::vector<RsCase> cs = rs_cases();
+  const int count = static_cast<int>(cs.size());
+  std::vector<double> ha(count), hb(count), hout(static_cast<std::size_t>(count) * kRsOps);
+  for (int i = 0; i < count; ++i) {
+    ha[i] = cs[i].a;
+    hb[i] = cs[i].b;
+  }
+  void* d = nullptr;
+  const std::size_t bytes = sizeof(double) * count * (2 + kRsOps);
+  cudaError_t e = cudaMalloc(&d, bytes);
+  if (e != cudaSuccess) return -1;
+  double* da = static_cast<double*>(d);
+  double* db = da + count;
+  double* dout = db + count;
+  e = cudaMemcpy(da, ha.data(), sizeof(double) * count, cudaMemcpyHostToDevice);
+  if (e == cudaSuccess) e = cudaMemcpy(db, hb.data(), sizeof(double) * count, cudaMemcpyHostToDevice);
+  if (e == cudaSuccess) {
+    k_rounding_probe<<<(count + 127) / 128, 128>>>(count, da, db, dout);
+    e = cudaGetLastError();
+  }
+  if (e == cudaSuccess) e = cudaMemcpy(hout.data(), dout, sizeof(double) * count * kRsOps, cudaMemcpyDeviceToHost);
+  cudaFree(d);
+  if (e != cudaSuccess) return -1;
+  int miss = 0;
+  double ex[kRsOps];
+  for (int i = 0; i < count; ++i) {
+    rs_expected(cs[i], ex);
+    bool bad = false;
+    for (int k = 0; k < kRsOps; ++k)
+      if (ex[k] == ex[k] && !(hout[static_cast<std::size_t>(i) * kRsOps + k] == ex[k])) bad = true;
+    miss += bad;
+  }
+  return miss;
 }
 
 }  // namespace ea

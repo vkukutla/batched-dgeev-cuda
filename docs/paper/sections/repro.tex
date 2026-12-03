@@ -1,11 +1,11 @@
 \section{Reproducibility and availability}\label{sec:repro}
 
 The software is available under the BSD 3-Clause license at
-\url{https://github.com/vkukutla/batched-dgeev-cuda}. This paper describes version 1.1.2. The
+\url{https://github.com/vkukutla/batched-dgeev-cuda}. This paper describes version 1.1.3. The
 repository is archived at Zenodo under the concept DOI
 \href{https://doi.org/10.5281/zenodo.24731234}{10.5281/zenodo.24731234}, which resolves to the latest
-version; the code described here is the release tagged 1.1.2. Earlier versions of the same library, 1.0.1, 1.1.0 and 1.1.1, are in the same archive; this paper
-replaces the report of 1.0.1, and versions 1.1.0 and 1.1.1 have earlier texts of it.
+version; the code described here is the release tagged 1.1.3. Earlier versions of the same library, 1.0.1 and 1.1.0 to 1.1.2, are in the same archive; this paper
+replaces the report of 1.0.1, and versions 1.1.0 to 1.1.2 have earlier texts of it.
 
 For each measured number in this paper the repository has the raw log or CSV file, except the
 platform effect on regenerated inputs described below, which is documented in
@@ -15,6 +15,44 @@ in the text. There are three ways to reproduce. The first needs no GPU: it check
 the Fortran, recomputes the error measures and replays the stored GPU outputs of the structured path
 against the 50-digit zeros. The second runs any item on an NVIDIA GPU, and the third repeats the cloud
 measurements on an A100.
+
+Table~\ref{tab:conditions} collects in one place what each guarantee needs from the build and from the floating-point state, and
+what the library does about it. The build guards and the self-tests were exercised with GCC, Clang, MSVC and nvcc under conforming and non-conforming flags, and the
+CPU port was run with the flush-to-zero and denormals-are-zero bits set (\rt{results/fpenv/selftest.txt} and \rt{ftz\_daz\_experiment.txt}).
+nvcc defines no macro for \rt{--fmad}, \rt{--use\_fast\_math} or its FP32 options, so on the device these are measured by probe kernels
+at run time and cannot be refused at compile time.
+
+\begin{table}[ht]
+\centering\footnotesize
+\caption{Conditions behind the two guarantees and how each is enforced. ``Bits'' is the bitwise agreement of the dense path with the
+reference; ``radius'' is the inclusion certificate of the structured path.}\label{tab:conditions}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.36\linewidth}>{\raggedright\arraybackslash}p{0.10\linewidth}>{\raggedright\arraybackslash}p{0.46\linewidth}@{}}
+\toprule
+Condition & Needed for & Enforced by \\
+\midrule
+No contraction of $a\cdot b + c$ (\rt{-ffp-contract=off}, \rt{/fp:strict} or \rt{/fp:precise}, \rt{--fmad=false}) & bits &
+  build scripts, in which this is the default (\rt{LAPACK\_CPP\_BIT\_IDENTICAL=ON}); self-tests on the host (four stored digests) and on the device (a probe kernel), both named \rt{check\_bit\_identical\_build} \\
+No \rt{-ffast-math}, \rt{-ffinite-math-only} on the host & bits & compile-time error \\
+Round to nearest, no flush-to-zero or denormals-are-zero on the host & bits & checked once per call by the CPU drivers \\
+Reference LAPACK 3.12.1 built without contraction & bits & the user's responsibility; other LAPACK builds can differ \\
+No \rt{--use\_fast\_math} or FP32 fast options on the device & neither & probe kernel \rt{build\_flags}; they change no FP64 result (validated build only) \\
+Directed-rounding FP64 intrinsics correctly rounded, subnormal results kept & radius & assumed in Proposition~\ref{prop:code}; tested on a fixed operand set by a probe kernel at the first call on each device, and no matrix is certified if it fails \\
+Exact scaling, distances in $[10^{-288},10^{288}]$, finite radii & radius & checked per matrix; a failure sends the matrix to the dense kernel \\
+Bits of \rt{hypot}, \rt{sincospi} and of the iteration & neither & affect sweep counts and which matrices are accepted, never the validity of an accepted radius \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The configurations tested are CUDA 12.9.1, 13.3, 13.4 and 13.5 on compute capabilities 7.5 (T4), 8.0 (A100) and 8.9 (L4, RTX 4070 SUPER),
+under Linux and Windows.
+
+\paragraph{Maintenance.}
+From version 1.1.3 the interfaces documented in \rt{docs/api.md} (the C interface, the C++ drivers and the Python module)
+follow semantic versioning: a change that breaks one of them raises the major version number. A GitHub Actions workflow
+runs the GPU-free check, the first of the three ways above, on every push and pull request. It runs no device code. On the
+GPU side a regression with a new CUDA release or device is caught by the rounding self-test, which the driver runs at its
+first certifying call on a device, by the bit-identity self-test \rt{check\_bit\_identical\_build}, which a caller can run, and
+by repeating the tests of the configurations above by hand.
 
 Correctness results replicate bitwise, with one exception. Some test inputs are generated with the C
 library's \rt{log}, \rt{exp}, \rt{sin} and \rt{cos}, which differ in the last bit between Windows and

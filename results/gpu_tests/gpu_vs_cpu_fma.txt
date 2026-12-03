@@ -1,3 +1,4 @@
 ﻿test_gpu_vs_cpu: backend CUDA kernel, mode condition-scaled tolerance (10*N)
 GPU: NVIDIA GeForce RTX 4070 SUPER (sm_89), chunk 0 matrices per launch
+check_bit_identical_build: 3
 tolerance mode needs --ref FILE (condition bounds come from the MinGW dumper)

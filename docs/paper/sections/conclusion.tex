@@ -11,4 +11,6 @@ order 458, so that the library can be checked against the reference there, and i
 about one algorithm and one reference build, not about GPU eigensolvers in general.
 
 The limits are those of Section~\ref{sec:limits}. The next steps are a batched kernel for the multishift path, eigenvectors,
-and measurements on more GPUs. The logs behind every measured number are in the repository (Section~\ref{sec:repro}).
+and measurements on more GPUs. For the multishift kernel the CPU port shows what has to be kept: the deflation decisions of aggressive
+early deflation are reproducible when every reflector is applied in the reference order, so a GPU version may parallelise across
+matrices and across the entries one reflector updates, and nowhere else. Whether that leaves enough parallelism to pay is open. The logs behind every measured number are in the repository (Section~\ref{sec:repro}).

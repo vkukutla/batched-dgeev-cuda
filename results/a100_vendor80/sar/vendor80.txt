@@ -1,0 +1,16 @@
+bench_vendor_gpu: NVIDIA A100-SXM4-40GB (sm_80, 108 SMs), CUDA runtime 12090, driver 13000, cuSOLVER 11.7.5, MAGMA none; kernel build bit; dgeev_eigvals_max_n (shared path) = 143; host threads 12
+all solvers eigenvalues only: Xgeev jobvl=jobvr=CUSOLVER_EIG_MODE_NOVECTOR; XsyevBatched jobz=NOVECTOR (symmetric part, upper bound only); magma_dgeev(MagmaNoVec, MagmaNoVec)
+
+== random (random), n = 80, 1000 matrices in the set ==
+  ours_kernel  S=1  batched  14400 matrices       26.73 us/matrix (min 26.72 max 26.74, 5 reps)  info!=0: 0  max err vs port 0.00e+00  set repeated cyclically; data resident
+  ours_e2e     S=1  batched  14400 matrices       38.62 us/matrix (min 38.52 max 38.64, 5 reps)  info!=0: 0  max err vs port 0.00e+00  set repeated cyclically; host API pageable
+  xgeev: single call 17261.3 us; timing 992 matrices per pass (budget 20 s)
+  xgeev        S=1  threads    992 matrices    16589.93 us/matrix (min 16528.37 max 16606.56, 5 reps)  info!=0: 0  max err vs port 3.78e-14  NOVECTOR; one handle+workspace+stream per lane; round robin; one host thread per lane
+  xgeev        S=8  threads    992 matrices     6400.21 us/matrix (min 6342.39 max 6401.17, 5 reps)  info!=0: 0  max err vs port 3.78e-14  NOVECTOR; one handle+workspace+stream per lane; round robin; one host thread per lane
+
+== dpr1 (dpr1), n = 80, 1000 matrices in the set ==
+  ours_kernel  S=1  batched  14400 matrices       25.41 us/matrix (min 25.40 max 25.42, 5 reps)  info!=0: 0  max err vs port 0.00e+00  set repeated cyclically; data resident
+  ours_e2e     S=1  batched  14400 matrices       37.34 us/matrix (min 37.27 max 37.39, 5 reps)  info!=0: 0  max err vs port 0.00e+00  set repeated cyclically; host API pageable
+  xgeev: single call 13449.2 us; timing 992 matrices per pass (budget 20 s)
+  xgeev        S=1  threads    992 matrices    13363.24 us/matrix (min 13348.49 max 13370.33, 5 reps)  info!=0: 0  max err vs port 5.57e-14  NOVECTOR; one handle+workspace+stream per lane; round robin; one host thread per lane
+  xgeev        S=8  threads    992 matrices     5034.26 us/matrix (min 5027.69 max 5047.31, 5 reps)  info!=0: 0  max err vs port 5.57e-14  NOVECTOR; one handle+workspace+stream per lane; round robin; one host thread per lane

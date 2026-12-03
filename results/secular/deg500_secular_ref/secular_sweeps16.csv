@@ -1,0 +1,2 @@
+instance,n,real,batch,gpu,build,max_sweeps,ea_status,ea_sweeps,ea_bound,ea_maxrel_err,ea_normwise_err,ea_us_per_instance,dense_info,dense_maxrel_err,dense_normwise_err,dense_us_per_instance,ea_max_rel_radius,mpsolve_max_rel_radius,mpsolve_inconsistent,radius_ratio_med,cpu_ea_us,cpu_ea_status
+deg500,500,1,1000,"NVIDIA GeForce RTX 4070 SUPER",bit,16,1,16,-1,0.307,0.23,2309.1330,0,3.34e-14,1.7e-14,78180.6616,nan,nan,-1,nan,nan,-1

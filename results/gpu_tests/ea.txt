@@ -1,4 +1,7 @@
 ﻿test_ea on NVIDIA GeForce RTX 4070 SUPER: n = 8 33 80 , batch 64 per configuration
+EA build flags 0, dense kernel self-test 0 (0 = validated build)
+rounding self-test: 0 mismatching operand pairs (0 = pass); driver state 0
+driver, self-test passing: 32 of 32 on the EA route; forced failure: 0 deviations from the dense kernel
   n= 8 dpr1_lin_s1e-6               accepted  64/64 (status1   0, status2   0) max rel 1.66e-15 (>1e-8: 0) worst ratio 0.1
   n= 8 dpr1_lin_s1e-6_rf0.25_d1     accepted  64/64 (status1   0, status2   0) max rel 8.08e-14 (>1e-8: 0) worst ratio 0.16
   n= 8 dpr1_lin_s0.001_d1           accepted  64/64 (status1   0, status2   0) max rel 1.37e-14 (>1e-8: 0) worst ratio 0.073
@@ -75,4 +78,4 @@ total 4608 matrices: 4595 accepted by EA + certificate, 13 status 1, 0 status 2
 accepted: worst |x - lambda| / |lambda| = 3.10e-05, 237 matrices above 1e-8; worst tolerance ratio 0.198 (dpr1_wide7_s0.1_rf0.25_d1)
 convergence test only (no certificate): 4595 accepted, 237 of them above 1e-8
 negative control (D -> -D): 188 accepted, 188 violate the tolerance
-test_ea: 9205 checks, 0 failures -> PASS
+test_ea: 9211 checks, 0 failures -> PASS

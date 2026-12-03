@@ -1,0 +1,330 @@
+bench_cpu: eigenvalues only, gen=dpr1_lin_s1_d1 seed=1 reps=10 (median) warmup=1, hardware threads=128
+  vendor: OpenBLAS (scipy-openblas32: OpenBLAS 0.3.34.237.0 DYNAMIC_ARCH NO_AFFINITY SkylakeX MAX_THREADS=64)
+  Eigen 3.4.0
+  OPENBLAS_NUM_THREADS=1
+  OMP_NUM_THREADS=(unset)
+
+N=80 batch=14400 (737.3 MB per copy)
+  impl            threads    ms/batch     min ms     max ms   us/matrix  failed    vs ref  max|dl|/|l|  identical
+  ours                 16     1471.68    1464.51    1533.80      102.20       0       n/a    3.805e-08     0/14400
+  vs ref = reference dgeev_ time / this time at the same thread count; max|dl|/|l| and identical
+  against reference dgeev_ over matrices with info == 0 on both sides.
+bench_cpu: eigenvalues only, gen=dpr1_lin_s1_d1 seed=1 reps=10 (median) warmup=1, hardware threads=128
+  vendor: OpenBLAS (scipy-openblas32: OpenBLAS 0.3.34.237.0 DYNAMIC_ARCH NO_AFFINITY SkylakeX MAX_THREADS=64)
+  Eigen 3.4.0
+  OPENBLAS_NUM_THREADS=1
+  OMP_NUM_THREADS=(unset)
+
+N=80 batch=14400 (737.3 MB per copy)
+  impl            threads    ms/batch     min ms     max ms   us/matrix  failed    vs ref  max|dl|/|l|  identical
+  ours                 32      749.48     741.07     755.38       52.05       0       n/a    3.805e-08     0/14400
+  vs ref = reference dgeev_ time / this time at the same thread count; max|dl|/|l| and identical
+  against reference dgeev_ over matrices with info == 0 on both sides.
+bench_cpu: eigenvalues only, gen=dpr1_lin_s1_d1 seed=1 reps=10 (median) warmup=1, hardware threads=128
+  vendor: OpenBLAS (scipy-openblas32: OpenBLAS 0.3.34.237.0 DYNAMIC_ARCH NO_AFFINITY SkylakeX MAX_THREADS=64)
+  Eigen 3.4.0
+  OPENBLAS_NUM_THREADS=1
+  OMP_NUM_THREADS=(unset)
+
+N=80 batch=14400 (737.3 MB per copy)
+  impl            threads    ms/batch     min ms     max ms   us/matrix  failed    vs ref  max|dl|/|l|  identical
+  ours                 64      378.60     376.62     382.41       26.29       0       n/a    3.805e-08     0/14400
+  vs ref = reference dgeev_ time / this time at the same thread count; max|dl|/|l| and identical
+  against reference dgeev_ over matrices with info == 0 on both sides.
+bench_cpu: eigenvalues only, gen=dpr1_lin_s1_d1 seed=1 reps=10 (median) warmup=1, hardware threads=128
+  vendor: OpenBLAS (scipy-openblas32: OpenBLAS 0.3.34.237.0 DYNAMIC_ARCH NO_AFFINITY SkylakeX MAX_THREADS=64)
+  Eigen 3.4.0
+  OPENBLAS_NUM_THREADS=1
+  OMP_NUM_THREADS=(unset)
+
+N=80 batch=14400 (737.3 MB per copy)
+  impl            threads    ms/batch     min ms     max ms   us/matrix  failed    vs ref  max|dl|/|l|  identical
+  ours                 96      354.76     353.41     356.73       24.64       0       n/a    3.805e-08     0/14400
+  vs ref = reference dgeev_ time / this time at the same thread count; max|dl|/|l| and identical
+  against reference dgeev_ over matrices with info == 0 on both sides.
+bench_cpu: eigenvalues only, gen=dpr1_lin_s1_d1 seed=1 reps=10 (median) warmup=1, hardware threads=128
+  vendor: OpenBLAS (scipy-openblas32: OpenBLAS 0.3.34.237.0 DYNAMIC_ARCH NO_AFFINITY SkylakeX MAX_THREADS=64)
+  Eigen 3.4.0
+  OPENBLAS_NUM_THREADS=1
+  OMP_NUM_THREADS=(unset)
+
+N=80 batch=14400 (737.3 MB per copy)
+  impl            threads    ms/batch     min ms     max ms   us/matrix  failed    vs ref  max|dl|/|l|  identical
+  ours                128      332.89     331.61     334.71       23.12       0       n/a    3.805e-08     0/14400
+  vs ref = reference dgeev_ time / this time at the same thread count; max|dl|/|l| and identical
+  against reference dgeev_ over matrices with info == 0 on both sides.
+bench_cpu: eigenvalues only, gen=dpr1_lin_s1_d1 seed=1 reps=10 (median) warmup=1, hardware threads=128
+  vendor: OpenBLAS (scipy-openblas32: OpenBLAS 0.3.34.237.0 DYNAMIC_ARCH NO_AFFINITY SkylakeX MAX_THREADS=64)
+  Eigen 3.4.0
+  OPENBLAS_NUM_THREADS=1
+  OMP_NUM_THREADS=(unset)
+
+N=80 batch=14400 (737.3 MB per copy)
+  impl            threads    ms/batch     min ms     max ms   us/matrix  failed    vs ref  max|dl|/|l|  identical
+  ref                  16     2061.15    2058.06    2076.05      143.14       0     1.00x    0.000e+00 14400/14400
+  vs ref = reference dgeev_ time / this time at the same thread count; max|dl|/|l| and identical
+  against reference dgeev_ over matrices with info == 0 on both sides.
+bench_cpu: eigenvalues only, gen=dpr1_lin_s1_d1 seed=1 reps=10 (median) warmup=1, hardware threads=128
+  vendor: OpenBLAS (scipy-openblas32: OpenBLAS 0.3.34.237.0 DYNAMIC_ARCH NO_AFFINITY SkylakeX MAX_THREADS=64)
+  Eigen 3.4.0
+  OPENBLAS_NUM_THREADS=1
+  OMP_NUM_THREADS=(unset)
+
+N=80 batch=14400 (737.3 MB per copy)
+  impl            threads    ms/batch     min ms     max ms   us/matrix  failed    vs ref  max|dl|/|l|  identical
+  ref                  32     1037.51    1035.93    1085.22       72.05       0     1.00x    0.000e+00 14400/14400
+  vs ref = reference dgeev_ time / this time at the same thread count; max|dl|/|l| and identical
+  against reference dgeev_ over matrices with info == 0 on both sides.
+bench_cpu: eigenvalues only, gen=dpr1_lin_s1_d1 seed=1 reps=10 (median) warmup=1, hardware threads=128
+  vendor: OpenBLAS (scipy-openblas32: OpenBLAS 0.3.34.237.0 DYNAMIC_ARCH NO_AFFINITY SkylakeX MAX_THREADS=64)
+  Eigen 3.4.0
+  OPENBLAS_NUM_THREADS=1
+  OMP_NUM_THREADS=(unset)
+
+N=80 batch=14400 (737.3 MB per copy)
+  impl            threads    ms/batch     min ms     max ms   us/matrix  failed    vs ref  max|dl|/|l|  identical
+  ref                  64      546.15     544.89     548.40       37.93       0     1.00x    0.000e+00 14400/14400
+  vs ref = reference dgeev_ time / this time at the same thread count; max|dl|/|l| and identical
+  against reference dgeev_ over matrices with info == 0 on both sides.
+bench_cpu: eigenvalues only, gen=dpr1_lin_s1_d1 seed=1 reps=10 (median) warmup=1, hardware threads=128
+  vendor: OpenBLAS (scipy-openblas32: OpenBLAS 0.3.34.237.0 DYNAMIC_ARCH NO_AFFINITY SkylakeX MAX_THREADS=64)
+  Eigen 3.4.0
+  OPENBLAS_NUM_THREADS=1
+  OMP_NUM_THREADS=(unset)
+
+N=80 batch=14400 (737.3 MB per copy)
+  impl            threads    ms/batch     min ms     max ms   us/matrix  failed    vs ref  max|dl|/|l|  identical
+  ref                  96      565.31     564.60     569.75       39.26       0     1.00x    0.000e+00 14400/14400
+  vs ref = reference dgeev_ time / this time at the same thread count; max|dl|/|l| and identical
+  against reference dgeev_ over matrices with info == 0 on both sides.
+bench_cpu: eigenvalues only, gen=dpr1_lin_s1_d1 seed=1 reps=10 (median) warmup=1, hardware threads=128
+  vendor: OpenBLAS (scipy-openblas32: OpenBLAS 0.3.34.237.0 DYNAMIC_ARCH NO_AFFINITY SkylakeX MAX_THREADS=64)
+  Eigen 3.4.0
+  OPENBLAS_NUM_THREADS=1
+  OMP_NUM_THREADS=(unset)
+
+N=80 batch=14400 (737.3 MB per copy)
+  impl            threads    ms/batch     min ms     max ms   us/matrix  failed    vs ref  max|dl|/|l|  identical
+  ref                 128      577.03     575.12     577.99       40.07       0     1.00x    0.000e+00 14400/14400
+  vs ref = reference dgeev_ time / this time at the same thread count; max|dl|/|l| and identical
+  against reference dgeev_ over matrices with info == 0 on both sides.
+bench_cpu: eigenvalues only, gen=dpr1_lin_s1_d1 seed=1 reps=10 (median) warmup=1, hardware threads=128
+  vendor: Intel oneMKL 2026.0.2 (20260915), MKL_CBWR=(unset), MKL_NUM_THREADS=1, threading layer SEQUENTIAL
+  Eigen 3.4.0
+  OPENBLAS_NUM_THREADS=1
+  OMP_NUM_THREADS=(unset)
+
+N=80 batch=14400 (737.3 MB per copy)
+  impl            threads    ms/batch     min ms     max ms   us/matrix  failed    vs ref  max|dl|/|l|  identical
+  mkl                  16      887.02     867.19     896.90       61.60       0       n/a    3.892e-08     0/14400
+  vs ref = reference dgeev_ time / this time at the same thread count; max|dl|/|l| and identical
+  against ours over matrices with info == 0 on both sides.
+bench_cpu: eigenvalues only, gen=dpr1_lin_s1_d1 seed=1 reps=10 (median) warmup=1, hardware threads=128
+  vendor: Intel oneMKL 2026.0.2 (20260915), MKL_CBWR=(unset), MKL_NUM_THREADS=1, threading layer SEQUENTIAL
+  Eigen 3.4.0
+  OPENBLAS_NUM_THREADS=1
+  OMP_NUM_THREADS=(unset)
+
+N=80 batch=14400 (737.3 MB per copy)
+  impl            threads    ms/batch     min ms     max ms   us/matrix  failed    vs ref  max|dl|/|l|  identical
+  mkl                  32      466.30     459.79     470.84       32.38       0       n/a    3.892e-08     0/14400
+  vs ref = reference dgeev_ time / this time at the same thread count; max|dl|/|l| and identical
+  against ours over matrices with info == 0 on both sides.
+bench_cpu: eigenvalues only, gen=dpr1_lin_s1_d1 seed=1 reps=10 (median) warmup=1, hardware threads=128
+  vendor: Intel oneMKL 2026.0.2 (20260915), MKL_CBWR=(unset), MKL_NUM_THREADS=1, threading layer SEQUENTIAL
+  Eigen 3.4.0
+  OPENBLAS_NUM_THREADS=1
+  OMP_NUM_THREADS=(unset)
+
+N=80 batch=14400 (737.3 MB per copy)
+  impl            threads    ms/batch     min ms     max ms   us/matrix  failed    vs ref  max|dl|/|l|  identical
+  mkl                  64      246.16     244.95     248.61       17.09       0       n/a    3.892e-08     0/14400
+  vs ref = reference dgeev_ time / this time at the same thread count; max|dl|/|l| and identical
+  against ours over matrices with info == 0 on both sides.
+bench_cpu: eigenvalues only, gen=dpr1_lin_s1_d1 seed=1 reps=10 (median) warmup=1, hardware threads=128
+  vendor: Intel oneMKL 2026.0.2 (20260915), MKL_CBWR=(unset), MKL_NUM_THREADS=1, threading layer SEQUENTIAL
+  Eigen 3.4.0
+  OPENBLAS_NUM_THREADS=1
+  OMP_NUM_THREADS=(unset)
+
+N=80 batch=14400 (737.3 MB per copy)
+  impl            threads    ms/batch     min ms     max ms   us/matrix  failed    vs ref  max|dl|/|l|  identical
+  mkl                  96      211.88     208.39     213.71       14.71       0       n/a    3.892e-08     0/14400
+  vs ref = reference dgeev_ time / this time at the same thread count; max|dl|/|l| and identical
+  against ours over matrices with info == 0 on both sides.
+bench_cpu: eigenvalues only, gen=dpr1_lin_s1_d1 seed=1 reps=10 (median) warmup=1, hardware threads=128
+  vendor: Intel oneMKL 2026.0.2 (20260915), MKL_CBWR=(unset), MKL_NUM_THREADS=1, threading layer SEQUENTIAL
+  Eigen 3.4.0
+  OPENBLAS_NUM_THREADS=1
+  OMP_NUM_THREADS=(unset)
+
+N=80 batch=14400 (737.3 MB per copy)
+  impl            threads    ms/batch     min ms     max ms   us/matrix  failed    vs ref  max|dl|/|l|  identical
+  mkl                 128      197.21     195.02     198.49       13.70       0       n/a    3.892e-08     0/14400
+  vs ref = reference dgeev_ time / this time at the same thread count; max|dl|/|l| and identical
+  against ours over matrices with info == 0 on both sides.
+bench_cpu: eigenvalues only, gen=dpr1_lin_s1_d1 seed=1 reps=3 (median) warmup=1, hardware threads=128
+  vendor: OpenBLAS (scipy-openblas32: OpenBLAS 0.3.34.237.0 DYNAMIC_ARCH NO_AFFINITY SkylakeX MAX_THREADS=64)
+  Eigen 3.4.0
+  OPENBLAS_NUM_THREADS=1
+  OMP_NUM_THREADS=(unset)
+
+N=400 batch=1024 (1310.7 MB per copy)
+  impl            threads    ms/batch     min ms     max ms   us/matrix  failed    vs ref  max|dl|/|l|  identical
+  ours                 16     8395.14    8350.52    8433.33     8198.38       0       n/a    3.329e-10     0/1024 
+  vs ref = reference dgeev_ time / this time at the same thread count; max|dl|/|l| and identical
+  against reference dgeev_ over matrices with info == 0 on both sides.
+bench_cpu: eigenvalues only, gen=dpr1_lin_s1_d1 seed=1 reps=3 (median) warmup=1, hardware threads=128
+  vendor: OpenBLAS (scipy-openblas32: OpenBLAS 0.3.34.237.0 DYNAMIC_ARCH NO_AFFINITY SkylakeX MAX_THREADS=64)
+  Eigen 3.4.0
+  OPENBLAS_NUM_THREADS=1
+  OMP_NUM_THREADS=(unset)
+
+N=400 batch=1024 (1310.7 MB per copy)
+  impl            threads    ms/batch     min ms     max ms   us/matrix  failed    vs ref  max|dl|/|l|  identical
+  ours                 32     4179.49    4172.99    4313.94     4081.54       0       n/a    3.329e-10     0/1024 
+  vs ref = reference dgeev_ time / this time at the same thread count; max|dl|/|l| and identical
+  against reference dgeev_ over matrices with info == 0 on both sides.
+bench_cpu: eigenvalues only, gen=dpr1_lin_s1_d1 seed=1 reps=3 (median) warmup=1, hardware threads=128
+  vendor: OpenBLAS (scipy-openblas32: OpenBLAS 0.3.34.237.0 DYNAMIC_ARCH NO_AFFINITY SkylakeX MAX_THREADS=64)
+  Eigen 3.4.0
+  OPENBLAS_NUM_THREADS=1
+  OMP_NUM_THREADS=(unset)
+
+N=400 batch=1024 (1310.7 MB per copy)
+  impl            threads    ms/batch     min ms     max ms   us/matrix  failed    vs ref  max|dl|/|l|  identical
+  ours                 64     2250.48    2236.03    2251.07     2197.74       0       n/a    3.329e-10     0/1024 
+  vs ref = reference dgeev_ time / this time at the same thread count; max|dl|/|l| and identical
+  against reference dgeev_ over matrices with info == 0 on both sides.
+bench_cpu: eigenvalues only, gen=dpr1_lin_s1_d1 seed=1 reps=3 (median) warmup=1, hardware threads=128
+  vendor: OpenBLAS (scipy-openblas32: OpenBLAS 0.3.34.237.0 DYNAMIC_ARCH NO_AFFINITY SkylakeX MAX_THREADS=64)
+  Eigen 3.4.0
+  OPENBLAS_NUM_THREADS=1
+  OMP_NUM_THREADS=(unset)
+
+N=400 batch=1024 (1310.7 MB per copy)
+  impl            threads    ms/batch     min ms     max ms   us/matrix  failed    vs ref  max|dl|/|l|  identical
+  ours                 96     2360.80    2353.90    2362.01     2305.47       0       n/a    3.329e-10     0/1024 
+  vs ref = reference dgeev_ time / this time at the same thread count; max|dl|/|l| and identical
+  against reference dgeev_ over matrices with info == 0 on both sides.
+bench_cpu: eigenvalues only, gen=dpr1_lin_s1_d1 seed=1 reps=3 (median) warmup=1, hardware threads=128
+  vendor: OpenBLAS (scipy-openblas32: OpenBLAS 0.3.34.237.0 DYNAMIC_ARCH NO_AFFINITY SkylakeX MAX_THREADS=64)
+  Eigen 3.4.0
+  OPENBLAS_NUM_THREADS=1
+  OMP_NUM_THREADS=(unset)
+
+N=400 batch=1024 (1310.7 MB per copy)
+  impl            threads    ms/batch     min ms     max ms   us/matrix  failed    vs ref  max|dl|/|l|  identical
+  ours                128     2586.90    2579.96    2592.29     2526.27       0       n/a    3.329e-10     0/1024 
+  vs ref = reference dgeev_ time / this time at the same thread count; max|dl|/|l| and identical
+  against reference dgeev_ over matrices with info == 0 on both sides.
+bench_cpu: eigenvalues only, gen=dpr1_lin_s1_d1 seed=1 reps=3 (median) warmup=1, hardware threads=128
+  vendor: OpenBLAS (scipy-openblas32: OpenBLAS 0.3.34.237.0 DYNAMIC_ARCH NO_AFFINITY SkylakeX MAX_THREADS=64)
+  Eigen 3.4.0
+  OPENBLAS_NUM_THREADS=1
+  OMP_NUM_THREADS=(unset)
+
+N=400 batch=1024 (1310.7 MB per copy)
+  impl            threads    ms/batch     min ms     max ms   us/matrix  failed    vs ref  max|dl|/|l|  identical
+  ref                  16    12504.12   12503.08   12533.17    12211.06       0     1.00x    0.000e+00  1024/1024 
+  vs ref = reference dgeev_ time / this time at the same thread count; max|dl|/|l| and identical
+  against reference dgeev_ over matrices with info == 0 on both sides.
+bench_cpu: eigenvalues only, gen=dpr1_lin_s1_d1 seed=1 reps=3 (median) warmup=1, hardware threads=128
+  vendor: OpenBLAS (scipy-openblas32: OpenBLAS 0.3.34.237.0 DYNAMIC_ARCH NO_AFFINITY SkylakeX MAX_THREADS=64)
+  Eigen 3.4.0
+  OPENBLAS_NUM_THREADS=1
+  OMP_NUM_THREADS=(unset)
+
+N=400 batch=1024 (1310.7 MB per copy)
+  impl            threads    ms/batch     min ms     max ms   us/matrix  failed    vs ref  max|dl|/|l|  identical
+  ref                  32     6397.49    6329.08    6463.41     6247.55       0     1.00x    0.000e+00  1024/1024 
+  vs ref = reference dgeev_ time / this time at the same thread count; max|dl|/|l| and identical
+  against reference dgeev_ over matrices with info == 0 on both sides.
+bench_cpu: eigenvalues only, gen=dpr1_lin_s1_d1 seed=1 reps=3 (median) warmup=1, hardware threads=128
+  vendor: OpenBLAS (scipy-openblas32: OpenBLAS 0.3.34.237.0 DYNAMIC_ARCH NO_AFFINITY SkylakeX MAX_THREADS=64)
+  Eigen 3.4.0
+  OPENBLAS_NUM_THREADS=1
+  OMP_NUM_THREADS=(unset)
+
+N=400 batch=1024 (1310.7 MB per copy)
+  impl            threads    ms/batch     min ms     max ms   us/matrix  failed    vs ref  max|dl|/|l|  identical
+  ref                  64     3372.37    3362.69    3435.19     3293.33       0     1.00x    0.000e+00  1024/1024 
+  vs ref = reference dgeev_ time / this time at the same thread count; max|dl|/|l| and identical
+  against reference dgeev_ over matrices with info == 0 on both sides.
+bench_cpu: eigenvalues only, gen=dpr1_lin_s1_d1 seed=1 reps=3 (median) warmup=1, hardware threads=128
+  vendor: OpenBLAS (scipy-openblas32: OpenBLAS 0.3.34.237.0 DYNAMIC_ARCH NO_AFFINITY SkylakeX MAX_THREADS=64)
+  Eigen 3.4.0
+  OPENBLAS_NUM_THREADS=1
+  OMP_NUM_THREADS=(unset)
+
+N=400 batch=1024 (1310.7 MB per copy)
+  impl            threads    ms/batch     min ms     max ms   us/matrix  failed    vs ref  max|dl|/|l|  identical
+  ref                  96     3552.86    3549.33    3556.91     3469.59       0     1.00x    0.000e+00  1024/1024 
+  vs ref = reference dgeev_ time / this time at the same thread count; max|dl|/|l| and identical
+  against reference dgeev_ over matrices with info == 0 on both sides.
+bench_cpu: eigenvalues only, gen=dpr1_lin_s1_d1 seed=1 reps=3 (median) warmup=1, hardware threads=128
+  vendor: OpenBLAS (scipy-openblas32: OpenBLAS 0.3.34.237.0 DYNAMIC_ARCH NO_AFFINITY SkylakeX MAX_THREADS=64)
+  Eigen 3.4.0
+  OPENBLAS_NUM_THREADS=1
+  OMP_NUM_THREADS=(unset)
+
+N=400 batch=1024 (1310.7 MB per copy)
+  impl            threads    ms/batch     min ms     max ms   us/matrix  failed    vs ref  max|dl|/|l|  identical
+  ref                 128     3333.70    3331.23    3336.69     3255.56       0     1.00x    0.000e+00  1024/1024 
+  vs ref = reference dgeev_ time / this time at the same thread count; max|dl|/|l| and identical
+  against reference dgeev_ over matrices with info == 0 on both sides.
+bench_cpu: eigenvalues only, gen=dpr1_lin_s1_d1 seed=1 reps=3 (median) warmup=1, hardware threads=128
+  vendor: Intel oneMKL 2026.0.2 (20260915), MKL_CBWR=(unset), MKL_NUM_THREADS=1, threading layer SEQUENTIAL
+  Eigen 3.4.0
+  OPENBLAS_NUM_THREADS=1
+  OMP_NUM_THREADS=(unset)
+
+N=400 batch=1024 (1310.7 MB per copy)
+  impl            threads    ms/batch     min ms     max ms   us/matrix  failed    vs ref  max|dl|/|l|  identical
+  mkl                  16     4399.63    4352.12    4414.83     4296.51       0       n/a    4.468e-10     0/1024 
+  vs ref = reference dgeev_ time / this time at the same thread count; max|dl|/|l| and identical
+  against ours over matrices with info == 0 on both sides.
+bench_cpu: eigenvalues only, gen=dpr1_lin_s1_d1 seed=1 reps=3 (median) warmup=1, hardware threads=128
+  vendor: Intel oneMKL 2026.0.2 (20260915), MKL_CBWR=(unset), MKL_NUM_THREADS=1, threading layer SEQUENTIAL
+  Eigen 3.4.0
+  OPENBLAS_NUM_THREADS=1
+  OMP_NUM_THREADS=(unset)
+
+N=400 batch=1024 (1310.7 MB per copy)
+  impl            threads    ms/batch     min ms     max ms   us/matrix  failed    vs ref  max|dl|/|l|  identical
+  mkl                  32     2266.99    2256.87    2272.39     2213.86       0       n/a    4.468e-10     0/1024 
+  vs ref = reference dgeev_ time / this time at the same thread count; max|dl|/|l| and identical
+  against ours over matrices with info == 0 on both sides.
+bench_cpu: eigenvalues only, gen=dpr1_lin_s1_d1 seed=1 reps=3 (median) warmup=1, hardware threads=128
+  vendor: Intel oneMKL 2026.0.2 (20260915), MKL_CBWR=(unset), MKL_NUM_THREADS=1, threading layer SEQUENTIAL
+  Eigen 3.4.0
+  OPENBLAS_NUM_THREADS=1
+  OMP_NUM_THREADS=(unset)
+
+N=400 batch=1024 (1310.7 MB per copy)
+  impl            threads    ms/batch     min ms     max ms   us/matrix  failed    vs ref  max|dl|/|l|  identical
+  mkl                  64     1176.11    1167.92    1194.80     1148.55       0       n/a    4.468e-10     0/1024 
+  vs ref = reference dgeev_ time / this time at the same thread count; max|dl|/|l| and identical
+  against ours over matrices with info == 0 on both sides.
+bench_cpu: eigenvalues only, gen=dpr1_lin_s1_d1 seed=1 reps=3 (median) warmup=1, hardware threads=128
+  vendor: Intel oneMKL 2026.0.2 (20260915), MKL_CBWR=(unset), MKL_NUM_THREADS=1, threading layer SEQUENTIAL
+  Eigen 3.4.0
+  OPENBLAS_NUM_THREADS=1
+  OMP_NUM_THREADS=(unset)
+
+N=400 batch=1024 (1310.7 MB per copy)
+  impl            threads    ms/batch     min ms     max ms   us/matrix  failed    vs ref  max|dl|/|l|  identical
+  mkl                  96     1133.61    1131.42    1135.68     1107.04       0       n/a    4.468e-10     0/1024 
+  vs ref = reference dgeev_ time / this time at the same thread count; max|dl|/|l| and identical
+  against ours over matrices with info == 0 on both sides.
+bench_cpu: eigenvalues only, gen=dpr1_lin_s1_d1 seed=1 reps=3 (median) warmup=1, hardware threads=128
+  vendor: Intel oneMKL 2026.0.2 (20260915), MKL_CBWR=(unset), MKL_NUM_THREADS=1, threading layer SEQUENTIAL
+  Eigen 3.4.0
+  OPENBLAS_NUM_THREADS=1
+  OMP_NUM_THREADS=(unset)
+
+N=400 batch=1024 (1310.7 MB per copy)
+  impl            threads    ms/batch     min ms     max ms   us/matrix  failed    vs ref  max|dl|/|l|  identical
+  mkl                 128     1071.99    1061.31    1079.49     1046.86       0       n/a    4.468e-10     0/1024 
+  vs ref = reference dgeev_ time / this time at the same thread count; max|dl|/|l| and identical
+  against ours over matrices with info == 0 on both sides.

@@ -1,0 +1,1 @@
+rounding_selftest on NVIDIA A100-SXM4-40GB (compute capability 8.0), probe corruption 0: 0 mismatching operand pairs -> PASS

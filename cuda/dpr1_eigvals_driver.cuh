@@ -16,6 +16,10 @@
 //   route 3  |D| < opt.d_tol (secular representation near-singular)        -> dense kernel on H
 //   route 4  non-finite p, r or D, or D == 0                               -> dense kernel on H
 //            (if H is null: nothing to solve, info = -4, wr/wi unspecified)
+//   route 5  the device failed ea::rounding_selftest(), so no certificate  -> dense kernel on H
+//            can be trusted (every finite matrix of the call; opt.ea.certify only)
+// The self-test of the rounding intrinsics runs at the first certifying call on each device (about 1 ms) and its
+// result is kept for the process; rounding_selftest_state() reports it.
 // opt.fallback == false: flagged matrices are not solved, info = kInfoEaRejected, wr/wi unspecified.
 //
 // Error convention (unified with the dense kernel, same constants):
@@ -36,7 +40,7 @@
 //   route[m]            as above
 //   bound[m]            EA relative inclusion bound max_i R_i/|x_i| (-1 for dense-routed matrices)
 //   radius[m*n + i]     EA absolute inclusion radius of wr/wi entry i (-1 for dense-routed matrices)
-//   berr[m]             certified structured backward error (see dpr1_eigvals_ea.cuh), -1 if dense-routed
+//   berr[m]             structured backward error, an estimate and not certified (see dpr1_eigvals_ea.cuh), -1 if dense-routed
 #include <cstddef>
 #include <cuda_runtime_api.h>
 
@@ -54,6 +58,13 @@ constexpr int kRouteStatus1 = 1;
 constexpr int kRouteStatus2 = 2;
 constexpr int kRouteSmallD = 3;
 constexpr int kRouteInvalid = 4;
+constexpr int kRouteNoRounding = 5;
+
+// Result of ea::rounding_selftest() on the current device, run on first use and then cached: 0 = passed,
+// > 0 = number of operand pairs with a wrong result (the driver then certifies nothing), -1 = CUDA error.
+int rounding_selftest_state();
+// Test hook: a value >= 0 replaces the result on every device until reset with a negative value.
+void rounding_selftest_override(int mismatches);
 
 struct DriverOptions {
   ea::Options ea;          // EA kernel options (certify should stay true: it is what makes acceptance safe)

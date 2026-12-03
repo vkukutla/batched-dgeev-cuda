@@ -7,7 +7,7 @@ Standard library only. Inputs:
   docs/assets/spectrum_n80.csv   the eigenvalues of one random 80 x 80 matrix (N(0,1)/sqrt(80) entries), computed with this
                                  repository's CPU port of DGEEV (see the header of that file); the banner is drawn from them.
   BENCH below                    the order-80 timings, copied from the raw logs named in the comments.
-  results/a100_sweep2/raw/ea_fma.csv   the Ehrlich-Aberth grid (n = 80), read directly by ea_chart().
+  results/a100_fma_cost/raw/ea_bit.csv the Ehrlich-Aberth grid (n = 80, default build), read directly by ea_chart().
   results/a100_full/raw/cpu_sweep.csv, results/a100_sweep2/raw/gpu_sweep_auto.txt, results/raw/gpu_sweep_auto.txt
                                  the order sweep, read by sweep_chart() (same series and normalization as scripts/figures/make_figures.py).
   results/a100_full/ea_truth.csv       errors against 50-digit references, read by truth_chart().
@@ -231,7 +231,7 @@ def ea_chart(name):
     """EA with certificate (and dense fallback for the matrices it cannot certify) against the dense kernel, n = 80, A100.
     Same data and filter as the EA figure of scripts/figures/make_figures.py (real_frac = 0), with a y-range that shows it."""
     th = THEMES[name]
-    path = os.path.join(HERE, "..", "..", "results", "a100_sweep2", "raw", "ea_fma.csv")
+    path = os.path.join(HERE, "..", "..", "results", "a100_fma_cost", "raw", "ea_bit.csv")
     with open(path, encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
     dense = statistics.median(float(r["us_dense"]) for r in rows if int(r["n"]) == 80)
@@ -284,7 +284,7 @@ def ea_chart(name):
         a(f'<polyline points="{pts}" fill="none" stroke="{col}" stroke-width="2.6" stroke-linejoin="round"/>')
         for s_, v, _ in ss:
             a(f'<circle cx="{xs(s_, xl, xr):.1f}" cy="{Y(v):.1f}" r="3.8" fill="{col}"/>')
-    a(f'<text x="{xl + 8}" y="{Y(5.2):.1f}" font-family="{SANS}" font-size="14" fill="{th["muted"]}">8.9 to 51 times faster over the 30 configurations of the grid</text>')
+    a(f'<text x="{xl + 8}" y="{Y(5.2):.1f}" font-family="{SANS}" font-size="14" fill="{th["muted"]}">8.7 to 49 times faster over the 30 configurations of the grid</text>')
     # right panel: fallback share
     xl, xr = panels["R"]
     top = math.ceil(maxfb)

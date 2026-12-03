@@ -46,6 +46,10 @@ GPURAW = os.path.join(ROOT, "results", GPU_TAG, "raw")
 if not os.path.exists(os.path.join(GPURAW, "gpu_sweep_auto.txt")):
     GPURAW = CLDRAW
 RAW = CLDRAW if PLAT == "cloud" else LOCRAW
+# The timings of the structured path and of its dense baseline are those of the default, bit-identical build (stage
+# fmacost: both builds in one session); the files *_fma.csv of the same directories hold the FMA build.
+EA_CLOUD = os.path.join(ROOT, "results", os.environ.get("MF_EA", "a100_fma_cost"), "raw", "ea_bit.csv")
+EA_LOCAL = os.path.join(ROOT, "results", "fma_cost_desktop", "ea_bit.csv")
 FIGS = os.path.join(ROOT, "docs", "figures") if PLAT == "cloud" else os.path.join(ROOT, "docs", "figures", "rtx")
 IMG = os.path.join(ROOT, "docs", "img")
 os.makedirs(FIGS, exist_ok=True)
@@ -187,8 +191,8 @@ hya = os.path.join(RAWA, "multigpu_hybrid.txt")
 HA = {"hyb_sust": median_line(hya, r"hybrid G=1, sustained"), "gpu_sust": median_line(hya, r"GPU only multigpu G=1, sustained"),
       "cpu_sust": median_line(hya, r"CPU only \d+ thr, sustained"), "single": median_line(hya, r"GPU single call.*B=14400"),
       "virt8": median_line(hya, r"G=8 virtual devices\s+B=14400")}
-ea_rows_a = list(csv.DictReader(open(os.path.join(RAWA, "ea_fma.csv"))))
-ea_rows_r = list(csv.DictReader(open(os.path.join(LOCRAW, "ea_fma.csv"))))
+ea_rows_a = list(csv.DictReader(open(EA_CLOUD, encoding="utf-8-sig")))
+ea_rows_r = list(csv.DictReader(open(EA_LOCAL, encoding="utf-8-sig")))
 
 # ---------------------------------------------------------------- figure: CPU and GPU across n
 fig, axes = plt.subplots(1, 2, figsize=(7.0, 2.7))
@@ -241,9 +245,9 @@ save(fig, "gpu_batch")
 
 # ---------------------------------------------------------------- Ehrlich-Aberth
 ea_rows = []
-eap = os.path.join(GPURAW if PLAT == "cloud" else RAW, "ea_fma.csv")
+eap = EA_CLOUD if PLAT == "cloud" else EA_LOCAL
 if os.path.exists(eap):
-    ea_rows = list(csv.DictReader(open(eap)))
+    ea_rows = list(csv.DictReader(open(eap, encoding="utf-8-sig")))
 if ea_rows:
     fig, axes = plt.subplots(1, 2, figsize=(7.0, 2.6))
     bands = [("lin", C["s1"], "linear"), ("log4", C["s2"], "log, 4 decades"), ("wide7", C["s3"], "log, 7 decades")]
@@ -257,10 +261,10 @@ if ea_rows:
         axes[1].plot(s, [100 * int(r["flagged"]) / int(r["batch"]) for r in rows], marker="o", color=col, label=lab)
     dense = statistics.median(float(r["us_dense"]) for r in ea_rows if int(r["n"]) == 80)
     axes[0].axhline(dense, color=C["gpu"], lw=1.2)
-    # the dense baseline of this grid is the FMA build of the kernel, timed on each configuration (not the 25.4 us bit-identical build)
+    # the dense baseline of this grid is the default (bit-identical) build of the kernel, timed on each configuration
     dvals = [float(r["us_dense"]) for r in ea_rows if int(r["n"]) == 80]
     axes[0].text(1.2e-6, dense * 0.85,
-                 f"dense kernel, FMA build: median over the grid {dense:.0f} $\\mu$s\n(range {min(dvals):.0f} to {max(dvals):.0f} $\\mu$s)",
+                 f"dense kernel, default build: median over the grid {dense:.0f} $\\mu$s\n(range {min(dvals):.0f} to {max(dvals):.0f} $\\mu$s)",
                  color=INK, fontsize=7.5, va="top")
     axes[0].set_yscale("log")
     axes[0].set_yticks([0.3, 1, 3, 10, 30])

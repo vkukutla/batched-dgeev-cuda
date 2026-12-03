@@ -9,10 +9,12 @@
 #   corrupt    the same with deliberate corruption (must FAIL)                  -> test_gpu_vs_cpu_corrupt.exe
 #   global     tests\gpu\test_global_path.cu (--fmad=false)                     -> test_global_path.exe
 #   multigpu   tests\gpu\test_multigpu.cu and bench\bench_multigpu.cu (--fmad=false)
+#   splitbatch tests\gpu\test_split_batch.cu (--fmad=false): one batch split CPU/GPU, digests -> test_split_batch.exe
 #   pipeline   tests\gpu\test_pipeline.cu + bench\bench_overlap.cu (--fmad=false)  -> test_pipeline.exe, bench_overlap.exe
 #   launchplan tests\gpu\test_launch_plan.cu (--fmad=false) -> test_launch_plan.exe
 #   hybrid     tests\gpu\test_hybrid_probe.cu + bench\bench_hybrid_probe.cu (--fmad=false) -> test_hybrid_probe.exe, bench_hybrid_probe.exe
 #   test_ea    tests\gpu\test_ea.cu (--fmad=false)                              -> test_ea.exe
+#   rounding   tests\gpu\test_rounding_selftest.cu and its four negative controls -> test_rounding_selftest[_breakK].exe
 #   bench      bench\bench_gpu_eigvals.cu, default (FMA) build, + cuSOLVER     -> bench_gpu_eigvals.exe
 #   benchbit   the same with --fmad=false (bit-identical kernel)               -> bench_gpu_eigvals_bit.exe
 #   bench_ea   bench\bench_ea.cu, both builds                                   -> bench_ea.exe, bench_ea_bit.exe
@@ -88,6 +90,7 @@ function Build-Target([string]$t) {
       Invoke-Nvcc "--fmad=false -o `"$out\test_multigpu.exe`" `"$root\tests\gpu\test_multigpu.cu`" $multi $kern"
       Invoke-Nvcc "--fmad=false -o `"$out\bench_multigpu.exe`" `"$root\bench\bench_multigpu.cu`" $multi $kern"
     }
+    "splitbatch" { Invoke-Nvcc "--fmad=false -o `"$out\test_split_batch.exe`" `"$root\tests\gpu\test_split_batch.cu`" $multi $kern" }
     "pipeline" {
       Invoke-Nvcc "--fmad=false -DGPU_TEST_EXPECT_BITS -o `"$out\test_pipeline.exe`" `"$root\tests\gpu\test_pipeline.cu`" $pipe $kern"
       Invoke-Nvcc "--fmad=false -DBENCH_BITBUILD -o `"$out\bench_overlap.exe`" `"$root\bench\bench_overlap.cu`" $pipe $kern"
@@ -107,6 +110,13 @@ function Build-Target([string]$t) {
     "ea_eval"  {
       Invoke-Nvcc "-o `"$out\bench_ea_eval.exe`" `"$root\bench\bench_ea_eval.cu`" $ea $multi $kern"
       Invoke-Nvcc "--fmad=false -DBENCH_BITBUILD -o `"$out\bench_ea_eval_bit.exe`" `"$root\bench\bench_ea_eval.cu`" $ea $multi $kern"
+    }
+    "reflector" { Invoke-Nvcc "--fmad=false -DLAPACK_CPP_TEST_REFLECTOR -o `"$out\test_reflector_fast.exe`" `"$root\tests\gpu\test_reflector_fast.cu`" $kern" }
+    "rounding" {
+      Invoke-Nvcc "--fmad=false -o `"$out\test_rounding_selftest.exe`" `"$root\tests\gpu\test_rounding_selftest.cu`" `"$root\cuda\dpr1_eigvals_ea.cu`""
+      foreach ($k in 1, 2, 3, 4) {
+        Invoke-Nvcc "--fmad=false -DLAPACK_CPP_TEST_BREAK_ROUNDING=$k -o `"$out\test_rounding_selftest_break$k.exe`" `"$root\tests\gpu\test_rounding_selftest.cu`" `"$root\cuda\dpr1_eigvals_ea.cu`""
+      }
     }
     "ea"       { Build-Target "test_ea"; Build-Target "bench_ea" }
     "families" {

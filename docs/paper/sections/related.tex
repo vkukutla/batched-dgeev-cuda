@@ -1,6 +1,6 @@
 \section{Related work}\label{sec:related}
 
-\paragraph{Libraries.}
+\paragraph{Vendor libraries.}
 We checked the library statements below against their documentation or source on 2 December 2026.
 cuSOLVER 13.5 documents one nonsymmetric eigensolver, \rt{cusolverDnXgeev}, for a single matrix; its
 batched eigensolvers (\rt{syevjBatched}, \rt{XsyevBatched} and \rt{heevjBatched}) are symmetric or
@@ -9,14 +9,17 @@ MAGMA 2.10.0 documents \rt{magma\_dgeev} for one $N \times N$ matrix \cite{magma
 Hessenberg reduction can use MAGMA's hybrid routines \cite{tomov2010hybrid} and the QR iteration is
 always a call to host \rt{dhseqr}. The documentation of rocSOLVER 3.38.0 lists Hessenberg reduction, including batched
 forms, but no \rt{geev}, \rt{hseqr}, \rt{gebal} or eigenvector routine for general matrices
-\cite{rocsolver}. Kokkos Kernels \cite{kokkoskernels} has a batched \rt{Eigendecomposition} for
+\cite{rocsolver}. These statements are
+dated: NVIDIA and AMD are both extending their solver libraries, and a batched nonsymmetric routine in
+a later release would change them.
+
+\paragraph{Other batched libraries.}
+Kokkos Kernels \cite{kokkoskernels} has a batched \rt{Eigendecomposition} for
 nonsymmetric matrices. In versions 5.2.2 and 5.3.0 the serial form calls \rt{LAPACKE\_dgeev} on the
 host when built with LAPACKE or MKL, and on the device it ends in a static assertion that the case is not implemented; the team form
 is a static assertion on every backend. Sandia's Tines \cite{tines}, written for chemical Jacobians
 \cite{kim2023tchem}, is a batched Francis QR iteration, and its documentation
-describes the GPU version as a hybrid one with the QR iteration on the CPU. These statements are
-dated: NVIDIA and AMD are both extending their solver libraries, and a batched nonsymmetric routine in
-a later release would change them.
+describes the GPU version as a hybrid one with the QR iteration on the CPU.
 
 \paragraph{Published GPU solvers.}
 Tokura et al.\ \cite{tokura2017bulk,tokura2016candar} computed the eigenvalues of many real nonsymmetric matrices of
@@ -29,10 +32,35 @@ repository ships only a prebuilt library, which the \rt{cuobjdump} of CUDA 13.4 
 capability 3.0, a target that toolkit no longer supports. We did not run the binary. Its input is also complex and limited to order 64, which is
 not our setting. A comparison needs the missing sources from the authors.
 For one large matrix, StarNEig runs a task-based multishift QR algorithm with partial GPU support
-\cite{myllykoski2020starneig}. Our kernel covers orders from a few to several hundred, keeps
+\cite{myllykoski2020starneig}. It and the communication-avoiding eigensolvers for distributed memory \cite{ballard2010mincomm} address the opposite regime
+from ours: one matrix too large for one processor, where the cost to reduce is the movement of data between tasks or nodes. Here each
+matrix fits in the memory of one thread block, the matrices do not communicate, and the parallelism is across the batch.
+The batched GPU factorizations and the batched symmetric eigensolver and SVD routines of the vendor libraries, several of them Jacobi methods, have
+many independent operations inside each matrix. The nonsymmetric QR iteration does not: each bulge chase depends on the one before it, which is why our
+kernel is bound by the latency of dependent operations and not by throughput (Section~\ref{sec:perf}).
+Table~\ref{tab:gpucodes} sets the codes side by side. Our kernel covers orders from a few to several hundred, keeps
 the balancing step of \rt{DGEBAL}, and is bit-identical to a CPU reference. Of the general-purpose libraries above,
 only Tines and Kokkos Kernels offer a batched nonsymmetric interface, the latter on the host only,
 and neither claims agreement with LAPACK in bits. Section~\ref{sec:perf} compares our kernel with Tines.
+
+\begin{table}[ht]
+\centering\footnotesize
+\caption{GPU codes for the eigenvalues of nonsymmetric matrices, from the sources cited in this section. ``Batched'' means one call
+for many matrices. A dash means that the source makes no statement.}\label{tab:gpucodes}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.17\linewidth}>{\raggedright\arraybackslash}p{0.11\linewidth}>{\raggedright\arraybackslash}p{0.10\linewidth}>{\raggedright\arraybackslash}p{0.09\linewidth}>{\raggedright\arraybackslash}p{0.19\linewidth}>{\raggedright\arraybackslash}p{0.20\linewidth}@{}}
+\toprule
+Code & Arithmetic & Batched & Balancing & QR iteration & Agreement with LAPACK \\
+\midrule
+cuSOLVER \rt{Xgeev} & real, complex & no & -- & -- & not claimed \\
+MAGMA \rt{dgeev} & real, complex & no & yes & host \rt{dhseqr} & not claimed \\
+Kokkos Kernels & real & host only & -- & host \rt{LAPACKE\_dgeev} & by construction on the host \\
+Tines & real & yes & no & Francis QR, with Schur vectors & not claimed; 14 of 13{,}000 matrices not converged in our runs \\
+Tokura et al.\ (article) & real, $n \le 30$ & yes & -- & on the GPU & not claimed \\
+Tokura (repository) & complex, $n \le 64$ & yes & no & on the GPU & not claimed; could not be built \\
+This work & real & yes & yes & double-shift QR on the GPU & bit-identical to \rt{DGEBAL}, \rt{DGEHD2}, \rt{DLAHQR}; to \rt{DGEEV} for $n \le 75$ \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \paragraph{Reproducibility.}
 Reproducible summation fixes the result of a sum independently of the order of accumulation
@@ -42,7 +70,8 @@ Numerical Reproducibility fixes the code path of oneMKL for a given instruction-
 number of streaming multiprocessors (SMs), but not across toolkit versions or with several active streams
 \cite{nvidia_cublas_repro}; PyTorch states that results may differ between CPU and GPU even with
 identical seeds \cite{pytorch_determinism}; and batch-invariant kernels make the result of language
-model inference independent of the batch \cite{he2025nondeterminism}. Each of these fixes an order of
+model inference independent of the batch \cite{he2025nondeterminism}. A recent preprint reconstructs the arithmetic of cuBLAS
+matrix multiplication and checks statically whether compiled GPU kernels agree in bits \cite{yang2026bitwise}. Each of these fixes an order of
 operations chosen for the device. We keep the operation sequence of the reference and parallelize only
 where doing so cannot change it, so that the CPU, the GPU and LAPACK agree. Reproducible LU factorizations based on ExBLAS \cite{iakymchuk2019lu} and conjugate-gradient solvers that are
 bitwise reproducible between CPU and GPU \cite{mukunoki2021cg} come closest in aim, but they solve other problems. We found no earlier
@@ -52,13 +81,28 @@ a literature search in December 2026, not a proof that none exists.
 \paragraph{Ehrlich--Aberth and the certificate.}
 The Ehrlich--Aberth iteration \cite{ehrlich1967,aberth1973} is the engine of MPSolve, whose secular
 solver (\rt{secsolve}) of Bini and Robol \cite{bini2014secular} works in multiprecision arithmetic on
-the CPU. By its abstract and introduction, it uses Gershgorin-type inclusion disks for secular functions, in which a connected component of $k$
-disks contains $k$ roots, to stop the iteration and to give guaranteed a posteriori error bounds; the secular
-form is that of a diagonal-plus-rank-one matrix. The test of this paper is of the same kind. What the paper adds is its evaluation:
-the test is made in fixed double precision with directed rounding and a running error bound for the evaluation of
-the secular function, on a batch of GPU matrices with possibly complex-conjugate spectra, and a matrix that fails it
-goes to the dense kernel. We read the abstract and introduction of Bini and Robol and not their treatment of the stopping rule in detail,
-and we have not compared that rule with this criterion. Bini, Gemignani and Pan \cite{binigemignani2005} give QR
+the CPU. Their secular function is $S(x) = \sum_i a_i/(x - b_i) - 1$, the form of a diagonal-plus-rank-one matrix
+$\operatorname{diag}(b) - a\mathbf 1^{\mathsf T}$. The algorithm starts in double precision and stops a zero when the computed value of $S$ is no
+larger than the bound on its own rounding error, $|\mathrm{fl}(S(x))| \le \kappa_n u \sum_i |a_i/(x-b_i)|$ to first order, with
+$\kappa_n = \lceil \log_2 n\rceil + 7\sqrt2$ for a sum formed pairwise; such a point is the exact zero of a secular function whose
+coefficients are perturbed by a relative $2\kappa_n u$ (their root neighbourhoods). The inclusion discs come from a
+second step. The function is rewritten with the approximations as nodes, the new coefficients $\tilde a_i$ are computed in a
+precision high enough for a relative error $u$, and Gershgorin's theorem gives the discs $B(\tilde b_i, n|\tilde a_i|(1+u))$, of
+which a connected component of $k$ discs holds $k$ zeros. Where discs overlap, the working precision is doubled for those zeros
+and the iteration continues (Sections 2, 3 and 4.1 of the authors' version of the article, dated 10 May 2013).
+The test of this paper uses the same discs: up to the factor $d$, the $w_i$ of Theorem~\ref{thm:incl} is their regenerated
+coefficient, and the estimate $\eta_i$ of Section~\ref{sec:ea} is the $\epsilon$ of their root neighbourhood. The differences are in the
+arithmetic and in what follows a failure. We stay in double precision and bound the error of $w_i$ by directed rounding and a
+running error bound, where they raise the precision; a matrix whose discs overlap is not refined but goes to the dense
+kernel; and the kernel works on a batch of GPU matrices and symmetrises conjugate-closed spectra. Our stopping test has the form of theirs with the
+constant 8 in place of $\kappa_n$ for a sum formed in index order, and nothing in the certificate depends on it. MPSolve therefore solves
+problems that our structured path only hands on. Section~\ref{sec:correct}
+gives the outcome on their secular test set.
+
+We chose the Ehrlich--Aberth iteration over a structured QR iteration for two reasons. Within a sweep the $n$ updates are independent, so one
+thread can own one zero, whereas a QR sweep is a serial chase; and the certificate is a statement about the final approximations and
+is indifferent to how they were obtained. Bini and Robol make a related remark: they did not use semiseparable QR methods because the available
+algorithms did not yet handle complex matrices reliably. Bini, Gemignani and Pan \cite{binigemignani2005} give QR
 eigenvalue algorithms for secular equations, and Ghidouche et al.\ \cite{ghidouche2017} run the Ehrlich--Aberth iteration
 for polynomials of high degree on a GPU. The fallback is needed because the iteration is not
 generally convergent. Grabbel, Srkalovic and Schleicher \cite{grabbel2026ea} (a recent preprint) show that for an open set of
@@ -67,3 +111,10 @@ vectors, so that there is no convergence guarantee. The certificate catches a wr
 from such a run, and the dense kernel supplies the right one. The inclusion test is the Gershgorin
 argument for the zeros of a polynomial \cite{smith1970,braess1973simultaneous,elsner1973,carstensen1991}. Börsch-Supan
 \cite{borschsupan1970} bounds polynomial zeros by Lagrange interpolation, which leads to the same correction $w_i$.
+
+Eigenvalues of a matrix can also be verified after the fact. For a symmetric matrix the norm of a residual bounds the
+distance to an eigenvalue \cite{parlett1998}, and for general matrices verification methods in floating-point arithmetic
+with directed rounding enclose single eigenvalues or clusters together with invariant subspaces
+\cite{rump2001clusters,rump2010verification}. These can give tighter bounds per eigenvalue than ours, but they need the
+matrix and a verified residual. Our test works from the data $(p, r, d)$ alone, with $O(n^2)$ operations per matrix on the
+device.

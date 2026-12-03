@@ -22,7 +22,7 @@ dpr1_eigvals(p, r, D, H=None, certify=True, fallback=True, d_tol=1e-8)
                    (vector-fitting relocation matrices). p, r: complex (batch, n) with conjugate pairs listed
                    explicitly, D: (batch,) real, non-zero. H (optional): the equivalent real matrices (batch, n, n)
                    for the dense fallback; if omitted the library builds them from (p, r, D). Returns
-                   (w, info, route, bound): route[m] 0 = certified by Ehrlich-Aberth, 1..4 = solved by the dense
+                   (w, info, route, bound): route[m] 0 = certified by Ehrlich-Aberth, 1..5 = solved by the dense
                    kernel (see lapack_cpp_c.h), bound[m] the certified relative inclusion bound (-1 if dense).
 """
 import ctypes

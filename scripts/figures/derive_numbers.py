@@ -80,7 +80,10 @@ for n, nm in ((80, "Eighty"), (128, "OneTwoEight"), (200, "TwoHundred"), (400, "
     N["dPortOverObPipe" + nm] = fmt(ob[n]["ours"] / ob[n]["openblas_lahqr"], 2)
 
 # --- EA, 30 smooth configurations (n = 80, A100) -------------------------------------------------
-ea = rd("raw/ea_fma.csv")
+# default (bit-identical) build, stage fmacost (results/<MF_EA>/raw)
+EA_DIR = os.path.join(ROOT, "results", os.environ.get("MF_EA", "a100_fma_cost"), "raw")
+rde = lambda name: list(csv.DictReader(open(os.path.join(EA_DIR, name), encoding="utf-8-sig")))
+ea = rde("ea_bit.csv")
 sp = lambda x: float(x["us_dense"]) / float(x["us_combined"])
 small = [sp(x) for x in ea if float(x["s"]) <= 1e-3 and x["real_frac"] == "0"]
 N["dEaSmallSpMin"] = fmt(min(small), 0)
@@ -93,7 +96,7 @@ N["dEaSweepsMedLo"] = "%d" % min(int(x["sweeps_med"]) for x in fl)
 N["dEaSweepsMedHi"] = "%d" % max(int(x["sweeps_med"]) for x in fl)
 N["dEaWideOverEightMax"] = c(max(int(x["accepted_over_1e8"]) for x in ea))
 N["dEaMaxRelDiff"] = r"\num{%.1e}" % max(float(x["maxrel_accepted"]) for x in ea)
-ns = {(int(x["n"]), x["s"]): x for x in rd("raw/ea_nsweep.csv")}
+ns = {(int(x["n"]), x["s"]): x for x in rde("ea_nsweep_bit.csv")}
 sp2 = lambda n, s: float(ns[(n, s)]["us_dense"]) / float(ns[(n, s)]["us_combined"])
 N["dNsSmallLo"] = fmt(sp2(16, "0.001"), 1)
 N["dNsSmallHi"] = fmt(sp2(256, "0.001"), 0)

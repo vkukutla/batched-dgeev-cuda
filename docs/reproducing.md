@@ -53,6 +53,7 @@ Two platform effects, found by this test, to be aware of: (1) the LAPACK DDRVEV-
 | `gpu-sweep` | order-sweep and batch-size figures | `run_gpu_benchmarks.sh $TAG sweep` | `results/a100_sweep2/raw/gpu_sweep_auto.txt` | 10 min |
 | `ea-timing` | Ehrlich–Aberth timing and fallback figure | `run_gpu_benchmarks.sh $TAG ea` | `results/a100_sweep2/raw/ea_fma.csv`, `ea_nsweep.csv` | 15 min |
 | `ea-truth` | EA and dense error against 50 digits | `python -I scripts/ea_truth.py results/raw/ea_dump results/ea_truth.csv --per-config 5` | `results/ea_truth.csv` | 2 min |
+| (stage) | cost of `--fmad=false`; structured path in both builds | `run_gpu_benchmarks.sh $TAG fmacost` (cloud: `STAGES=fmacost_dense,fmacost_ea,fmacost_vf`); Windows: `run_desktop_benchmarks.ps1 -Only fmacost` | `results/a100_fma_cost/`, `results/fma_cost_desktop/` | 20 min (A100), 45 min (4070 S) |
 | `hybrid` | multi-GPU and hybrid rows | `run_gpu_benchmarks.sh $TAG multigpu` | `results/a100_sweep2/raw/multigpu_hybrid.txt` | 10 min |
 | `families` | power-system, combustion, secular, Tines | `reproduce.sh run families` (Windows: `scripts\families\run_families.ps1`) | `results/families/` | 1 h |
 | `vf` | relocation matrices from public data, residue-scale table | `sh scripts/vf/run_all.sh` | `data/vf/`, `results/vf/` | 2 min |

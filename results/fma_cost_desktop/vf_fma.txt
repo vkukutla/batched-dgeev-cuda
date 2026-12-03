@@ -1,0 +1,121 @@
+bench_ea_eval: NVIDIA GeForce RTX 4070 SUPER (sm_89); build fmad=true; timing batch 14400 (matrices replicated cyclically when the set is smaller); warm-up 1 + median of 5; budgets 16 and 64 sweeps
+[vf_ieee370_it1] source vfm, n=50, 95 distinct matrices (timing batch 14400, replicated)
+  EA16: accepted 93, status1 2, status2 0 | EA64: accepted 95, status1 0, status2 0 | dense info!=0: 0
+  sweeps16 med/p95/max 13/16/16; bound16 med/max 1.19e-12/3.99e-06; routes (16 sweeps) EA 93, st1 2, st2 0, smallD 0, invalid 0
+  EA vs dense (accepted): max rel diff 1.84e-06, 1 above 1e-8, max diff/tol 0.005, 0 outside tolerance
+  us/matrix (batch 14400): EA16 6.72, EA64 6.82, dense 20.31, driver16 7.48, driver64 6.86
+  end to end, host pointers (us/matrix): dense GPU 23.08, dense CPU+GPU hybrid 14.91, EA driver 10.96, EA driver without H 7.86
+[vf_ieee370_it2] source vfm, n=50, 95 distinct matrices (timing batch 14400, replicated)
+  EA16: accepted 95, status1 0, status2 0 | EA64: accepted 95, status1 0, status2 0 | dense info!=0: 0
+  sweeps16 med/p95/max 9/13/14; bound16 med/max 3.85e-13/1.83e-07; routes (16 sweeps) EA 95, st1 0, st2 0, smallD 0, invalid 0
+  EA vs dense (accepted): max rel diff 1.69e-09, 0 above 1e-8, max diff/tol 0.013, 0 outside tolerance
+  us/matrix (batch 14400): EA16 4.79, EA64 4.79, dense 19.91, driver16 4.82, driver64 4.82
+  end to end, host pointers (us/matrix): dense GPU 22.81, dense CPU+GPU hybrid 14.87, EA driver 8.06, EA driver without H 5.23
+[vf_ieee370_it3] source vfm, n=50, 95 distinct matrices (timing batch 14400, replicated)
+  EA16: accepted 95, status1 0, status2 0 | EA64: accepted 95, status1 0, status2 0 | dense info!=0: 0
+  sweeps16 med/p95/max 10/13/15; bound16 med/max 3.83e-13/3.11e-05; routes (16 sweeps) EA 95, st1 0, st2 0, smallD 0, invalid 0
+  EA vs dense (accepted): max rel diff 1.45e-07, 3 above 1e-8, max diff/tol 0.012, 0 outside tolerance
+  us/matrix (batch 14400): EA16 4.99, EA64 4.97, dense 20.46, driver16 4.99, driver64 5.00
+  end to end, host pointers (us/matrix): dense GPU 23.36, dense CPU+GPU hybrid 14.98, EA driver 8.25, EA driver without H 5.40
+[vf_ieee370_it4] source vfm, n=50, 95 distinct matrices (timing batch 14400, replicated)
+  EA16: accepted 94, status1 1, status2 0 | EA64: accepted 95, status1 0, status2 0 | dense info!=0: 0
+  sweeps16 med/p95/max 8/12/16; bound16 med/max 4.63e-13/8.41e-09; routes (16 sweeps) EA 94, st1 1, st2 0, smallD 0, invalid 0
+  EA vs dense (accepted): max rel diff 7.74e-10, 0 above 1e-8, max diff/tol 0.011, 0 outside tolerance
+  us/matrix (batch 14400): EA16 4.63, EA64 4.65, dense 20.89, driver16 5.05, driver64 4.67
+  end to end, host pointers (us/matrix): dense GPU 23.86, dense CPU+GPU hybrid 14.96, EA driver 8.75, EA driver without H 5.48
+[vf_ieee370_it5] source vfm, n=50, 95 distinct matrices (timing batch 14400, replicated)
+  EA16: accepted 95, status1 0, status2 0 | EA64: accepted 95, status1 0, status2 0 | dense info!=0: 0
+  sweeps16 med/p95/max 4/13/14; bound16 med/max 3.66e-13/3.02e-08; routes (16 sweeps) EA 95, st1 0, st2 0, smallD 0, invalid 0
+  EA vs dense (accepted): max rel diff 1.01e-10, 0 above 1e-8, max diff/tol 0.011, 0 outside tolerance
+  us/matrix (batch 14400): EA16 4.31, EA64 4.32, dense 21.14, driver16 4.36, driver64 4.35
+  end to end, host pointers (us/matrix): dense GPU 24.24, dense CPU+GPU hybrid 15.24, EA driver 7.93, EA driver without H 4.77
+[vf_vfit3_it1] source vfm, n=50, 21 distinct matrices (timing batch 14400, replicated)
+  EA16: accepted 19, status1 2, status2 0 | EA64: accepted 21, status1 0, status2 0 | dense info!=0: 0
+  sweeps16 med/p95/max 14/16/16; bound16 med/max 4.81e-09/2.77e-08; routes (16 sweeps) EA 19, st1 2, st2 0, smallD 0, invalid 0
+  EA vs dense (accepted): max rel diff 3.05e-08, 3 above 1e-8, max diff/tol 0.001, 0 outside tolerance
+  us/matrix (batch 14400): EA16 7.63, EA64 7.77, dense 22.28, driver16 10.30, driver64 7.80
+  end to end, host pointers (us/matrix): dense GPU 25.36, dense CPU+GPU hybrid 15.92, EA driver 13.95, EA driver without H 10.83
+[vf_vfit3_it2] source vfm, n=50, 21 distinct matrices (timing batch 14400, replicated)
+  EA16: accepted 21, status1 0, status2 0 | EA64: accepted 21, status1 0, status2 0 | dense info!=0: 0
+  sweeps16 med/p95/max 11/15/15; bound16 med/max 5.25e-12/2.06e-10; routes (16 sweeps) EA 21, st1 0, st2 0, smallD 0, invalid 0
+  EA vs dense (accepted): max rel diff 3.19e-13, 0 above 1e-8, max diff/tol 0.007, 0 outside tolerance
+  us/matrix (batch 14400): EA16 5.70, EA64 5.70, dense 21.39, driver16 5.74, driver64 5.73
+  end to end, host pointers (us/matrix): dense GPU 24.36, dense CPU+GPU hybrid 15.51, EA driver 9.14, EA driver without H 6.13
+[vf_vfit3_it3] source vfm, n=50, 21 distinct matrices (timing batch 14400, replicated)
+  EA16: accepted 19, status1 2, status2 0 | EA64: accepted 21, status1 0, status2 0 | dense info!=0: 0
+  sweeps16 med/p95/max 9/16/16; bound16 med/max 1.45e-12/5.07e-11; routes (16 sweeps) EA 19, st1 2, st2 0, smallD 0, invalid 0
+  EA vs dense (accepted): max rel diff 1.19e-12, 0 above 1e-8, max diff/tol 0.006, 0 outside tolerance
+  us/matrix (batch 14400): EA16 5.32, EA64 5.39, dense 21.39, driver16 7.49, driver64 5.43
+  end to end, host pointers (us/matrix): dense GPU 24.19, dense CPU+GPU hybrid 15.07, EA driver 11.12, EA driver without H 7.96
+[vf_vfit3_it4] source vfm, n=50, 21 distinct matrices (timing batch 14400, replicated)
+  EA16: accepted 21, status1 0, status2 0 | EA64: accepted 21, status1 0, status2 0 | dense info!=0: 0
+  sweeps16 med/p95/max 4/13/13; bound16 med/max 2.83e-13/5.35e-13; routes (16 sweeps) EA 21, st1 0, st2 0, smallD 0, invalid 0
+  EA vs dense (accepted): max rel diff 3.90e-13, 0 above 1e-8, max diff/tol 0.008, 0 outside tolerance
+  us/matrix (batch 14400): EA16 3.73, EA64 3.73, dense 20.38, driver16 3.76, driver64 3.74
+  end to end, host pointers (us/matrix): dense GPU 23.29, dense CPU+GPU hybrid 14.60, EA driver 6.98, EA driver without H 4.08
+[vf_vfit3_it5] source vfm, n=50, 21 distinct matrices (timing batch 14400, replicated)
+  EA16: accepted 21, status1 0, status2 0 | EA64: accepted 21, status1 0, status2 0 | dense info!=0: 0
+  sweeps16 med/p95/max 4/4/4; bound16 med/max 1.77e-13/7.07e-13; routes (16 sweeps) EA 21, st1 0, st2 0, smallD 0, invalid 0
+  EA vs dense (accepted): max rel diff 2.29e-13, 0 above 1e-8, max diff/tol 0.012, 0 outside tolerance
+  us/matrix (batch 14400): EA16 3.16, EA64 3.09, dense 20.26, driver16 3.15, driver64 3.12
+  end to end, host pointers (us/matrix): dense GPU 23.12, dense CPU+GPU hybrid 14.90, EA driver 6.50, EA driver without H 3.58
+[vf_skrf_it1] source vfm, n=50, 25 distinct matrices (timing batch 14400, replicated)
+  EA16: accepted 12, status1 13, status2 0 | EA64: accepted 25, status1 0, status2 0 | dense info!=0: 0
+  sweeps16 med/p95/max 16/16/16; bound16 med/max 9.87e-12/9.26e-08; routes (16 sweeps) EA 12, st1 13, st2 0, smallD 0, invalid 0
+  EA vs dense (accepted): max rel diff 1.14e-04, 3 above 1e-8, max diff/tol 0.006, 0 outside tolerance
+  us/matrix (batch 14400): EA16 7.76, EA64 8.57, dense 28.21, driver16 23.73, driver64 8.71
+  end to end, host pointers (us/matrix): dense GPU 31.05, dense CPU+GPU hybrid 19.80, EA driver 27.40, EA driver without H 24.44
+[vf_skrf_it2] source vfm, n=50, 25 distinct matrices (timing batch 14400, replicated)
+  EA16: accepted 24, status1 1, status2 0 | EA64: accepted 25, status1 0, status2 0 | dense info!=0: 0
+  sweeps16 med/p95/max 13/15/16; bound16 med/max 3.61e-13/7.78e-11; routes (16 sweeps) EA 24, st1 1, st2 0, smallD 0, invalid 0
+  EA vs dense (accepted): max rel diff 2.00e-13, 0 above 1e-8, max diff/tol 0.010, 0 outside tolerance
+  us/matrix (batch 14400): EA16 7.14, EA64 7.14, dense 22.77, driver16 8.06, driver64 7.18
+  end to end, host pointers (us/matrix): dense GPU 25.68, dense CPU+GPU hybrid 16.38, EA driver 11.54, EA driver without H 8.50
+[vf_skrf_it3] source vfm, n=50, 25 distinct matrices (timing batch 14400, replicated)
+  EA16: accepted 24, status1 1, status2 0 | EA64: accepted 25, status1 0, status2 0 | dense info!=0: 0
+  sweeps16 med/p95/max 14/16/16; bound16 med/max 4.20e-13/9.11e-11; routes (16 sweeps) EA 24, st1 1, st2 0, smallD 0, invalid 0
+  EA vs dense (accepted): max rel diff 1.14e-13, 0 above 1e-8, max diff/tol 0.005, 0 outside tolerance
+  us/matrix (batch 14400): EA16 6.97, EA64 7.18, dense 22.51, driver16 7.99, driver64 7.03
+  end to end, host pointers (us/matrix): dense GPU 25.34, dense CPU+GPU hybrid 16.19, EA driver 11.53, EA driver without H 8.47
+[vf_skrf_it4] source vfm, n=50, 25 distinct matrices (timing batch 14400, replicated)
+  EA16: accepted 24, status1 1, status2 0 | EA64: accepted 25, status1 0, status2 0 | dense info!=0: 0
+  sweeps16 med/p95/max 13/15/16; bound16 med/max 2.51e-13/5.82e-11; routes (16 sweeps) EA 24, st1 1, st2 0, smallD 0, invalid 0
+  EA vs dense (accepted): max rel diff 4.57e-14, 0 above 1e-8, max diff/tol 0.009, 0 outside tolerance
+  us/matrix (batch 14400): EA16 6.98, EA64 7.05, dense 23.58, driver16 8.24, driver64 6.99
+  end to end, host pointers (us/matrix): dense GPU 26.06, dense CPU+GPU hybrid 16.28, EA driver 11.61, EA driver without H 8.61
+[vf_skrf_it5] source vfm, n=50, 25 distinct matrices (timing batch 14400, replicated)
+  EA16: accepted 25, status1 0, status2 0 | EA64: accepted 25, status1 0, status2 0 | dense info!=0: 0
+  sweeps16 med/p95/max 14/16/16; bound16 med/max 2.04e-13/9.10e-11; routes (16 sweeps) EA 25, st1 0, st2 0, smallD 0, invalid 0
+  EA vs dense (accepted): max rel diff 2.88e-13, 0 above 1e-8, max diff/tol 0.006, 0 outside tolerance
+  us/matrix (batch 14400): EA16 6.84, EA64 6.84, dense 24.27, driver16 6.86, driver64 6.86
+  end to end, host pointers (us/matrix): dense GPU 27.19, dense CPU+GPU hybrid 16.95, EA driver 10.11, EA driver without H 7.33
+[vf_synth_it1] source vfm, n=50, 820 distinct matrices (timing batch 14400, replicated)
+  EA16: accepted 809, status1 11, status2 0 | EA64: accepted 820, status1 0, status2 0 | dense info!=0: 0
+  sweeps16 med/p95/max 12/15/16; bound16 med/max 1.36e-11/6.39e-10; routes (16 sweeps) EA 809, st1 11, st2 0, smallD 0, invalid 0
+  EA vs dense (accepted): max rel diff 2.72e-11, 0 above 1e-8, max diff/tol 0.002, 0 outside tolerance
+  us/matrix (batch 14400): EA16 6.03, EA64 6.05, dense 19.13, driver16 6.48, driver64 6.08
+  end to end, host pointers (us/matrix): dense GPU 21.89, dense CPU+GPU hybrid 14.38, EA driver 9.93, EA driver without H 6.92
+[vf_synth_it2] source vfm, n=50, 820 distinct matrices (timing batch 14400, replicated)
+  EA16: accepted 814, status1 6, status2 0 | EA64: accepted 820, status1 0, status2 0 | dense info!=0: 0
+  sweeps16 med/p95/max 12/15/16; bound16 med/max 2.07e-11/7.22e-07; routes (16 sweeps) EA 814, st1 6, st2 0, smallD 0, invalid 0
+  EA vs dense (accepted): max rel diff 3.64e-11, 0 above 1e-8, max diff/tol 0.003, 0 outside tolerance
+  us/matrix (batch 14400): EA16 6.26, EA64 6.27, dense 20.05, driver16 6.62, driver64 6.31
+  end to end, host pointers (us/matrix): dense GPU 23.12, dense CPU+GPU hybrid 14.93, EA driver 10.31, EA driver without H 7.09
+[vf_synth_it3] source vfm, n=50, 820 distinct matrices (timing batch 14400, replicated)
+  EA16: accepted 818, status1 2, status2 0 | EA64: accepted 820, status1 0, status2 0 | dense info!=0: 0
+  sweeps16 med/p95/max 11/14/16; bound16 med/max 2.73e-11/7.26e-08; routes (16 sweeps) EA 818, st1 2, st2 0, smallD 0, invalid 0
+  EA vs dense (accepted): max rel diff 4.28e-10, 0 above 1e-8, max diff/tol 0.002, 0 outside tolerance
+  us/matrix (batch 14400): EA16 6.04, EA64 6.04, dense 20.48, driver16 6.36, driver64 6.07
+  end to end, host pointers (us/matrix): dense GPU 23.41, dense CPU+GPU hybrid 14.79, EA driver 10.18, EA driver without H 6.82
+[vf_synth_it4] source vfm, n=50, 820 distinct matrices (timing batch 14400, replicated)
+  EA16: accepted 816, status1 4, status2 0 | EA64: accepted 820, status1 0, status2 0 | dense info!=0: 0
+  sweeps16 med/p95/max 10/14/16; bound16 med/max 2.03e-11/7.53e-08; routes (16 sweeps) EA 816, st1 4, st2 0, smallD 0, invalid 0
+  EA vs dense (accepted): max rel diff 8.14e-10, 0 above 1e-8, max diff/tol 0.011, 0 outside tolerance
+  us/matrix (batch 14400): EA16 5.85, EA64 5.85, dense 20.55, driver16 6.23, driver64 5.88
+  end to end, host pointers (us/matrix): dense GPU 23.52, dense CPU+GPU hybrid 14.83, EA driver 9.85, EA driver without H 6.66
+[vf_synth_it5] source vfm, n=50, 820 distinct matrices (timing batch 14400, replicated)
+  EA16: accepted 818, status1 2, status2 0 | EA64: accepted 820, status1 0, status2 0 | dense info!=0: 0
+  sweeps16 med/p95/max 10/13/16; bound16 med/max 1.14e-11/2.85e-08; routes (16 sweeps) EA 818, st1 2, st2 0, smallD 0, invalid 0
+  EA vs dense (accepted): max rel diff 3.85e-11, 0 above 1e-8, max diff/tol 0.005, 0 outside tolerance
+  us/matrix (batch 14400): EA16 5.66, EA64 5.66, dense 20.42, driver16 5.97, driver64 5.70
+  end to end, host pointers (us/matrix): dense GPU 23.18, dense CPU+GPU hybrid 15.38, EA driver 9.48, EA driver without H 6.35

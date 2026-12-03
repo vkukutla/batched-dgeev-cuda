@@ -1,0 +1,78 @@
+# Route 1 of docs/reproducing.md: the GPU-free verification (scripts/reproduce/verify_gpu_free.sh). It builds
+# reference LAPACK 3.12.1 with -ffp-contract=off, as scripts/container/install_deps.sh does for the Dockerfile.
+# It runs no device code: the GPU kernels are not built or tested here.
+name: gpu-free
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  LAPACK_VERSION: 3.12.1
+  LAPACK_SHA256: 2ca6407a001a474d4d4d35f3a61550156050c48016d949f0da0529c0aa052422
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Compilers and build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends g++-13 gfortran-13 cmake ninja-build make
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+
+      - name: Python packages
+        run: python -m pip install -r requirements.txt
+
+      - name: Cache of reference LAPACK
+        id: lapack
+        uses: actions/cache@v6
+        with:
+          path: ~/lapack
+          key: lapack-${{ env.LAPACK_VERSION }}-gcc13-contractoff-${{ runner.os }}
+
+      - name: Build reference LAPACK without contraction
+        if: steps.lapack.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p ~/lapack/ref/lib
+          cd ~/lapack
+          curl -fsSL --retry 3 -o lapack.tar.gz \
+            "https://github.com/Reference-LAPACK/lapack/archive/refs/tags/v${LAPACK_VERSION}.tar.gz"
+          echo "${LAPACK_SHA256}  lapack.tar.gz" | sha256sum -c -
+          tar -xzf lapack.tar.gz
+          cmake -S "lapack-${LAPACK_VERSION}" -B build -G Ninja -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_C_COMPILER=gcc-13 -DCMAKE_Fortran_COMPILER=gfortran-13 \
+            -DCMAKE_Fortran_FLAGS="-ffp-contract=off" -DCMAKE_C_FLAGS="-ffp-contract=off" \
+            -DCMAKE_Fortran_FLAGS_RELEASE="-O2" -DCMAKE_C_FLAGS_RELEASE="-O2" \
+            -DBUILD_TESTING=OFF -DCBLAS=OFF -DLAPACKE=OFF -DBUILD_SHARED_LIBS=OFF
+          cmake --build build -j "$(nproc)"
+          cp build/lib/liblapack.a build/lib/libblas.a ref/lib/
+          rm -rf build lapack.tar.gz
+
+      - name: GPU-free verification
+        env:
+          CC: gcc-13
+          CXX: g++-13
+          FC: gfortran-13
+        run: |
+          LAPACK_REF_DIR="$HOME/lapack/ref" \
+          MATGEN_DIR="$HOME/lapack/lapack-${LAPACK_VERSION}/TESTING/MATGEN" \
+          PYTHON=python \
+            bash scripts/reproduce/verify_gpu_free.sh --quick
+
+      - name: Logs
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: gpu-free-logs
+          path: results/repro/gpu_free/
+          if-no-files-found: ignore

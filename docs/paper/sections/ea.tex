@@ -35,8 +35,10 @@ $O(n^2)$ operations per matrix, where the dense path costs $O(n^3)$ in total. Th
 differences of poles, so the kernel assumes distinct poles and nonzero residues and does not deflate
 other inputs. With a repeated pole the starting value divides by zero and the matrix is flagged; the six
 adversarial matrices with a repeated pole all fell back under both sweep budgets
-(\rt{results/gpu\_tests/ea\_rigor\_default.txt} and \rt{ea\_rigor\_sweeps64.txt}, family \rt{dup\_poles}; the line \rt{dup} of the logs is its total). What is certified below does not depend on these assumptions, because it is a statement
-about $q$.
+(\rt{results/gpu\_tests/ea\_rigor\_default.txt} and \rt{ea\_rigor\_sweeps64.txt}, family \rt{dup\_poles}; the line \rt{dup} of the logs is its total). A zero residue makes its pole an exact zero of $q$, and
+that pole could be removed without touching the data; merging a repeated pole instead needs the sum of its residues, which is
+rounded, so the certificate would then be about other data than the caller's. We deflate neither, and such a matrix takes the
+dense kernel. What is certified below does not depend on these assumptions, because it is a statement about $q$.
 
 \paragraph{Iteration.}
 Poles and residues are divided by the smallest power of two $2^e$ that exceeds every component of
@@ -141,6 +143,24 @@ double range after rescaling. The intrinsics are not contracted by the compiler 
 do not touch FP64, so the build assumption restates the validated configuration rather than a further
 requirement of the proof. The proof, with the constants $10$ and $8n+32$ and every step matched to the
 kernel, is in Appendix~\ref{app:code}. It is a hand derivation and has not been checked by machine.
+Its conclusion has been checked on instances. For every matrix the kernel accepted on the adversarial suite we recomputed
+$n|w_i|$ and the distances $|x_i - x_j|$ in ball arithmetic of 1{,}200 bits from the stored doubles $(p, r, d)$ and the output $x$, and
+compared them with the radii the kernel returned: on all 26{,}609 zeros of the 656 matrices accepted with 64 sweeps, and on all 19{,}699
+zeros of the 497 accepted with 16, $R_i \ge n|w_i|$ holds and the discs are pairwise disjoint, with no comparison left undecided
+(\rt{scripts/ea\_rigor\_radius\_check.py}, \rt{results/gpu\_tests/ea\_rigor\_radius\_check\_*\_summary.txt}). This exercises the constants $10$ and $8n+32$ and every
+rounding direction on these instances; it does not replace a proof.
+
+The assumption on the intrinsics is the one the library cannot prove, so the driver tests it. At its first certifying call on a
+device, a probe kernel evaluates every rounding intrinsic the certificate uses (sum, difference and product to nearest, upward and
+downward; quotient to nearest and upward; reciprocal to nearest; square root in the three modes) on 1{,}804 fixed pairs of operands.
+The host derives the correctly rounded results without changing its own rounding mode, from the result rounded to nearest and the
+sign of its error, which the error-free transformation of a sum and the fused residuals of a product, a quotient and a square root
+give exactly. The set includes 268 sums and products with subnormal results, on which a device that flushes to zero fails. If any pair
+differs, the driver certifies nothing on that device: every matrix is solved by the dense kernel and is reported on a route of its own.
+The test passes with no mismatch on the A100 (CUDA 12.9.1 and 13.5), the T4, an L4 and the desktop RTX 4070 SUPER (CUDA 13.4), and on the desktop
+four deliberate corruptions of the probe, among them a single result off by one unit in the last place, are each detected
+(\rt{results/gpubit\_*\_r2/raw/rounding\_selftest.txt}, \rt{results/fpenv/rounding\_selftest.txt}). It is a test on a finite set of
+operands and not a proof of the assumption.
 
 \paragraph{What is certified.}
 The discs enclose the zeros of $q$ for the stored pole, residue and constant data $(p, r, d)$, taken as
@@ -149,6 +169,10 @@ about the eigenvalues of a floating-point $H$ that a caller formed from $b$, $c$
 about how the stored residues $r_k$ were computed. A matrix that is solved by the dense kernel carries the
 radius $-1$ and a backward-stable result for a rounded $H$ built by the driver from $(p,r,d)$, so one batch can
 contain both kinds of guarantee; the route is reported for each matrix.
+
+The kernel returns three things per matrix, and they do not have the same standing. The radii are certified, under the assumptions
+of Proposition~\ref{prop:code}. The route and the status say which solver produced the eigenvalues and why. The structured backward
+error described below is an estimate: it is reported for diagnosis, no acceptance decision uses it, and no proof covers it.
 
 \paragraph{Acceptance policy.}
 A matrix is accepted only if every check below passes, in this order, and otherwise is solved by the dense
@@ -164,7 +188,10 @@ side rounded down and the right side rounded up (status 2).
 \item $|d| \ge 10^{-8}$, the safeguard of relaxed vector fitting; otherwise the matrix takes the dense
 kernel even if the certificate holds.
 \end{enumerate}
-Apart from the last threshold, no check needs a tolerance chosen by the user, and no heuristic of the iteration
+The last check is a policy and not a requirement of the mathematics. Theorem~\ref{thm:incl} and Proposition~\ref{prop:code} hold for
+every $d \ne 0$, and a small $|d|$ enters the certificate only through the factor $|d|^{-1}$ of the radius. The threshold is the driver
+option \rt{d\_tol} (default $10^{-8}$, in the C++, C and Python interfaces); a caller outside vector fitting can set it to zero, and the first four checks then decide alone.
+The sweep budget is the option \rt{max\_sweeps} of the C++ and C interfaces. No other check needs a tolerance chosen by the user, and no heuristic of the iteration
 can turn a wrong set of zeros into an accepted one. Non-finite input is rejected with an error code, as in the
 dense path. Near-multiple zeros give overlapping discs and fall back.
 
@@ -172,7 +199,9 @@ dense path. Near-multiple zeros give overlapping discs and fall back.
 The structured path is not claimed to be bitwise reproducible. The iteration calls \rt{hypot} and
 \rt{sincospi}, which are not correctly rounded and may differ between CUDA versions, and it uses plain
 arithmetic operators whose bits depend on whether the compiler contracts multiplications and additions.
-Its guarantee is the radius, which does not depend on the bits of the iteration. We did compare the GPUs. On the adversarial suite, every line of the per-family tables of the A100 (CUDA 12.9.1 and 13.5), of the T4 and of the RTX 4070 SUPER
+Its guarantee is the radius, which does not depend on the bits of the iteration. On the device both functions come from the CUDA
+math library and not from the C library of the host. We did compare the GPUs, and with
+them two operating systems: the A100, T4 and L4 runs are Linux builds with GCC as host compiler, and the RTX 4070 SUPER runs are Windows builds with MSVC. On the adversarial suite, every line of the per-family tables of the A100 (CUDA 12.9.1 and 13.5), of the T4, of the L4 and of the RTX 4070 SUPER
 agrees (accepted and flagged counts, median and maximum relative radius to three significant digits,
 median structured backward error, median sweep count and number of real zeros;
 \rt{results/gpu\_tests/ea\_rigor\_default.txt} and \rt{ea\_rigor\_sweeps64.txt} against
@@ -182,10 +211,10 @@ all 1{,}020 entries in them, agree exactly (acceptance, status, route and
 sweep counts, relative radius and backward error, and the counts of the comparison against 50-digit zeros; the file \rt{vf\_summary\_bit.csv} in \rt{results/ea\_eval} against its copy in \rt{results/a100\_full/ea\_eval}).
 These are observations at the printed precision, not a bitwise comparison.
 
-\paragraph{Structured backward error.}
+\paragraph{Structured backward error (an estimate, not certified).}
 For each $i$ the kernel reports $\eta_i = \sigma_\uparrow(x_i)\big/T_{\mathrm{lo}}$, where $\sigma_\uparrow(x_i)$ is the upper
 bound on $|\sigma(x_i)|$ used for the radius and $T_{\mathrm{lo}}$ is $0.999999 \cdot 0.7071067$ times the computed sum of
-$|\Re t_k|+|\Im t_k|$, with $t_k = r_k/(x_i-p_k)$ (\rt{cuda/dpr1\_eigvals\_ea.cu}, lines 361--365). Since
+$|\Re t_k|+|\Im t_k|$, with $t_k = r_k/(x_i-p_k)$ (\rt{cuda/dpr1\_eigvals\_ea.cu}). Since
 $|\Re t|+|\Im t| \ge |t| \ge (|\Re t|+|\Im t|)/\sqrt2$, the quantity $T_{\mathrm{lo}}$ is meant to be a lower bound of
 $\sum_k |t_k|$. The factor $0.999999$ is chosen to cover the rounding error of the computed sum, which is of the order
 of $10^{-14}$ relative by Appendix~\ref{app:code}, but we have not carried that step through to a proof, so $\eta_i$ is an
@@ -201,6 +230,9 @@ The radii are absolute. The reported $\max_i R_i/|x_i|$ bounds the relative erro
 $R_i < |x_i|$, and says nothing about a zero whose modulus is of the size of its radius. On the 656
 matrices accepted with 64 sweeps, all checked against independent reference zeros (Section~\ref{sec:correct}), the per-matrix median over each family of
 the certified relative bound divided by the true maximum relative error is between 340 and 2{,}300
-(\rt{results/gpu\_tests/ea\_rigor\_truth\_independent\_sweeps64\_summary.txt}). The factor $n$
-from Gershgorin's theorem explains only part of this; the rest comes from the running error bound and
-the correction $w_i$.
+(\rt{results/gpu\_tests/ea\_rigor\_truth\_independent\_sweeps64\_summary.txt}). The instance check above separates two sources of this slack. The radius the kernel computes exceeds the exact radius
+$n|w_i|$ of Theorem~\ref{thm:incl} by a median factor of 21 over the 26{,}609 zeros (26 at the default budget; the smallest factor is
+1.00 and the largest $2.9\times10^{5}$). The quartiles of the factor are 2.0 and 58 and its 99th percentile is 608 (4.0, 63 and 661
+at the default budget; \rt{results/gpu\_tests/ea\_rigor\_radius\_quantiles\_*\_summary.txt}). This slack is the cost of the running error bound and of the directed rounding at a zero where
+$\sigma$ is at the noise floor. The remainder is in the theorem: the factor $n$ of Gershgorin's discs and the correction $w_i$. The range test $[10^{-288}, 10^{288}]$ of Proposition~\ref{prop:code} does not enter the size of a radius. It
+only sends to the dense kernel a matrix whose squared distances come within a factor $10^{20}$ of the ends of the double range.

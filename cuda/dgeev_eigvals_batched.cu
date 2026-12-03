@@ -1333,5 +1333,52 @@ int check_bit_identical_build(int device) {
   return bits;
 }
 
+#ifdef LAPACK_CPP_TEST_REFLECTOR
+// Test hook for tests/gpu/test_reflector_fast.cu: runs reflector_fast (the fast path of DLARFG and its fallback) on
+// count vectors of length nr[c] in {2, 3} given as v_in[3c..3c+2] = (alpha, x_1, x_2), exactly as the QR sweep
+// calls it (lanes 0 and 1 of a warp), and returns (beta, v_2, v_3, tau) in out[4c..4c+3]. Host pointers.
+// Compiled only with -DLAPACK_CPP_TEST_REFLECTOR; it is appended here so that no earlier line number changes.
+namespace {
+struct ProbeH {
+  double* p;
+  __device__ double& operator()(int, int) const { return *p; }
+};
+__global__ void k_reflector_probe(const double* vin, const int* nr_in, double* out) {
+  const int c = blockIdx.x;
+  double v[3] = {vin[3 * c], vin[3 * c + 1], vin[3 * c + 2]};
+  double dummy = 0.0, t1 = 0.0;
+  int nr = 0;
+  const ProbeH h{&dummy};
+  // k = m = l = 1 and i = nr: the vector is taken from v, and no entry of h is read or written
+  reflector_fast(h, 1, 1, 1, nr_in[c], v, t1, nr);
+  if (threadIdx.x == 0) {
+    out[4 * c] = v[0];
+    out[4 * c + 1] = v[1];
+    out[4 * c + 2] = nr == 3 ? v[2] : 0.0;
+    out[4 * c + 3] = t1;
+  }
+}
+}  // namespace
+
+int test_reflector_fast(int count, const double* v_in, const int* nr, double* out) {
+  double *dv = nullptr, *dout = nullptr;
+  int* dn = nullptr;
+  cudaError_t e = cudaMalloc(&dv, sizeof(double) * 3 * count);
+  if (e == cudaSuccess) e = cudaMalloc(&dout, sizeof(double) * 4 * count);
+  if (e == cudaSuccess) e = cudaMalloc(&dn, sizeof(int) * count);
+  if (e == cudaSuccess) e = cudaMemcpy(dv, v_in, sizeof(double) * 3 * count, cudaMemcpyHostToDevice);
+  if (e == cudaSuccess) e = cudaMemcpy(dn, nr, sizeof(int) * count, cudaMemcpyHostToDevice);
+  if (e == cudaSuccess) {
+    k_reflector_probe<<<count, 2>>>(dv, dn, dout);
+    e = cudaGetLastError();
+  }
+  if (e == cudaSuccess) e = cudaMemcpy(out, dout, sizeof(double) * 4 * count, cudaMemcpyDeviceToHost);
+  cudaFree(dv);
+  cudaFree(dout);
+  cudaFree(dn);
+  return e == cudaSuccess ? 0 : -1;
+}
+#endif  // LAPACK_CPP_TEST_REFLECTOR
+
 }  // namespace cuda
 }  // namespace lapack_cpp

@@ -1,2 +1,4 @@
 ﻿DPR1 driver: 200 of 200 matrices solved by EA, worst relative residual 4.31e-16
+lcu_check_bit_identical_build: 0
+lcu_check_rounding: 0
 test_c_api: PASS

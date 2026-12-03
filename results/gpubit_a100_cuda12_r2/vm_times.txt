@@ -1,0 +1,3 @@
+2026-12-03T06:21:43Z start bdc-bench-1203-0121 a2-highgpu-1g spot=1 mode=docker stages=gpubit
+2026-12-03T06:22:09Z created bdc-bench-1203-0121 in us-central1-a
+2026-12-03T06:34:27Z deleted bdc-bench-1203-0121

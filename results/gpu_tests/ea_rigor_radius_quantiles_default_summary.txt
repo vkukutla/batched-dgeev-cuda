@@ -1,0 +1,31 @@
+certificate arithmetic recomputed in ball arithmetic (1200 bits) from results/gpu_tests/ea_rigor_default_dump_all.csv.gz
+ratio = R_i / (n |w_i|): computed radius over the exact radius of the theorem (must be >= 1)
+
+family                         mats   zeros R<exact overlap   undec |  ratio_min  ratio_med  ratio_max
+cluster_c4_w1e-03                17     519       0       0       0 |      1.001      1.129      193.4
+cluster_c4_w1e-06                 4      81       0       0       0 |          1          1      604.3
+coalesce_cplx_e1e-02             24    1032       0       0       0 |      9.237      58.09  2.872e+05
+coalesce_cplx_e1e-04             18     599       0       0       0 |      6.498      63.51       7048
+coalesce_real_e1e-02             22     872       0       0       0 |      11.99      65.81  1.884e+05
+coalesce_real_e1e-04             16     550       0       0       0 |       11.2      69.39  2.706e+04
+heavy_tail                       48    2064       0       0       0 |          1      1.049      728.9
+nearmult_k2_e1e-03               22     872       0       0       0 |      9.082      60.08       2701
+nearmult_k3_e1e-03               10     262       0       0       0 |      9.482      53.17       2287
+realspd                          16     392       0       0       0 |          1      2.133        265
+smalld_D1e+00_s1e+00             23     952       0       0       0 |      1.013      14.62       1904
+smalld_D1e+00_s1e-02             24    1032       0       0       0 |      1.004       2.13      846.1
+smalld_D1e-01_s1e+00             24    1032       0       0       0 |      1.008      13.36       2159
+smalld_D1e-01_s1e-02             23     952       0       0       0 |      1.004      10.96       1394
+smalld_D1e-02_s1e+00             22     872       0       0       0 |      1.022      15.54       6232
+smalld_D1e-02_s1e-02             23     952       0       0       0 |      1.012       14.4       6491
+smalld_D1e-03_s1e+00             23     952       0       0       0 |       1.01      15.82       1761
+smalld_D1e-03_s1e-02             24    1032       0       0       0 |      1.008      13.07       4731
+smalld_D1e-04_s1e+00             23     952       0       0       0 |      1.008      15.07       1440
+smalld_D1e-04_s1e-02             22     872       0       0       0 |      1.022      16.26   6.83e+04
+zero0_real_1e-11                 23     952       0       0       0 |      11.71      56.45    5.6e+04
+zero0_real_1e-14                 23     952       0       0       0 |      8.702      61.91  1.619e+04
+zero0_real_1e-8                  23     952       0       0       0 |      7.367      58.94  1.044e+04
+total                           497   19699       0       0       0 |          1       25.7  2.872e+05
+quantiles of the ratio over all zeros: q25 4.005  q50 25.7  q75 62.61  q99 661.1
+
+497 matrices, 19699 zeros: every radius is at least the exact one and all discs are disjoint -> PASS

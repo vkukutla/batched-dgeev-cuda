@@ -1,0 +1,8 @@
+bench_vendor_gpu: NVIDIA A100-SXM4-40GB (sm_80, 108 SMs), CUDA runtime 12090, driver 13000, cuSOLVER 11.7.5, MAGMA 2.10.0; kernel build bit; dgeev_eigvals_max_n (shared path) = 143; host threads 12
+all solvers eigenvalues only: Xgeev jobvl=jobvr=CUSOLVER_EIG_MODE_NOVECTOR; XsyevBatched jobz=NOVECTOR (symmetric part, upper bound only); magma_dgeev(MagmaNoVec, MagmaNoVec)
+
+== random (random), n = 80, 1000 matrices in the set ==
+  magma_dgeev  S=1  loop       992 matrices     8433.85 us/matrix (min 8341.64 max 8512.39, 5 reps)  info!=0: 0  max err vs port 3.50e-14  MagmaNoVec; host pointers; one host thread; lwork=5280
+
+== dpr1 (dpr1), n = 80, 1000 matrices in the set ==
+  magma_dgeev  S=1  loop       992 matrices     8128.51 us/matrix (min 8121.96 max 8274.18, 5 reps)  info!=0: 0  max err vs port 3.71e-14  MagmaNoVec; host pointers; one host thread; lwork=5280

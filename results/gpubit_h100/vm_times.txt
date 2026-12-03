@@ -1,0 +1,1 @@
+2026-12-03T07:21:41Z start bdc-bench-1203-0221 a3-highgpu-1g spot=1 mode=docker stages=gpubit

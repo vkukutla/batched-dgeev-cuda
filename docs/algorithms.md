@@ -82,7 +82,7 @@ flowchart LR
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/ea-dark.svg">
-    <img src="assets/ea-light.svg" width="760" alt="Left: time per matrix of the Ehrlich–Aberth path (0.35 to 2.7 microseconds, fallback included) against the dense kernel's 20 microseconds, as the residue scale goes from 1e-6 to 1. Right: the share of matrices sent to the dense kernel, zero up to 1e-3 and at most 4.5 percent at scale 1.">
+    <img src="assets/ea-light.svg" width="760" alt="Left: time per matrix of the Ehrlich–Aberth path (0.37 to 2.9 microseconds, fallback included) against the dense kernel's 21 microseconds, as the residue scale goes from 1e-6 to 1. Right: the share of matrices sent to the dense kernel, zero up to 1e-3 and at most 4.5 percent at scale 1.">
   </picture>
 </p>
 

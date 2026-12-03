@@ -58,4 +58,9 @@ int lcu_check_bit_identical_build(void) {
   return dense | (ea << 2);
 }
 
+int lcu_check_rounding(void) {
+  const int r = lapack_cpp::cuda::dpr1::rounding_selftest_state();
+  return r < 0 ? LCU_ERR_CUDA : r;
+}
+
 }  // extern "C"

@@ -1,0 +1,13 @@
+2026-12-03T05:47:35.0446189-05:00
+name, driver_version, clocks.current.sm [MHz], utilization.gpu [%], memory.used [MiB], power.draw [W]
+NVIDIA GeForce RTX 4070 SUPER, 621.24, 210 MHz, 14 %, 1301 MiB, 6.81 W
+CPU load percent: 10
+nvcc: NVIDIA (R) Cuda compiler driver
+Copyright (c) 2005-2026 NVIDIA Corporation
+Built on Sun_Aug_03_13:24:32_Pacific_Standard_Time_2026
+Cuda compilation tools, release 13.4, V13.4.59
+Build cuda_13.4.r13.4/compiler.38657139_0
+2026-12-03T06:31:39.1230349-05:00
+name, driver_version, clocks.current.sm [MHz], utilization.gpu [%], memory.used [MiB], power.draw [W]
+NVIDIA GeForce RTX 4070 SUPER, 621.24, 2775 MHz, 27 %, 961 MiB, 62.73 W
+CPU load percent: 0

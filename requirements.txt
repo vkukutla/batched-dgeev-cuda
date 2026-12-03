@@ -6,3 +6,5 @@ numpy>=2.0
 scipy>=1.13
 pandas>=2.2
 matplotlib>=3.8
+# Ball arithmetic: scripts/ea_rigor_radius_check.py, scripts/ea_rigor_truth_independent.py, scripts/families/ref_secsolve_large.py
+python-flint==0.9.0

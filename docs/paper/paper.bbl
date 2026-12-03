@@ -1,4 +1,4 @@
-\begin{thebibliography}{60}
+\begin{thebibliography}{66}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -44,6 +44,22 @@ E.~Anderson, Z.~Bai, C.~Bischof, L.~S. Blackford, J.~Demmel, J.~Dongarra,
 \newblock \emph{{LAPACK} Users' Guide}.
 \newblock SIAM, Philadelphia, PA, third edition, 1999.
 \newblock \doi{10.1137/1.9780898719604}.
+
+\bibitem[Arsenovic et~al.(2022)Arsenovic, Hillairet, Anderson, Forsten, Ries,
+  Eller, Sauber, Weikle, Barnhart, and Forstmayr]{skrf}
+A.~Arsenovic, J.~Hillairet, J.~Anderson, H.~Forsten, V.~Ries, M.~Eller,
+  N.~Sauber, R.~Weikle, W.~Barnhart, and F.~Forstmayr.
+\newblock {scikit-rf}: An open source {P}ython package for microwave network
+  creation, analysis, and calibration.
+\newblock \emph{IEEE Microwave Magazine}, 23\penalty0 (1):\penalty0 98--105,
+  2022.
+\newblock \doi{10.1109/MMM.2021.3117139}.
+
+\bibitem[Ballard et~al.(2010)Ballard, Demmel, and Dumitriu]{ballard2010mincomm}
+G.~Ballard, J.~Demmel, and I.~Dumitriu.
+\newblock Minimizing communication for eigenproblems and the singular value
+  decomposition, 2010.
+\newblock arXiv:1011.3077.
 
 \bibitem[Bini and Robol(2014)]{bini2014secular}
 D.~A. Bini and L.~Robol.
@@ -377,6 +393,12 @@ M.~Myllykoski and C.~C.~K. Mikkelsen.
   \url{https://docs.nvidia.com/cuda/archive/13.4.1/cublas/index.html#results-reproducibility}.
 \newblock Accessed 2 December 2026.
 
+\bibitem[Parlett(1998)]{parlett1998}
+B.~N. Parlett.
+\newblock \emph{The Symmetric Eigenvalue Problem}.
+\newblock SIAM, Philadelphia, 1998.
+\newblock \doi{10.1137/1.9781611971163}.
+
 \bibitem[Parlett and Reinsch(1969)]{parlett1969balancing}
 B.~N. Parlett and C.~Reinsch.
 \newblock Balancing a matrix for calculation of eigenvalues and eigenvectors.
@@ -401,6 +423,21 @@ S.~Rajamanickam, S.~Acer, L.~Berger-Vergiat, V.~Dang, N.~Ellingwood, E.~Harvey,
 \newblock URL \url{https://arxiv.org/abs/2103.11991}.
 \newblock Source code at https://github.com/kokkos/kokkos-kernels, versions
   5.2.2 and 5.3.0 read on 2 December 2026.
+
+\bibitem[Rump(2001)]{rump2001clusters}
+S.~M. Rump.
+\newblock Computational error bounds for multiple or nearly multiple
+  eigenvalues.
+\newblock \emph{Linear Algebra and its Applications}, 324\penalty0
+  (1--3):\penalty0 209--226, 2001.
+\newblock \doi{10.1016/S0024-3795(00)00279-2}.
+
+\bibitem[Rump(2010)]{rump2010verification}
+S.~M. Rump.
+\newblock Verification methods: {R}igorous results using floating-point
+  arithmetic.
+\newblock \emph{Acta Numerica}, 19:\penalty0 287--449, 2010.
+\newblock \doi{10.1017/S096249291000005X}.
 
 \bibitem[Smith(1970)]{smith1970}
 B.~T. Smith.
@@ -467,6 +504,13 @@ D.~S. Watkins.
   Methods}.
 \newblock SIAM, Philadelphia, PA, 2007.
 \newblock \doi{10.1137/1.9780898717808}.
+
+\bibitem[Yang et~al.(2026)Yang, Riasanovsky, Deng, and Sarkar]{yang2026bitwise}
+Z.~Yang, N.~J. Riasanovsky, W.~Deng, and V.~Sarkar.
+\newblock Taming bitwise behavior in {GPU} kernels with {T}ensor {C}ore:
+  {B}lack-box reconstruction, compiler enforcement, and static verification.
+\newblock arXiv:2609.11356, Sept. 2026.
+\newblock URL \url{https://arxiv.org/abs/2609.11356}.
 
 \bibitem[Yoo et~al.(2020)Yoo, Lu, and Chen]{yoo2020cema}
 C.~S. Yoo, T.~Lu, and J.~H. Chen.

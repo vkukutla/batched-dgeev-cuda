@@ -1,0 +1,1 @@
+MAGMA magma-2.10.0 built for sm_80 against /usr/lib/x86_64-linux-gnu/openblas-pthread/libopenblasp-r0.3.26.so

@@ -15,7 +15,7 @@ ctest --test-dir build --output-on-failure
 | Option | Default | Meaning |
 |---|---|---|
 | `BUILD_CUDA` | `ON` | the CUDA library `lapack_cpp_cuda`, GPU tests and benchmarks |
-| `LAPACK_CPP_BIT_IDENTICAL` | `ON` | no FMA contraction (`--fmad=false`, `-ffp-contract=off` or `/fp:strict`), so GPU = CPU = reference LAPACK bit for bit; `OFF` takes about 15% less time per matrix on the RTX 4070 SUPER (the bit-identical build takes 17% longer) and 4% less on the A100 at order 80 |
+| `LAPACK_CPP_BIT_IDENTICAL` | `ON` | no FMA contraction (`--fmad=false`, `-ffp-contract=off` or `/fp:strict`), so GPU = CPU = reference LAPACK bit for bit; the bit-identical build takes 22% longer than `OFF` on the RTX 4070 SUPER and 4% longer on the A100 at order 80 (up to 25% and 18% at other orders; on the A100 it is faster at order 32). Keep `ON` for agreement in bits with the CPU and LAPACK; `OFF` is enough when only backward stability matters |
 | `CMAKE_CUDA_ARCHITECTURES` | `80;86;89;90` | your GPU's architecture, or `native` |
 | `BUILD_PYTHON_BINDING` | `OFF` | the shared library `lapack_cpp_c` for `python/batched_dgeev.py` |
 | `LAPACK_REF_DIR` | | a reference LAPACK 3.12.1 build (`lib/liblapack.a`, `lib/libblas.a`) for the CPU tests and the reference rows of the CPU benchmark; must be built with gfortran and `-ffp-contract=off` |

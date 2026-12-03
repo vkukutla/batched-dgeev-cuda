@@ -1,0 +1,4 @@
+intel-openmp       2026.2.1
+mkl                2026.2.2
+mkl-include        2026.2.2
+tbb                2023.2.0

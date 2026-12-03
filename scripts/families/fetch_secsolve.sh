@@ -11,6 +11,10 @@ if [ ! -d "$work/MPSolve" ]; then
 fi
 git -C "$work/MPSolve" rev-parse HEAD > "$work/MPSolve.commit"
 python "$here/convert_secsolve.py" "$work/MPSolve/src/tests/secsolve" "$work/secsolve" --max-ref-n "${MAX_REF_N:-120}"
+# deg500 is above MAX_REF_N and MPSolve cannot give its reference (no Secular line); needs python-flint.
+if [ ! -f "$work/secsolve/deg500.ref.csv" ]; then
+  python "$here/ref_secsolve_large.py" "$work/secsolve/deg500.sec" "$work/secsolve/deg500.ref.csv"
+fi
 # Optional: with MPSOLVE=/path/to/mpsolve built from the same checkout, compute guaranteed inclusion radii and timings,
 # and use MPSolve's zeros as the reference wherever the mpmath reference was not made (n > MAX_REF_N or no convergence).
 if [ -n "${MPSOLVE:-}" ]; then

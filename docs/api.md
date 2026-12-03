@@ -111,9 +111,10 @@ int failed = dpr1::dpr1_eigvals_batched(batch, n, p.data(), r.data(), D.data(),
                                         /*h=*/nullptr, n, 0,              // optional real matrices H; built from (p, r, d) if null
                                         wr.data(), wi.data(), /*stride_w=*/n, info.data(),
                                         route.data(), bound.data(), radius.data());
-// route[m] == 0: certified by Ehrlich-Aberth (radius[m*n + i] bounds |wr + i wi - zero|); 1..4: solved by the
-// dense kernel because EA did not converge (1), the certificate failed (2), |d| < 1e-8 (3), or the data are
-// non-finite or d == 0 (4; info = -4 when no H was supplied).
+// route[m] == 0: certified by Ehrlich-Aberth (radius[m*n + i] bounds |wr + i wi - zero|); 1..5: solved by the
+// dense kernel because EA did not converge (1), the certificate failed (2), |d| < 1e-8 (3), the data are
+// non-finite or d == 0 (4; info = -4 when no H was supplied), or the device failed the self-test of its
+// directed-rounding intrinsics (5; then nothing in the call is certified).
 ```
 
 The driver rejects `d = 0` and non-finite data also when the certificate is switched off (`DriverOptions::ea.certify = false`), and routes `|d| < d_tol` (default `1e-8`, the relaxed-vector-fitting guard) to the dense kernel. The lower-level calls `ea::secular_zeros_batched` and `ea::secular_certify_batched` (certificate for approximations you supply) are in [`cuda/dpr1_eigvals_ea.cuh`](../cuda/dpr1_eigvals_ea.cuh).

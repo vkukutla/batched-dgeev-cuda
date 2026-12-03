@@ -42,6 +42,7 @@ extern "C" {
 #define LCU_ROUTE_STATUS2 2  /* EA converged but the certificate failed -> dense kernel */
 #define LCU_ROUTE_SMALL_D 3  /* |D| < d_tol -> dense kernel */
 #define LCU_ROUTE_INVALID 4  /* non-finite p, r, D or D == 0 -> dense kernel on H (info -4 if H is NULL) */
+#define LCU_ROUTE_NO_ROUNDING 5 /* the device failed lcu_check_rounding(): nothing is certified -> dense kernel */
 
 typedef struct lcu_dpr1_options {
   int max_sweeps;     /* EA sweep budget (default 16) */
@@ -96,6 +97,12 @@ LCU_API void lcu_release_buffers(void);
 #define LCU_BUILD_EA_FTZ32 8     /* EA kernel: FP32 subnormals flushed (-ftz=true) */
 #define LCU_BUILD_EA_APPROX32 16 /* EA kernel: FP32 division or square root approximate (-prec-div/-prec-sqrt=false) */
 LCU_API int lcu_check_bit_identical_build(void);
+
+/* Self-test of the FP64 directed-rounding intrinsics behind the inclusion certificate, on the current device:
+ * 0 if all 1804 operand pairs give the correctly rounded results (subnormal results included), the number of
+ * failing pairs otherwise, or LCU_ERR_CUDA. Run by the DPR1 driver at its first certifying call on a device and
+ * cached; if it fails the driver certifies nothing and every matrix takes LCU_ROUTE_NO_ROUNDING. */
+LCU_API int lcu_check_rounding(void);
 
 #ifdef __cplusplus
 }

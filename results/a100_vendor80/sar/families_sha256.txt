@@ -1,0 +1,4 @@
+b95d1d046d19f2d237feaca1d55cbb116264c6b620c53af40c1937ad4d70c13f  /work/batched-dgeev-cuda/data/families/combustion_gri30.bin
+e0322aa0480b2ce25d6f4e09ec10fa7ad72d1847e66822765332fc82cab04df5  /work/batched-dgeev-cuda/data/families/power_ieee14.bin
+69bc82df09f92d5460221c646272a5afee851cf9afa45227c00e0936ff55b247  /work/batched-dgeev-cuda/data/families/power_ieee39fix.bin
+cb37318765f5e6c4baac358972190e48e9c62093a478f5cca3078597c83f4f6f  /work/batched-dgeev-cuda/data/families/power_kundur.bin

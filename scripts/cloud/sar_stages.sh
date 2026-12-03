@@ -180,6 +180,17 @@ st_magma() {
   fi
   rm -f "$O/magma_SKIPPED.txt" "$O/magma_synth.csv" "$O/magma_families.csv"
   echo "MAGMA $(basename "$src") built for $ARCH against $(readlink -f /usr/lib/x86_64-linux-gnu/libopenblas.so)" | tee "$O/magma_version.txt"
+  if [ "${MAGMA_N80:-0}" = 1 ]; then
+    local t rc=0
+    nproc > "$O/magma80_nproc.txt"
+    for t in 1 6 12; do
+      stamp "MAGMA dgeev loop, n = 80, OPENBLAS_NUM_THREADS=$t, 5 timed passes"
+      rm -f "$O/magma80_blas$t.csv"
+      OPENBLAS_NUM_THREADS=$t "$SB/bench_vendor_gpu_magma" --ns 80 --gens random,dpr1 --solvers magma --set-size 1000 --budget "$BUDGET" --reps-single 5 --csv "$O/magma80_blas$t.csv" 2>&1 | tee "$O/magma80_blas$t.txt"
+      [ -s "$O/magma80_blas$t.csv" ] || rc=1
+    done
+    return $rc
+  fi
   stamp "MAGMA dgeev loop: n = 32, 80, 160 (OpenBLAS threads: default = all cores)"
   "$SB/bench_vendor_gpu_magma" --ns 32,80,160 --gens random,dpr1 --solvers magma --set-size 1000 --budget "$BUDGET" \
       --csv "$O/magma_synth.csv" 2>&1 | tee "$O/magma_synth.txt"
@@ -260,8 +271,24 @@ st_h100() {
       --budget "$BUDGET" --reps 5 --csv "$O/h100_vendor_n80.csv" 2>&1 | tee "$O/h100_vendor_n80.txt"
 }
 
+# The order-80 vendor rows of the paper's Table tab:vendor with five timed passes of each one-matrix-per-call solver.
+st_vendor80() {
+  need bench_vendor_gpu
+  machine vendor80
+  stamp "order 80: ours and Xgeev (1 and 8 streams), 5 timed passes per row"
+  rm -f "$O/vendor80.csv"
+  "$SB/bench_vendor_gpu" --ns 80 --gens random,dpr1 --solvers ours,xgeev --streams 1,8 --issue threads --set-size 1000 --budget "$BUDGET" --reps 5 --reps-single 5 --csv "$O/vendor80.csv" 2>&1 | tee "$O/vendor80.txt"
+}
+
+# MAGMA at order 80 only, with 1, 6 and 12 OpenBLAS threads and 5 timed passes. Self-contained: it installs OpenBLAS and builds
+# MAGMA in its own container (each stage gets a fresh one), through the build part of st_magma.
+st_magma80() {
+  MAGMA_N80=1
+  st_magma
+}
+
 case "$ST" in
-  sar_build|sar_famdata|sar_cusolver|sar_cusolver_fam|sar_magma|sar_fallback|sar_tines_gpu|sar_multigpu|sar_h100)
+  sar_vendor80|sar_magma80|sar_build|sar_famdata|sar_cusolver|sar_cusolver_fam|sar_magma|sar_fallback|sar_tines_gpu|sar_multigpu|sar_h100)
     fn="st_${ST#sar_}"
     stamp "stage $ST begins"; "$fn"; rc=$?; stamp "stage $ST ends (exit $rc)"; exit $rc ;;
   *) echo "unknown stage $ST"; exit 2 ;;

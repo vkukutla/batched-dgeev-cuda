@@ -157,6 +157,11 @@ int main(void) {
   CHECK(rc == 0, "library built bit-identical");
 #endif
 
+  /* rounding self-test of the certificate on this device: 0 = all operand pairs correctly rounded */
+  rc = lcu_check_rounding();
+  printf("lcu_check_rounding: %d\n", rc);
+  CHECK(rc == 0, "directed rounding self-test");
+
   printf("test_c_api: %s\n", failures == 0 ? "PASS" : "FAIL");
   free(p); free(r); free(D); free(H); free(wr); free(wi); free(wr2); free(wi2); free(rad); free(bound); free(info);
   free(info2); free(route);

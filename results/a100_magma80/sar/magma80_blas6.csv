@@ -1,0 +1,3 @@
+source,kind,n,set_size,solver,streams,issue,matrices,us_per_matrix,us_min,us_max,reps,info_nonzero,max_err_vs_port,gpu,cuda_runtime,cusolver,magma,build,notes
+random,random,80,1000,magma_dgeev,1,loop,992,8499.981,8458.161,8575.530,5,0,3.496e-14,NVIDIA A100-SXM4-40GB,12090,11.7.5,2.10.0,bit,MagmaNoVec; host pointers; one host thread; lwork=5280
+dpr1,dpr1,80,1000,magma_dgeev,1,loop,992,8431.932,8388.254,8481.448,5,0,3.709e-14,NVIDIA A100-SXM4-40GB,12090,11.7.5,2.10.0,bit,MagmaNoVec; host pointers; one host thread; lwork=5280

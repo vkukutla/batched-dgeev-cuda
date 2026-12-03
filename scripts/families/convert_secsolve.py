@@ -5,6 +5,8 @@
 MPSolve's secular equation is   S(x) = sum_i a_i / (x - b_i) - 1 = 0,   (n lines "a_i b_i" per file, real/integer files;
 or "Re a, Im a, Re b, Im b" for complex files). That is sigma(z) = D + sum_k r_k/(z - p_k) with
    D = -1,  r_k = a_k,  p_k = b_k.
+deg500, test100 and test1000 have no "Secular;" line, so MPSolve itself reads them as polynomials in the monomial basis;
+they are converted here as secular data, and MPSolve's output is no reference for them (see ref_secsolve_large.py).
 The file is converted with the data ROUNDED TO DOUBLE (this is what the kernel sees); the reference zeros are computed for the
 same rounded data in mpmath (50 digits) by Aberth iteration started from numpy's dense eigenvalues of the DPR1 matrix.
 
@@ -44,7 +46,7 @@ def parse_pol(path):
     ncol = 4 if cplx else 2
     flat = [t for row in nums for t in row]  # some rows wrap over several lines
     assert len(flat) >= n * ncol, (path, len(flat), n * ncol)
-    flat = flat[: n * ncol]  # test100.pol declares degree 100 but lists 1000 rows; MPSolve reads the first 100
+    flat = flat[: n * ncol]  # test100.pol declares degree 100 but lists 1000 rows; the first 100 are used
     v = [mp.mpf(x) for x in flat]
     a = []; b = []
     for i in range(n):

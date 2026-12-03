@@ -1,0 +1,1 @@
+rounding_selftest on NVIDIA L4 (compute capability 8.9), probe corruption 0: 0 mismatching operand pairs -> PASS
