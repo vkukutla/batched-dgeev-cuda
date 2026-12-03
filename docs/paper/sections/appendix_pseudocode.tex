@@ -1,0 +1,74 @@
+\section{Pseudocode}\label{app:pseudo}
+
+The listings restate three procedures of the kernel in the notation of the text. They are summaries, not
+the code, and the statements of the paper refer to the code of version 1.1.2. Algorithms~\ref{alg:bal}
+and~\ref{alg:larfg} run in one thread block per matrix; Algorithm~\ref{alg:cert} runs in one thread block
+per matrix with one thread per zero.
+
+\begin{algorithm}[ht]
+\caption{Windowed scaling phase of \rt{DGEBAL} (Proposition~\ref{prop:bal}). $K, L$ are \rt{ILO} and \rt{IHI}
+after the permutation phase, $T$ is the number of threads of the block.}\label{alg:bal}
+\begin{algorithmic}[1]
+\State $\textit{noconv} \gets (K < L)$
+\While{\textit{noconv}}
+  \State $\textit{noconv} \gets \textbf{false}$; \quad $i_0 \gets K$
+  \While{$i_0 \le L$}
+    \State $i_1 \gets \min(L,\, i_0 + 31)$; \quad $\textit{first} \gets \infty$
+    \ForAll{threads $t$, indices $i = i_0 + t,\ i_0 + t + T, \dots \le i_1$ \textbf{in parallel}}
+      \State evaluate $\delta(i, \Sigma)$ on the current state $\Sigma = (M, \rt{SCALE})$; no writes to $\Sigma$
+      \If{$\delta \ne \text{skip}$} \State store $f$ in a scratch array; \quad \textsc{AtomicMin}$(\textit{first}, i)$ \EndIf
+    \EndFor
+    \State barrier
+    \If{$\textit{first} = \infty$} \State $i_0 \gets i_1 + 1$ \Comment{no scaling in the window}
+    \Else
+      \State $s \gets \textit{first}$; \quad $f \gets$ stored factor of $s$
+      \State $\rt{SCALE}(s) \gets \rt{SCALE}(s)\cdot f$
+      \State row $s$ of $M$, columns $K..N$ $\gets$ row $s \cdot (1/f)$; \; barrier
+      \State column $s$ of $M$, rows $1..L$ $\gets$ column $s \cdot f$; \; barrier
+      \State $\textit{noconv} \gets \textbf{true}$; \quad $i_0 \gets s + 1$
+    \EndIf
+  \EndWhile
+\EndWhile
+\end{algorithmic}
+If any entry or sum in $\delta$ is NaN, the pass is handed to a verbatim serial copy of the Fortran loop.
+\end{algorithm}
+
+\begin{algorithm}[ht]
+\caption{Reflector fast path (Proposition~\ref{prop:larfg}) for $\alpha$ and $x \in \mathbb R^{m}$, $m \in \{1,2\}$.
+Lanes 0 and 1 of the first warp execute it together.}\label{alg:larfg}
+\begin{algorithmic}[1]
+\If{$\alpha$ is finite \textbf{and} $2^{-511} \le |x_j| \le 2^{486}$ for all $j$ \Comment{tests on the bit patterns}}
+  \State $a \gets x_1^2$; \; \textbf{if} $m = 2$ \textbf{then} $a \gets a + x_2^2$
+  \State $\textit{xnorm} \gets \sqrt{a}$
+  \If{$\alpha = \pm 0$} \State $r \gets \textit{xnorm}$
+  \Else \State $w \gets \max(|\alpha|, \textit{xnorm})$; \; $z \gets \min(|\alpha|, \textit{xnorm})$; \; $r \gets w\sqrt{1 + (z/w)^2}$
+  \EndIf
+  \State $\beta \gets -\mathrm{sign}(r, \alpha)$
+  \State lane 0: $\tau \gets (\beta - \alpha)/\beta$; \quad lane 1: $\rho \gets 1/(\alpha - \beta)$ \Comment{same instruction sequence}
+  \State exchange $\tau, \rho$ by shuffle; \quad $x_j \gets \rho\, x_j$ for all $j$; \quad $\alpha \gets \beta$
+\Else
+  \State call the unmodified port of \rt{DLARFG}
+\EndIf
+\end{algorithmic}
+\end{algorithm}
+
+\begin{algorithm}[ht]
+\caption{Acceptance test of the structured path for one matrix with data $(p, r, d)$ (Section~\ref{sec:ea},
+Appendix~\ref{app:code}). Directed-rounding operations are marked $\uparrow$ (upward) and $\downarrow$ (downward).}\label{alg:cert}
+\begin{algorithmic}[1]
+\State require $p, r, d$ finite and $d \ne 0$; \quad $e \gets$ smallest integer with all $|\Re p_k|, |\Im p_k| < 2^{e}$
+\State $(p', r') \gets 2^{-e}(p, r)$; \quad \textbf{reject} unless $|e| \le 900$ and $2^{e}(p', r') = (p, r)$ exactly
+\State run the Ehrlich--Aberth iteration on $(p', r', d)$ for at most 16 sweeps; \quad $x_1,\dots,x_n$ \textbf{or} reject (status 1)
+\State \textbf{if} the data are conjugate-closed \textbf{then} symmetrise $x$ \textbf{or} reject
+\ForAll{zeros $i$ \textbf{in parallel}}
+  \State \textbf{reject} unless $|x_i - p_k|^2 \in [10^{-288}, 10^{288}]$ for all $k$ and $|x_i - x_j|^2 \in [10^{-288}, 10^{288}]$ for all $j \ne i$
+  \State $\hat\sigma \gets d + \sum_k r_k/(x_i - p_k)$ in the order of the code; \quad $T \gets \sum_k |\hat t_k|_1\ \uparrow$; \quad $A \gets \sum_k |s_k|_1\ \uparrow$
+  \State $E \gets u(10\,T + A) + (8n+32)\,2^{-1074}\ \uparrow$; \quad $\sigma_\uparrow \gets |\hat\sigma|\ \uparrow + E\ \uparrow$
+  \State $\mathrm{num} \gets \prod_k |x_i - p_k|^2\ \uparrow$; \quad $\mathrm{den} \gets \prod_{j\ne i} |x_i - x_j|^2\ \downarrow$
+  \State $R_i \gets n\,\sigma_\uparrow\,|d|^{-1}\sqrt{\mathrm{num}/\mathrm{den}}\ \uparrow$ \quad \textbf{reject} unless $R_i$ is finite
+\EndFor
+\State barrier; \quad \textbf{reject} (status 2) unless $\mathrm{dist}_\downarrow(x_i, x_j)^2 > (R_i + R_j)^2\ \uparrow$ for all $i \ne j$
+\State \textbf{reject} (dense kernel) if $|d| < 10^{-8}$
+\State \textbf{accept}: output $2^{e}x_i$ with radius $2^{e}R_i\ \uparrow$
+\end{algorithmic}
+\end{algorithm}

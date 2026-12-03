@@ -105,7 +105,7 @@ monic of degree $n$ and equals $q(x_i)$ at $z = x_i$. Two monic polynomials of d
 at $n$ distinct points coincide, so the zeros of $q$ are the eigenvalues of
 $X - \mathbf 1 w^{\mathsf T}$. Column $i$ of this matrix has the Gershgorin disc
 $B(x_i - w_i, (n-1)|w_i|) \subseteq B(x_i, R_i)$. A union of $m$ Gershgorin discs disjoint from the
-remaining ones contains exactly $m$ eigenvalues \cite[Thm.~6.1.7]{hornjohnson2013}, and here every disc is disjoint from
+remaining ones contains exactly $m$ eigenvalues \cite[Sec.~6.1]{hornjohnson2013}, and here every disc is disjoint from
 the others. For the last statement, the disc is centred on the real axis, so it contains
 $\bar\zeta_i$ together with $\zeta_i$, and $\bar\zeta_i$ is a zero of the real polynomial $q$. The disc
 holds exactly one zero, so $\bar\zeta_i = \zeta_i$.
@@ -172,8 +172,7 @@ dense path. Near-multiple zeros give overlapping discs and fall back.
 The structured path is not claimed to be bitwise reproducible. The iteration calls \rt{hypot} and
 \rt{sincospi}, which are not correctly rounded and may differ between CUDA versions, and it uses plain
 arithmetic operators whose bits depend on whether the compiler contracts multiplications and additions.
-Its guarantee is the radius, which does not depend on the bits of the iteration. We did compare the two
-GPUs. On the adversarial suite, every line of the per-family tables of the A100 and of the RTX 4070 SUPER
+Its guarantee is the radius, which does not depend on the bits of the iteration. We did compare the GPUs. On the adversarial suite, every line of the per-family tables of the A100 (CUDA 12.9.1 and 13.5), of the T4 and of the RTX 4070 SUPER
 agrees (accepted and flagged counts, median and maximum relative radius to three significant digits,
 median structured backward error, median sweep count and number of real zeros;
 \rt{results/gpu\_tests/ea\_rigor\_default.txt} and \rt{ea\_rigor\_sweeps64.txt} against
@@ -181,8 +180,7 @@ median structured backward error, median sweep count and number of real zeros;
 a second A100 run reproduces the first. On the 20 vector-fitting iteration records (four data sets, five iterations each), all 51 columns other than the timings and the name of the GPU, and
 all 1{,}020 entries in them, agree exactly (acceptance, status, route and
 sweep counts, relative radius and backward error, and the counts of the comparison against 50-digit zeros; the file \rt{vf\_summary\_bit.csv} in \rt{results/ea\_eval} against its copy in \rt{results/a100\_full/ea\_eval}).
-These are observations at the printed precision, not a bitwise comparison, and the logs do not show
-agreement across CUDA versions.
+These are observations at the printed precision, not a bitwise comparison.
 
 \paragraph{Structured backward error.}
 For each $i$ the kernel reports $\eta_i = \sigma_\uparrow(x_i)\big/T_{\mathrm{lo}}$, where $\sigma_\uparrow(x_i)$ is the upper

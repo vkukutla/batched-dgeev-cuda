@@ -1,0 +1,6 @@
+Cuda compilation tools, release 13.5, V13.5.37
+Build cuda_13.5.r13.5/compiler.39125733_0
+GPU 0: NVIDIA A100-SXM4-40GB (UUID: GPU-2b6032aa-7e20-e6e5-d512-f452d321c2c0)
+driver_version, name, compute_cap
+580.178.04, NVIDIA A100-SXM4-40GB, 8.0
+gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0

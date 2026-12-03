@@ -8,7 +8,7 @@ repository.
 \begin{table}[ht]
 \centering\small
 \caption{Correctness checks.}\label{tab:correct}
-\begin{tabular}{@{}p{0.33\linewidth}p{0.62\linewidth}@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.33\linewidth}>{\raggedright\arraybackslash}p{0.62\linewidth}@{}}
 \toprule
 Check & Result \\
 \midrule
@@ -16,9 +16,8 @@ CPU port against the pipeline & 6{,}950 of 6{,}950 matrices bit-identical (every
 five seeded families), and all 481 matrices of a validation set: the 21 matrix types of LAPACK's \rt{DDRVEV} test driver, Grcar,
 Kahan, Frank, Wilkinson companion and Matrix Market nonsymmetric-eigenvalue-problem (NEP) matrices \cite{boisvert1997matrixmarket} \\
 CPU port against \rt{DGEEV} & bit-identical for $n \le 75$ (3{,}700 of 3{,}700) \\
-Multishift option against \rt{DGEEV} & bit-identical up to order 458 (29{,}081 of 29{,}081; desktop,
-GCC 16.2). Orders 2 to 129 were repeated on Linux with GCC 13.3 (14{,}270 matrices) \\
-GPU against CPU port & bit-identical in every comparison: 31{,}228 comparisons of 11{,}095 generated matrices on the desktop GPU, and further sets on the A100 and the desktop GPU (details below) \\
+Multishift option against \rt{DGEEV} & bit-identical up to order 458 (29{,}081 of 29{,}081), on Linux with GCC 13.3 (cloud) and, separately, on the desktop with GCC 16.2 \\
+GPU against CPU port & bit-identical in every comparison, on the A100 (CUDA 12.9.1 and 13.5), the T4 and the desktop RTX 4070 SUPER: 31{,}228 comparisons of 11{,}095 generated matrices on each, and further sets (details below) \\
 Across builds & identical for GCC \rt{-O0} to \rt{-O3}, Clang 22.1.8 with \rt{-ffp-contract=off},
 MSVC \rt{/fp:strict} and \rt{/fp:precise} and nvcc \rt{--fmad=false} (2{,}542 matrices). Builds that
 contract multiplications and additions into fused instructions give different bits where the target has such instructions \\
@@ -27,7 +26,7 @@ on the validation set \\
 Certificate & 1{,}086 adversarial matrices. The test suite makes 15{,}595 assertions with a budget of 64 sweeps and
 13{,}934 with the default 16, and none fails. The solver was accepted on 656 of the matrices with 64
 sweeps and on 497 with 16. No accepted zero lay outside its radius plus the dense kernel's first-order error estimate. All 656 and all 497
-accepted matrices were also checked against independent high-precision zeros: none lay outside its radius alone \\
+accepted matrices were also checked against independent high-precision zeros: none lay outside its radius alone. The per-family tables are identical on the A100 (both CUDA versions), the T4 and the desktop GPU \\
 Convergence survey (CPU port) & 4{,}042{,}000 generated matrices of orders 64, 80 and 160 and
 4{,}805 vector-fitting relocation matrices of order 50, of which 705 come from public data \cite{vfdata,vfit3data} and
 4{,}100 from a synthetic network: no failure and no deviation from the pipeline \\
@@ -49,16 +48,21 @@ and \rt{-Os} gave identical results on all 2{,}542 matrices of the cross-build s
 fused instruction and the result is identical, but with \rt{-march=native} the default flags emit fused
 instructions and change the bits of most matrices, as do \rt{-ffp-contract=fast} and \rt{-ffast-math}. MSVC
 needs \rt{/fp:strict} or \rt{/fp:precise}, and nvcc \rt{--fmad=false}. We did not test aarch64, the Intel
-compilers or any GPU other than the two used here, and the Clang and MSVC builds were run on the desktop only.
+compilers or any GPU other than the A100, the T4 and the RTX 4070 SUPER, and the Clang and MSVC builds were run on the desktop only.
 On the host, the rounding mode and the flush-to-zero bits are per-thread state that other code can change;
 the CPU drivers check them once per call.
 
 \paragraph{GPU against the CPU port.}
-On the desktop GPU, with the default storage policy, the 31{,}228 comparisons are of 11{,}095 generated matrices of 53 orders from 0 to 80, in
-batches of 1, 7, 14 and 400. On the A100, both storage paths and the CPU port agree on 1{,}676 matrices (generator families at orders 2, 7, 16, 40
-and 80, each family matrix under two leading dimensions, and fixed cases of orders 0 to 3). Orders 112, 128, 160, 200, 256 and 400 were
-run with ten matrices each and the automatic storage choice, which is the global-memory path above order 143 on the A100. Finally, 13{,}000 matrices from power-system and
-combustion models of orders 52 to 190 agree on the desktop GPU.
+The main platform for these tests is the cloud VM described in Section~\ref{sec:perf}. The same test program
+was run, in the pinned container with GCC 13.3 and \rt{--fmad=false}, on an A100 with CUDA 12.9.1 and with CUDA 13.5 (driver 580.178.04), and on a T4 with
+CUDA 12.9.1 (compute capability 7.5); the CPU core is the reference. Each of these runs makes 123{,}145 checks, with no failure, in
+31{,}228 comparisons of 11{,}095 generated matrices of 53 orders from 0 to 80, in batches of 1, 7, 14 and 400, with the default storage
+policy. The test of the global-memory path, with both storage paths and the CPU port, makes 3{,}412 checks on each of the three runs, again without failure
+(generator families at orders 2, 7, 16, 40 and 80, each family matrix under two leading dimensions, fixed cases of orders 0 to 3, and ten
+matrices each at orders 112, 128, 160, 200, 256 and 400 with the automatic storage choice, which is the global-memory path above order 143 on the A100). On the A100 (CUDA 12.9.1) 13{,}000 matrices from power-system and
+combustion models of orders 52 to 190 are bit-identical to the CPU port, and the 12{,}000 of them of order at most 75 are bit-identical to reference \rt{DGEEV} as well.
+The desktop GPU passed the same tests, with 123{,}144 checks in the first (one fewer than on the cloud runs) and 3{,}412 in the second (logs under \rt{results/gpu\_tests}). A V100 and an L4 could not be used: no L4 capacity was available, and the driver of the
+V100 image did not load.
 
 \paragraph{Test families.}
 The validation set of 481 matrices consists of the 441 matrices of the 21 \rt{DDRVEV} matrix types

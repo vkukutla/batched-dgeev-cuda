@@ -21,9 +21,13 @@ a later release would change them.
 \paragraph{Published GPU solvers.}
 Tokura et al.\ \cite{tokura2017bulk,tokura2016candar} computed the eigenvalues of many real nonsymmetric matrices of
 order up to 30 on a GPU. A public repository of the first author, \rt{hirokitokura/tokura\_zgeev\_batched}
-\cite{tokura_repo}, holds CUDA code for the complex non-Hermitian case: its README states an MIT licence, matrices of order
-at most 64, eigenvalues only and no balancing, and links the journal article. We did not compare against it,
-because it works in complex arithmetic and is limited to order 64, so its input is of a different type from ours.
+\cite{tokura_repo}, describes CUDA code for the complex non-Hermitian case: its README states an MIT licence, matrices of order
+at most 64, eigenvalues only and no balancing, and links the journal article. We could not build or run it. Three
+functions that the library calls (\rt{tokura\_zgehrd\_helper}, \rt{tokura\_matrix\_rearrangements\_helper} and
+\rt{tokura\_eigenvaluesrearrangement\_for\_output}) are declared in its header and defined in no file of any commit, and the
+repository ships only a prebuilt library, which the \rt{cuobjdump} of CUDA 13.4 refuses to list because it contains code for compute
+capability 3.0, a target that toolkit no longer supports. We did not run the binary. Its input is also complex and limited to order 64, which is
+not our setting. A comparison needs the missing sources from the authors.
 For one large matrix, StarNEig runs a task-based multishift QR algorithm with partial GPU support
 \cite{myllykoski2020starneig}. Our kernel covers orders from a few to several hundred, keeps
 the balancing step of \rt{DGEBAL}, and is bit-identical to a CPU reference. Of the general-purpose libraries above,

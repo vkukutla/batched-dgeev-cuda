@@ -1,0 +1,62 @@
+tokura_zgeev_batched.cu(199): warning #68-D: integer conversion resulted in a change of sign
+    return -1;
+           ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+tokura_zgeev_batched.cu(203): warning #68-D: integer conversion resulted in a change of sign
+    return -2;
+           ^
+
+tokura_zgeev_batched.cu(199): warning #68-D: integer conversion resulted in a change of sign
+    return -1;
+           ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+tokura_zgeev_batched.cu(203): warning #68-D: integer conversion resulted in a change of sign
+    return -2;
+           ^
+
+tokura_zhseqr_MWB_kernel.cuh(97): warning #177-D: variable "computed_eigenvalues_num" was declared but never referenced
+   int computed_eigenvalues_num = 0;
+       ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+tokura_zhseqr_MWB_kernel.cuh(98): warning #177-D: variable "prev_diag_index" was declared but never referenced
+   int prev_diag_index;
+       ^
+
+tokura_zhseqr_MWB_kernel.cuh(236): warning #177-D: variable "computed_eigenvalues_num" was declared but never referenced
+   int computed_eigenvalues_num = 0;
+       ^
+
+tokura_zhseqr_MWB_kernel.cuh(237): warning #177-D: variable "prev_diag_index" was declared but never referenced
+   int prev_diag_index;
+       ^
+
+tokura_zhseqr_MWB_kernel.cuh(245): warning #550-D: variable "start_diag_index" was set but never used
+   int start_diag_index = 0;
+       ^
+
+tokura_zhseqr_MWB_kernel.cuh(463): warning #177-D: variable "householder_tau" was declared but never referenced
+   cuDoubleComplex householder_tau;
+                   ^
+
+tokura_zhseqr_MWB_kernel.cuh(468): warning #177-D: variable "computed_eigenvalues_num" was declared but never referenced
+   int computed_eigenvalues_num = 0;
+       ^
+
+tokura_zhseqr_MWB_kernel.cuh(469): warning #177-D: variable "prev_diag_index" was declared but never referenced
+   int prev_diag_index;
+       ^
+
+/usr/bin/ld: /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/Scrt1.o: in function `_start':
+(.text+0x1b): undefined reference to `main'
+/usr/bin/ld: /tmp/tmpxft_00000029_00000000-33_tokura_zgeev_batched.o: in function `tokura_zgeev_batched_gpu(tokurablas_t*, int, int, double2*, double2*, double2*, char*, CUstream_st*)':
+tmpxft_00000029_00000000-14_tokura_zgeev_batched.cudafe1.cpp:(.text+0x4c8): undefined reference to `tokura_zgehrd_helper(tokurablas_t*)'
+/usr/bin/ld: tmpxft_00000029_00000000-14_tokura_zgeev_batched.cudafe1.cpp:(.text+0x50a): undefined reference to `tokura_eigenvaluesrearrangement_for_output(tokurablas_t*)'
+/usr/bin/ld: /tmp/tmpxft_00000029_00000000-39_tokura_zhseqr_helper.o: in function `tokura_zhseqr_helper(tokurablas_t*)':
+tmpxft_00000029_00000000-22_tokura_zhseqr_helper.cudafe1.cpp:(.text+0xd9): undefined reference to `tokura_matrix_rearrangements_helper(tokurablas_t*)'
+collect2: error: ld returned 1 exit status

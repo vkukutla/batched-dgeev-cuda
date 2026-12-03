@@ -36,6 +36,8 @@ NAME=${NAME:-bdc-bench-$(date +%m%d-%H%M)}
 KEEP=${KEEP:-0}
 SPOT=${SPOT:-0}
 MAX_RUN=${MAX_RUN:-}     # e.g. 2h: hard limit on the VM's lifetime (termination action DELETE)
+ACCEL=${ACCEL:-}         # extra accelerator for N1 machines, e.g. nvidia-tesla-t4 or nvidia-tesla-v100 (a2/g2 machines include theirs)
+CUDA_IMAGE=${CUDA_IMAGE:-} # Docker base image of another CUDA toolkit, e.g. nvidia/cuda:13.5.0-devel-ubuntu24.04
 GPU=${GPU:-1}            # 0: CPU-only machine (plain Ubuntu image, no GPU stages, no driver)
 MODE=${MODE:-native}     # native: toolchain of the image; docker: the repository's Dockerfile
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
@@ -78,7 +80,7 @@ if [ -n "$MAX_RUN" ]; then
 fi
 for z in $ZONES; do
   echo "creating $NAME ($MACHINE, spot=$SPOT) in $z"
-  if gcloud compute instances create "$NAME" --zone "$z" --machine-type "$MACHINE" \
+  if gcloud compute instances create "$NAME" --zone "$z" --machine-type "$MACHINE" ${ACCEL:+--accelerator type=$ACCEL,count=1} \
        $IMG --boot-disk-size ${DISK:-150GB} --boot-disk-type pd-ssd $MAINT $SPOT_FLAGS $META; then
     ZONE=$z; break
   fi
@@ -129,7 +131,7 @@ if [ "$MODE" = docker ]; then
   # Docker and, with a GPU, the NVIDIA container toolkit (the Deep Learning VM images usually have both)
   ssh_vm "cd bdc && env GPU=$GPU sh scripts/cloud/vm_setup_docker.sh" || { echo "docker setup failed"; exit 1; }
   echo "building the Docker image on the VM"
-  ssh_vm "cd bdc && sudo docker image inspect batched-dgeev >/dev/null 2>&1 || sudo docker build -t batched-dgeev . > ../docker_build.log 2>&1; tail -3 ../docker_build.log 2>/dev/null; sudo docker image inspect batched-dgeev --format '{{.Id}}'" \
+  ssh_vm "cd bdc && sudo docker image inspect batched-dgeev >/dev/null 2>&1 || sudo docker build ${CUDA_IMAGE:+--build-arg CUDA_IMAGE=$CUDA_IMAGE} -t batched-dgeev . > ../docker_build.log 2>&1; tail -3 ../docker_build.log 2>/dev/null; sudo docker image inspect batched-dgeev --format '{{.Id}}'" \
     || { echo "docker build failed; see docker_build.log on the VM (KEEP=1 to inspect)"; exit 1; }
   if [ "$GPU" = 1 ]; then
     ssh_vm "sudo docker run --rm --gpus all batched-dgeev nvidia-smi -L" || { echo "no GPU inside the container"; exit 1; }

@@ -1,0 +1,6 @@
+Cuda compilation tools, release 12.9, V12.9.86
+Build cuda_12.9.r12.9/compiler.36037853_0
+GPU 0: Tesla T4 (UUID: GPU-c6929fc3-d7fb-7db0-31ec-cd64a4d21f6a)
+driver_version, name, compute_cap
+580.178.04, Tesla T4, 7.5
+gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0

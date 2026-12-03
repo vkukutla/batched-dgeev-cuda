@@ -76,7 +76,7 @@ GPU libraries ship batched solvers for LU, QR, Cholesky, symmetric eigenproblems
 | rocSOLVER 3.38.0 | no nonsymmetric eigensolver |
 | Kokkos Kernels 5.2.2 | a batched interface exists; on the host it calls LAPACKE `dgeev`, and the serial and team-level device versions stop at a compile-time "not implemented" assertion |
 | Sandia Tines (Kokkos) | batched Francis double-shift QR built for chemistry Jacobians; computes a Schur form with accumulated transformations and does not balance. On the same CPU and threads this port is 1.5 to 2.9 times faster than Tines' CPU path (cloud Xeon, 12 threads). On the A100 the kernel is 1.3 to 3.4 times faster than Tines' GPU path on four application families ([details](docs/results.md#gpu-baselines-from-other-libraries)) |
-| Tokura et al. (2017) | batched, real matrices of order up to 30; a public repository of the first author holds CUDA code for complex matrices of order up to 64, which we did not compare against |
+| Tokura et al. (2017) | batched, real matrices of order up to 30; a public repository of the first author describes CUDA code for complex matrices of order up to 64; its sources are incomplete (three called functions are defined nowhere) and it ships only a prebuilt library for compute capability 3.0, so we could not compare against it |
 
 What this repository adds is **bit identity with LAPACK across CPU compilers and the GPU**, an exact parallelization of `DGEBAL`'s serial balancing, and a certified structured solver for the vector-fitting case. For 10,000 matrices of order 80 the options have been a CPU thread pool or a loop over single-matrix GPU calls. (We timed such a loop over cuSOLVER `Xgeev` for completeness: 13,030 µs per matrix on the A100, 513 times slower than this kernel; issued from eight host threads on eight streams it reaches 4,924 µs, and a loop over MAGMA `dgeev` 8,166 µs. A looped one-matrix-per-call routine is a reference point, not a competitive baseline.)
 
@@ -99,7 +99,7 @@ A batch of 14,400 diagonal-plus-rank-one (DPR1) matrices of order 80, median of 
 > [!IMPORTANT]
 > **What these numbers do not say.**
 > - **The CPU port is not a CPU-speed contribution.** MKL's `dgeev` is faster than the port at most orders (1.1 to 1.6 times for 16 ≤ n ≤ 80, 2.4 times at n = 400). The claims are bit identity and portability to the GPU.
-> - **GPU-over-CPU ratios are against 12 virtual CPUs**, all that the project's cloud quota allowed. A many-core server would shrink them. An H100 was not measured.
+> - **GPU-over-CPU ratios are against 12 virtual CPUs.** Against a 128-thread (64-core) Intel server, MKL needs 24.9 µs per matrix at n = 80, level with the A100's 25.4 µs, and is faster than the A100 at n = 200 and 400 (`results/cpu_n2_128/`). An H100 was not measured.
 > - **Two platforms, and several comparisons change with the platform** (the Fortran pipeline against the port, the storage policy, the hybrid scheduler, the FMA gain). Headline timings are from a Google Cloud `a2-highgpu-1g` Spot VM (A100-SXM4-40GB, 12 vCPUs of a Xeon at 2.2 GHz, CUDA 12.9.1, GCC 13.3). The desktop numbers are a labelled second platform. [docs/results.md](docs/results.md) gives both.
 
 <p align="center">
@@ -362,7 +362,7 @@ Evidence files and what was *not* tested: [docs/correctness.md](docs/correctness
 - **Eigenvalues only.** No eigenvectors or Schur vectors; real FP64 standard eigenproblems only (no `ZGEEV`, `SGEEV` or `DGGEV`, so pencil formulations are out of scope).
 - **The default path is bit-identical to `DGEEV` only for n ≤ 75** (and always to the Fortran `DGEBAL → DGEHD2 → DLAHQR` pipeline). Matching `DGEEV` above that needs the multishift option: CPU only, orders up to 458, not faster.
 - **A matrix on which `DLAHQR` does not converge** comes back with `info > 0` for a host retry. This has been seen only on matrices built to defeat the algorithm.
-- **Two platforms, one machine of each kind**, and GPU, CPU, compiler and OS differ at once; no platform-independent ratio is claimed. No H100, no many-core CPU, no aarch64, Intel-compiler or non-sm_80/sm_89 testing; Clang 22.1.8 was tested on the desktop only.
+- **Two platforms, one machine of each kind**, and GPU, CPU, compiler and OS differ at once; no platform-independent ratio is claimed. No H100, one many-core CPU (Intel only), no aarch64, Intel-compiler or non-sm_80/sm_89 testing; Clang 22.1.8 was tested on the desktop only.
 - **Host interface.** The single-stream host-pointer call is 11 to 47% slower than the kernel alone at n = 80 to 200 from pageable memory (19% at n = 80 from pinned memory); the pipelined call closes the gap. The hybrid CPU+GPU scheduler is no faster than the GPU alone on the cloud VM.
 - **Multiple GPUs** were tested with one GPU listed several times (correctness and overhead, not multi-GPU speed-up).
 - **Ehrlich–Aberth** needs pole–residue form with d ≠ 0; the certificate's radii are about a factor n looser than the true error and it fails on near-multiple zeros (those matrices fall back to the dense kernel).
@@ -427,7 +427,7 @@ A [paper](docs/paper/paper.pdf) summarizes the design, the proofs and the measur
   title  = {batched-dgeev-cuda: bit-reproducible batched eigenvalues of small nonsymmetric matrices
             on {GPU}s, with a certified {E}hrlich--{A}berth solver for diagonal-plus-rank-one matrices},
   year   = {2026},
-  version = {1.1.1},
+  version = {1.1.2},
   doi    = {10.5281/zenodo.24731234},
   url    = {https://github.com/vkukutla/batched-dgeev-cuda}
 }

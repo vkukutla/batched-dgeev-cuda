@@ -1,0 +1,104 @@
+bench_cpu: eigenvalues only, gen=dpr1_lin_s1_d1 seed=1 reps=3 (median) warmup=1, hardware threads=128
+  vendor: Intel oneMKL 2026.0.2 (20260915), MKL_CBWR=(unset), MKL_NUM_THREADS=1, threading layer SEQUENTIAL
+  Eigen 3.4.0
+  OPENBLAS_NUM_THREADS=1
+  OMP_NUM_THREADS=(unset)
+
+N=16 batch=400000 (819.2 MB per copy)
+  impl            threads    ms/batch     min ms     max ms   us/matrix  failed    vs ref  max|dl|/|l|  identical
+  ours                  1    10053.43   10049.39   10055.25       25.13       0       n/a    0.000e+00 400000/400000
+  ours                  4     2551.35    2545.92    2620.94        6.38       0       n/a    0.000e+00 400000/400000
+  ours                  8     1269.67    1269.33    1275.92        3.17       0       n/a    0.000e+00 400000/400000
+  ours                 16      631.89     630.96     635.30        1.58       0       n/a    0.000e+00 400000/400000
+  ours                 32      321.47     321.26     322.47        0.80       0       n/a    0.000e+00 400000/400000
+  ours                 64      291.94     288.52     292.03        0.73       0       n/a    0.000e+00 400000/400000
+  ours                 96      284.36     261.85     291.50        0.71       0       n/a    0.000e+00 400000/400000
+  ours                128      286.04     281.88     291.23        0.72       0       n/a    0.000e+00 400000/400000
+  mkl                   1     9857.71    9855.43    9865.05       24.64       0       n/a    6.341e-07     0/400000
+  mkl                   4     2484.97    2483.92    2487.83        6.21       0       n/a    6.341e-07     0/400000
+  mkl                   8     1241.34    1240.42    1246.74        3.10       0       n/a    6.341e-07     0/400000
+  mkl                  16      621.13     620.70     621.42        1.55       0       n/a    6.341e-07     0/400000
+  mkl                  32      311.56     311.46     311.65        0.78       0       n/a    6.341e-07     0/400000
+  mkl                  64      247.07     246.56     248.32        0.62       0       n/a    6.341e-07     0/400000
+  mkl                  96      237.22     230.71     244.38        0.59       0       n/a    6.341e-07     0/400000
+  mkl                 128      240.34     238.77     243.79        0.60       0       n/a    6.341e-07     0/400000
+  vs ref = reference dgeev_ time / this time at the same thread count; max|dl|/|l| and identical
+  against ours over matrices with info == 0 on both sides.
+bench_cpu: eigenvalues only, gen=dpr1_lin_s1_d1 seed=1 reps=3 (median) warmup=1, hardware threads=128
+  vendor: Intel oneMKL 2026.0.2 (20260915), MKL_CBWR=(unset), MKL_NUM_THREADS=1, threading layer SEQUENTIAL
+  Eigen 3.4.0
+  OPENBLAS_NUM_THREADS=1
+  OMP_NUM_THREADS=(unset)
+
+N=80 batch=14400 (737.3 MB per copy)
+  impl            threads    ms/batch     min ms     max ms   us/matrix  failed    vs ref  max|dl|/|l|  identical
+  ours                  1    21634.33   21621.77   21648.74     1502.38       0       n/a    0.000e+00 14400/14400
+  ours                  4     5514.01    5507.54    5539.89      382.92       0       n/a    0.000e+00 14400/14400
+  ours                  8     2796.49    2787.41    2805.35      194.20       0       n/a    0.000e+00 14400/14400
+  ours                 16     1405.96    1404.38    1406.60       97.64       0       n/a    0.000e+00 14400/14400
+  ours                 32      720.09     715.78     725.99       50.01       0       n/a    0.000e+00 14400/14400
+  ours                 64      633.70     628.79     643.36       44.01       0       n/a    0.000e+00 14400/14400
+  ours                 96      573.27     515.09     595.71       39.81       0       n/a    0.000e+00 14400/14400
+  ours                128      588.25     583.05     621.74       40.85       0       n/a    0.000e+00 14400/14400
+  mkl                   1    14496.08   14217.39   14572.58     1006.67       0       n/a    3.892e-08     0/14400
+  mkl                   4     3712.44    3681.53    3735.98      257.81       0       n/a    3.892e-08     0/14400
+  mkl                   8     1903.84    1873.32    1919.43      132.21       0       n/a    3.892e-08     0/14400
+  mkl                  16      956.12     950.84     963.03       66.40       0       n/a    3.892e-08     0/14400
+  mkl                  32      482.16     480.11     484.86       33.48       0       n/a    3.892e-08     0/14400
+  mkl                  64      389.73     389.65     390.59       27.06       0       n/a    3.892e-08     0/14400
+  mkl                  96      382.99     349.05     385.91       26.60       0       n/a    3.892e-08     0/14400
+  mkl                 128      358.30     356.17     366.99       24.88       0       n/a    3.892e-08     0/14400
+  vs ref = reference dgeev_ time / this time at the same thread count; max|dl|/|l| and identical
+  against ours over matrices with info == 0 on both sides.
+bench_cpu: eigenvalues only, gen=dpr1_lin_s1_d1 seed=1 reps=3 (median) warmup=1, hardware threads=128
+  vendor: Intel oneMKL 2026.0.2 (20260915), MKL_CBWR=(unset), MKL_NUM_THREADS=1, threading layer SEQUENTIAL
+  Eigen 3.4.0
+  OPENBLAS_NUM_THREADS=1
+  OMP_NUM_THREADS=(unset)
+
+N=200 batch=4096 (1310.7 MB per copy)
+  impl            threads    ms/batch     min ms     max ms   us/matrix  failed    vs ref  max|dl|/|l|  identical
+  ours                  1    66829.92   66809.87   66979.47    16315.90       0       n/a    0.000e+00  4096/4096 
+  ours                  4    16737.33   16710.66   16829.77     4086.26       0       n/a    0.000e+00  4096/4096 
+  ours                  8     8353.55    8344.73    8406.98     2039.44       0       n/a    0.000e+00  4096/4096 
+  ours                 16     4183.01    4179.67    4183.54     1021.24       0       n/a    0.000e+00  4096/4096 
+  ours                 32     2243.72    2240.49    2244.92      547.78       0       n/a    0.000e+00  4096/4096 
+  ours                 64     2302.04    2256.14    2311.14      562.02       0       n/a    0.000e+00  4096/4096 
+  ours                 96     1948.84    1948.22    2002.76      475.79       0       n/a    0.000e+00  4096/4096 
+  ours                128     1952.51    1908.46    1988.61      476.69       0       n/a    0.000e+00  4096/4096 
+  mkl                   1    71359.96   71325.07   71394.14    17421.86       0       n/a    3.302e-08     0/4096 
+  mkl                   4    18112.09   18105.78   18135.29     4421.90       0       n/a    3.302e-08     0/4096 
+  mkl                   8     9024.66    9011.72    9038.50     2203.29       0       n/a    3.302e-08     0/4096 
+  mkl                  16     4508.95    4505.55    4531.79     1100.82       0       n/a    3.302e-08     0/4096 
+  mkl                  32     2258.50    2256.69    2258.92      551.39       0       n/a    3.302e-08     0/4096 
+  mkl                  64     1855.91    1852.35    1860.62      453.10       0       n/a    3.302e-08     0/4096 
+  mkl                  96     1614.09    1592.77    1637.98      394.06       0       n/a    3.302e-08     0/4096 
+  mkl                 128     1634.27    1565.81    1679.71      398.99       0       n/a    3.302e-08     0/4096 
+  vs ref = reference dgeev_ time / this time at the same thread count; max|dl|/|l| and identical
+  against ours over matrices with info == 0 on both sides.
+bench_cpu: eigenvalues only, gen=dpr1_lin_s1_d1 seed=1 reps=3 (median) warmup=1, hardware threads=128
+  vendor: Intel oneMKL 2026.0.2 (20260915), MKL_CBWR=(unset), MKL_NUM_THREADS=1, threading layer SEQUENTIAL
+  Eigen 3.4.0
+  OPENBLAS_NUM_THREADS=1
+  OMP_NUM_THREADS=(unset)
+
+N=400 batch=1024 (1310.7 MB per copy)
+  impl            threads    ms/batch     min ms     max ms   us/matrix  failed    vs ref  max|dl|/|l|  identical
+  ours                  1   125821.11  125694.45  125840.98   122872.18       0       n/a    0.000e+00  1024/1024 
+  ours                  4    31462.01   31423.71   31465.31    30724.62       0       n/a    0.000e+00  1024/1024 
+  ours                  8    15761.50   15709.39   15843.50    15392.09       0       n/a    0.000e+00  1024/1024 
+  ours                 16     7945.72    7896.03    7952.25     7759.50       0       n/a    0.000e+00  1024/1024 
+  ours                 32     4164.46    4157.49    4172.79     4066.86       0       n/a    0.000e+00  1024/1024 
+  ours                 64     4433.99    4393.19    4469.60     4330.07       0       n/a    0.000e+00  1024/1024 
+  ours                 96     3599.36    3503.40    3683.04     3515.00       0       n/a    0.000e+00  1024/1024 
+  ours                128     3572.70    3483.19    3587.08     3488.96       0       n/a    0.000e+00  1024/1024 
+  mkl                   1    71789.98   71573.42   71876.95    70107.40       0       n/a    4.468e-10     0/1024 
+  mkl                   4    18235.00   18177.25   18261.59    17807.62       0       n/a    4.468e-10     0/1024 
+  mkl                   8     9075.11    9054.28    9112.47     8862.41       0       n/a    4.468e-10     0/1024 
+  mkl                  16     4543.33    4541.08    4579.24     4436.84       0       n/a    4.468e-10     0/1024 
+  mkl                  32     2304.90    2304.65    2307.43     2250.88       0       n/a    4.468e-10     0/1024 
+  mkl                  64     2028.06    2018.01    2037.23     1980.52       0       n/a    4.468e-10     0/1024 
+  mkl                  96     1677.18    1664.48    1734.16     1637.87       0       n/a    4.468e-10     0/1024 
+  mkl                 128     1755.30    1731.50    1770.48     1714.16       0       n/a    4.468e-10     0/1024 
+  vs ref = reference dgeev_ time / this time at the same thread count; max|dl|/|l| and identical
+  against ours over matrices with info == 0 on both sides.

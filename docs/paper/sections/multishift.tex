@@ -5,7 +5,7 @@ multishift QR with aggressive early deflation \cite{braman2002multishift,braman2
 order 139, with the workspace its own query returns, it also blocks the Hessenberg reduction. The library has a CPU port of this path as an
 option. When both sides are compiled with \rt{-ffp-contract=off}, and \rt{DGEEV} is called with the
 \rt{LWORK} returned by its workspace query, the results agree bit for bit up to order 458, the largest
-order the option accepts.
+order the option accepts: 29{,}081 of 29{,}081 matrices on Linux with GCC 13.3 on a cloud VM, and again on the desktop with GCC 16.2.
 
 We ported it so that results can be matched against \rt{DGEEV} at these orders, and found no speed
 advantage on one core. On one desktop core it was between equal and 40\% slower than the default path; on 20 desktop threads it was 4 to 5\% faster in two of eight cells (DPR1 at $n = 128$ and $400$) and slower in the other six. MKL

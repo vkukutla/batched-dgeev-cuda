@@ -8,7 +8,9 @@
 # The image does not build the repository (so that it also builds on machines without a GPU); the entry points
 # in scripts/reproduce/ do that. Everything is pinned except the Ubuntu security updates of GCC 13.x
 # (the reported cloud results used GCC 13.3.0) and the pip-resolved versions of numpy/scipy/pandas/matplotlib.
-FROM nvidia/cuda:12.9.1-devel-ubuntu24.04
+# CUDA_IMAGE selects another toolkit for a cross-version check (docker build --build-arg CUDA_IMAGE=nvidia/cuda:13.5.0-devel-ubuntu24.04 .)
+ARG CUDA_IMAGE=nvidia/cuda:12.9.1-devel-ubuntu24.04
+FROM ${CUDA_IMAGE}
 
 ENV LAPACK_REF_DIR=/opt/lapack-ref \
     MATGEN_DIR=/opt/lapack-3.12.1/TESTING/MATGEN \

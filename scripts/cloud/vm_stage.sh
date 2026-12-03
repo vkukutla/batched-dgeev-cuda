@@ -5,6 +5,8 @@ cd "$HOME/bdc" || exit 1
 MODE=${MODE:-native}; TAG=${TAG:-a100}; ARCH=${ARCH:-sm_80}; GPU=${GPU:-1}
 if [ "$1" = build ]; then
   CMD="sh scripts/build_linux.sh $ARCH build/linux"
+elif [ "$1" = manycore ] || [ "$1" = gpubit ] || [ "$1" = laqr0_full ]; then
+  CMD="bash scripts/cloud/stages.sh $TAG $1"   # comparison stages of scripts/cloud/stages.sh
 elif [ "${1#hp_}" != "$1" ]; then
   CMD="bash scripts/cloud/hostapi.sh $TAG $1"   # host-interface job stages
 elif [ "${1#sar_}" != "$1" ]; then

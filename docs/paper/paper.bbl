@@ -296,9 +296,9 @@ R.~Iakymchuk, S.~Graillat, D.~Defour, and E.~S. Quintana-Ort{\'\i}.
 
 \bibitem[{Intel Corporation}(2025)]{intel2025cnr}
 {Intel Corporation}.
-\newblock Getting started with conditional numerical reproducibility,
-  {Developer Guide for Intel oneAPI Math Kernel Library for Linux}, 2025.1.
-\newblock Intel documentation, 2025.
+\newblock Getting started with conditional numerical reproducibility.
+\newblock Developer Guide for Intel oneAPI Math Kernel Library for Linux,
+  version 2025.1, 2025.
 \newblock URL
   \url{https://www.intel.com/content/www/us/en/docs/onemkl/developer-guide-linux/2025-1/get-started-with-conditional-num-reproducibility.html}.
 \newblock Guide version 2025.1; the benchmarks of this paper use oneMKL

@@ -7,11 +7,12 @@ eigenvectors or Schur vectors, no complex or single-precision version, and no ge
 of 1{,}000 is still 24\% slower per matrix than one of 14{,}400.
 \item The CPU port is slower than MKL at most orders. Its purpose is to be the bitwise reference for
 the GPU.
-\item The comparison with CPUs uses the 12 virtual CPUs (6 cores) of one VM type. We did not
-measure a many-core server, an H100, an aarch64 machine or a non-NVIDIA GPU.
+\item The comparison with CPUs uses the 12 virtual CPUs (6 cores) of one VM type, and one 128-thread
+Intel server, on which MKL is as fast as the A100 at order 80 and faster above it. We did not
+measure an AMD server, an H100, an aarch64 machine or a non-NVIDIA GPU.
 \item The host interface costs time. The single-stream call with host pointers from pageable memory is 11 to 47\% slower
 than the kernel alone at orders 80 to 200; from pinned memory the difference is 19\% at order 80 (results/a100\_host2/raw/overlap.csv, a fifth VM of the same type).
-\item Only two machines were measured, one per platform, and several comparisons differ in sign or
+\item Timings come from one cloud platform (12 vCPUs and an A100), one 128-thread cloud server and one desktop, and several comparisons differ in sign or
 size between them.
 \item The certificate depends on the hypotheses of Proposition~\ref{prop:code} and on a proof done
 by hand and not checked by machine (Appendix~\ref{app:code}).
@@ -19,9 +20,9 @@ Its radii are absolute and two to three orders of magnitude larger than the erro
 path needs distinct poles and $|d| \ge 10^{-8}$, and on the adversarial suite it accepted 497 of 1{,}086
 matrices at the default budget, the rest going to the dense kernel.
 \item Bitwise agreement is with reference LAPACK 3.12.1 and reference BLAS built without contraction,
-on two GPUs, and for the compilers and flags listed in Table~\ref{tab:correct}. Another LAPACK version,
+on three GPU models (A100, T4, RTX 4070 SUPER), and for the compilers and flags listed in Table~\ref{tab:correct}. Another LAPACK version,
 or a compiler that contracts $a\cdot b + c$, can change the bits; in one check at order 80, OpenBLAS's
 \rt{dgeev} matched the reference on none of 1{,}000 matrices. The multishift option was verified up to
-order 458 on one desktop, and on a second platform for orders 2 to 129.
+order 458 on Linux with GCC 13.3 and on a desktop with GCC 16.2.
 \end{itemize}
 

@@ -1,0 +1,63 @@
+order sweep, multishift mode (port DLAQR0 path vs reference DGEEV, bit for bit)
+compiler: 13.3.0
+families (26): random_normal graded_mild sparse_random dpr1_lin_s0.001_d0.5 dpr1_lin_s0.1_d0.5 dpr1_lin_s1_d0.5 dpr1_lin_s0.001_d1 dpr1_lin_s0.1_d1 dpr1_lin_s1_d1 dpr1_lin_s0.001_d2 dpr1_lin_s0.1_d2 dpr1_lin_s1_d2 dpr1_lin_s1e-6 dpr1_lin_s0 dpr1_lin_s0.1_real0.5 dpr1_log4_s0.001 dpr1_log4_s0.1 dpr1_log4_s1 dpr1_log4norm_s0.001 dpr1_log4norm_s0.1 dpr1_log4norm_s1 dpr1_log4_s1e-6 dpr1_wide7_s0.1 dpr1_wide7_s1e-6 dpr1_lin_x1e+150 dpr1_lin_x1e-170
+orders 2..75 with 2 replicates, 76..400 step 1 with 2 replicates; seed = 20261012 * 1000003 + k; 0 bin files
+
+  range / source                       matrices  ==DGEEV  unp.hrd  unp.mqr  unp.qr4 info>0  dg!=0   !=lahqr 3N!=query
+  n<=75 dpr1_lin_s0                         148      148        0        0        0      0      0         0         0
+  n<=75 dpr1_lin_s0.001_d0.5                148      148        0        0        0      0      0         0         0
+  n<=75 dpr1_lin_s0.001_d1                  148      148        0        0        0      0      0         0         0
+  n<=75 dpr1_lin_s0.001_d2                  148      148        0        0        0      0      0         0         0
+  n<=75 dpr1_lin_s0.1_d0.5                  148      148        0        0        0      0      0         0         0
+  n<=75 dpr1_lin_s0.1_d1                    148      148        0        0        0      0      0         0         0
+  n<=75 dpr1_lin_s0.1_d2                    148      148        0        0        0      0      0         0         0
+  n<=75 dpr1_lin_s0.1_real0.5               148      148        0        0        0      0      0         0         0
+  n<=75 dpr1_lin_s1_d0.5                    148      148        0        0        0      0      0         0         0
+  n<=75 dpr1_lin_s1_d1                      148      148        0        0        0      0      0         0         0
+  n<=75 dpr1_lin_s1_d2                      148      148        0        0        0      0      0         0         0
+  n<=75 dpr1_lin_s1e-6                      148      148        0        0        0      0      0         0         0
+  n<=75 dpr1_lin_x1e+150                    148      148        0        0        0      0      0         0         0
+  n<=75 dpr1_lin_x1e-170                    148      148        0        0        0      0      0         0         0
+  n<=75 dpr1_log4_s0.001                    148      148        0        0        0      0      0         0         0
+  n<=75 dpr1_log4_s0.1                      148      148        0        0        0      0      0         0         0
+  n<=75 dpr1_log4_s1                        148      148        0        0        0      0      0         0         0
+  n<=75 dpr1_log4_s1e-6                     148      148        0        0        0      0      0         0         0
+  n<=75 dpr1_log4norm_s0.001                148      148        0        0        0      0      0         0         0
+  n<=75 dpr1_log4norm_s0.1                  148      148        0        0        0      0      0         0         0
+  n<=75 dpr1_log4norm_s1                    148      148        0        0        0      0      0         0         0
+  n<=75 dpr1_wide7_s0.1                     148      148        0        0        0      0      0         0         0
+  n<=75 dpr1_wide7_s1e-6                    148      148        0        0        0      0      0         0         0
+  n<=75 graded_mild                         148      148        0        0        0      0      0         0         0
+  n<=75 random_normal                       148      148        0        0        0      0      0         0         0
+  n<=75 sparse_random                       148      148        0        0        0      0      0         0         0
+  n>75  dpr1_lin_s0                         650      650        0        0        0      0      0         0         0
+  n>75  dpr1_lin_s0.001_d0.5                650      650        0        0        0      0      0       650       524
+  n>75  dpr1_lin_s0.001_d1                  650      650        0        0        0      0      0       650       524
+  n>75  dpr1_lin_s0.001_d2                  650      650        0        0        0      0      0       650       524
+  n>75  dpr1_lin_s0.1_d0.5                  650      650        0        0        0      0      0       650       526
+  n>75  dpr1_lin_s0.1_d1                    650      650        0        0        0      0      0       650       525
+  n>75  dpr1_lin_s0.1_d2                    650      650        0        0        0      0      0       650       524
+  n>75  dpr1_lin_s0.1_real0.5               650      650        0        0        0      0      0       650       524
+  n>75  dpr1_lin_s1_d0.5                    650      650        0        0        0      0      0       650       528
+  n>75  dpr1_lin_s1_d1                      650      650        0        0        0      0      0       650       527
+  n>75  dpr1_lin_s1_d2                      650      650        0        0        0      0      0       650       526
+  n>75  dpr1_lin_s1e-6                      650      650        0        0        0      0      0       650       524
+  n>75  dpr1_lin_x1e+150                    650      650        0        0        0      0      0       650       526
+  n>75  dpr1_lin_x1e-170                    650      650        0        0        0      0      0       650       526
+  n>75  dpr1_log4_s0.001                    650      650        0        0        0      0      0       650       524
+  n>75  dpr1_log4_s0.1                      650      650        0        0        0      0      0       650       524
+  n>75  dpr1_log4_s1                        650      650        0        0        0      0      0       650       524
+  n>75  dpr1_log4_s1e-6                     650      650        0        0        0      0      0       650       524
+  n>75  dpr1_log4norm_s0.001                650      650        0        0        0      0      0       650       524
+  n>75  dpr1_log4norm_s0.1                  650      650        0        0        0      0      0       650       524
+  n>75  dpr1_log4norm_s1                    650      650        0        0        0      0      0       650       524
+  n>75  dpr1_wide7_s0.1                     650      650        0        0        0      0      0       650       524
+  n>75  dpr1_wide7_s1e-6                    650      650        0        0        0      0      0       650       524
+  n>75  graded_mild                         650      650        0        0        0      0      0       650       524
+  n>75  random_normal                       650      650        0        0        0      0      0       650       524
+  n>75  sparse_random                       650      650        0        0        0      0      0       650       524
+  ALL n<=75                                3848     3848        0        0        0      0      0         0         0
+  ALL n>75                                16900    16900        0        0        0      0      0     16250     13116
+
+SUMMARY: 20748 matrices; port == reference DGEEV: 20748; unported branch reached: 0; LWORK=3N compared (last column); 4147 s
+PASS

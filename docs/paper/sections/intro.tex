@@ -15,8 +15,8 @@ The nonsymmetric eigenvalue problem is not covered in the same way. As of Decemb
 rocSOLVER has no nonsymmetric eigensolver \cite{rocsolver}. Section~\ref{sec:related} gives the
 versions, the two general-purpose libraries that do offer a batched nonsymmetric solver (Kokkos Kernels and Tines),
 and the published GPU code for this problem. In brief, Tokura et al.\ \cite{tokura2017bulk}
-reported a batched GPU solver for real matrices of orders up to 30, and a public repository of the first author holds CUDA code for the complex case
-of order up to 64; Sandia's Tines
+reported a batched GPU solver for real matrices of orders up to 30, and a public repository of the first author describes CUDA code for the complex case
+of order up to 64, which is incomplete and could not be built (Section~\ref{sec:related}); Sandia's Tines
 \cite{tines,kim2023tchem} computes a Schur form with accumulated transformations and does not balance.
 
 We also wanted the dense GPU path to give the LAPACK answer exactly. If a batch is split between a CPU

@@ -9,6 +9,9 @@
 #        n80cpu    order-80 table, CPU rows (cpu_ref_bench on the dump of the GPU benchmark, 1 thread / all threads, burst / sustained)
 #        cpu       order sweep and order-80 random matrices: ours, reference LAPACK, OpenBLAS, Eigen; 1 thread and all threads
 #        cpuscale  thread-count scaling at n = 80 (ours, reference, OpenBLAS)
+#        gpubit    GPU correctness tests (bit-identity with the CPU core, global path, certificate suite) on this GPU / CUDA toolkit; no timings
+#        laqr0_full  multishift gate sweep against DGEEV, orders 2..458, on Linux
+#        manycore  many-core CPU baseline: thread scaling 1 .. nproc at n = 16, 80, 200, 400 (ours, reference LAPACK, OpenBLAS, oneMKL)
 #        cpupipe   OpenBLAS DGEEV and OpenBLAS DGEBAL+DGEHRD+DLAHQR next to the port (1 thread and all threads)
 #        dvbase    same-algorithm Fortran baseline (DGEBAL, DGEHD2, DLAHQR) and reference DGEEV, 1 thread, and one copy per core / per thread
 #        cputests  tests/Makefile: the C++ core against reference LAPACK
@@ -80,6 +83,81 @@ st_cpuscale() {
   local thr="1,2,3,4,6,8,10,$NP"
   bench/build/bench_cpu --n 80 --batch 14400 --gen dpr1_lin_s1_d1 --impl ours,ref,openblas --threads "$thr" \
       --csv "$RAW/cpu_scaling.csv" 2>&1 | tee "$RAW/cpu_scaling.txt"
+}
+
+st_manycore() {
+  need_ref
+  make -C bench LAPACK_REF_DIR="$LAPACK_REF_DIR" OPENBLAS_DIR="${OPENBLAS_DIR:-}" EIGEN_DIR="${EIGEN_DIR:-}" all || exit 1
+  pip install -q mkl mkl-include 2>&1 | tail -2
+  pip list 2>/dev/null | grep -i -E "^(mkl|intel-openmp|tbb|onemkl)" | tee "$RAW/mkl_pip_versions.txt"
+  make -C bench MKL_DIR="${MKL_DIR:-/opt/venv/lib}" EIGEN_DIR="${EIGEN_DIR:-}" build/bench_cpu_mkl || exit 1
+  { lscpu; echo; uptime; numactl --hardware 2>/dev/null; } > "$RAW/manycore_machine.txt"
+  local thr="" t nb n b
+  for t in 1 4 8 16 32 64 96 128 192 256; do [ "$t" -le "$NP" ] && thr="$thr,$t"; done
+  thr="${thr#,}"; [ "${thr##*,}" = "$NP" ] || thr="$thr,$NP"
+  # batch per order: enough matrices to keep every thread busy at the largest thread count (the constant-work batch of the
+  # 12-thread sweep has only 115 matrices at n = 400)
+  nb="16:400000 80:14400 200:4096 400:1024"
+  rm -f "$RAW"/manycore*.csv "$RAW"/manycore.txt "$RAW"/manycore_mkl.txt
+  stamp "many-core scaling (threads $thr; order:batch $nb)"
+  for n in $nb; do
+    b=${n#*:}; n=${n%%:*}
+    bench/build/bench_cpu --n "$n" --batch "$b" --gen dpr1_lin_s1_d1 --impl ours,ref,openblas --threads "$thr" --reps 3         --csv "$RAW/manycore.csv" 2>&1 | tee -a "$RAW/manycore.txt"
+    MKL_NUM_THREADS=1 MKL_THREADING_LAYER=SEQUENTIAL bench/build/bench_cpu_mkl --n "$n" --batch "$b" --gen dpr1_lin_s1_d1         --impl ours,mkl --threads "$thr" --reps 3 --csv "$RAW/manycore_mkl.csv" 2>&1 | tee -a "$RAW/manycore_mkl.txt"
+  done
+  stamp "many-core, N = 80 random matrices"
+  bench/build/bench_cpu --n 80 --batch 14400 --gen random --impl ours,ref,openblas --threads "$thr" --reps 3       --csv "$RAW/manycore_random80.csv" 2>&1 | tee "$RAW/manycore_random80.txt"
+  MKL_NUM_THREADS=1 MKL_THREADING_LAYER=SEQUENTIAL bench/build/bench_cpu_mkl --n 80 --batch 14400 --gen random --impl ours,mkl       --threads "$thr" --reps 3 --csv "$RAW/manycore_random80_mkl.csv" 2>&1 | tee "$RAW/manycore_random80_mkl.txt"
+}
+
+st_gpubit() {
+  # GPU correctness tests on this GPU and CUDA toolkit: the kernel against the CPU core bit for bit (default pool, as the desktop log
+  # gpu_vs_cpu_bit.txt), both storage paths, and the certificate suite with 64 sweeps. No timings.
+  local ARCH=${ARCH:-sm_80} INC="-Iinclude -Itests/common -Itests/gpu -Icuda -Ibench" o="$RAW" X
+  X="nvcc -arch=$ARCH -std=c++17 -O2 $INC -Xcompiler -O2,-ffp-contract=off,-pthread --fmad=false"
+  { nvcc --version | tail -2; nvidia-smi -L; nvidia-smi --query-gpu=driver_version,name,compute_cap --format=csv; gcc --version | head -1; } > "$o/gpubit_env.txt" 2>&1
+  $X -DGPU_TEST_EXPECT_BITS -o "$W/test_gpu_vs_cpu_bit" tests/gpu/test_gpu_vs_cpu.cu cuda/dgeev_eigvals_batched.cu || exit 1
+  $X -o "$W/test_global_path" tests/gpu/test_global_path.cu cuda/dgeev_eigvals_batched.cu || exit 1
+  $X -o "$W/test_ea_rigor" tests/gpu/test_ea_rigor.cu cuda/dpr1_eigvals_ea.cu cuda/dpr1_eigvals_driver.cu cuda/dgeev_eigvals_batched.cu || exit 1
+  local rc=0
+  stamp "GPU vs CPU core, bit-identical (default pool)"
+  "$W/test_gpu_vs_cpu_bit" > "$o/gpu_vs_cpu_bit.txt" 2>&1 || rc=1; tail -n 3 "$o/gpu_vs_cpu_bit.txt"
+  stamp "global-memory path"
+  "$W/test_global_path" --forced --large > "$o/global_path_forced_large.txt" 2>&1 || rc=1; tail -n 2 "$o/global_path_forced_large.txt"
+  stamp "certificate suite, 64 sweeps and default budget"
+  "$W/test_ea_rigor" --max-sweeps 64 > "$o/ea_rigor_sweeps64.txt" 2>&1 || rc=1; tail -n 1 "$o/ea_rigor_sweeps64.txt"
+  "$W/test_ea_rigor" > "$o/ea_rigor_default.txt" 2>&1 || rc=1; tail -n 1 "$o/ea_rigor_default.txt"
+  return $rc
+}
+
+st_laqr0_full() {
+  # The multishift path against reference DGEEV, bit for bit, orders 2..458 (as results/dlaqr0_desktop/run_gate1bc.sh, on Linux)
+  need_ref
+  local o=$R/laqr0_full rc=0 V=tests/validation/build FAM="random_normal,graded_mild,sparse_random,dpr1_*" from to d n bins
+  mkdir -p "$o"
+  make -C tests/validation LAPACK_REF_DIR="$LAPACK_REF_DIR" MATGEN_DIR="$MATGEN_DIR" build/order_sweep build/gen_lapack_types || return 1
+  stamp "gate sweep, families, orders 2..400 (background)"
+  ( $V/order_sweep --alg laqr0 --families "$FAM" --min-n 2 --lo-max 75 --hi-max 400 --n-lo 2 --n-hi 2 --lwork3n --out "$o/gate_families" > /dev/null; echo $? > "$o/rc_families" ) &
+  stamp "gate sweep, orders 401..458 (background)"
+  ( $V/order_sweep --alg laqr0 --families "$FAM" --min-n 401 --lo-max 401 --hi-max 458 --n-lo 1 --n-hi 1 --out "$o/gate_401_458" > /dev/null; echo $? > "$o/rc_401_458" ) &
+  stamp "DDRVEV types, orders 76..400"
+  : > "$o/gate_ddrvev.txt"
+  from=76
+  while [ $from -le 400 ]; do
+    to=$((from + 24)); [ $to -gt 400 ] && to=400
+    d=$W/ddrvev_$from; mkdir -p "$d"
+    $V/gen_lapack_types "$d" 1 $(seq $from $to) > "$d/gen.log" 2>&1 || { echo "generator failed at $from"; rc=1; break; }
+    bins=""; n=$from; while [ $n -le $to ]; do bins="$bins --bin $d/lapack_types_n$n.bin"; n=$((n+1)); done
+    $V/order_sweep --alg laqr0 --families "" --min-n 2 --lo-max 2 --hi-max 2 $bins --out "$d/out" > /dev/null || rc=1
+    { echo "== orders $from..$to"; grep -E "^SUMMARY|^PASS|^FAIL|^MISMATCH" "$d/out.txt"; } >> "$o/gate_ddrvev.txt"
+    rm -f "$d"/*.bin
+    from=$((to + 1))
+  done
+  wait
+  for f in families 401_458; do [ "$(cat "$o/rc_$f" 2>/dev/null)" = 0 ] || rc=1; done
+  tail -n 3 "$o/gate_families.txt" "$o/gate_401_458.txt"; cat "$o/gate_ddrvev.txt" | grep -E "SUMMARY|FAIL|MISMATCH" | tail -n 20
+  echo "laqr0_full exit status $rc"
+  return $rc
 }
 
 st_cpupipe() {
@@ -403,7 +481,7 @@ st_laqr0_check() {
 }
 
 case "$ST" in
-  laqr0_time|laqr0_check|tools|n80cpu|cpu|cpuscale|cpupipe|dvbase|cputests|vfdata|eaeval|evfam|crossfield|secular|tines|survey|dvgpu|scatter)
+  laqr0_time|laqr0_check|tools|n80cpu|cpu|cpuscale|manycore|gpubit|laqr0_full|cpupipe|dvbase|cputests|vfdata|eaeval|evfam|crossfield|secular|tines|survey|dvgpu|scatter)
     stamp "stage $ST begins"; "st_$ST"; rc=$?; stamp "stage $ST ends (exit $rc)"; exit $rc ;;
   *) echo "unknown stage $ST"; exit 2 ;;
 esac
