@@ -195,6 +195,12 @@ The sweep budget is the option \rt{max\_sweeps} of the C++ and C interfaces. No 
 can turn a wrong set of zeros into an accepted one. Non-finite input is rejected with an error code, as in the
 dense path. Near-multiple zeros give overlapping discs and fall back.
 
+How often this policy accepts is measured in Section~\ref{sec:correct}, where Table~\ref{tab:accept} gives the counts against the sweep
+budget. On the 4{,}805 relocation matrices of order 50 from vector fitting the default budget accepts 4{,}754 (98.9\%): 682 of the 705
+from public data and 4{,}072 of the 4{,}100 from a synthetic network. Every rejection there is a matrix that had not converged in 16
+sweeps, and none is a failed certificate (\rt{results/a100\_fma\_cost/raw/vf\_summary\_bit.csv}). The size of the radii on the same data
+is given there as well, and the time when matrices fall back in Section~\ref{sec:perf}.
+
 \paragraph{Reproducibility.}
 The structured path is not claimed to be bitwise reproducible. The iteration calls \rt{hypot} and
 \rt{sincospi}, which are not correctly rounded and may differ between CUDA versions, and it uses plain

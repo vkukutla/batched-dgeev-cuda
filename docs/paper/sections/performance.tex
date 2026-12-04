@@ -341,6 +341,14 @@ from 5.7 at $n = 16$ to 287 at $n = 256$. The structured-path timings are median
 warm-up; the result files keep only the median, so we report no spread for them. The vector-fitting timings replicate 21 to 95
 distinct matrices to a batch of 14{,}400.
 
+A matrix that falls back costs its share of the iteration and then the dense kernel. The order sweep at $s = 1$ with linear poles
+shows the size of this: 2{,}064 of the 14{,}400 matrices (14\%) fall back at order 128 and 10{,}330 (72\%) at order 256, and the path
+with its fallback still takes 29.1 against 166.1\us{} per matrix for the dense kernel alone, and 973 against 1{,}304\us. The
+iteration with the certificate, run on the whole batch, takes 1.7\% and 0.8\% of the time of the dense kernel at these two orders,
+where the median sweep count is 15 and 16 of the budget of 16, and 1.8 to 5.7\% over the grid at order 80. Its share is larger at small orders, 13\% at order 32 and 25\% at
+order 16. We did not time a batch in which every matrix falls back; these shares estimate what it would cost beyond the dense kernel
+alone (\rt{results/a100\_fma\_cost/raw/ea\_nsweep\_bit.csv}, \rt{ea\_bit.csv}).
+
 The many-core baseline of Table~\ref{tab:manycore} was run on one DPR1 family only, linear poles with $s = 1$ and no
 real poles. On that family, the slowest of the grid for the structured path, the path takes 2.9\us{} per matrix on the
 A100 against 13.8\us{} for oneMKL on 128 threads, 4.7 times less (\rt{results/a100\_fma\_cost/raw/ea\_bit.csv},

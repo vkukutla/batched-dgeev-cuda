@@ -1,4 +1,4 @@
-\begin{thebibliography}{66}
+\begin{thebibliography}{67}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -124,6 +124,15 @@ C.~Carstensen.
 \newblock \emph{Numerische Mathematik}, 59\penalty0 (1):\penalty0 349--360,
   1991.
 \newblock \doi{10.1007/BF01385785}.
+
+\bibitem[Chung et~al.(2026)Chung, Teranishi, Miniskar, Imamura, and
+  Monil]{chung2026orchid}
+M.~Chung, K.~Teranishi, N.~R. Miniskar, T.~Imamura, and M.~A.~H. Monil.
+\newblock Orchid: Towards heterogeneous batched eigenvalue solvers.
+\newblock In \emph{Proceedings of the Supercomputing Asia and International
+  Conference on High Performance Computing in Asia Pacific Region Workshops
+  (SCA/HPCAsiaWS 2026)}, pages 330--338. ACM, 2026.
+\newblock \doi{10.1145/3784828.3785241}.
 
 \bibitem[Collange et~al.(2015)Collange, Defour, Graillat, and
   Iakymchuk]{collange2015reproducibility}
