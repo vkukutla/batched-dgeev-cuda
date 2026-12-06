@@ -99,7 +99,7 @@ input to see whether those branches are reachable.
 
 \begin{proposition}\label{prop:larfg}
 Let $\alpha$ be finite and let $x_1,\dots,x_m$, $m \in \{1,2\}$, satisfy
-$2^{-511} \le |x_j| \le 2^{486}$. Then in \rt{DLARFG} of LAPACK~3.12 the routine \rt{DNRM2} uses only
+$2^{-511} \le |x_j| \le 2^{486}$. Then in \rt{DLARFG} of LAPACK~3.12.1 the routine \rt{DNRM2} uses only
 its middle accumulator and returns $\sqrt{x_1^2 + x_2^2} > 0$ without overflow or underflow,
 \rt{DLAPY2} takes its generic branch when $\alpha \ne 0$ and returns $\|x\|_2$ when $\alpha = 0$, the computed $\beta$ satisfies $|\beta| > \rt{SAFMIN}$, and the
 rescaling loop is not entered. The fast path performs the remaining operations in the same order; for

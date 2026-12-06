@@ -118,7 +118,7 @@ A batch of 14,400 diagonal-plus-rank-one (DPR1) matrices of order 80, median of 
 - **Batch size.** The 4070 S reaches full speed with about a thousand matrices in flight; the A100 is still 24% slower per matrix at 1,000 than at 14,400.
 - **Launch waves.** The library cuts a batch into launches of whole resident waves. On the A100 this gains 8 to 28% at the global-memory orders, with bit-identical results, and removed an anomaly at n = 128.
 - **Storage policy differs between GPUs.** At n = 80 the shared-memory path is 1.3 to 2.3 times faster than global memory on the A100, depending on the thread count of the global path (1.7 against its default of 32 threads), and 2.5 times slower on the 4070 S; the default policy reads the device's FP64 rate.
-- **FMA.** The default (bit-identical) build takes 4 to 5% longer than the FMA build on the A100 at orders 48 to 100 and 11 to 18% longer from order 111 up, but 13% *less* at order 32 (reason not investigated); on the 4070 S it takes 9 to 25% longer at every order (22% at order 80: 72.7 against 59.6 µs). The FMA build is not bit-identical to the CPU or the reference; its accuracy is not worse. That is the trade-off the `LAPACK_CPP_BIT_IDENTICAL` option makes (default `ON`). Data: `results/a100_fma_cost/`, `results/fma_cost_desktop/`.
+- **FMA.** The default (bit-identical) build takes 4 to 5% longer than the FMA build on the A100 at orders 48 to 100 and 11 to 18% longer from order 111 up, and below order 48 the cost is not established there (the order sweep gives 1.3 against 1.5 µs at order 32, the default build being the faster, while the dense baseline of the structured-path benchmark in the same session gives 1.56 against 1.22 µs; reason not investigated); on the 4070 S it takes 9 to 25% longer at every order (22% at order 80: 72.7 against 59.6 µs). The FMA build is not bit-identical to the CPU or the reference; its accuracy is not worse. That is the trade-off the `LAPACK_CPP_BIT_IDENTICAL` option makes (default `ON`). Data: `results/a100_fma_cost/`, `results/fma_cost_desktop/`.
 - **Hybrid CPU+GPU.** Splitting the batch helps on the desktop (60.5 µs, 1.32 times faster than the GPU alone) and does not on the cloud platform, where the Xeon is about nine times slower than the A100.
 - **Energy.** 3.4 mJ per order-80 matrix on the A100 (NVML, measured). CPU energy was *not* measured (no RAPL on the VM).
 
@@ -433,7 +433,7 @@ A [paper](docs/paper/paper.pdf) summarizes the design, the proofs and the measur
   title  = {batched-dgeev-cuda: bit-reproducible batched eigenvalues of small nonsymmetric matrices
             on {GPU}s, with a certified {E}hrlich--{A}berth solver for diagonal-plus-rank-one matrices},
   year   = {2026},
-  version = {1.1.4},
+  version = {1.1.5},
   doi    = {10.5281/zenodo.24731234},
   url    = {https://github.com/vkukutla/batched-dgeev-cuda}
 }

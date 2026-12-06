@@ -75,8 +75,8 @@ and $32$ carry the rounding of times of 0.3 and 1.3\us. These ratios are against
 \centering\small
 \caption{Many-core CPU baseline: time per matrix in microseconds for DPR1 matrices on a 128-thread server (two Xeon sockets, 64 cores), with
 one matrix per thread, next to the A100 kernel (default storage policy; batch 14{,}400, and 1{,}000 at $n = 400$). The CPU batches are 400{,}000 matrices at $n = 16$, 14{,}400
-at $n = 80$, 4{,}096 at $n = 200$ and 1{,}024 at $n = 400$; each time is the median of three runs after a warm-up. oneMKL runs sequentially in each thread. The server is the Spot VM of
-Section~\ref{sec:perf}; threads were not pinned, and the automatic NUMA balancing of the kernel was off (\rt{kernel.numa\_balancing=0}; with it on, the
+at $n = 80$, 4{,}096 at $n = 200$ and 1{,}024 at $n = 400$; each time is the median of three runs after a warm-up. oneMKL runs sequentially in each thread. The server is the 128-thread Spot VM
+described at the start of this section; threads were not pinned, and the automatic NUMA balancing of the kernel was off (\rt{kernel.numa\_balancing=0}; with it on, the
 threads stay on one socket, see the text).}
 \label{tab:manycore}
 \begin{tabular}{@{}rrrrrrrrr@{}}
@@ -149,8 +149,8 @@ FP64 peak. We attribute this to the latency of dependent operations. At order 80
 the double-precision pipe busy 16\% of the time on the shared-memory path, and 58\% of the stalled warp states
 are at block barriers, with three blocks resident per SM; on the global-memory path 85\% of the
 stalled warp states are waits on memory loads (counting also the warp that issues, the shares of all sampled warp states are 54\% and 83\%) (Nsight Compute, \rt{results/a100\_profile/ncu\_summary.csv}
-and \rt{ncu\_stalls.csv}). The same latency explains why the A100, with roughly 16 to 17 times the FP64
-peak of the RTX 4070 SUPER, is only 2.9 times faster. We obtain that ratio from device specifications and clocks:
+and \rt{ncu\_stalls.csv}). The same latency is consistent with the A100, which has roughly 16 to 17 times the FP64
+peak of the RTX 4070 SUPER, being only 2.9 times faster; we did not profile the RTX. We obtain that ratio from device specifications and clocks:
 108 SMs of 32 FP64 lanes at 1.41\,GHz against 56 of two lanes at 2.535\,GHz (the boost
 clock in our log header) or 2.76\,GHz (the clock during the runs), which gives 17.2 or 15.8. It rests
 on the architectures' unit counts, not on a measurement of ours.
@@ -159,16 +159,20 @@ on the architectures' unit counts, not on a measurement of ours.
 The default build of the library is the bit-identical one (CMake option \rt{LAPACK\_CPP\_BIT\_IDENTICAL=ON}, which compiles
 the device code with \rt{--fmad=false}). Table~\ref{tab:fma} gives what the flag costs: the order sweep of both builds, run one
 after the other in one session on each GPU. On the A100 the default build takes 4 to 5\% longer than the build with fused
-multiply-add at orders 48 to 100 and 11 to 18\% longer from order 111 upward. At order 32 it is the other way round, the
-default build taking 13\% less time (1.3 against 1.5\us{}, times printed to 0.1\us), and at order 16 the printed times are too short to give a percentage; we
-did not look for the reason. On the RTX 4070 SUPER the default build takes 9 to 25\% longer at every order, 22\% at order 80.
+multiply-add at orders 48 to 100 and 11 to 18\% longer from order 111 upward. Below order 48 the cost is not established on the
+A100. The sweep prints 1.3 against 1.5\us{} at order 32 and 0.3 against 0.4\us{} at order 16, the default build being the faster,
+while the dense baseline of the structured-path benchmark, run in the same session on the same family, gives 1.56 against 1.22\us{}
+and 0.35 against 0.31\us, the default build being the slower (\rt{ea\_nsweep\_bit.csv} and \rt{ea\_nsweep\_fma.csv} in
+\rt{results/a100\_fma\_cost/raw}). The two programs agree at orders 64 and 128, so at small orders they differ from each other by
+more than the builds do; we did not look for the reason. On the RTX 4070 SUPER the default build takes 9 to 25\% longer at every order, 22\% at order 80.
 
 \begin{table}[ht]
 \centering\small
 \caption{Time per matrix in microseconds of the dense kernel with fused multiply-add (FMA) and in the default, bit-identical
 build (\rt{--fmad=false}), DPR1 matrices, library storage policy, medians of three runs after a warm-up. ``Extra'' is the
 time of the default build divided by that of the FMA build, minus one. Batches of 14{,}400, and 1{,}000 at $n = 400$. The
-sweep prints times to $0.1$\us{} per matrix, so no percentage is given for the A100 at $n = 16$. A100 with CUDA 12.9.1,
+sweep prints times to $0.1$\us{} per matrix. No percentage is given for the A100 at $n = 16$ and $32$, where a second benchmark
+of the same session gives the opposite sign (see the text). A100 with CUDA 12.9.1,
 RTX 4070 SUPER with CUDA 13.4 (\rt{results/a100\_fma\_cost}, \rt{results/fma\_cost\_desktop}).}\label{tab:fma}
 \begin{tabular}{@{}rrrrrrr@{}}
 \toprule
@@ -177,7 +181,7 @@ RTX 4070 SUPER with CUDA 13.4 (\rt{results/a100\_fma\_cost}, \rt{results/fma\_co
 $n$ & FMA & default & extra & FMA & default & extra \\
 \midrule
 16 & 0.4 & 0.3 & -- & 2.8 & 3.5 & 25\% \\
-32 & 1.5 & 1.3 & $-13$\% & 8.5 & 10.6 & 25\% \\
+32 & 1.5 & 1.3 & -- & 8.5 & 10.6 & 25\% \\
 48 & 4.2 & 4.4 & 5\% & 20.7 & 25.2 & 22\% \\
 64 & 12.2 & 12.7 & 4\% & 35.2 & 43.4 & 23\% \\
 80 & 24.5 & 25.5 & 4\% & 59.6 & 72.7 & 22\% \\
@@ -338,16 +342,23 @@ Relocation matrices of order 50 computed from public vector-fitting data gave 1.
 A100 over three public data sets and five iterations each (3.6 to 15.4 when the data sets are pooled
 per iteration). For small residues ($s = 10^{-3}$, linear poles) the gain grows with the order,
 from 5.7 at $n = 16$ to 287 at $n = 256$. The structured-path timings are medians of five runs after a
-warm-up; the result files keep only the median, so we report no spread for them. The vector-fitting timings replicate 21 to 95
+warm-up; the result files keep only the median, so we report no spread for them. They are taken with the data $(p, r, d)$ on the
+device and with the matrix $H$ already formed there for the fallback, so they contain neither the transfers from the host nor the
+driver's construction of $H$. The vector-fitting timings replicate 21 to 95
 distinct matrices to a batch of 14{,}400.
 
 A matrix that falls back costs its share of the iteration and then the dense kernel. The order sweep at $s = 1$ with linear poles
 shows the size of this: 2{,}064 of the 14{,}400 matrices (14\%) fall back at order 128 and 10{,}330 (72\%) at order 256, and the path
 with its fallback still takes 29.1 against 166.1\us{} per matrix for the dense kernel alone, and 973 against 1{,}304\us. The
 iteration with the certificate, run on the whole batch, takes 1.7\% and 0.8\% of the time of the dense kernel at these two orders,
-where the median sweep count is 15 and 16 of the budget of 16, and 1.8 to 5.7\% over the grid at order 80. Its share is larger at small orders, 13\% at order 32 and 25\% at
-order 16. We did not time a batch in which every matrix falls back; these shares estimate what it would cost beyond the dense kernel
-alone (\rt{results/a100\_fma\_cost/raw/ea\_nsweep\_bit.csv}, \rt{ea\_bit.csv}).
+where the median sweep count is 15 and 16 of the budget of 16. The driver costs more than the iteration, because it copies the
+status to the host, gathers the flagged matrices and launches the dense kernel on them. Its time less the fallback share of the
+dense time is 5.3 and 37\us{} per matrix at these orders, 3.2\% and 2.9\% of the dense time and 1.9 and 3.4 times the time of the
+iteration. Part of this excess may be the dense kernel running slower per matrix on a smaller batch, which these files do not
+separate. Both shares are larger at small orders: at order 32 the iteration takes 13\% of the dense time and the excess of the
+driver is 22\%, and at order 16 they are 25\% and 44\% (of the dense baseline of this benchmark, 1.56 and 0.35\us). We did not
+time a batch in which every matrix falls back. The share of the iteration is a lower bound on what such a batch would cost beyond
+the dense kernel alone, and the excess of the driver is the closer guide (\rt{results/a100\_fma\_cost/raw/ea\_nsweep\_bit.csv}).
 
 The many-core baseline of Table~\ref{tab:manycore} was run on one DPR1 family only, linear poles with $s = 1$ and no
 real poles. On that family, the slowest of the grid for the structured path, the path takes 2.9\us{} per matrix on the
@@ -359,7 +370,7 @@ With fused multiply-add, both paths measured in the same session, the grid gives
 RTX 4070 SUPER, the vector-fitting records 1.6 to 23.0 and the order sweep 5.4 to 263
 (\rt{results/a100\_fma\_cost}, \rt{results/fma\_cost\_desktop}). The upper ends of these ranges depend on the session. The time of the
 structured path is a host wall-clock time of the driver call, under 1\us{} per matrix for the smallest residues, and when nothing
-falls back the driver adds 1 to 32\% to the time of the Ehrlich--Aberth kernel. An earlier session on the A100 with fused
+falls back the driver adds 1 to 32\% to the time of the Ehrlich--Aberth kernel at order 80 (about 60\% at order 16). An earlier session on the A100 with fused
 multiply-add gave 8.9 to 51: the times of the two kernels agree with it within 0.5\%, those of the driver only within 28\%.
 
 The build changes the bits of the iteration, and with them slightly which matrices are accepted. No certificate failed in either
@@ -379,9 +390,10 @@ For diagonal-plus-rank-one data, such as the relocation matrices of vector fitti
 attaches a radius and, on the data above, is faster than the dense kernel, but it does not return the bits of
 \rt{DGEEV}, and it needs the GPU. For general matrices, or when results must agree in bits, the dense kernel pays
 when the batch is already on the device or the host has few cores: at order 80, on the 12 virtual CPUs of the A100's
-VM, it is 6.6 times faster than MKL and 10.9 times faster than our CPU port. With a 64-core server, use the CPU from
-order 80 upward: MKL if bits do not matter, and our port, which returns the bits of the kernel, if they do (22.9
-against 25.4\us{} at order 80, 296 against 651 at 200 and 2{,}479 against 5{,}755 at 400, Table~\ref{tab:manycore}).
+VM, it is 6.6 times faster than MKL and 10.9 times faster than our CPU port. With a 64-core server and no need for the
+bits, use MKL on the CPU from order 80 upward. If the bits matter, our port on the server, which returns the bits of the
+kernel, is level with the A100 at order 80 (22.9 against 25.4\us, a difference of the size of the variation between sessions)
+and ahead from order 200 (296 against 651\us, and 2{,}479 against 5{,}755 at 400, Table~\ref{tab:manycore}).
 At order 16 the server and the A100 are level, and we did not time the server at orders between 16 and 80. Neither
 path computes eigenvectors. A caller who needs the vectors of some matrices of a batch calls the host \rt{DGEEV} with
 vectors for those; for $n \le 75$ its eigenvalues are the kernel's bit for bit, under the conditions of

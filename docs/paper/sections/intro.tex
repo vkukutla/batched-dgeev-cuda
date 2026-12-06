@@ -51,8 +51,8 @@ the dense kernel. The certificate, not bitwise agreement with \rt{DGEEV}, is the
 (Section~\ref{sec:ea}).
 \item A CPU option that reproduces reference \rt{DGEEV} bit for bit up to order 458, which covers the
 orders above 75 where \rt{DGEEV} switches to multishift QR. It is a verification tool and not a fast
-solver: it gives no speed advantage over the default path (Section~\ref{sec:multishift}).
-\item Measurements on two platforms with the raw logs, including comparisons with cuSOLVER on several streams, with MAGMA and with
+solver: it gives no speed advantage on one core (Section~\ref{sec:multishift}).
+\item Measurements on cloud VMs and a desktop with the raw logs, including comparisons with cuSOLVER on several streams, with MAGMA and with
 the batched GPU path of Tines (Tables~\ref{tab:vendor} to~\ref{tab:tines}), and a way to check the correctness results
 without a GPU (Sections~\ref{sec:correct} to~\ref{sec:repro}).
 \end{enumerate}

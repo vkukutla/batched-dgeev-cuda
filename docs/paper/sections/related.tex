@@ -36,10 +36,11 @@ For one large matrix, StarNEig runs a task-based multishift QR algorithm with pa
 from ours: one matrix too large for one processor, where the cost to reduce is the movement of data between tasks or nodes. Here each
 matrix fits in the memory of one thread block, the matrices do not communicate, and the parallelism is across the batch.
 The batched GPU factorizations and the batched symmetric eigensolver and SVD routines of the vendor libraries, several of them Jacobi methods, have
-many independent operations inside each matrix. Orchid \cite{chung2026orchid}, a recent batched eigenvalue solver for several GPUs
-and several nodes, is on the symmetric side as well: it treats symmetric matrices and distributes the batch over the devices, with the vendor routines and
-EigenG-Batched as kernels, so it does not cover our problem. The nonsymmetric QR iteration does not: each bulge chase depends on the one before it, which is why our
+many independent operations inside each matrix. The nonsymmetric QR iteration does not: each bulge chase depends on the one before it, which is why our
 kernel is bound by the latency of dependent operations and not by throughput (Section~\ref{sec:perf}).
+Orchid \cite{chung2026orchid}, a recent batched eigenvalue solver for several GPUs and several nodes, is on the symmetric side as well: it
+treats symmetric matrices, splits the batch into tasks that it distributes over the devices, and is compared by its authors with the batched
+symmetric routines of the vendors. It does not cover our problem.
 Table~\ref{tab:gpucodes} sets the codes side by side. Our kernel covers orders from a few to several hundred, keeps
 the balancing step of \rt{DGEBAL}, and is bit-identical to a CPU reference. Of the general-purpose libraries above,
 only Tines and Kokkos Kernels offer a batched nonsymmetric interface, the latter on the host only,

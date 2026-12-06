@@ -130,7 +130,7 @@ dominated by process start-up on these files.
 \begin{table}[ht]
 \centering\small
 \caption{Matrices accepted by the structured path against the sweep budget (desktop GPU, bit-identical build; at 16 and 64 sweeps the A100 counts are the same, and on the adversarial suite the A100, T4 and L4 give the same counts at all four budgets from 8 to 64).
-``n.c.''\ and ``c.f.''\ are the matrices that did not converge within the budget (status 1) and those whose certificate failed (status 2), at 16 sweeps;
+``n.c.''\ and ``c.f.''\ are the matrices with status 1 (no convergence within the budget, or approximations that are not finite, not distinct or not consistently paired) and those whose certificate failed (status 2), at 16 sweeps;
 both kinds go to the dense kernel. The vector-fitting rows count the distinct relocation matrices of order 50 over five iterations.
 Logs: \rt{results/gpu\_tests/ea\_rigor\_default.txt} and \rt{ea\_rigor\_sweeps*.txt}, \rt{results/ea\_eval/vf\_summary\_bit*.csv},
 \rt{results/secular/secular\_sweeps*.csv}.}\label{tab:accept}
